@@ -34,9 +34,9 @@ test('mandato estadual: SP começa em 15/03, demais em 01/02; todos terminam em 
 
 test('cadastro antigo com a data da ALESP é recalculado pela UF', () => {
   const legacy = { roleKey: 'dep-estadual', uf: 'BA', mandate: ['2023-03-15', '2027-03-14'] };
-  assert.equal(mandateProgress(legacy).end, new Date('2027-01-31').toLocaleDateString('pt-BR'));
+  assert.equal(mandateProgress(legacy).end, '31/01/2027');
   const custom = { roleKey: 'governador', mandate: ['2023-01-01', '2026-12-31'] };
-  assert.equal(mandateProgress(custom).end, new Date('2026-12-31').toLocaleDateString('pt-BR'));
+  assert.equal(mandateProgress(custom).end, '31/12/2026');
 });
 
 test('esc neutraliza HTML', () => {
