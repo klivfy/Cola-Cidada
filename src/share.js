@@ -15,7 +15,9 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   // 2. Moldura e Cartão Interno
   ctx.strokeStyle = '#c5cec6';
   ctx.lineWidth = 4;
-  ctx.strokeRoundRect(50, 50, 980, 980, 36);
+  ctx.beginPath();
+  ctx.roundRect(50, 50, 980, 980, 36);
+  ctx.stroke();
 
   // 3. Cabeçalho Marca Cívica
   ctx.fillStyle = '#176b3a';
@@ -85,7 +87,9 @@ export async function createCardImage({ politician, title, highlight, badge, bad
 
   // 5. Bloco de Conteúdo / Matéria Fiscalizada
   ctx.fillStyle = '#ecefeb';
-  ctx.fillRoundRect(90, 420, 900, 420, 28);
+  ctx.beginPath();
+  ctx.roundRect(90, 420, 900, 420, 28);
+  ctx.fill();
 
   ctx.fillStyle = '#465149';
   ctx.font = 'bold 24px "Actor", system-ui, sans-serif';
@@ -117,7 +121,9 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   if (badge) {
     const badgeY = 730;
     ctx.fillStyle = badgeColor;
-    ctx.fillRoundRect(130, badgeY, 340, 70, 20);
+    ctx.beginPath();
+    ctx.roundRect(130, badgeY, 340, 70, 20);
+    ctx.fill();
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 32px "Actor", system-ui, sans-serif';
