@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -14,11 +15,11 @@ const sources = [
 ];
 
 test('todos os scripts têm sintaxe válida', () => {
-  for (const f of sources) execFileSync(process.execPath, ['--check', new URL(f, root).pathname]);
+  for (const f of sources) execFileSync(process.execPath, ['--check', fileURLToPath(new URL(f, root))]);
 });
 
 test('ícones escritos literalmente estão no subconjunto da fonte', () => {
-  const list = read('fonts/icon-names.txt').split('\n').filter(Boolean);
+  const list = read('fonts/icon-names.txt').split(/\r?\n/).filter(Boolean);
   assert.deepEqual([...list].sort(), list, 'icon-names.txt precisa estar em ordem alfabética');
   const known = new Set(list);
   const missing = new Set();
@@ -81,7 +82,7 @@ test('deploy Cloudflare não publica dependências nem código de desenvolviment
   const config = JSON.parse(read('wrangler.jsonc'));
   assert.equal(config.assets.directory, './dist');
   assert.equal(config.build.command, 'npm run build:public');
-  execFileSync(process.execPath, ['scripts/build-public.mjs'], { cwd: root.pathname });
+  execFileSync(process.execPath, ['scripts/build-public.mjs'], { cwd: root });
   for (const entry of ['index.html', 'sw.js', '_headers', 'src/main.js', 'fonts/inter-latin.woff2', 'fonts/OFL-Inter.txt']) {
     assert.ok(existsSync(new URL(`dist/${entry}`, root)), `${entry} ausente do pacote`);
   }

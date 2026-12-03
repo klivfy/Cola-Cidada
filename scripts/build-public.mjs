@@ -11,7 +11,7 @@ const directories = new Map([
   ['partidos', new Set(['.png', '.jpg', '.webp'])],
 ]);
 const maxAssetBytes = 25 * 1024 * 1024;
-const excludedMetadata = new Set(['fonts/OFL-Inter.txt', 'fonts/icon-names.txt']);
+const excludedMetadata = new Set([join('fonts', 'OFL-Inter.txt'), join('fonts', 'icon-names.txt')]);
 let count = 0;
 let totalBytes = 0;
 
