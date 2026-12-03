@@ -778,10 +778,14 @@ test.describe('fluxos', () => {
     await expect(page.locator('#poderes-body')).toContainText('Função não é Poder');
   });
 
-  test('cadastro antigo com data da ALESP exibe o mandato correto', async ({ page }) => {
-    await seed(page);
-    await go(page, 'meus-politicos');
-    await expect(page.locator('.pol-card').nth(2)).toContainText('31/01/2027');
+  test.describe('data do mandato no fuso de São Paulo', () => {
+    test.use({ timezoneId: 'America/Sao_Paulo' });
+
+    test('cadastro antigo com data da ALESP exibe o mandato correto', async ({ page }) => {
+      await seed(page);
+      await go(page, 'meus-politicos');
+      await expect(page.locator('.pol-card').nth(2)).toContainText('31/01/2027');
+    });
   });
 
   test('comparador mostra as votações de todos, sem acompanhar ninguém, e compara dois deputados quaisquer', async ({ page }) => {
