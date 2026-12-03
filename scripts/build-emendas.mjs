@@ -22,15 +22,48 @@ export const norm = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toU
 const money = (s) => Number(String(s).replace(/\./g, '').replace(',', '.')) || 0;
 const round = (v) => Math.round(v);
 
+// Ordem das colunas consumidas pelo agregador. Colunas novas da CGU podem aparecer entre elas.
+const EMENDAS_COLUMNS = {
+  0: 'Código da Emenda',
+  1: 'Ano da Emenda',
+  2: 'Tipo de Emenda',
+  4: 'Nome do Autor da Emenda',
+  6: 'Localidade de aplicação do recurso',
+  7: 'Código Município IBGE',
+  8: 'Município',
+  10: 'UF',
+  22: 'Valor Empenhado',
+  24: 'Valor Pago',
+  27: 'Valor Restos A Pagar Pagos',
+};
+const FAVORECIDOS_COLUMNS = {
+  0: 'Código da Emenda',
+  6: 'Código do Favorecido',
+  7: 'Favorecido',
+  12: 'Valor Recebido',
+};
+
 /** Lê um CSV do Portal (latin1, ";" e aspas) linha a linha, sem carregar o arquivo todo. */
-export async function eachRow(path, fn) {
+export async function eachRow(path, columns, fn) {
   const rl = createInterface({ input: createReadStream(path, { encoding: 'latin1' }), crlfDelay: Infinity });
-  let first = true;
+  let indexes;
   for await (const line of rl) {
-    if (first) { first = false; continue; }
     if (line.length < 2) continue;
-    fn(line.replace(/^"/, '').replace(/"$/, '').split('";"'));
+    const fields = line.replace(/^"/, '').replace(/"$/, '').split('";"');
+    if (!indexes) {
+      const header = fields.map(norm);
+      indexes = Object.entries(columns).map(([target, name]) => {
+        const source = header.indexOf(norm(name));
+        if (source === -1) throw new Error('Coluna ausente em ' + path + ': ' + name);
+        return [target, source];
+      });
+      continue;
+    }
+    const row = [];
+    for (const [target, source] of indexes) row[target] = fields[source] ?? '';
+    fn(row);
   }
+  if (!indexes) throw new Error('CSV sem cabeçalho: ' + path);
 }
 
 const bump = (map, key, init) => map[key] ?? (map[key] = init());
@@ -133,14 +166,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const monitoradas = new Map(cidades.map((c) => [String(c.ibge), c.nome]));
 
   const emendas = [];
-  await eachRow(join(dir, 'EmendasParlamentares.csv'), (c) => Number(c[1]) >= FROM_YEAR && emendas.push(c));
+  await eachRow(join(dir, 'EmendasParlamentares.csv'), EMENDAS_COLUMNS, (c) => Number(c[1]) >= FROM_YEAR && emendas.push(c));
   // só as emendas individuais interessam à planilha de favorecidos: filtra cedo para não guardar 800 mil linhas
   const codes = new Set(emendas.filter((c) => c[2].startsWith('Emenda Individual')).map((c) => c[0]));
   const favorecidos = [];
-  await eachRow(join(dir, 'EmendasParlamentares_PorFavorecido.csv'), (c) => codes.has(c[0]) && favorecidos.push(c));
+  await eachRow(join(dir, 'EmendasParlamentares_PorFavorecido.csv'), FAVORECIDOS_COLUMNS, (c) => codes.has(c[0]) && favorecidos.push(c));
   console.log('emendas', emendas.length, 'favorecidos', favorecidos.length);
 
   const out = summarize(emendas, favorecidos, monitoradas, new Date().toISOString().slice(0, 10));
+  if (!Object.keys(out.cidades).length) throw new Error('Nenhum município monitorado encontrado no CSV de emendas');
   writeFileSync(join(root, 'emendas.json'), JSON.stringify(out));
   console.log('autores', Object.keys(out.autores).length, 'cidades', Object.keys(out.cidades).length, 'anos', Object.keys(out.anos).join(','));
 }
