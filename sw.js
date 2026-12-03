@@ -1,7 +1,6 @@
-const CACHE_NAME = 'cola-cidada-v36';
+const CACHE_NAME = 'cola-cidada-v37';
 const APP_SHELL = [
   '/',
-  '/index.html',
   '/manifest.webmanifest',
   '/icon.svg',
   '/fonts/material-symbols.woff2',
@@ -88,9 +87,13 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // A hospedagem pode redirecionar /index.html. Use a página raiz também para esse acesso offline.
+  const isIndexNavigation = e.request.mode === 'navigate' && url.origin === self.location.origin && url.pathname === '/index.html';
+  const cacheKey = isIndexNavigation ? '/' : e.request;
+
   // App Shell estático: Stale-While-Revalidate
   e.respondWith(
-    caches.match(e.request).then((cached) => {
+    caches.match(cacheKey).then((cached) => {
       const fetchPromise = fetch(e.request).then((networkRes) => {
         if (networkRes.ok) {
           const clone = networkRes.clone();
