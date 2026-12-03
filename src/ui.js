@@ -119,7 +119,7 @@ export function mandateProgress(p) {
   return {
     pct: Math.round(pct),
     label: left > 0 ? `${left} dias restantes` : 'Mandato encerrado',
-    end: e.toLocaleDateString('pt-BR'),
+    end: fmtDate(end),
     ended: left <= 0,
   };
 }
@@ -456,7 +456,13 @@ export function skeleton(label, rows = 2) {
 }
 
 export const VOTE_CLASS = { Sim: 'sim', Não: 'nao' };
-export const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('pt-BR') : '');
+export function fmtDate(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  // Datas sem hora representam um dia do calendário, independentemente do fuso da pessoa.
+  const options = /^\d{4}-\d{2}-\d{2}$/.test(value) ? { timeZone: 'UTC' } : undefined;
+  return date.toLocaleDateString('pt-BR', options);
+}
 export const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 // Grupo de abas acessível (padrão WAI-ARIA): papéis tablist/tab/tabpanel, um só ponto de Tab no grupo

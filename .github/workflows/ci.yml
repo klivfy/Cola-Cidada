@@ -26,7 +26,8 @@ jobs:
 
   e2e:
     name: Navegador (desktop e celular)
-    runs-on: ubuntu-latest
+    # Playwright 1.56.1 precisa de uma imagem Ubuntu suportada.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
