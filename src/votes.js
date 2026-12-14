@@ -1,5 +1,18 @@
 import { recentNominalVotings, votesOf, senatorVotes, senateNominalVotings, senateWindow } from './api.js';
 
+/** Texto quando a lista oficial não traz o voto da pessoa nesta matéria. Não é ausência confirmada. */
+export const VOTE_MISSING_LABEL = 'Sem registro de voto';
+
+/** Rotula um voto oficial sem confundir falta de registro com “Ausente”. */
+export function voteDisplay(vote) {
+  if (vote == null || vote === '') return { label: VOTE_MISSING_LABEL, kind: 'missing', css: 'abstencao' };
+  const lower = String(vote).toLowerCase();
+  if (lower === 'sim') return { label: vote, kind: 'sim', css: 'sim' };
+  if (lower === 'não' || lower === 'nao') return { label: vote, kind: 'nao', css: 'nao' };
+  if (lower.includes('secret')) return { label: vote, kind: 'secret', css: 'abstencao' };
+  return { label: vote, kind: 'other', css: 'abstencao' };
+}
+
 // A API da Câmara derruba conexões em rajadas: no máximo `limit` consultas ao mesmo tempo.
 export async function mapLimit(items, limit, fn) {
   const out = new Array(items.length);

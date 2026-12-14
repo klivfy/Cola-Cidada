@@ -135,7 +135,7 @@ export interface CamaraVoting {
   tally: { Sim: number; Não: number; Outros: number };
   /** voto de todos os deputados que votaram */
   votes: CastVote[];
-  /** voto de cada político acompanhado (id do app); null = ausente */
+  /** voto de cada político acompanhado (id do app); null = sem registro na lista oficial */
   byPol: Record<string, string | null>;
   category: Category;
 }
@@ -154,7 +154,7 @@ export interface SenateVoting {
   /** voto de todos os senadores presentes */
   votes: CastVote[];
   tally: { Sim: number; Não: number; Outros: number };
-  /** voto de cada senador acompanhado (id do app); null = ausente */
+  /** voto de cada senador acompanhado (id do app); null = sem registro na lista oficial */
   bySenator: Record<string, string | null>;
   category: Category;
 }
