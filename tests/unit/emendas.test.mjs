@@ -2,7 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { summarize, norm, FROM_YEAR } from '../../scripts/build-emendas.mjs';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { eachRow, summarize, norm, FROM_YEAR } from '../../scripts/build-emendas.mjs';
 
 const TIPO_IND = 'Emenda Individual - Transferências com Finalidade Definida';
 const TIPO_PIX = 'Emenda Individual - Transferências Especiais';
@@ -14,6 +17,22 @@ const em = ({ cod, ano = 2025, tipo = TIPO_IND, autor, ibge = '3534401', mun = '
 };
 const fav = (cod, cnpj, nome, valor) => Object.assign(Array(13).fill(''), { 0: cod, 6: cnpj, 7: nome, 12: valor });
 const CIDADES = new Map([['3534401', 'Osasco']]);
+
+test('CSV lê município e valor pelos cabeçalhos mesmo após inclusão de coluna', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'cola-emendas-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const csv = join(dir, 'emendas.csv');
+  await writeFile(csv, [
+    '"Código da Emenda";"Possui Apoiador/Solicitante? ";"Código Município IBGE";"Valor Empenhado"',
+    '"A1";"Não se aplica";"3534401";"1.250,00"',
+  ].join('\r\n'), 'latin1');
+
+  const rows = [];
+  const columns = { 0: 'Código da Emenda', 1: 'Código Município IBGE', 2: 'Valor Empenhado' };
+  await eachRow(csv, columns, (row) => rows.push(row));
+  assert.deepEqual(rows, [['A1', '3534401', '1.250,00']]);
+  await assert.rejects(eachRow(csv, { 0: 'Ano da Emenda' }, () => {}), /Coluna ausente.*Ano da Emenda/);
+});
 
 test('nomes são ligados sem acento nem caixa', () => {
   assert.equal(norm('  Jandira   Feghali '), 'JANDIRA FEGHALI');
