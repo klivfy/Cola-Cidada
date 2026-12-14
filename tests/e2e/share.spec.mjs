@@ -29,7 +29,7 @@ for (const scenario of [
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Baixar Imagem PNG' }).click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('cola-cidadao-deputado-teste.png');
+    expect(download.suggestedFilename()).toBe('monitor-cidadao-deputado-teste.png');
 
     const png = await readFile(await download.path());
     expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));

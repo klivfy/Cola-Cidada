@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cola-cidada-v37';
+const CACHE_NAME = 'monitor-cidadao-v40';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -8,6 +8,7 @@ const APP_SHELL = [
   '/src/styles.css',
   '/src/utilities.css',
   '/src/dynamic.js',
+  '/src/brand.js',
   '/src/main.js',
   '/src/store.js',
   '/src/urls.js',

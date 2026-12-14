@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { loadComparison, loadSenateComparison } from '../votes.js';
+import { loadComparison, loadSenateComparison, voteDisplay } from '../votes.js';
 import { esc, fmtDate, VOTE_CLASS, $, skeleton } from '../ui.js';
 import { politicianCard, bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
@@ -190,15 +190,12 @@ export async function render(root) {
           title: v.descricao || 'Votação nominal no Plenário da Câmara',
           votesHtml: deputies
             .map((p) => {
-              const t = v.byPol[p.id];
-              const isSim = t && t.toLowerCase() === 'sim';
-              const isNao = t && t.toLowerCase() === 'não';
-              const cls = isSim ? 'sim' : isNao ? 'nao' : '';
+              const shown = voteDisplay(v.byPol[p.id]);
               return `
                 <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-12 u-gap-8">
                   <b>${esc(p.name.split(' ')[0])}</b>
                   <span class="xs muted">(${esc(p.party)}/${esc(p.uf)})</span>
-                  <span class="vote ${cls}">${esc(t || 'Sem registro de voto')}</span>
+                  <span class="vote ${shown.css}">${esc(shown.label)}</span>
                 </div>
               `;
             })
@@ -224,15 +221,12 @@ export async function render(root) {
           title: `${v.matter}: ${v.summary.slice(0, 110)}`,
           votesHtml: senators
             .map((s) => {
-              const t = v.bySenator[s.id];
-              const isSim = t && t.toLowerCase() === 'sim';
-              const isNao = t && t.toLowerCase() === 'não';
-              const cls = isSim ? 'sim' : isNao ? 'nao' : '';
+              const shown = voteDisplay(v.bySenator[s.id]);
               return `
                 <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-12 u-gap-8">
                   <b>${esc(s.name.split(' ')[0])}</b>
                   <span class="xs muted">(${esc(s.party)}/${esc(s.uf)})</span>
-                  <span class="vote ${cls}">${esc(t || 'Sem registro de voto')}</span>
+                  <span class="vote ${shown.css}">${esc(shown.label)}</span>
                 </div>
               `;
             })

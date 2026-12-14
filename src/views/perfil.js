@@ -2,6 +2,7 @@ import { store } from '../store.js';
 import { toast, esc, brl, $, ROLES } from '../ui.js';
 import { partyOrBirth } from '../simbolos.js';
 import { FEDERATION_UNITS } from '../api.js';
+import { APP_NAME } from '../brand.js';
 
 export function render(root) {
   const s = store.get();
@@ -155,7 +156,7 @@ export function render(root) {
           </div>
 
           <p class="sm muted u-lh-1_5">
-            O Cola Cidadã opera sob o princípio da <b>minimização absoluta de dados</b> (Art. 6º, III da Lei 13.709/18). Suas escolhas eleitorais e histórico de auditoria são dados pessoais sensíveis e <b>nunca são transmitidos para servidores remotos</b>.
+            O ${APP_NAME} opera sob o princípio da <b>minimização absoluta de dados</b> (Art. 6º, III da Lei 13.709/18). Suas escolhas eleitorais e histórico de auditoria são dados pessoais sensíveis e <b>nunca são transmitidos para servidores remotos</b>.
           </p>
 
           <div class="stack u-gap-8 u-mt-4">

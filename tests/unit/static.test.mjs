@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { contentSecurityPolicy } from '../../scripts/csp-from-headers.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -42,10 +43,32 @@ test('textos fictícios não voltaram', () => {
   }
 });
 
+test('marca antiga não voltou na UI nem nos metadados', () => {
+  const files = [
+    ...sources,
+    'index.html',
+    'manifest.webmanifest',
+    'package.json',
+    'src/brand.js',
+    'src/styles.css',
+  ];
+  const banned = /Cola Cidad[aã]|Mestry'?s?|mestrys\.com\.br|COLA CIDADÃ/i;
+  for (const f of files) {
+    const text = read(f);
+    // Compat temporária: só o alias do evento de storage pode citar o nome antigo.
+    const scrubbed = text.replace(/cola:storage-error/g, '');
+    const hit = scrubbed.match(banned);
+    assert.equal(hit, null, `${f}: "${hit?.[0]}"`);
+  }
+  assert.ok(read('sw.js').includes("'/src/brand.js'"), 'brand.js fora do APP_SHELL');
+  assert.ok(read('index.html').includes('og:url'), 'index sem Open Graph');
+  assert.ok(read('index.html').includes('rel="canonical"'), 'index sem canonical');
+});
+
 test('sem style= no HTML gerado: a CSP não aceita estilo inline', () => {
   for (const f of sources.filter((f) => f.startsWith('src/'))) assert.doesNotMatch(read(f), /\sstyle=["']/, `${f} voltou a usar style=`);
   assert.doesNotMatch(read('index.html'), /\sstyle=["']|<style/);
-  const csp = JSON.parse(read('vercel.json')).headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy').value;
+  const csp = contentSecurityPolicy();
   assert.doesNotMatch(csp.match(/style-src[^;]*/)[0], /unsafe-inline/);
 });
 
@@ -67,7 +90,7 @@ test('ícones da fonte ficam fora do leitor de tela (o nome da ligadura seria li
 });
 
 test('fontes são servidas do próprio app: nenhum pedido ao Google (LGPD) e nenhum arquivo faltando', () => {
-  for (const f of ['index.html', 'src/styles.css', 'vercel.json', 'sw.js']) assert.doesNotMatch(read(f), /fonts\.(googleapis|gstatic)\.com/, `${f} chama o Google Fonts`);
+  for (const f of ['index.html', 'src/styles.css', '_headers', 'sw.js']) assert.doesNotMatch(read(f), /fonts\.(googleapis|gstatic)\.com/, `${f} chama o Google Fonts`);
   const css = read('src/styles.css');
   const files = [...css.matchAll(/url\('\.\.\/(fonts\/[^']+)'\)/g)].map((m) => m[1]);
   assert.ok(files.length >= 2);
@@ -86,7 +109,12 @@ test('deploy Cloudflare não publica dependências nem código de desenvolviment
   for (const entry of ['index.html', 'sw.js', '_headers', 'src/main.js', 'fonts/inter-latin.woff2', 'fonts/OFL-Inter.txt']) {
     assert.ok(existsSync(new URL(`dist/${entry}`, root)), `${entry} ausente do pacote`);
   }
-  for (const entry of ['node_modules', 'expo-app', 'tests', 'scripts', 'README.md', 'package.json']) {
+  for (const entry of ['node_modules', 'expo-app', 'tests', 'scripts', 'README.md', 'package.json', 'vercel.json']) {
     assert.ok(!existsSync(new URL(`dist/${entry}`, root)), `${entry} incluído no pacote`);
   }
+  assert.ok(read('_headers').includes('Content-Security-Policy:'), '_headers sem CSP');
+  assert.equal(config.name, 'monitor-cidadao');
+  assert.match(JSON.stringify(config.routes || []), /monitor-cidadao\.com\.br/);
+  assert.equal(config.previews && typeof config.previews, 'object');
+  assert.equal(config.preview_urls, true);
 });

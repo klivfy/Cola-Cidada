@@ -1,9 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cola-cidada",
-  "compatibility_date": "2026-10-23",
+  "name": "monitor-cidadao",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "preview_urls": true,
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   },
   "build": {
     "command": "npm run build:public"
@@ -11,5 +16,10 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "routes": [
+    { "pattern": "monitor-cidadao.com.br", "custom_domain": true },
+    { "pattern": "www.monitor-cidadao.com.br", "custom_domain": true }
+  ],
+  "previews": {}
 }

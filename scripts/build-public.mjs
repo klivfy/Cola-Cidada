@@ -1,8 +1,16 @@
-import { copyFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
+import { APP_DESCRIPTION, APP_NAME, COMPANY_NAME, SITE_ORIGIN } from '../src/brand.js';
 
 const output = 'dist';
-const rootFiles = ['index.html', 'sw.js', 'manifest.webmanifest', 'icon.svg', '_headers', 'fonts/OFL-Inter.txt'];
+const rootFiles = [
+  'index.html',
+  'sw.js',
+  'manifest.webmanifest',
+  'icon.svg',
+  '_headers',
+  'fonts/OFL-Inter.txt',
+];
 const directories = new Map([
   ['src', new Set(['.js', '.css', '.json'])],
   ['fonts', new Set(['.woff2'])],
@@ -34,8 +42,37 @@ async function addDirectory(path, extensions) {
   }
 }
 
+function applyBrandToHtml(html) {
+  const pageTitle = `${APP_NAME} — Acompanhe quem você elegeu`;
+  const description = `${APP_DESCRIPTION} Transparência pública pela ${COMPANY_NAME}.`;
+  const origin = SITE_ORIGIN.replace(/\/$/, '');
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${pageTitle}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${description}">`)
+    .replace(/<meta name="application-name" content="[^"]*">/, `<meta name="application-name" content="${APP_NAME}">`)
+    .replace(/<meta name="author" content="[^"]*">/, `<meta name="author" content="${COMPANY_NAME}">`)
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${origin}/">`)
+    .replace(/<meta property="og:site_name" content="[^"]*">/, `<meta property="og:site_name" content="${APP_NAME}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${pageTitle}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${description}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${origin}/">`)
+    .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${pageTitle}">`)
+    .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${description}">`);
+}
+
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
 for (const file of rootFiles) await addFile(file);
 for (const [path, extensions] of directories) await addDirectory(path, extensions);
+
+const htmlPath = join(output, 'index.html');
+await writeFile(htmlPath, applyBrandToHtml(await readFile(htmlPath, 'utf8')));
+
+const manifestPath = join(output, 'manifest.webmanifest');
+const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+manifest.name = APP_NAME;
+manifest.short_name = APP_NAME;
+manifest.description = APP_DESCRIPTION;
+await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+
 console.log(`Pacote público: ${count} arquivos, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB em ${output}/`);

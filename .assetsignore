@@ -15,11 +15,9 @@ package.json
 package-lock.json
 playwright.config.mjs
 server.js
-vercel.json
 README.md
 LICENSE
 .gitignore
-.vercelignore
 wrangler.jsonc
 .env*
 *.log

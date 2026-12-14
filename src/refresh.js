@@ -1,18 +1,208 @@
-// Quem foi acompanhado antes de o dado do STF ganhar o estado de nascimento e a foto guarda a ficha antiga no aparelho:
-// completa essa ficha com o dado atual (só se houver um ministro acompanhado; senão, nem consulta nada).
+// Atualiza fichas de quem a pessoa acompanha com dados oficiais atuais.
+// Preserva o id local e a escolha de acompanhamento; não troca silenciosamente por suplente.
 import { store } from './store.js';
-import { loadStf } from './api.js';
+import {
+  allDeputies,
+  allSenators,
+  loadStf,
+  loadExecutive,
+  loadPoloMayors,
+  allStateDeputies,
+  allCapitalCouncilors,
+  poloCouncilors,
+} from './api.js';
+import { defaultMandate } from './ui.js';
+
+const OFFICIAL_KEYS = [
+  'name',
+  'fullName',
+  'party',
+  'uf',
+  'state',
+  'photo',
+  'email',
+  'mandate',
+  'naturalidade',
+  'fotoCredito',
+  'situacao',
+  'role',
+  'roleKey',
+  'house',
+  'vice',
+  'tse',
+  'pageUrl',
+  'city',
+  'cargo',
+];
+
+/** Chave estável para ids numéricos da Câmara (number ou string no backup). */
+export function camaraKey(id) {
+  if (id == null || id === '') return id;
+  const n = Number(id);
+  return Number.isFinite(n) ? n : id;
+}
+
+/** Chave estável para ids do Senado. */
+export function senadoKey(id) {
+  if (id == null || id === '') return id;
+  const n = Number(id);
+  return Number.isFinite(n) ? n : id;
+}
+
+/** Junta o registro local com o oficial. Nunca altera `id`. */
+export function mergeOfficial(local, fresh, { found = true } = {}) {
+  const next = { ...local };
+  if (found && fresh) {
+    for (const key of OFFICIAL_KEYS) {
+      if (fresh[key] != null && fresh[key] !== '') next[key] = fresh[key];
+    }
+    if (fresh.camaraId != null) next.camaraId = fresh.camaraId;
+    if (fresh.senadoId != null) next.senadoId = fresh.senadoId;
+    delete next.rosterMissing;
+  } else {
+    next.rosterMissing = true;
+  }
+  next.refreshedAt = new Date().toISOString().slice(0, 10);
+  return next;
+}
+
+function samePolitician(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function ufOf(p) {
+  return String(p.uf || p.state || '')
+    .toUpperCase()
+    .trim();
+}
 
 export async function refreshFollowed() {
-  const stale = store.get().politicians.filter((p) => p.source === 'stf' && (!p.naturalidade || !p.photo));
-  if (!stale.length) return false;
-  const { ministros } = await loadStf();
-  let changed = false;
-  for (const p of stale) {
-    const fresh = ministros.find((m) => m.id === p.id);
-    if (!fresh) continue;
-    store.replacePolitician(p.id, { ...p, naturalidade: fresh.naturalidade, photo: fresh.photo, fotoCredito: fresh.fotoCredito });
-    changed = true;
+  const list = store.get().politicians;
+  if (!list.length) return false;
+
+  const needCamara = list.some((p) => p.source === 'camara' || p.camaraId);
+  const needSenado = list.some((p) => p.source === 'senado' || p.senadoId);
+  const needStf = list.some((p) => p.source === 'stf');
+  const needExec = list.some((p) => p.source === 'executivo' || String(p.id || '').startsWith('exe-'));
+  const assembleiaUfs = [
+    ...new Set(
+      list
+        .filter((p) => p.roleKey === 'dep-estadual' || String(p.source || '').startsWith('al-'))
+        .map(ufOf)
+        .filter(Boolean)
+    ),
+  ];
+  const councilUfs = [
+    ...new Set(
+      list
+        .filter((p) => p.roleKey === 'vereador' || String(p.source || '').startsWith('cm-'))
+        .map(ufOf)
+        .filter(Boolean)
+    ),
+  ];
+
+  const [deputies, senators, stf, executive, polos, assembleias, councils] = await Promise.all([
+    needCamara ? allDeputies().catch(() => null) : Promise.resolve(null),
+    needSenado ? allSenators().catch(() => null) : Promise.resolve(null),
+    needStf ? loadStf().catch(() => null) : Promise.resolve(null),
+    needExec ? loadExecutive().catch(() => null) : Promise.resolve(null),
+    needExec ? loadPoloMayors().catch(() => []) : Promise.resolve([]),
+    Promise.all(
+      assembleiaUfs.map(async (uf) => {
+        try {
+          return { uf, rows: await allStateDeputies(uf) };
+        } catch {
+          return { uf, rows: null };
+        }
+      })
+    ),
+    Promise.all(
+      councilUfs.map(async (uf) => {
+        try {
+          const [capital, polosCity] = await Promise.all([allCapitalCouncilors(uf), poloCouncilors(uf)]);
+          return { uf, rows: [...capital, ...polosCity] };
+        } catch {
+          return { uf, rows: null };
+        }
+      })
+    ),
+  ]);
+
+  const byCamara = new Map((deputies || []).map((d) => [camaraKey(d.camaraId), d]));
+  const bySenado = new Map((senators || []).map((s) => [senadoKey(s.senadoId), s]));
+  const byStf = new Map((stf?.ministros || []).map((m) => [m.id, m]));
+  const execPeople = executive
+    ? [...(executive.presidente || []), ...(executive.governadores || []), ...(executive.prefeitos || []), ...(polos || [])]
+    : [];
+  const byExec = new Map(execPeople.map((e) => [e.id, e]));
+  const byRegional = new Map();
+  for (const pack of [...assembleias, ...councils]) {
+    if (!pack?.rows) continue;
+    for (const row of pack.rows) byRegional.set(row.id, row);
   }
+
+  let changed = false;
+  const nextList = list.map((p) => {
+    let lookedUp = false;
+    let fresh = null;
+
+    if (p.camaraId || p.source === 'camara') {
+      lookedUp = deputies !== null;
+      const d = byCamara.get(camaraKey(p.camaraId));
+      if (d) {
+        fresh = {
+          name: d.name,
+          party: d.party,
+          uf: d.uf,
+          photo: d.photo,
+          camaraId: d.camaraId,
+          roleKey: 'dep-federal',
+          mandate: Array.isArray(p.mandate) ? p.mandate : defaultMandate('dep-federal'),
+        };
+      }
+    } else if (p.senadoId || p.source === 'senado') {
+      lookedUp = senators !== null;
+      const s = bySenado.get(senadoKey(p.senadoId));
+      if (s) {
+        fresh = {
+          name: s.name,
+          fullName: s.fullName,
+          party: s.party,
+          uf: s.uf,
+          photo: s.photo,
+          email: s.email,
+          senadoId: s.senadoId,
+          roleKey: 'senador',
+          mandate: s.mandate || defaultMandate('senador'),
+        };
+      }
+    } else if (p.source === 'stf') {
+      lookedUp = stf !== null;
+      fresh = byStf.get(p.id) || null;
+    } else if (p.source === 'executivo' || String(p.id || '').startsWith('exe-')) {
+      lookedUp = executive !== null;
+      const e = byExec.get(p.id);
+      if (e) fresh = { ...e, uf: e.state };
+    } else if (
+      p.roleKey === 'dep-estadual' ||
+      p.roleKey === 'vereador' ||
+      String(p.source || '').startsWith('al-') ||
+      String(p.source || '').startsWith('cm-')
+    ) {
+      const uf = ufOf(p);
+      const pack = [...assembleias, ...councils].find((x) => x.uf === uf);
+      lookedUp = pack ? pack.rows !== null : false;
+      const row = byRegional.get(p.id);
+      if (row) fresh = { ...row, uf: row.state || row.uf || p.uf };
+    }
+
+    if (!lookedUp) return p;
+    const next = mergeOfficial(p, fresh, { found: Boolean(fresh) });
+    if (samePolitician(next, p)) return p;
+    changed = true;
+    return next;
+  });
+
+  if (changed) store.set({ politicians: nextList });
   return changed;
 }

@@ -1,6 +1,7 @@
 // Geração de cards visuais cívicos para redes sociais (WhatsApp, Stories, Instagram)
 import { modal, esc, toast, brl, fmtDate, photoUrl } from './ui.js';
 import { partyOrBirth } from './simbolos.js';
+import { APP_NAME, FILE_SLUG } from './brand.js';
 
 export async function createCardImage({ politician, title, highlight, badge, badgeColor = '#176b3a', detailText }) {
   const canvas = document.createElement('canvas');
@@ -19,13 +20,21 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   ctx.roundRect(50, 50, 980, 980, 36);
   ctx.stroke();
 
+  const typeface = 'Inter, system-ui, sans-serif';
+  const brandMark = APP_NAME.toUpperCase();
+
   // 3. Cabeçalho Marca Cívica
   ctx.fillStyle = '#176b3a';
-  ctx.font = 'bold 30px "Actor", system-ui, sans-serif';
-  ctx.fillText('COLA CIDADÃ', 90, 130);
+  let brandSize = 30;
+  ctx.font = `bold ${brandSize}px ${typeface}`;
+  while (ctx.measureText(brandMark).width > 900 && brandSize > 18) {
+    brandSize -= 1;
+    ctx.font = `bold ${brandSize}px ${typeface}`;
+  }
+  ctx.fillText(brandMark, 90, 130);
 
   ctx.fillStyle = '#465149';
-  ctx.font = '600 24px "Actor", system-ui, sans-serif';
+  ctx.font = `600 24px ${typeface}`;
   ctx.fillText('CONTROLE SOCIAL E FISCALIZAÇÃO DO MANDATO', 90, 170);
 
   ctx.fillStyle = '#c5cec6';
@@ -68,11 +77,11 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   const textStartX = imgLoaded ? 280 : 90;
 
   ctx.fillStyle = '#1b211d';
-  ctx.font = 'bold 44px "Actor", system-ui, sans-serif';
+  ctx.font = `bold 44px ${typeface}`;
   ctx.fillText(politician.name.slice(0, 32), textStartX, 290);
 
   ctx.fillStyle = '#465149';
-  ctx.font = '600 30px "Actor", system-ui, sans-serif';
+  ctx.font = `600 30px ${typeface}`;
   const roleLabel =
     politician.roleKey === 'dep-federal'
       ? 'Deputado Federal'
@@ -92,12 +101,12 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   ctx.fill();
 
   ctx.fillStyle = '#465149';
-  ctx.font = 'bold 24px "Actor", system-ui, sans-serif';
+  ctx.font = `bold 24px ${typeface}`;
   ctx.fillText(title.toUpperCase(), 130, 470);
 
   // Quebra de texto do texto principal
   ctx.fillStyle = '#1b211d';
-  ctx.font = '600 36px "Actor", system-ui, sans-serif';
+  ctx.font = `600 36px ${typeface}`;
   const words = highlight.split(' ');
   let line = '';
   let y = 530;
@@ -118,29 +127,32 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   ctx.fillText(line, 130, y);
 
   // Badge em Destaque (ex: VOTOU SIM, R$ 42.150,00)
+  let badgeWidth = 0;
   if (badge) {
     const badgeY = 730;
+    ctx.font = `bold 28px ${typeface}`;
+    badgeWidth = Math.min(820, Math.max(340, ctx.measureText(badge).width + 48));
     ctx.fillStyle = badgeColor;
     ctx.beginPath();
-    ctx.roundRect(130, badgeY, 340, 70, 20);
+    ctx.roundRect(130, badgeY, badgeWidth, 70, 20);
     ctx.fill();
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 32px "Actor", system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(badge, 130 + 170, badgeY + 46);
+    ctx.fillText(badge, 130 + badgeWidth / 2, badgeY + 46);
     ctx.textAlign = 'left';
   }
 
   if (detailText) {
     ctx.fillStyle = '#465149';
-    ctx.font = '500 24px "Actor", system-ui, sans-serif';
-    ctx.fillText(detailText, badge ? 500 : 130, 775);
+    ctx.font = `500 24px ${typeface}`;
+    const detailX = badge ? Math.min(130 + badgeWidth + 24, 700) : 130;
+    ctx.fillText(detailText, detailX, 775);
   }
 
   // 6. Rodapé Oficial
   ctx.fillStyle = '#68736b';
-  ctx.font = '500 22px "Actor", system-ui, sans-serif';
+  ctx.font = `500 22px ${typeface}`;
   ctx.fillText('FONTE: DADOS ABERTOS OFICIAIS (CÂMARA / SENADO / TSE)', 90, 900);
   ctx.fillText(`GERADO EM ${new Date().toLocaleDateString('pt-BR')} · PRIVACIDADE TOTAL (LGPD)`, 90, 935);
 
@@ -188,7 +200,7 @@ export async function openShareModal({ politician, title, highlight, badge, badg
     btnDownload.onclick = () => {
       const link = document.createElement('a');
       const cleanName = (politician.name || 'politico').toLowerCase().replace(/\s+/g, '-');
-      link.download = `cola-cidadao-${cleanName}.png`;
+      link.download = `${FILE_SLUG}-${cleanName}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
       toast('Card baixado com sucesso!');
@@ -197,12 +209,12 @@ export async function openShareModal({ politician, title, highlight, badge, badg
     btnShare.onclick = async () => {
       canvas.toBlob(async (blob) => {
         if (!blob) return;
-        const file = new File([blob], `cola-cidadao-${politician.name}.png`, { type: 'image/png' });
+        const file = new File([blob], `${FILE_SLUG}-${politician.name}.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({
-              title: `Cola-Cidadão: ${politician.name}`,
-              text: `${highlight} - Confira no Cola-Cidadão:`,
+              title: `${APP_NAME}: ${politician.name}`,
+              text: `${highlight} — Confira no ${APP_NAME}:`,
               files: [file],
             });
             toast('Compartilhado com sucesso!');

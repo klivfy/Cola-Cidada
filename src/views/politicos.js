@@ -22,6 +22,7 @@ import { openShareModal } from '../share.js';
 import { openAnalysisModal } from '../analysis.js';
 import { currentLegislatureLabel } from '../legislature.js';
 import { safeUrl } from '../urls.js';
+import { APP_NAME } from '../brand.js';
 
 export function politicianCard(p, { heading = 3 } = {}) {
   const isState =
@@ -73,8 +74,10 @@ export function politicianCard(p, { heading = 3 } = {}) {
       </div>
       <div class="pol-head-text">
         <h${heading} class="h2 u-fs-15_5 u-fw-700">${esc(p.name)}</h${heading}>
+        ${p.rosterMissing ? '<span class="chip gold xs">Fora do roster atual</span>' : ''}
         <span class="sm muted u-d-block u-mt-2">
           ${ROLES[p.roleKey]?.label || 'Parlamentar'}${isMagistrate(p) ? '' : ` • ${esc(p.uf || 'BR')}`}
+          ${p.refreshedAt ? ` · ficha de ${esc(fmtDate(p.refreshedAt))}` : ''}
         </span>
         <div class="row u-gap-6 u-mt-8">
           ${partyChip(p, sourceChipClass)}
@@ -888,7 +891,7 @@ export function bindPoliticianActions(root) {
           politician: p,
           title: 'Fiscalização de Mandato',
           highlight: `Mandato em exercício • ${partyOrBirth(p) || p.uf || 'BR'}`,
-          badge: 'COLA CIDADÃ',
+          badge: APP_NAME.toUpperCase(),
           badgeColor: '#176b3a',
           detailText: `Término previsto: ${m.end}`,
         });

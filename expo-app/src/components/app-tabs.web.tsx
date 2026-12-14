@@ -63,7 +63,7 @@ export function CustomTabList(props: TabListProps) {
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
         {narrow ? null : (
           <ThemedText type="smallBold" style={styles.brandText}>
-            Cola Cidadã
+            Monitor Cidadão
           </ThemedText>
         )}
         {/* rolável na horizontal: cinco abas não cabem em telas muito estreitas */}

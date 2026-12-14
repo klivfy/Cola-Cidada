@@ -1,5 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { contentSecurityPolicy } from '../../scripts/csp-from-headers.mjs';
 
 // Os testes não dependem das APIs públicas nem de terceiros: tudo fora do servidor local é bloqueado (fontes e ícones
 // vêm do próprio app), então as telas são exercitadas também nos estados de erro/vazio.
@@ -11,8 +12,7 @@ export const POLITICIANS = [
 
 export const ROUTES = ['painel', 'inicio', 'meus-politicos', 'comparador', 'alertas', 'perfil', 'poderes'];
 
-const vercel = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url)));
-export const CSP = vercel.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy').value;
+export const CSP = contentSecurityPolicy();
 export const ICONS = new Set(readFileSync(new URL('../../fonts/icon-names.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(Boolean));
 
 export const test = base.extend({
