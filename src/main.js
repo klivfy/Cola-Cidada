@@ -448,6 +448,11 @@ window.addEventListener('hashchange', () => {
 });
 
 // Nada a escolher no primeiro acesso: o Painel abre direto, com tudo público.
-// fichas antigas de ministros do STF ganham o estado de nascimento e a foto antes da primeira tela
-await refreshFollowed().catch(() => {});
+// Refresh de fichas roda em segundo plano: APIs oficiais não devem segurar a primeira tela
+// (e os e2e bloqueiam a rede externa — um await aqui travava #view).
 render();
+refreshFollowed()
+  .then((changed) => {
+    if (changed) render();
+  })
+  .catch(() => {});
