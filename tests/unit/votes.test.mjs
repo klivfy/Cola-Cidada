@@ -1,7 +1,17 @@
 // Votações abertas: placar por partido e pool de consultas (sem rede).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { partyBreakdown, mapLimit, roundOf } from '../../src/votes.js';
+import { partyBreakdown, mapLimit, roundOf, voteDisplay, VOTE_MISSING_LABEL } from '../../src/votes.js';
+
+test('voto sem registro não é rotulado como Ausente', () => {
+  assert.deepEqual(voteDisplay(null), { label: VOTE_MISSING_LABEL, kind: 'missing', css: 'abstencao' });
+  assert.deepEqual(voteDisplay(''), { label: VOTE_MISSING_LABEL, kind: 'missing', css: 'abstencao' });
+  assert.equal(voteDisplay(null).label.includes('Ausente'), false);
+  assert.equal(voteDisplay('Sim').kind, 'sim');
+  assert.equal(voteDisplay('Não').kind, 'nao');
+  assert.equal(voteDisplay('Voto secreto').kind, 'secret');
+  assert.equal(voteDisplay('Obstrução').kind, 'other');
+});
 
 test('placar por partido separa Sim, Não e o resto, maiores bancadas primeiro', () => {
   const rows = partyBreakdown([

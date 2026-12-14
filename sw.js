@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cola-cidada-v37';
+const CACHE_NAME = 'cola-cidada-v38';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',

@@ -1,6 +1,6 @@
 import { store } from '../store.js';
 import { recentProvisionalMeasures } from '../api.js';
-import { loadComparison, loadSenatePublic, partyBreakdown } from '../votes.js';
+import { loadComparison, loadSenatePublic, partyBreakdown, voteDisplay } from '../votes.js';
 import { avatar, esc, fmtDate, VOTE_CLASS, brl, toast, tablist, $, skeleton } from '../ui.js';
 import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
@@ -87,11 +87,7 @@ function camaraVotingCard(v, deputies, i) {
         <div class="grid u-cols-f3095c u-gap-8">
           ${deputies
             .map((p) => {
-              const t = v.byPol[p.id];
-              const isSim = t && t.toLowerCase() === 'sim';
-              const isNao = t && t.toLowerCase() === 'não';
-              const voteCls = isSim ? 'sim' : isNao ? 'nao' : 'abstencao';
-
+              const shown = voteDisplay(v.byPol[p.id]);
               return `
               <div class="card soft row between sm u-p-10-12 u-br-r-md u-bg-s2">
                 <div class="row nowrap u-gap-10">
@@ -102,7 +98,7 @@ function camaraVotingCard(v, deputies, i) {
                   </div>
                 </div>
                 <div class="u-ta-right">
-                  <span class="vote ${voteCls}">${t ? esc(t) : 'Sem registro de voto'}</span>
+                  <span class="vote ${shown.css}">${esc(shown.label)}</span>
                 </div>
               </div>`;
             })
@@ -157,11 +153,7 @@ function senadoVotingCard(v, senators, i) {
       <div class="grid u-cols-f3095c u-gap-8">
         ${senators
           .map((s) => {
-            const vote = v.bySenator[s.id];
-            const isSim = vote && vote.toLowerCase() === 'sim';
-            const isNao = vote && vote.toLowerCase() === 'não';
-            const voteCls = isSim ? 'sim' : isNao ? 'nao' : 'abstencao';
-
+            const shown = voteDisplay(v.bySenator[s.id]);
             return `
             <div class="card soft row between sm u-p-10-12 u-br-r-md u-bg-s2">
               <div class="row nowrap u-gap-10">
@@ -171,7 +163,7 @@ function senadoVotingCard(v, senators, i) {
                   <span class="xs muted">${esc(s.party)}/${esc(s.uf)} • Senador</span>
                 </div>
               </div>
-              <span class="vote ${voteCls}">${vote ? esc(vote) : 'Sem registro de voto'}</span>
+              <span class="vote ${shown.css}">${esc(shown.label)}</span>
             </div>`;
           })
           .join('')}
@@ -421,6 +413,7 @@ export async function render(root) {
     try {
       let matches = 0;
       let diffs = 0;
+      let excluded = 0;
       const commonVotes = [];
 
       for (const row of rows) {
@@ -437,11 +430,17 @@ export async function render(root) {
             voteB: vB,
             isSame,
           });
+        } else if (vA || vB) {
+          // Só um tem registro: não conta como divergência nem como ausência confirmada.
+          excluded++;
         }
       }
 
       const total = matches + diffs;
       const pct = total > 0 ? Math.round((matches / total) * 100) : 0;
+      const sampleNote = excluded
+        ? ` · ${excluded} votação${excluded === 1 ? '' : 'ões'} fora da amostra (sem registro de um dos dois)`
+        : '';
 
       resEl.innerHTML = `
         <div class="card soft stack u-gap-12 u-p-18 u-bg-primary-soft">
@@ -449,7 +448,7 @@ export async function render(root) {
             <div>
               <span class="xs muted u-tt-uppercase u-fw-700">Taxa de Convergência Cívica</span>
               <h2 class="u-fs-28 u-c-primary u-fw-800 u-mt-2">${pct}% de Alinhamento</h2>
-              <span class="xs muted">Base: ${total} votações simultâneas (${matches} votos iguais, ${diffs} divergentes)</span>
+              <span class="xs muted">Base: ${total} votações em comum (${matches} iguais, ${diffs} divergentes)${sampleNote}</span>
             </div>
             <button class="btn primary sm" id="btn-share-confronto"><span class="mi" aria-hidden="true">share</span>Card Social</button>
           </div>
