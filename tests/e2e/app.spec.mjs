@@ -123,7 +123,7 @@ test.describe('telas', () => {
     expect([...used].filter((i) => !ICONS.has(i))).toEqual([]);
   });
 
-  test('CSP do vercel.json não bloqueia nada do app', async ({ page }) => {
+  test('CSP do _headers não bloqueia nada do app', async ({ page }) => {
     await page.route('http://localhost:4173/**', async (route) => {
       const res = await route.fetch();
       await route.fulfill({ response: res, headers: { ...res.headers(), 'content-security-policy': CSP } });

@@ -22,17 +22,18 @@ Requer apenas Node 18+ (sem dependências):
 npm run dev   # http://localhost:5173
 ```
 
-## Deploy no Cloudflare Workers (plano gratuito)
+## Deploy (Cloudflare Workers — canônico)
 
-O deploy usa `wrangler.jsonc`. O Wrangler executa `npm run build:public` e publica somente `dist/`, montado por lista de inclusão. Dependências, testes, documentos e ferramentas de desenvolvimento ficam fora do pacote.
+Produção: **https://monitor-cidadao.com.br** (e `www`). Preview de PR: Workers Builds com `npx wrangler preview`.
 
-No Cloudflare, use `npx wrangler deploy` como comando de deploy; o diretório de assets é `./dist` no `wrangler.jsonc`. Para conferir o pacote antes de publicar, execute `npm run build:public`.
+O Wrangler lê `wrangler.jsonc`, executa `npm run build:public` e publica só `dist/` (lista de inclusão). Cabeçalhos e CSP vêm de `_headers` no pacote público — não há mais `vercel.json`.
 
 ```bash
-npm run deploy
+npm run build:public   # conferir o pacote
+npm run deploy         # npx wrangler deploy (produção)
 ```
 
-O commit publicado precisa conter `wrangler.jsonc`, `_headers` e `scripts/build-public.mjs`. Se o Wrangler mostrar `Detected Project Settings` ou perguntar `Do you want to modify these settings?`, ele não encontrou o `wrangler.jsonc` no commit que o Cloudflare clonou; verifique o branch e o commit configurados no projeto.
+O commit publicado precisa conter `wrangler.jsonc`, `_headers` e `scripts/build-public.mjs`. Se o Wrangler mostrar `Detected Project Settings`, o clone do Cloudflare não achou o `wrangler.jsonc` no commit configurado.
 
 ## Testes
 
