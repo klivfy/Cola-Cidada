@@ -16,4 +16,7 @@ test('app shell abre sem rede depois de ser instalado', async ({ page, context }
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('h1')).toContainText('Painel público');
   await expect(page.locator('body')).toContainText('Presidência');
+
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('h1')).toContainText('Painel público');
 });
