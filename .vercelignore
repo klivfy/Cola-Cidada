@@ -6,3 +6,17 @@ test-results
 playwright-report
 playwright.config.mjs
 .github
+# Evita o Vercel tratar o servidor de desenvolvimento como entrypoint Node
+# (serviria só a função e responderia 404 nos estáticos).
+server.js
+expo-app
+.agents
+.claude
+skills-lock.json
+LICENSE
+README.md
+package-lock.json
+package.json
+wrangler.jsonc
+_headers
+.assetsignore

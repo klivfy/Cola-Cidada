@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "framework": null,
+  "installCommand": null,
+  "buildCommand": null,
+  "outputDirectory": null,
   "headers": [
     {
       "source": "/sw.js",

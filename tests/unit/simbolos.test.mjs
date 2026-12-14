@@ -3,12 +3,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { partyKey, isMagistrate, partyName, partyFlag, stateFlag, birthplace, partyOrBirth, photoCredit } from '../../src/simbolos.js';
 import { partyChip } from '../../src/ui.js';
 import { PARTIDOS, BANDEIRAS } from '../../src/data/simbolos.js';
 import { FEDERATION_UNITS } from '../../src/data/federation.js';
 
-const root = new URL('../../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../../', import.meta.url));
 const J = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const stf = J('src/data/stf.json');
 const gilmar = stf.ministros.find((m) => m.id === 'stf-gilmar-mendes');
