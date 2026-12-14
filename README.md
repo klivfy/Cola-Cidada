@@ -28,7 +28,7 @@ Produção: **https://monitor-cidadao.com.br** (e `www`). Preview de PR: Workers
 
 O Wrangler lê `wrangler.jsonc`, executa `npm run build:public` e publica só `dist/` (lista de inclusão). Cabeçalhos e CSP vêm de `_headers` no pacote público — não há mais `vercel.json`.
 
-O nome do Worker na Cloudflare permanece **`cola-cidada`** (histórico do projeto); a marca do app é **Monitor Cidadão**. Renomear o Worker só faz sentido junto com cutover de rotas/`workers.dev`.
+O Worker canônico na Cloudflare é **`monitor-cidadao`** (conta com o domínio `monitor-cidadao.com.br`). O Worker legado `cola-cidada` em outra conta pode ser desativado após o cutover.
 
 ```bash
 npm run build:public   # conferir o pacote

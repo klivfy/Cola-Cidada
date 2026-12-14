@@ -113,6 +113,7 @@ test('deploy Cloudflare não publica dependências nem código de desenvolviment
     assert.ok(!existsSync(new URL(`dist/${entry}`, root)), `${entry} incluído no pacote`);
   }
   assert.ok(read('_headers').includes('Content-Security-Policy:'), '_headers sem CSP');
+  assert.equal(config.name, 'monitor-cidadao');
   assert.match(JSON.stringify(config.routes || []), /monitor-cidadao\.com\.br/);
   assert.equal(config.previews && typeof config.previews, 'object');
   assert.equal(config.preview_urls, true);
