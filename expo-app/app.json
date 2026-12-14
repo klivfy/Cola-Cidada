@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Cola Cidadã",
-    "slug": "cola-cidada",
+    "name": "Monitor Cidadão",
+    "slug": "monitor-cidadao",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "cola-cidada",
+    "scheme": "monitor-cidadao",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png"

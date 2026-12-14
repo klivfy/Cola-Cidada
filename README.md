@@ -1,6 +1,6 @@
-# Cola Cidadã
+# Monitor Cidadão
 
-Transparência sobre quem ocupa cada cargo público, aberta para qualquer pessoa.
+Transparência sobre quem ocupa cada cargo público, aberta para qualquer pessoa. Desenvolvido pela **Klivfy Tecnologia**.
 
 Aplicação web com um **Painel Público** de Presidente e vice, ministros do STF, senadores, deputados federais, governadores,
 deputados estaduais e distritais, prefeitos e vereadores das 26 capitais e das duas maiores cidades de cada estado, mais as **contas** da Presidência, da Câmara, do Senado,

@@ -1,4 +1,4 @@
-# Direção visual: Cola Cidadã e Stitch
+# Direção visual: Monitor Cidadão e Stitch
 
 O material Stitch orienta a hierarquia editorial, as superfícies tonais, os cartões, os filtros e a navegação inferior móvel. A identidade em produção usa os tokens semânticos de `src/styles.css` e `expo-app/src/constants/theme.ts`: verde para ações, azul para seleção, ouro para destaques e superfícies cinza claras. Os temas claro e escuro são definidos separadamente.
 

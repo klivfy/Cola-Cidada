@@ -1,6 +1,6 @@
 // Wikimedia Commons: dados e miniaturas de arquivos, com a licença e a autoria de cada um (para os créditos do app).
 // Só arquivos hospedados no Commons entram (o Commons só aceita conteúdo livre); a licença de cada um fica registrada.
-const UA = 'MonitorCidadao/1.0 (https://github.com/Mestrys/Cola-Cidada; devops@mestrys.com.br)';
+const UA = 'MonitorCidadao/1.0 (https://github.com/klivfy/Cola-Cidada; contato@klivfy.com.br)';
 const API = 'https://commons.wikimedia.org/w/api.php';
 let last = 0;
 

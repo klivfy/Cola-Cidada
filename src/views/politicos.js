@@ -22,6 +22,7 @@ import { openShareModal } from '../share.js';
 import { openAnalysisModal } from '../analysis.js';
 import { currentLegislatureLabel } from '../legislature.js';
 import { safeUrl } from '../urls.js';
+import { APP_NAME } from '../brand.js';
 
 export function politicianCard(p, { heading = 3 } = {}) {
   const isState =
@@ -890,7 +891,7 @@ export function bindPoliticianActions(root) {
           politician: p,
           title: 'Fiscalização de Mandato',
           highlight: `Mandato em exercício • ${partyOrBirth(p) || p.uf || 'BR'}`,
-          badge: 'COLA CIDADÃ',
+          badge: APP_NAME.toUpperCase(),
           badgeColor: '#176b3a',
           detailText: `Término previsto: ${m.end}`,
         });

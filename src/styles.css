@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COLA CIDADÃ — SISTEMA VISUAL
+   MONITOR CIDADÃO — SISTEMA VISUAL
    Tipografia: Inter e Material Symbols, servidas de /fonts (scripts/build-fonts.mjs):
    nenhum pedido a terceiros, nem o IP de quem visita vai ao Google (LGPD), e os ícones não dependem de rede externa.
    ========================================================================== */
@@ -2008,7 +2008,7 @@ button.chip:active, a.chip:active,
     padding: 0.25rem;
   }
 
-  /* Os atalhos da barra repetem a navegação inferior; "Minha Cola" segue em Início, Meus Políticos e Perfil. */
+  /* Os atalhos da barra repetem a navegação inferior; o acompanhamento segue em Início, Meus Políticos e Perfil. */
   .sub-civic-bar {
     display: none;
   }

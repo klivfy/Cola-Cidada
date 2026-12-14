@@ -3,6 +3,7 @@ import { safeUrl } from '../urls.js';
 import { collectAlerts, prefOn, unreadCount, EXPENSE_THRESHOLD } from '../alerts.js';
 import { clearLiveCache } from '../api.js';
 import { esc, fmtDate, toast, $ } from '../ui.js';
+import { APP_NAME } from '../brand.js';
 
 const KINDS = {
   plenario: { label: 'Plenário', icon: 'gavel', chip: 'blue', link: '' },
@@ -256,7 +257,7 @@ export function render(root) {
       else toast(found, count > 0 ? 'check_circle' : 'info');
       if (count > 0 && 'Notification' in window && Notification.permission === 'granted') {
         const first = fresh.find((a) => !alerts.some((old) => old.id === a.id));
-        if (first) new Notification('Cola Cidadã', { body: first.text, icon: '/icon.svg' });
+        if (first) new Notification(APP_NAME, { body: first.text, icon: '/icon.svg' });
       }
     } catch {
       toast('Erro temporário ao consultar as bases de dados abertas.', 'error');

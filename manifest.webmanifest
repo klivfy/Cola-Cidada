@@ -1,6 +1,6 @@
 {
-  "name": "Cola Cidadã",
-  "short_name": "Cola Cidadã",
+  "name": "Monitor Cidadão",
+  "short_name": "Monitor Cidadão",
   "description": "Acompanhe votações, presença e gastos dos representantes que você elegeu.",
   "start_url": "/",
   "display": "standalone",

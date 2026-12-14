@@ -1,6 +1,7 @@
 // Geração de cards visuais cívicos para redes sociais (WhatsApp, Stories, Instagram)
 import { modal, esc, toast, brl, fmtDate, photoUrl } from './ui.js';
 import { partyOrBirth } from './simbolos.js';
+import { APP_NAME, FILE_SLUG } from './brand.js';
 
 export async function createCardImage({ politician, title, highlight, badge, badgeColor = '#176b3a', detailText }) {
   const canvas = document.createElement('canvas');
@@ -22,7 +23,7 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   // 3. Cabeçalho Marca Cívica
   ctx.fillStyle = '#176b3a';
   ctx.font = 'bold 30px "Actor", system-ui, sans-serif';
-  ctx.fillText('COLA CIDADÃ', 90, 130);
+  ctx.fillText(APP_NAME.toUpperCase(), 90, 130);
 
   ctx.fillStyle = '#465149';
   ctx.font = '600 24px "Actor", system-ui, sans-serif';
@@ -188,7 +189,7 @@ export async function openShareModal({ politician, title, highlight, badge, badg
     btnDownload.onclick = () => {
       const link = document.createElement('a');
       const cleanName = (politician.name || 'politico').toLowerCase().replace(/\s+/g, '-');
-      link.download = `cola-cidadao-${cleanName}.png`;
+      link.download = `${FILE_SLUG}-${cleanName}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
       toast('Card baixado com sucesso!');
@@ -197,12 +198,12 @@ export async function openShareModal({ politician, title, highlight, badge, badg
     btnShare.onclick = async () => {
       canvas.toBlob(async (blob) => {
         if (!blob) return;
-        const file = new File([blob], `cola-cidadao-${politician.name}.png`, { type: 'image/png' });
+        const file = new File([blob], `${FILE_SLUG}-${politician.name}.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({
-              title: `Cola-Cidadão: ${politician.name}`,
-              text: `${highlight} - Confira no Cola-Cidadão:`,
+              title: `${APP_NAME}: ${politician.name}`,
+              text: `${highlight} — Confira no ${APP_NAME}:`,
               files: [file],
             });
             toast('Compartilhado com sucesso!');

@@ -2,6 +2,15 @@ import { store } from './store.js';
 import { $, $$, initImageFallback, toast } from './ui.js';
 import { prefersReducedMotion } from './motion.js';
 import { initDynamicStyles } from './dynamic.js';
+import {
+  APP_BLURB,
+  APP_NAME,
+  APP_TAGLINE,
+  COMPANY_BLURB,
+  COMPANY_EMAIL,
+  COMPANY_NAME,
+  pageTitle,
+} from './brand.js';
 import * as painel from './views/painel.js';
 import * as inicio from './views/inicio.js';
 import * as politicos from './views/politicos.js';
@@ -42,8 +51,8 @@ function shell() {
           <a href="#/inicio" class="u-d-flex u-ai-center u-gap-10 u-c-inherit">
             <img class="header-mark" src="/icon.svg" alt="" width="36" height="36">
             <div class="brand-badge">
-              <span class="brand-title">Cola Cidadã</span>
-              <span class="brand-subtitle">Acompanhe seu mandato</span>
+              <span class="brand-title">${APP_NAME}</span>
+              <span class="brand-subtitle">${APP_TAGLINE}</span>
             </div>
           </a>
         </div>
@@ -75,9 +84,9 @@ function shell() {
       <div class="shell">
         <aside class="side" aria-label="Menu lateral">
           <div class="side-main">
-            <a class="side-brand" href="#/inicio" aria-label="Cola Cidadã, início">
+            <a class="side-brand" href="#/inicio" aria-label="${APP_NAME}, início">
               <img src="/icon.svg" alt="" width="40" height="40">
-              <span><b>Cola Cidadã</b><small>Transparência pública</small></span>
+              <span><b>${APP_NAME}</b><small>${APP_BLURB}</small></span>
             </a>
           <nav class="nav" aria-label="Navegação principal">
             ${Object.entries(routes)
@@ -121,7 +130,7 @@ function shell() {
             </div>
 
             <small class="muted u-fs-10_5 u-p-0-4">
-              © ${new Date().getFullYear()} Mestry's Tecnologia
+              © ${new Date().getFullYear()} ${COMPANY_NAME}
             </small>
           </div>
         </aside>
@@ -171,24 +180,24 @@ function shell() {
                 <div class="u-width-24 u-height-24 u-br-6 u-bg-primary u-d-grid u-place-items-center u-c-fff">
                   <span class="mi fill u-fs-15" aria-hidden="true">balance</span>
                 </div>
-                <b class="u-fs-14 u-c-text">Mestry's Tecnologia</b>
+                <b class="u-fs-14 u-c-text">${COMPANY_NAME}</b>
               </div>
               <p class="u-fs-12 u-lh-1_5 u-maxw-440">
-                Desenvolvimento de software de alta conformidade e soluções para integridade cívica, inteligência legislativa e auditoria de dados públicos abertos.
+                ${COMPANY_BLURB}
               </p>
             </div>
 
             <div>
               <b class="u-fs-12_5 u-c-text u-d-block u-mb-6">Contato</b>
               <p class="u-fs-12 u-lh-1_5">
-                <a href="mailto:contato@mestrys.com.br">contato@mestrys.com.br</a>
+                <a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
               </p>
             </div>
           </div>
 
           <div class="footer-bottom">
             <div>
-              © ${new Date().getFullYear()} Cola Cidadã • Todos os direitos reservados.
+              © ${new Date().getFullYear()} ${APP_NAME} • ${COMPANY_NAME}
             </div>
 
             <div class="footer-badges">
@@ -329,7 +338,7 @@ async function render({ moveFocus = false } = {}) {
 
   const root = $('#view');
   if (typeof cleanup === 'function') cleanup();
-  document.title = `${route.label} · Cola Cidadã`;
+  document.title = pageTitle(route.label);
   const next = await route.view.render(root);
   // uma renderização mais nova começou enquanto esta esperava: o que ela montou é que vale
   if (myRender !== renderId) return typeof next === 'function' && next();

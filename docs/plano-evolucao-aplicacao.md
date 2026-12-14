@@ -1,4 +1,4 @@
-# Plano de evolução da Cola Cidadã
+# Plano de evolução do Monitor Cidadão
 
 Referência: 28/10/2026. Base analisada: `a912f837b9c7abaccd867020795e197644f12f4f` (`main`). Atualização de implementação: 29/10/2026.
 
