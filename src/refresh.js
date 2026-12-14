@@ -35,6 +35,20 @@ const OFFICIAL_KEYS = [
   'cargo',
 ];
 
+/** Chave estável para ids numéricos da Câmara (number ou string no backup). */
+export function camaraKey(id) {
+  if (id == null || id === '') return id;
+  const n = Number(id);
+  return Number.isFinite(n) ? n : id;
+}
+
+/** Chave estável para ids do Senado. */
+export function senadoKey(id) {
+  if (id == null || id === '') return id;
+  const n = Number(id);
+  return Number.isFinite(n) ? n : id;
+}
+
 /** Junta o registro local com o oficial. Nunca altera `id`. */
 export function mergeOfficial(local, fresh, { found = true } = {}) {
   const next = { ...local };
@@ -114,8 +128,8 @@ export async function refreshFollowed() {
     ),
   ]);
 
-  const byCamara = new Map((deputies || []).map((d) => [d.camaraId, d]));
-  const bySenado = new Map((senators || []).map((s) => [Number(s.senadoId), s]));
+  const byCamara = new Map((deputies || []).map((d) => [camaraKey(d.camaraId), d]));
+  const bySenado = new Map((senators || []).map((s) => [senadoKey(s.senadoId), s]));
   const byStf = new Map((stf?.ministros || []).map((m) => [m.id, m]));
   const execPeople = executive
     ? [...(executive.presidente || []), ...(executive.governadores || []), ...(executive.prefeitos || []), ...(polos || [])]
@@ -128,13 +142,13 @@ export async function refreshFollowed() {
   }
 
   let changed = false;
-  for (const p of list) {
+  const nextList = list.map((p) => {
     let lookedUp = false;
     let fresh = null;
 
     if (p.camaraId || p.source === 'camara') {
       lookedUp = deputies !== null;
-      const d = byCamara.get(p.camaraId);
+      const d = byCamara.get(camaraKey(p.camaraId));
       if (d) {
         fresh = {
           name: d.name,
@@ -148,7 +162,7 @@ export async function refreshFollowed() {
       }
     } else if (p.senadoId || p.source === 'senado') {
       lookedUp = senators !== null;
-      const s = bySenado.get(Number(p.senadoId));
+      const s = bySenado.get(senadoKey(p.senadoId));
       if (s) {
         fresh = {
           name: s.name,
@@ -182,12 +196,13 @@ export async function refreshFollowed() {
       if (row) fresh = { ...row, uf: row.state || row.uf || p.uf };
     }
 
-    if (!lookedUp) continue;
+    if (!lookedUp) return p;
     const next = mergeOfficial(p, fresh, { found: Boolean(fresh) });
-    if (samePolitician(next, p)) continue;
-    store.replacePolitician(p.id, next);
+    if (samePolitician(next, p)) return p;
     changed = true;
-  }
+    return next;
+  });
 
+  if (changed) store.set({ politicians: nextList });
   return changed;
 }

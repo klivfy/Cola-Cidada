@@ -43,6 +43,28 @@ test('textos fictícios não voltaram', () => {
   }
 });
 
+test('marca antiga não voltou na UI nem nos metadados', () => {
+  const files = [
+    ...sources,
+    'index.html',
+    'manifest.webmanifest',
+    'package.json',
+    'src/brand.js',
+    'src/styles.css',
+  ];
+  const banned = /Cola Cidad[aã]|Mestry'?s?|mestrys\.com\.br|COLA CIDADÃ/i;
+  for (const f of files) {
+    const text = read(f);
+    // Compat temporária: só o alias do evento de storage pode citar o nome antigo.
+    const scrubbed = text.replace(/cola:storage-error/g, '');
+    const hit = scrubbed.match(banned);
+    assert.equal(hit, null, `${f}: "${hit?.[0]}"`);
+  }
+  assert.ok(read('sw.js').includes("'/src/brand.js'"), 'brand.js fora do APP_SHELL');
+  assert.ok(read('index.html').includes('og:url'), 'index sem Open Graph');
+  assert.ok(read('index.html').includes('rel="canonical"'), 'index sem canonical');
+});
+
 test('sem style= no HTML gerado: a CSP não aceita estilo inline', () => {
   for (const f of sources.filter((f) => f.startsWith('src/'))) assert.doesNotMatch(read(f), /\sstyle=["']/, `${f} voltou a usar style=`);
   assert.doesNotMatch(read('index.html'), /\sstyle=["']|<style/);

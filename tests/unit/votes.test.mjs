@@ -11,6 +11,9 @@ test('voto sem registro não é rotulado como Ausente', () => {
   assert.equal(voteDisplay('Não').kind, 'nao');
   assert.equal(voteDisplay('Voto secreto').kind, 'secret');
   assert.equal(voteDisplay('Obstrução').kind, 'other');
+  // "Ausente" oficial permanece o rótulo da API; não é inventado a partir de null.
+  assert.equal(voteDisplay('Ausente').kind, 'other');
+  assert.equal(voteDisplay('Ausente').label, 'Ausente');
 });
 
 test('placar por partido separa Sim, Não e o resto, maiores bancadas primeiro', () => {

@@ -1,7 +1,15 @@
 // Atualização de fichas acompanhadas (M13): preserva id e não inventa suplente.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeOfficial } from '../../src/refresh.js';
+import { camaraKey, mergeOfficial, senadoKey } from '../../src/refresh.js';
+
+test('camaraKey e senadoKey unificam number e string', () => {
+  assert.equal(camaraKey(123), 123);
+  assert.equal(camaraKey('123'), 123);
+  assert.equal(camaraKey('123'), camaraKey(123));
+  assert.equal(senadoKey('99'), 99);
+  assert.equal(senadoKey(99), senadoKey('99'));
+});
 
 test('mergeOfficial atualiza partido e foto sem mudar o id local', () => {
   const local = {

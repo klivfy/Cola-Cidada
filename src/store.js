@@ -63,6 +63,8 @@ function persist(next) {
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
   } catch (error) {
+    window.dispatchEvent(new Event('monitor-cidadao:storage-error'));
+    // Compat: listeners antigos do evento com o nome anterior da marca.
     window.dispatchEvent(new Event('cola:storage-error'));
     throw error;
   }

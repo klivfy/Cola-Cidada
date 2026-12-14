@@ -21,9 +21,11 @@ import * as poderes from './views/poderes.js';
 import { refreshFollowed } from './refresh.js';
 import { unreadCount } from './alerts.js';
 
-window.addEventListener('cola:storage-error', () => {
+const onStorageError = () => {
   toast('Não foi possível guardar a alteração neste aparelho. Confira o espaço disponível e exporte um backup.', 'error');
-});
+};
+window.addEventListener('monitor-cidadao:storage-error', onStorageError);
+window.addEventListener('cola:storage-error', onStorageError);
 
 // nav: false — a tela existe (links internos levam a ela), mas não ocupa lugar na navegação.
 const routes = {
@@ -456,12 +458,21 @@ window.addEventListener('hashchange', () => {
   }
 });
 
+function shouldRefreshUiAfterFollowedUpdate() {
+  if (document.querySelector('.overlay:not(.closing)')) return false;
+  const el = document.activeElement;
+  if (el && (el.matches?.('input, textarea, select, [contenteditable="true"]') || el.isContentEditable)) {
+    return false;
+  }
+  return true;
+}
+
 // Nada a escolher no primeiro acesso: o Painel abre direto, com tudo público.
 // Refresh de fichas roda em segundo plano: APIs oficiais não devem segurar a primeira tela
 // (e os e2e bloqueiam a rede externa — um await aqui travava #view).
 render();
 refreshFollowed()
   .then((changed) => {
-    if (changed) render();
+    if (changed && shouldRefreshUiAfterFollowedUpdate()) render();
   })
   .catch(() => {});

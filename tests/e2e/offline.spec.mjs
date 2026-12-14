@@ -16,6 +16,8 @@ test('app shell abre sem rede depois de ser instalado', async ({ page, context }
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('h1')).toContainText('Painel público');
   await expect(page.locator('body')).toContainText('Presidência');
+  await expect(page.locator('.brand-title')).toHaveText('Monitor Cidadão');
+  await expect(page.locator('footer')).toContainText('Klivfy Tecnologia');
 
   await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('h1')).toContainText('Painel público');
