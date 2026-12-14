@@ -13,7 +13,7 @@ export const ROUTES = ['painel', 'inicio', 'meus-politicos', 'comparador', 'aler
 
 const vercel = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url)));
 export const CSP = vercel.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy').value;
-export const ICONS = new Set(readFileSync(new URL('../../fonts/icon-names.txt', import.meta.url), 'utf8').split('\n').filter(Boolean));
+export const ICONS = new Set(readFileSync(new URL('../../fonts/icon-names.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(Boolean));
 
 export const test = base.extend({
   page: async ({ page }, use) => {
