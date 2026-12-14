@@ -2093,12 +2093,27 @@ button.chip:active, a.chip:active,
 }
 
 @media (max-width: 600px) {
+  .header-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .header-brand a,
+  .header-brand .brand-badge {
+    min-width: 0;
+  }
+
   .header-brand .brand-subtitle {
     display: none;
   }
 
   .header-brand .brand-title {
-    font-size: clamp(1rem, 1.125rem, 20px);
+    /* "Monitor Cidadão" é mais longo que o nome anterior; encolher evita scroll horizontal em 320px (WCAG 1.4.10). */
+    font-size: 1rem;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
   }
 }
 
