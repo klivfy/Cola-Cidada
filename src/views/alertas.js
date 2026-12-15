@@ -56,7 +56,7 @@ export function render(root) {
     </div>
 
     <!-- Filtros de Alerta (Conforme Stitch) -->
-    <div class="row u-gap-8 u-mb-20" id="alert-filters" role="group" aria-label="Filtrar alertas">
+    <div class="row u-gap-8 u-mb-20" id="alert-filters" role="toolbar" aria-label="Filtrar alertas">
       <button class="chip ${activeFilter === 'all' ? 'green' : ''} u-cursor-pointer u-p-6-14 u-fs-12" data-filter="all" aria-pressed="${activeFilter === 'all'}">
         Todos (${alerts.length})
       </button>
