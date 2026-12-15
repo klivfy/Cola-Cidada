@@ -1693,6 +1693,15 @@ a[href^='mailto:'] {
   .mobile-nav .mi, .header-actions .mi { font-size: 20px; }
 }
 
+.resumo-narrative .pol-card {
+  background: var(--md-sys-color-surface-container-low);
+  border-color: transparent;
+  box-shadow: none;
+}
+.resumo-narrative #feed > .card {
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: none;
+}
 .dashboard-segments, .mobile-agenda { display: none; }
 .g3-desktop .pol-card {
   background: var(--md-sys-color-surface-container-low);
@@ -1732,7 +1741,8 @@ a[href^='mailto:'] {
   .dashboard-segments button.active { background: var(--primary-container); color: var(--on-primary-container); text-decoration: underline; }
   .dashboard-segments .mi { font-size: 1.125rem; }
   .mobile-agenda:not([hidden]) { display: block; margin-bottom: 1.25rem; }
-  .civic-dashboard-header .page-actions { width: 100%; }
+  .civic-dashboard-header .page-actions,
+  .resumo-header .page-actions { width: 100%; }
 }
 
 /* ==========================================================================

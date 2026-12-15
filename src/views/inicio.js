@@ -1,10 +1,9 @@
 import { store } from '../store.js';
 import { loadComparison, loadSenateComparison, voteDisplay } from '../votes.js';
-import { esc, fmtDate, VOTE_CLASS, $, skeleton } from '../ui.js';
+import { esc, fmtDate, $, skeleton } from '../ui.js';
 import { politicianCard, bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
 import { upcomingAgenda, clearLiveCache } from '../api.js';
-import { toast } from '../ui.js';
 import { safeUrl } from '../urls.js';
 
 export async function render(root) {
@@ -35,10 +34,9 @@ export async function render(root) {
     return;
   }
 
-  // Layout Completo Desktop / Tablet com 3 Colunas (Conforme Stitch)
+  // Uma coluna: quem acompanha → atividade → agenda (anexo). Sem dashboard de três colunas.
   root.innerHTML = `
-    <!-- Topo da Visão Geral -->
-    <div class="top civic-dashboard-header">
+    <div class="top resumo-header">
       <div>
         <h1>Resumo do acompanhamento</h1>
         <p>Você acompanha ${politicians.length} ${politicians.length === 1 ? 'pessoa' : 'pessoas'}. Consulte os gastos nas fichas individuais.</p>
@@ -49,49 +47,25 @@ export async function render(root) {
       </div>
     </div>
 
-    <nav class="dashboard-segments" aria-label="Seções do acompanhamento">
-      <button type="button" data-scroll="pol-list-title" class="active" aria-pressed="true"><span class="mi" aria-hidden="true">dashboard</span>Resumo</button>
-      <button type="button" data-scroll="feed-title" aria-pressed="false"><span class="mi" aria-hidden="true">timeline</span>Últimas atividades</button>
-    </nav>
-    <div class="alert-card-hero mobile-agenda" id="agenda-hero-mobile" hidden></div>
-
-    <!-- Grid de 3 Colunas (Stitch Desktop Dashboard) -->
-    <div class="grid g3-desktop u-ai-start">
-      
-      <!-- COLUNA 1: Políticos Monitorados -->
-      <section class="stack" aria-labelledby="pol-list-title">
+    <div class="stack u-gap-24 resumo-narrative u-maxw-680">
+      <section class="stack u-gap-12" aria-labelledby="pol-list-title">
         <div class="row between">
-          <div class="row u-gap-8">
-            <span class="mi u-c-primary u-fs-22" aria-hidden="true">how_to_vote</span>
-            <h2 id="pol-list-title" class="h2">Quem você acompanha</h2>
-          </div>
+          <h2 id="pol-list-title" class="h2">Quem você acompanha</h2>
           <span class="chip green">${politicians.length}</span>
         </div>
-
         <div class="stack" id="politicians-container">
           ${politicians.map((p) => politicianCard(p)).join('')}
         </div>
-
-        <div class="row u-gap-8">
-          <a class="btn outlined sm u-flex-1" href="#/painel">
-            <span class="mi" aria-hidden="true">account_balance</span>Ver mais no Painel
-          </a>
-        </div>
+        <a class="btn outlined sm u-align-self-flex-start" href="#/painel">
+          <span class="mi" aria-hidden="true">account_balance</span>Ver mais no Painel
+        </a>
       </section>
 
-      <!-- COLUNA 2: Linha do Tempo Cívica (votações recentes) -->
-      <section class="stack" aria-labelledby="feed-title">
-        <div class="row between">
-          <div class="row u-gap-8">
-            <span class="mi u-c-primary u-fs-22" aria-hidden="true">timeline</span>
-            <h2 id="feed-title" class="h2">Atividade recente</h2>
-          </div>
-          <span class="sm muted">Câmara e Senado</span>
+      <section class="stack u-gap-12" aria-labelledby="feed-title">
+        <div>
+          <h2 id="feed-title" class="h2">Atividade recente</h2>
+          <p class="sm muted" id="feed-filters-note">Votações nominais recentes de quem você acompanha (Câmara e Senado).</p>
         </div>
-
-        <!-- Filtros Rápidos do Feed (Stitch) -->
-        <p class="sm muted" id="feed-filters-note">Votações nominais recentes de quem você acompanha.</p>
-
         <div id="feed" class="stack">
           ${
             deputies.length || senators.length
@@ -101,27 +75,15 @@ export async function render(root) {
         </div>
       </section>
 
-      <!-- COLUNA 3: Painel Lateral de Vigilância Cívica (Cards Informativos Stitch) -->
-      <aside class="stack u-gap-16">
-        
-        <!-- 1. Próximo evento da Câmara (dados oficiais) -->
-        <div class="alert-card-hero" id="agenda-hero" hidden></div>
-
-        <!-- 2. Pauta da Semana (Agenda oficial da Câmara) -->
-        <div class="card stack u-gap-12">
-          <div class="row between">
-            <div class="row u-gap-6">
-              <span class="mi u-c-primary u-fs-18" aria-hidden="true">calendar_month</span>
-              <h3 class="h3">Pauta da Semana</h3>
-            </div>
-            <span class="chip blue">Câmara</span>
-          </div>
-          <div class="stack u-gap-10" id="agenda-list">
-            ${skeleton('Carregando agenda oficial…', 1)}
-          </div>
+      <section class="stack u-gap-12" aria-labelledby="agenda-title">
+        <div>
+          <h2 id="agenda-title" class="h2">Agenda da Câmara</h2>
+          <p class="sm muted">Próximos eventos oficiais (anexo).</p>
         </div>
-
-      </aside>
+        <div class="stack u-gap-10" id="agenda-list">
+          ${skeleton('Carregando agenda oficial…', 1)}
+        </div>
+      </section>
     </div>
   `;
 
@@ -131,18 +93,7 @@ export async function render(root) {
     $('#btn-refresh', root)?.focus({ preventScroll: true });
   };
 
-  root.querySelectorAll('.dashboard-segments button').forEach((button) => {
-    button.onclick = () => {
-      root.querySelectorAll('.dashboard-segments button').forEach((other) => {
-        other.classList.toggle('active', other === button);
-        other.setAttribute('aria-pressed', String(other === button));
-      });
-      root.querySelector(`#${button.dataset.scroll}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    };
-  });
-
   loadAgenda(root);
-
   bindPoliticianActions(root);
 
   if (!deputies.length && !senators.length) return;
@@ -152,7 +103,6 @@ export async function render(root) {
     const items = [];
     const unavailable = [];
 
-    // 1. Busca Votações da Câmara
     if (deputies.length) {
       let rowsCam = [];
       try {
@@ -163,7 +113,6 @@ export async function render(root) {
       for (const v of rowsCam) {
         items.push({
           type: 'camara',
-          feedKind: 'votacao',
           badge: v.siglaOrgao || 'Câmara dos Deputados',
           date: v.data,
           title: v.descricao || 'Votação nominal no Plenário da Câmara',
@@ -183,7 +132,6 @@ export async function render(root) {
       }
     }
 
-    // 2. Busca Votações do Senado
     if (senators.length) {
       let rowsSen = [];
       try {
@@ -194,7 +142,6 @@ export async function render(root) {
       for (const v of rowsSen) {
         items.push({
           type: 'senado',
-          feedKind: 'votacao',
           badge: 'Senado Federal',
           date: v.date,
           title: `${v.matter}: ${v.summary.slice(0, 110)}`,
@@ -222,78 +169,57 @@ export async function render(root) {
       return;
     }
 
-    // Ordena decrescente por data
     items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
-    function renderFeedCards(filterKind = 'all') {
-      const filtered = filterKind === 'all' ? items : items.filter((it) => it.feedKind === filterKind);
-      if (!filtered.length) {
-        feed.innerHTML = '<div class="card soft u-ta-center u-p-24"><p class="muted">Nenhum registro para esta categoria.</p></div>';
-        return;
-      }
-
-      feed.innerHTML = (unavailable.length ? `<div class="card soft" role="status"><p>Consulta parcial: ${esc(unavailable.join(' e '))} indisponível.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>` : '') + filtered
-        .map((it, idx) => {
-          return `
+    feed.innerHTML =
+      (unavailable.length
+        ? `<div class="card soft" role="status"><p>Consulta parcial: ${esc(unavailable.join(' e '))} indisponível.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>`
+        : '') +
+      items
+        .map(
+          (it, idx) => `
             <article class="card stack u-gap-12">
               <div class="row between">
-                <div class="row u-gap-6">
-                  <span class="chip ${it.type === 'senado' ? 'blue' : 'green'}">${esc(it.badge)}</span>
-                  <span class="chip green">Concluída</span>
-                </div>
-                <div class="row u-gap-6">
-                  <button class="btn ghost sm btn-feed-analyze u-p-2-8 u-fs-11" data-index="${idx}">
-                    <span class="mi u-fs-14 u-c-primary" aria-hidden="true">psychology</span>
-                    <span>Estimativa local de temas</span>
-                  </button>
-                  <span class="xs muted">${fmtDate(it.date)}</span>
-                </div>
+                <span class="chip ${it.type === 'senado' ? 'blue' : 'green'}">${esc(it.badge)}</span>
+                <span class="xs muted">${fmtDate(it.date)}</span>
               </div>
-
-              <div>
-                <h3 class="u-fs-14_5 u-fw-600 u-lh-1_4">${esc(it.title)}</h3>
-              </div>
-
+              <h3 class="u-fs-14_5 u-fw-600 u-lh-1_4">${esc(it.title)}</h3>
               <div class="stack u-gap-6">
-                <span class="xs muted u-fw-700 u-tt-uppercase">Como votaram os parlamentares monitorados:</span>
+                <span class="xs muted u-fw-700 u-tt-uppercase">Como votaram quem você acompanha</span>
                 <div class="row u-gap-8">
                   ${it.votesHtml}
                 </div>
               </div>
-            </article>
-          `;
-        })
+              <button type="button" class="btn ghost sm btn-feed-analyze u-align-self-flex-start" data-index="${idx}">
+                Estimativa local de temas
+              </button>
+            </article>`
+        )
         .join('');
 
-      feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
-
-      feed.querySelectorAll('.btn-feed-analyze').forEach((b) => {
-        b.onclick = () => {
-          const idx = parseInt(b.dataset.index, 10);
-          const item = filtered[idx];
-          if (item) {
-            openAnalysisModal({
-              summary: item.title,
-              type: item.type === 'senado' ? 'Deliberação Senado' : 'Votação Plenário',
-              number: '',
-              year: item.date ? new Date(item.date).getFullYear() : '',
-            });
-          }
-        };
-      });
-    }
-
-    renderFeedCards('all');
-  } catch (err) {
-    feed.innerHTML = '<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span><p>Falha temporária ao carregar as votações do Congresso.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>';
+    feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
+    feed.querySelectorAll('.btn-feed-analyze').forEach((b) => {
+      b.onclick = () => {
+        const item = items[parseInt(b.dataset.index, 10)];
+        if (item) {
+          openAnalysisModal({
+            summary: item.title,
+            type: item.type === 'senado' ? 'Deliberação Senado' : 'Votação Plenário',
+            number: '',
+            year: item.date ? new Date(item.date).getFullYear() : '',
+          });
+        }
+      };
+    });
+  } catch {
+    feed.innerHTML =
+      '<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span><p>Falha temporária ao carregar as votações do Congresso.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>';
     feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
   }
 }
 
 async function loadAgenda(root) {
   const list = $('#agenda-list', root);
-  const hero = $('#agenda-hero', root);
-  const mobileHero = $('#agenda-hero-mobile', root);
   if (!list) return;
   const when = (iso) => {
     const d = new Date(iso);
@@ -318,24 +244,9 @@ async function loadAgenda(root) {
       ${safeUrl(e.url) ? '</a>' : '</div>'}`
       )
       .join('');
-    const next = events.find((e) => /Deliberativa/.test(e.type || '') && !/N[ãa]o/.test(e.type || '')) || events[0];
-    if (next) {
-      const heroHtml = `
-        <h3><span class="mi u-fs-18" aria-hidden="true">event</span>PRÓXIMO EVENTO NA CÂMARA</h3>
-        <div class="alert-title">${esc(next.organName || next.organ || 'Câmara dos Deputados')}</div>
-        <p>${esc(next.description || next.type)}</p>
-        <div class="row between u-mt-14 u-fs-12">
-          <b>${esc(when(next.start))}</b>
-          ${safeUrl(next.url) ? `<a class="btn sm u-bg-4e3900 u-c-fff" href="${esc(safeUrl(next.url))}" target="_blank" rel="noopener noreferrer">Ver evento</a>` : ''}
-        </div>`;
-      for (const target of [hero, mobileHero]) {
-        if (!target) continue;
-        target.hidden = false;
-        target.innerHTML = heroHtml;
-      }
-    }
   } catch {
-    list.innerHTML = '<p class="muted sm" role="status">Não foi possível carregar a agenda oficial agora.</p><button type="button" class="btn outlined sm" data-agenda-retry>Tentar de novo</button>';
+    list.innerHTML =
+      '<p class="muted sm" role="status">Não foi possível carregar a agenda oficial agora.</p><button type="button" class="btn outlined sm" data-agenda-retry>Tentar de novo</button>';
     list.querySelector('[data-agenda-retry]')?.addEventListener('click', () => loadAgenda(root));
   }
 }
