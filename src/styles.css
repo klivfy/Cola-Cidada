@@ -169,7 +169,7 @@
   --r-full: var(--md-sys-shape-corner-full);
 
   /* ==========================================================================
-     M3 TIPOGRAFIA — FONTE ACTOR (Thomas Junold)
+     M3 TIPOGRAFIA — INTER
      ========================================================================== */
   /* Inter local em toda a interface, com pesos reais de 400 a 700. */
   --md-sys-typescale-font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -353,7 +353,7 @@ a {
 }
 
 /* ==========================================================================
-   ESCALA TIPOGRÁFICA MATERIAL DESIGN 3 (ACTOR - THOMAS JUNOLD)
+   ESCALA TIPOGRÁFICA MATERIAL DESIGN 3
    ========================================================================== */
 
 .display-large {
@@ -565,7 +565,7 @@ a {
   transition: background 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .header-user-btn:hover {
     background: var(--md-sys-color-surface-container-high);
   }
@@ -633,7 +633,7 @@ a {
   text-decoration: none;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .nav a:hover {
     background: var(--md-sys-color-surface-container);
     color: var(--md-sys-color-on-surface);
@@ -759,7 +759,7 @@ a {
   text-decoration: none;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .btn:hover {
     background: var(--md-sys-color-surface-container-high);
     box-shadow: var(--md-sys-elevation-1);
@@ -777,7 +777,7 @@ a {
   box-shadow: var(--md-sys-elevation-1);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .btn.primary:hover {
     background: color-mix(in srgb, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary));
     box-shadow: var(--md-sys-elevation-2);
@@ -790,7 +790,7 @@ a {
   color: var(--md-sys-color-on-secondary-container);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .btn.secondary:hover {
     background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
     box-shadow: var(--md-sys-elevation-1);
@@ -804,7 +804,7 @@ a {
   color: var(--md-sys-color-primary);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .btn.outlined:hover {
     background: var(--md-sys-color-surface-container-low);
     border-color: var(--md-sys-color-primary);
@@ -817,7 +817,7 @@ a {
   color: var(--md-sys-color-primary);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .btn.ghost:hover {
     background: var(--md-sys-color-surface-container);
   }
@@ -829,7 +829,7 @@ a {
   color: var(--md-sys-color-on-error-container);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .btn.danger:hover {
     background: var(--md-sys-color-error);
     color: var(--md-sys-color-on-error);
@@ -882,7 +882,7 @@ a {
   display: none;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .fab-btn:hover {
     background: color-mix(in srgb, var(--md-sys-color-on-primary-container) 8%, var(--md-sys-color-primary-container));
     box-shadow: var(--md-sys-elevation-4);
@@ -909,7 +909,7 @@ a {
   position: relative;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   a.card:hover {
     box-shadow: var(--md-sys-elevation-2);
     border-color: var(--md-sys-color-outline);
@@ -923,7 +923,7 @@ a {
   box-shadow: none;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   a.card.soft:hover {
     background: var(--md-sys-color-surface-container-high);
     box-shadow: none;
@@ -1003,7 +1003,7 @@ a.chip {
   padding-inline: 0.875rem;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   button.chip:hover, a.chip:hover {
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface);
@@ -1234,7 +1234,7 @@ a.chip {
   white-space: nowrap;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .tabs button:hover {
     color: var(--md-sys-color-on-surface);
     background: var(--md-sys-color-surface-container-high);
@@ -1968,7 +1968,7 @@ button.chip:active, a.chip:active,
   transition: var(--t-ui);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .toast-action:hover {
     background: color-mix(in srgb, var(--md-sys-color-inverse-primary) 12%, transparent);
   }
@@ -2529,24 +2529,7 @@ a.card:active {
   border: 0;
 }
 
-.directory-intro p {
-  max-width: 66ch;
-  line-height: 1.5;
-}
-.directory-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  margin-bottom: 0.5rem;
-  color: var(--md-sys-color-primary);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-.directory-eyebrow .mi { font-size: 1rem; }
-/* Desktop já mostra o selo no header; no mobile o header some e o eyebrow fica */
-@media (min-width: 901px) {
-  .painel-source-seal { display: none; }
-}
+.directory-intro { margin-bottom: 1rem; }
 .directory-count {
   margin: 0 0 1rem;
   color: var(--muted);
@@ -2554,6 +2537,30 @@ a.card:active {
   font-weight: 600;
 }
 .directory-empty { padding: 2rem 1rem; }
+.directory-empty .btn { margin-top: 1rem; }
+
+.section-picker {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+#painel-tabs {
+  display: flex;
+  width: 100%;
+  gap: 2px;
+}
+#painel-tabs button {
+  flex-grow: 1;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+#painel-tabs.compact {
+  position: absolute;
+  visibility: hidden;
+  top: 0;
+}
+#painel-hint { max-width: 72ch; }
+#painel-results { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
+#painel-results > a { justify-self: start; }
 
 #house-tabs, #theme-chips, #alert-filters, #pol-tabs {
   max-width: 100%;
@@ -2586,19 +2593,16 @@ a.card:active {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 1rem;
-  background: var(--md-sys-color-surface-container-low);
-  border-radius: var(--md-sys-shape-corner-medium);
 }
 .painel-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
   min-width: 0;
-  flex: 1 1 200px;
+  flex: 1 1 13rem;
 }
+.painel-field[hidden], #creditos-body[hidden], #pwa-install[hidden] { display: none; }
 .painel-search {
-  flex: 2 1 260px;
+  flex: 2 1 18rem;
 }
 .painel-field .input {
   min-height: 48px;
@@ -2634,10 +2638,58 @@ a.card:active {
   min-width: 0;
 }
 .painel-name {
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
+}
+
+/* A lista alinha as mesmas informações em todas as fichas, inclusive com um só resultado. */
+.mandate-list {
+  container-type: inline-size;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--card);
+}
+.mandate-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 16rem) auto;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+}
+.mandate-row + .mandate-row { border-top: 1px solid var(--line); }
+.mandate-row .avatar { width: 40px; height: 40px; }
+.mandate-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+}
+.mandate-meta .chip {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  min-height: 1.25rem;
+}
+.follow-badge { color: var(--primary); font-weight: 600; }
+.creditos { margin-top: 1rem; }
+#creditos-btn { padding-inline: 0; }
+@container (max-width: 42rem) {
+  .mandate-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 12px;
+    align-items: start;
+  }
+  .mandate-meta { grid-column: 2; }
+  .mandate-row .painel-open { grid-column: 1 / -1; margin-top: 4px; }
+}
+@container (max-width: 12rem) {
+  .mandate-row { grid-template-columns: minmax(0, 1fr); }
+  .mandate-row .avatar { display: none; }
+  .mandate-meta { grid-column: 1; }
 }
 .painel-icon {
   width: 48px;

@@ -1,4 +1,4 @@
-import { test, expect, seed, go } from './fixtures.mjs';
+import { test, expect, seed, go, chooseSection } from './fixtures.mjs';
 
 test('o acompanhamento não atribui despesas sem dados oficiais', async ({ page }) => {
   await page.route('https://dadosabertos.camara.leg.br/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"dados":[]}' }));
@@ -53,7 +53,7 @@ test('falha ao carregar assembleia aparece como erro e a nova tentativa recupera
     return attempts === 1 ? route.fulfill({ status: 503, body: 'indisponível' }) : route.continue();
   });
   await go(page, 'painel');
-  await page.locator('[data-section="assembleias"]').click();
+  await chooseSection(page, 'assembleias');
   await expect(page.locator('#painel-results')).toContainText('Não foi possível carregar');
   await expect(page.locator('#painel-results')).not.toContainText('Nenhuma pessoa encontrada');
   await page.locator('#painel-retry').click();

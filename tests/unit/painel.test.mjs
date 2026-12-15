@@ -19,6 +19,15 @@ test('busca ignora acentos e maiúsculas e procura em nome, partido, cidade e es
   assert.equal(placeOf({ roleKey: 'prefeito', city: 'Recife', uf: 'PE' }), 'Recife · PE');
 });
 
+test('a busca por vice encontra a mesma ficha, sem duplicar o titular', () => {
+  const list = JSON.parse(readFileSync(new URL('../../src/data/executivo.json', import.meta.url))).presidente;
+  for (const q of ['Alckmin', '  GERALDO JOSÉ ', 'da Silva']) {
+    assert.deepEqual(list.filter((p) => matches(p, q)).map((p) => p.id), ['exe-presidente']);
+  }
+  assert.equal(matches({ name: 'Clécio Luís', vice: null }, 'Clecio'), true);
+  assert.equal(matches({ name: 'Clécio Luís', vice: null }, 'undefined'), false);
+});
+
 test('painel cobre Presidência, STF, Congresso, governos, assembleias, prefeituras, câmaras e contas', () => {
   assert.deepEqual(SECTIONS.map((s) => s.key), ['presidencia', 'stf', 'senado', 'camara', 'governadores', 'assembleias', 'prefeitos', 'vereadores', 'orgaos']);
 });

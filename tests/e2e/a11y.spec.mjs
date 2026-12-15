@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect, seed, go, ROUTES, ICONS } from './fixtures.mjs';
+import { test, expect, seed, go, chooseSection, ROUTES, ICONS } from './fixtures.mjs';
 
-// WCAG 2.1 AA (e boas práticas do axe nas telas): contraste e regras básicas em todas as telas, nos dois temas.
+// WCAG 2.2 AA (e boas práticas do axe nas telas): contraste e regras básicas em todas as telas, nos dois temas.
 for (const theme of ['light', 'dark']) {
   test(`acessibilidade WCAG AA (${theme})`, async ({ page, isMobile }) => {
     test.setTimeout(120_000); // telas, painéis e diálogos com axe: ~40 s sozinho no celular, folga para CI lento
@@ -10,28 +10,28 @@ for (const theme of ['light', 'dark']) {
     for (const r of ROUTES) {
       await go(page, r);
       await page.waitForTimeout(300);
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       for (const v of violations) report.push(`${r}: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
     // Painel: a aba de contas (com uma conta aberta, mesmo sem rede) e a ficha de um governador
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=orgaos]').click();
+    await chooseSection(page, 'orgaos');
     await page.locator('[data-accounts]').first().click();
     await page.waitForTimeout(300);
     {
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       for (const v of violations) report.push(`painel contas: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
     // STF com o estado de nascimento no lugar do partido, e os créditos das imagens abertos
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=stf]').click();
+    await chooseSection(page, 'stf');
     await page.locator('.painel-card img.flag').first().waitFor();
     await page.locator('#creditos-btn').focus();
     await page.keyboard.press('Enter');
     await page.locator('#creditos li').first().waitFor();
     await page.waitForTimeout(300);
     {
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       for (const v of violations) report.push(`painel stf+créditos: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
     // contratos da prefeitura (PNCP) abertos: a resposta é simulada, sem rede
@@ -39,34 +39,34 @@ for (const theme of ['light', 'dark']) {
       route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ data: [{ numeroControlePNCP: '1', dataPublicacaoPncp: '2026-10-01T09:00:00', objetoContrato: 'Reforma da escola', nomeRazaoSocialFornecedor: 'CONSTRUTORA X', valorGlobal: 5000, tipoContrato: { nome: 'Contrato' }, orgaoEntidade: { cnpj: '1' }, anoContrato: 2026, sequencialContrato: 1 }], totalRegistros: 1, totalPaginas: 1 }) })
     );
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=orgaos]').click();
+    await chooseSection(page, 'orgaos');
     await page.locator('[data-contracts]').first().focus(); // pelo teclado: as barras fixas do celular cobrem o botão no clique
     await page.keyboard.press('Enter');
     await page.locator('[id^=ct-] li').first().waitFor();
     await page.waitForTimeout(300);
     {
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       for (const v of violations) report.push(`painel contratos: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
     // vereadores com o filtro de cidade (cidades-polo)
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=vereadores]').click();
+    await chooseSection(page, 'vereadores');
     await page.locator('#painel-uf').selectOption('SC');
     // trocar de estado refaz o painel: espera as cidades do estado novo, não as do anterior
     await page.locator('#painel-city option', { hasText: 'Joinville' }).waitFor({ state: 'attached' });
     await page.locator('#painel-city').selectOption('Joinville');
     await page.waitForTimeout(300);
     {
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       for (const v of violations) report.push(`painel vereadores/cidade: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
     // perfil de prefeito de cidade-polo, com o bloco "A cidade"
-    await page.locator('#painel-tabs [data-section=prefeitos]').click();
+    await chooseSection(page, 'prefeitos');
     await page.locator('.painel-open').first().click();
     await page.waitForSelector('#city-facts section');
     await page.waitForTimeout(400);
     {
-      const { violations } = await new AxeBuilder({ page }).include('.overlay').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      const { violations } = await new AxeBuilder({ page }).include('.overlay').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       for (const v of violations) report.push(`modal cidade: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
     await page.keyboard.press('Escape');
@@ -77,7 +77,7 @@ for (const theme of ['light', 'dark']) {
     await page.locator('tbody tr').first().waitFor();
     await page.waitForTimeout(300);
     {
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       for (const v of violations) report.push(`poderes comparar: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
     const dialogs = [
@@ -87,11 +87,11 @@ for (const theme of ['light', 'dark']) {
     ];
     for (const [route, section, sel] of dialogs) {
       await go(page, route);
-      if (section) await page.locator(`#painel-tabs [data-section=${section}]`).click();
+      if (section) await chooseSection(page, section);
       await page.locator(sel).first().click();
       await page.waitForSelector('.overlay .modal');
       await page.waitForTimeout(400);
-      const { violations } = await new AxeBuilder({ page }).include('.overlay').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      const { violations } = await new AxeBuilder({ page }).include('.overlay').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       for (const v of violations) report.push(`modal ${section || sel}: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
       await page.keyboard.press('Escape');
       await page.waitForSelector('.overlay', { state: 'detached' });

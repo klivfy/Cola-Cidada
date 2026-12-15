@@ -1,4 +1,4 @@
-import { test, expect, seed, go, ROUTES, ICONS, CSP } from './fixtures.mjs';
+import { test, expect, seed, go, chooseSection, ROUTES, ICONS, CSP } from './fixtures.mjs';
 
 test.describe('telas', () => {
   for (const theme of ['light', 'dark']) {
@@ -112,10 +112,10 @@ test.describe('telas', () => {
       await expect(page.locator('.overlay')).toHaveCount(0);
     }
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=orgaos]').click();
+    await chooseSection(page, 'orgaos');
     await page.waitForSelector('[data-accounts]');
     await collect();
-    await page.locator('#painel-tabs [data-section=governadores]').click();
+    await chooseSection(page, 'governadores');
     await page.locator('.painel-open').first().click();
     await page.waitForSelector('#follow-btn');
     await page.locator('#follow-btn').click();
@@ -530,7 +530,7 @@ test.describe('fluxos', () => {
   test('painel: assembleia abre no estado do domicílio; acompanhar só dentro do perfil e grava o mandato da UF', async ({ page }) => {
     await seed(page, { politicians: [], domicile: { state: 'MG', city: 'Belo Horizonte' } });
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=assembleias]').click();
+    await chooseSection(page, 'assembleias');
     await expect(page.locator('#painel-uf')).toHaveValue('MG');
     await expect(page.locator('#painel-count')).toContainText('77 resultados');
     // o cartão só abre o perfil; não há como acompanhar sem vê-lo
@@ -553,14 +553,14 @@ test.describe('fluxos', () => {
   test('painel: governadores e prefeitos mostram quem ocupa o cargo hoje, e o STF não tem ficha do TSE', async ({ page }) => {
     await seed(page, { politicians: [] });
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=governadores]').click();
+    await chooseSection(page, 'governadores');
     await expect(page.locator('#painel-count')).toContainText('27 resultados');
     await page.locator('#painel-q').fill('minas');
     await expect(page.locator('#painel-count')).toHaveText('1 resultado');
     await page.locator('.painel-open').click();
     await expect(page.locator('.office-list')).toContainText('Eleito(a) na chapa original');
     await page.keyboard.press('Escape');
-    await page.locator('#painel-tabs [data-section=stf]').click();
+    await chooseSection(page, 'stf');
     await page.locator('.painel-open').first().click();
     await expect(page.locator('#pol-tabs [data-tab=tse]')).toHaveCount(0);
     await expect(page.locator('.office-list')).toContainText('Aposentadoria compulsória');
@@ -569,7 +569,7 @@ test.describe('fluxos', () => {
   test('painel: prefeitos e vereadores incluem as duas maiores cidades de cada estado, com o contexto da cidade no perfil', async ({ page }) => {
     await seed(page, { politicians: [] });
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=prefeitos]').click();
+    await chooseSection(page, 'prefeitos');
     await expect(page.locator('#painel-count')).toContainText('78 resultados');
     await page.locator('#painel-uf').selectOption('SC');
     await expect(page.locator('#painel-count')).toHaveText('3 resultados');
@@ -577,7 +577,7 @@ test.describe('fluxos', () => {
     await expect(page.locator('.painel-grid')).toContainText('Itajaí');
     await expect(page.locator('.painel-grid')).toContainText('Florianópolis');
 
-    await page.locator('#painel-tabs [data-section=vereadores]').click();
+    await chooseSection(page, 'vereadores');
     await expect(page.locator('#painel-city-field')).toBeVisible();
     await expect(page.locator('#painel-city option')).toHaveText(['Todas as cidades (3)', 'Florianópolis', 'Itajaí', 'Joinville']);
     await page.locator('#painel-city').selectOption('Itajaí');
@@ -598,8 +598,8 @@ test.describe('fluxos', () => {
   test('painel: prefeito interino de cidade-polo mostra a nota, quem foi eleito e o aviso de data da conferência', async ({ page }) => {
     await seed(page, { politicians: [] });
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=prefeitos]').click();
-    await expect(page.locator('#painel-results')).toContainText('conferidos em notícias de 15/10/2026');
+    await chooseSection(page, 'prefeitos');
+    await expect(page.locator('#painel-hint')).toContainText('conferidos em notícias de 15/10/2026');
     await page.locator('#painel-q').fill('coari');
     await expect(page.locator('#painel-count')).toHaveText('1 resultado');
     await expect(page.locator('.painel-card')).toContainText('interino');
@@ -611,7 +611,7 @@ test.describe('fluxos', () => {
   test('painel: Contas lista a prefeitura e a câmara de cada cidade-polo depois das da capital; o DF não tem polos', async ({ page }) => {
     await seed(page, { politicians: [] });
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=orgaos]').click();
+    await chooseSection(page, 'orgaos');
     await page.locator('#painel-uf').selectOption('SP');
     await expect(page.locator('#painel-count')).toContainText('12 órgãos');
     await expect(page.locator('.painel-name').nth(8)).toHaveText('Prefeitura de Osasco');
@@ -646,7 +646,7 @@ test.describe('fluxos', () => {
     });
     await seed(page, { politicians: [] });
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=orgaos]').click();
+    await chooseSection(page, 'orgaos');
     await page.waitForSelector('[data-accounts]');
     await expect(page.locator('.painel-card:has([data-contracts])')).toHaveCount(3); // prefeitura da capital e das duas cidades-polo
     await expect(page.locator('.painel-card', { hasText: 'Câmara Municipal' }).locator('[data-contracts]')).toHaveCount(0);
@@ -691,7 +691,7 @@ test.describe('fluxos', () => {
     // as fotos são preguiçosas: só as de cima carregam sem rolar a lista
     const loaded = (loc) => loc.evaluateAll((imgs) => imgs.slice(0, 4).length === 4 && imgs.slice(0, 4).every((i) => i.complete && i.naturalWidth > 0));
 
-    await page.locator('#painel-tabs [data-section=stf]').click();
+    await chooseSection(page, 'stf');
     await expect(page.locator('.painel-card')).toHaveCount(10);
     for (const card of await page.locator('.painel-card').all()) {
       await expect(card).toContainText('Natural de');
@@ -703,7 +703,7 @@ test.describe('fluxos', () => {
     await expect.poll(() => loaded(page.locator('.painel-card img.avatar'))).toBe(true); // carregam do próprio app
     await expect(page.locator('.painel-card img.avatar')).toHaveCount(10);
 
-    await page.locator('#painel-tabs [data-section=governadores]').click();
+    await chooseSection(page, 'governadores');
     await expect(page.locator('.painel-card')).toHaveCount(24); // a lista mostra 24 de cada vez
     await expect(page.locator('.painel-card img.flag[src^="/partidos/"]').first()).toBeVisible();
     await expect(page.locator('.painel-card .chip', { hasText: 'Natural de' })).toHaveCount(0);
@@ -714,7 +714,7 @@ test.describe('fluxos', () => {
   test('ficha do ministro do STF: estado de nascimento no cabeçalho e nos dados, e o crédito da foto; sem partido', async ({ page }) => {
     await seed(page, { politicians: [] });
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=stf]').click();
+    await chooseSection(page, 'stf');
     await page.locator('.painel-card', { hasText: 'Dias Toffoli' }).locator('.painel-open').click();
     const modal = page.locator('.overlay .modal');
     await expect(modal.locator('.chip', { hasText: 'Natural de SP' })).toBeVisible();
@@ -750,7 +750,7 @@ test.describe('fluxos', () => {
   test('gastos por Poder: estado com a União, a capital e as cidades-polo; e o comparativo entre estados', async ({ page }) => {
     await seed(page);
     await go(page, 'painel');
-    await page.locator('#painel-tabs [data-section=orgaos]').click();
+    await chooseSection(page, 'orgaos');
     await page.locator('a[href="#/poderes"]').click();
     await expect(page.locator('h1')).toHaveText('Gastos por Poder');
     await page.locator('#poderes-uf').selectOption('SP');

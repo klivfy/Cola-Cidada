@@ -38,4 +38,13 @@ export async function go(page, route) {
   await page.waitForSelector('#view > *');
 }
 
+export async function chooseSection(page, section) {
+  const picker = page.locator('#painel-section');
+  await picker.waitFor({ state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+  if (await picker.isVisible()) await picker.selectOption(section);
+  else await page.locator(`#painel-tabs [data-section="${section}"]`).click();
+  await expect(picker).toHaveValue(section);
+}
+
 export { expect };

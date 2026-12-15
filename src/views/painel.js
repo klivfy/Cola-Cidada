@@ -2,7 +2,7 @@
 // e só acontece dentro do perfil, depois de a pessoa ver os dados.
 import { store } from '../store.js';
 import { FEDERATION_UNITS, loadStf, loadExecutive, loadCidades, loadCnpjs } from '../api.js';
-import { SECTIONS, loadSection, placeOf, matches } from '../directory.js';
+import { SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
 import { openPoliticianDetails } from './politicos.js';
@@ -52,24 +52,28 @@ const isFollowed = (id) => store.get().politicians.some((p) => p.id === id);
 function card(p) {
   const role = ROLES[p.roleKey]?.label || p.role || 'Agente público';
   const followed = isFollowed(p.id);
+  const showVice = p.roleKey === 'presidente' || matchesVice(p, view.q);
+  const vice = p.vice?.name || p.vice?.fullName;
+  const elected = p.eleitoPeloTse;
   return `
-  <li class="card painel-card" data-id="${esc(p.id)}">
-    <div class="painel-card-head">
-      ${avatar(p)}
-      <div class="painel-card-text">
-        <h2 class="painel-name">${esc(p.name)}</h2>
-        <p class="sm muted">${esc(role)} · ${esc(placeOf(p))}</p>
-        <div class="row u-gap-6 u-mt-4">
-          ${partyChip(p)}
-          ${p.condicao ? `<span class="chip gold xs">${esc(p.condicao)}</span>` : ''}
-          <span class="chip green xs follow-badge" ${followed ? '' : 'hidden'}>
-            <span class="mi u-fs-14" aria-hidden="true">bookmark_added</span>Acompanhando
-          </span>
-        </div>
-      </div>
+  <li class="painel-card mandate-row" data-id="${esc(p.id)}">
+    ${avatar(p)}
+    <div class="painel-card-text">
+      <h2 class="painel-name">${esc(p.name)}</h2>
+      <p class="sm muted">${esc(role)} · ${esc(placeOf(p))}</p>
+      ${showVice && vice ? `<p class="sm">Vice: ${esc(vice)}</p>` : ''}
+      ${elected ? `<p class="sm">Eleito(a) em ${esc(elected.year)}: ${esc(elected.name)} (${esc(elected.party)})</p>` : ''}
+      ${p.condicao ? `<span class="sm">${esc(p.condicao)}</span>` : ''}
+      <span class="sm follow-badge" ${followed ? '' : 'hidden'}>
+        <span class="mi u-fs-14" aria-hidden="true">bookmark_added</span>Acompanhando
+      </span>
+    </div>
+    <div class="mandate-meta">
+      ${partyChip(p)}
+      ${p.mandate?.[0] && p.mandate?.[1] ? `<span class="xs muted">${esc(fmtDay(p.mandate[0]))} a ${esc(fmtDay(p.mandate[1]))}</span>` : ''}
     </div>
     <button class="btn outlined sm painel-open" data-open="${esc(p.id)}">
-      Ver perfil<span class="sr-only"> de ${esc(p.name)}</span>
+      Ver ficha<span class="sr-only"> de ${esc(p.name)}</span>
     </button>
   </li>`;
 }
@@ -157,26 +161,23 @@ function accountsHtml(b, data) {
 
 export async function render(root) {
   root.innerHTML = `
-    <div class="top directory-intro">
-      <div>
-        <span class="directory-eyebrow painel-source-seal"><span class="mi" aria-hidden="true">verified</span>Dados públicos oficiais</span>
-        <h1>Painel público</h1>
-        <p>Explore cargos e contas públicas, do Presidente aos vereadores das capitais e das maiores cidades de cada estado.</p>
-        <p>Abra um perfil e escolha quem acompanhar. Sua lista fica só neste aparelho.</p>
+    <div class="top directory-intro"><h1>Painel público</h1></div>
+    <div class="section-picker">
+      <div class="tabs painel-tabs" id="painel-tabs" aria-label="Cargos e órgãos">
+        ${SECTIONS.map((s) => `<button class="${s.key === view.section ? 'on' : ''}" data-section="${s.key}">${esc(s.label)}</button>`).join('')}
       </div>
-    </div>
-
-    <div class="tabs painel-tabs" id="painel-tabs" aria-label="Cargos e órgãos">
-      ${SECTIONS.map(
-        (s) => `<button class="${s.key === view.section ? 'on' : ''}" data-section="${s.key}">
-          <span class="mi u-fs-18" aria-hidden="true">${s.icon}</span>${esc(s.label)}</button>`
-      ).join('')}
+      <div class="section-select" hidden>
+        <label class="label" for="painel-section">Cargo ou órgão</label>
+        <select class="input" id="painel-section" aria-controls="painel-panel">
+          ${SECTIONS.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}
+        </select>
+      </div>
     </div>
 
     <section id="painel-panel" class="stack u-gap-14"></section>
 
-    <section class="card creditos stack u-gap-8" id="creditos">
-      <button class="btn outlined sm creditos-btn" id="creditos-btn" aria-expanded="false" aria-controls="creditos-body">Créditos das imagens</button>
+    <section class="creditos" id="creditos">
+      <button class="btn ghost sm" id="creditos-btn" aria-expanded="false" aria-controls="creditos-body">Créditos das imagens</button>
       <div class="stack u-gap-8" id="creditos-body" hidden></div>
     </section>
   `;
@@ -192,11 +193,36 @@ export async function render(root) {
 
   // As abas são montadas uma vez: trocar de aba só refaz o painel, e o foco fica na aba (setas continuam funcionando).
   const tabs = $('#painel-tabs', root);
+  const picker = $('#painel-section', root);
   const panel = $('#painel-panel', root);
+  picker.value = view.section;
   tablist(tabs, () => panel);
+  // A faixa continua mensurável quando oculta. Só um dos controles recebe foco.
+  const adapt = () => {
+    const compact = tabs.scrollWidth > tabs.clientWidth + 1;
+    const transferFocus = compact ? tabs.contains(document.activeElement) : document.activeElement === picker;
+    tabs.classList.toggle('compact', compact);
+    picker.parentElement.hidden = !compact;
+    const selected = tabs.querySelector('[aria-selected="true"]');
+    if (compact) {
+      panel.setAttribute('role', 'region');
+      panel.removeAttribute('aria-labelledby');
+      panel.setAttribute('aria-label', picker.selectedOptions[0].text);
+    } else {
+      panel.setAttribute('role', 'tabpanel');
+      panel.removeAttribute('aria-label');
+      panel.setAttribute('aria-labelledby', selected.id);
+    }
+    if (transferFocus) (compact ? picker : selected).focus({ preventScroll: true });
+  };
+  picker.onchange = () => tabs.querySelector(`[data-section="${picker.value}"]`).click();
+  const observer = new ResizeObserver(adapt);
+  observer.observe(tabs);
   tabs.querySelectorAll('button').forEach((b) => {
+    observer.observe(b);
     b.addEventListener('click', () => {
-      panel.setAttribute('aria-labelledby', b.id);
+      picker.value = b.dataset.section;
+      adapt();
       if (b.dataset.section === view.section) return;
       view.section = b.dataset.section;
       view.q = '';
@@ -207,9 +233,9 @@ export async function render(root) {
       renderPanel(panel);
     });
   });
-  const selected = tabs.querySelector('[aria-selected="true"]');
-  if (selected) panel.setAttribute('aria-labelledby', selected.id);
+  adapt();
   await renderPanel(panel);
+  return () => observer.disconnect();
 }
 
 let panelToken = 0;
@@ -218,16 +244,22 @@ async function renderPanel(panel) {
   const token = ++panelToken;
   const section = SECTIONS.find((s) => s.key === view.section) || SECTIONS[0];
   if ((section.requiresUf || section.key === 'orgaos') && !view.uf) view.uf = homeUf();
+  const example = {
+    presidencia: 'Nome do titular ou vice',
+    stf: 'Nome do ministro',
+    governadores: 'Nome, vice, partido ou UF',
+    prefeitos: 'Nome, vice, partido ou cidade',
+    vereadores: 'Nome, partido ou cidade',
+  }[section.key] || 'Nome, partido ou UF';
 
   panel.innerHTML = `
-      <p class="sm muted" id="painel-hint">${esc(section.hint)}</p>
       <div class="painel-filters">
         ${
           section.key === 'orgaos'
             ? ''
             : `<div class="painel-field painel-search">
-          <label class="label" for="painel-q">Buscar por nome, partido ou cidade</label>
-          <input class="input" type="search" id="painel-q" value="${esc(view.q)}" placeholder="Ex.: Maria, PT ou Recife" autocomplete="off" enterkeyhint="search">
+          <label class="label" for="painel-q">Buscar em ${esc(section.label)}</label>
+          <input class="input" type="search" id="painel-q" value="${esc(view.q)}" placeholder="${example}" autocomplete="off" enterkeyhint="search">
         </div>`
         }
         ${
@@ -247,8 +279,11 @@ async function renderPanel(panel) {
             : ''
         }
       </div>
-      <p class="sm u-fw-600" id="painel-count" role="status" aria-live="polite"></p>
-      <div id="painel-results">${skeleton('Carregando dados oficiais…', 3)}</div>
+      <div class="row between">
+        <p class="sm u-fw-600" id="painel-count" role="status" aria-live="polite"></p>
+        <span class="xs muted" id="painel-hint">${esc(section.hint)}</span>
+      </div>
+      <div id="painel-results">${skeleton('Carregando dados…', section.key === 'presidencia' ? 1 : 3)}</div>
   `;
 
   const results = $('#painel-results', panel);
@@ -265,12 +300,16 @@ async function renderPanel(panel) {
     const visible = filtered.slice(0, view.shown);
     count.textContent = filtered.length
       ? `${filtered.length} ${filtered.length === 1 ? 'resultado' : 'resultados'}${filtered.length > visible.length ? `, mostrando ${visible.length}` : ''}`
-      : 'Nenhum resultado para esse filtro.';
+      : `Nenhum resultado em ${section.label}${view.q ? ` para “${view.q}”` : ''}.`;
     results.innerHTML = `
-      ${visible.length ? `<ul class="painel-grid" aria-label="${esc(section.label)}">${visible.map(card).join('')}</ul>` : '<div class="card empty directory-empty"><span class="mi" aria-hidden="true">info</span><p>Nenhuma pessoa encontrada. Tente outro nome, partido ou local.</p></div>'}
+      ${visible.length ? `<ul class="painel-grid mandate-list" aria-label="${esc(section.label)}">${visible.map(card).join('')}</ul>` : `<div class="empty directory-empty"><p>Tente outro nome ou mude o cargo.</p>${view.q ? '<button class="btn outlined" id="clear-search">Limpar busca</button>' : ''}</div>`}
       ${filtered.length > visible.length ? `<button class="btn outlined painel-more" id="painel-more">Mostrar mais ${Math.min(PAGE, filtered.length - visible.length)}</button>` : ''}
-      ${section.key === 'stf' ? `<p class="sm muted">${esc(stfNote)}</p>` : ''}
-      ${['governadores', 'prefeitos'].includes(section.key) ? `<p class="xs muted">Ocupantes atuais conferidos em ${esc(checkedAt)}. Renúncias e afastamentos mudam esses cargos: confira também o site oficial.${section.key === 'prefeitos' ? ` Nas cidades que não são capitais, os ocupantes foram conferidos em notícias de ${esc(polosCheckedAt)} (veja a nota de cada perfil) e podem ter mudado depois.` : ''}</p>` : ''}`;
+      ${stfNote ? `<p class="sm muted">${esc(stfNote)}</p>` : ''}`;
+    $('#clear-search', results)?.addEventListener('click', () => {
+      search.value = view.q = '';
+      paint();
+      search.focus();
+    });
     results.querySelectorAll('[data-open]').forEach((b) => {
       b.onclick = () => {
         const p = list.find((x) => x.id === b.dataset.open);
@@ -294,48 +333,57 @@ async function renderPanel(panel) {
   if (search)
     search.addEventListener('input', () => {
       clearTimeout(timer);
+      view.q = search.value;
+      view.shown = PAGE;
       timer = setTimeout(() => {
-        view.q = search.value;
-        view.shown = PAGE;
-        if (loaded) paint();
+        if (loaded && search.isConnected) paint();
       }, 200);
     });
   if (ufSel)
-    ufSel.onchange = async () => {
+    ufSel.onchange = () => {
       view.uf = ufSel.value;
       view.city = '';
       view.shown = PAGE;
       if (section.requiresUf) {
-        await renderPanel(panel);
+        renderPanel(panel);
         $('#painel-uf', panel)?.focus();
       } else if (loaded) paint();
     };
 
   let stfNote = '';
-  let checkedAt = '';
-  let polosCheckedAt = '';
+  let source;
   try {
     list = await loadSection(section.key, view.uf);
     if (section.key === 'stf') {
-      stfNote = (await loadStf()).vaga || '';
-    }
-    if (['governadores', 'prefeitos'].includes(section.key)) {
-      const { consultadoEm } = await loadExecutive();
-      checkedAt = consultadoEm ? new Date(`${consultadoEm}T12:00:00`).toLocaleDateString('pt-BR') : 'data não informada';
+      const stf = await loadStf();
+      stfNote = stf.vaga || '';
+      source = `${stf.fonte} · ${fmtDay(stf.consultadoEm) || 'Data não informada'}`;
+    } else if (['governadores', 'prefeitos'].includes(section.key)) {
+      const { consultadoEm, fonteOcupantes } = await loadExecutive();
+      source = `${fonteOcupantes} · ${fmtDay(consultadoEm) || 'Data não informada'}. A ocupação pode mudar após a conferência.`;
       if (section.key === 'prefeitos') {
         const { ocupantesConsultadosEm: d } = await loadCidades();
-        polosCheckedAt = d ? new Date(`${d}T12:00:00`).toLocaleDateString('pt-BR') : 'data não informada';
+        source += ` Fora das capitais, ocupantes conferidos em notícias de ${fmtDay(d) || 'data não informada'}.`;
       }
+    } else {
+      source = {
+        presidencia: 'TSE · Eleição de 2022',
+        assembleias: 'TSE · Eleitos em 2022',
+        vereadores: 'TSE · Eleitos em 2024',
+        camara: 'Dados abertos da Câmara dos Deputados',
+        senado: 'Dados abertos do Senado Federal',
+      }[section.key];
     }
   } catch {
     count.textContent = '';
-    results.innerHTML = `<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span>
+    results.innerHTML = `<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span>
       <p class="muted">Não foi possível carregar agora. Verifique a conexão e tente de novo.</p>
       <button class="btn outlined" id="painel-retry">Tentar de novo</button></div>`;
     $('#painel-retry', results).onclick = () => renderPanel(panel);
     return;
   }
   if (!panel.isConnected || token !== panelToken) return;
+  $('#painel-hint', panel).textContent = section.key === 'presidencia' ? source : `${section.hint} · ${source}`;
   if (citySel) {
     const cities = [...new Set(list.filter((p) => !view.uf || p.uf === view.uf).map((p) => p.city))].sort((x, y) => x.localeCompare(y, 'pt-BR'));
     if (!cities.includes(view.city)) view.city = '';
@@ -368,7 +416,8 @@ async function renderBodies(results, count, ufSel) {
   const hasCities = cidades.some((c) => c.uf === view.uf && c.kind === 'polo');
   count.textContent = `${bodies.length} órgãos: federais, de ${uf?.name || view.uf}${hasCities ? ', da capital e das duas maiores cidades do estado' : ''}`;
   results.innerHTML = `
-    <a class="btn outlined sm" href="#/poderes"><span class="mi u-fs-18" aria-hidden="true">balance</span>Ver gastos por Poder: Executivo, Legislativo e Judiciário</a>
+    <a class="btn outlined sm" href="#/poderes"><span class="mi u-fs-18" aria-hidden="true">balance</span>Ver gastos por Poder</a>
+    <p class="sm muted">Executivo, Legislativo e Judiciário · Tesouro Nacional</p>
     <ul class="painel-grid painel-bodies" aria-label="Órgãos e contas">${bodies.map(bodyCard).join('')}</ul>
     <p class="xs muted">As contas vêm dos relatórios que a União, os estados e os municípios entregam ao Tesouro Nacional por exigência da
     Lei de Responsabilidade Fiscal (RREO e RGF). Valores acumulados no período indicado em cada órgão.</p>`;

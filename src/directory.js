@@ -115,8 +115,13 @@ export function placeOf(p) {
 
 const fold = (s) => String(s || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
+export function matchesVice(p, query) {
+  const q = fold(query).trim();
+  return !!q && [p.vice?.name, p.vice?.fullName].some((v) => fold(v).includes(q));
+}
+
 export function matches(p, query) {
   const q = fold(query).trim();
   if (!q) return true;
-  return [p.name, p.fullName, p.party, p.uf, p.city, ufName(p.uf)].some((v) => fold(v).includes(q));
+  return [p.name, p.fullName, p.party, p.uf, p.city, ufName(p.uf)].some((v) => fold(v).includes(q)) || matchesVice(p, q);
 }

@@ -104,7 +104,7 @@ export function politicianCard(p, { heading = 3 } = {}) {
     <div class="card-actions">
       <button class="btn primary sm" data-details="${p.id}">
         <span class="mi u-fs-16" aria-hidden="true">analytics</span>
-        <span>Ver perfil</span>
+        <span>Ver ficha</span>
       </button>
       <div class="icon-group">
       <button class="btn outlined sm icon" data-dossier="${p.id}" title="Gerar Dossiê Oficial em PDF" aria-label="Relatório PDF de ${esc(p.name)}">
@@ -147,7 +147,7 @@ function officeHtml(p, isStf) {
         ['Partido atual', p.party],
         ['Situação', p.situacao],
         ['No cargo desde', longDate(p.desde)],
-        [p.roleKey === 'prefeito' ? 'Vice-prefeito(a)' : p.roleKey === 'governador' ? 'Vice-governador(a)' : 'Vice-presidente', p.vice?.name || 'Não há (o cargo de vice está vago)'],
+        [p.roleKey === 'prefeito' ? 'Vice-prefeito(a)' : p.roleKey === 'governador' ? 'Vice-governador(a)' : 'Vice-presidente', p.vice?.name || p.vice?.fullName || 'Não informado'],
         ...(p.eleitoPeloTse ? [['Eleito(a) na chapa original', `${p.eleitoPeloTse.name} (${p.eleitoPeloTse.party}), em ${p.eleitoPeloTse.year}`]] : []),
       ];
   return `
@@ -338,15 +338,10 @@ export async function openPoliticianDetails(p) {
     <div class="stack u-gap-14">
       <div class="row between nowrap profile-heading">
         <div class="row nowrap u-gap-14 profile-identity">
-          <div class="avatar-wrap">
-            ${avatar(p)}
-            <span class="avatar-badge-icon">
-              <span class="mi u-fs-11" aria-hidden="true">verified</span>
-            </span>
-          </div>
+          ${avatar(p)}
           <div>
             <div class="row u-gap-6">
-              <h3 class="h2 u-fs-18 u-fw-800">${esc(p.name)}</h3>
+              <h3 class="h2 u-fs-18">${esc(p.name)}</h3>
               ${partyChip(p, 'green')}
             </div>
             <span class="sm muted">${ROLES[p.roleKey]?.label || ''}${isMagistrate(p) ? '' : ` • ${esc(p.city ? `${p.city}/${p.uf}` : p.uf || 'BR')}`}</span>
@@ -372,8 +367,6 @@ export async function openPoliticianDetails(p) {
         </div>
         <div class="bar u-height-7"><i data-w="${m.pct}"></i></div>`
         }
-        <div class="row u-gap-8 u-mt-4">
-        </div>
       </div>
     </div>
 
@@ -517,9 +510,10 @@ export async function openPoliticianDetails(p) {
     <div id="tab-tse" class="stack pol-pane hidden u-mt-4">
       <div class="card soft stack u-gap-12 u-p-16">
         <div class="row between">
-          <span class="chip green">Registro Eleitoral Oficial no TSE (DivulgaCandContas)</span>
+          <b>Registro eleitoral · TSE</b>
           <span class="xs muted">${esc(tse.status || '')}</span>
         </div>
+        ${p.eleitoPeloTse ? `<p>Eleito(a) na chapa original: <b>${esc(p.eleitoPeloTse.name)}</b> (${esc(p.eleitoPeloTse.party)}), em ${esc(p.eleitoPeloTse.year)}. Ocupante na data da conferência: ${esc(p.name)}.</p>` : ''}
         ${
           tse.available
             ? `
@@ -527,7 +521,7 @@ export async function openPoliticianDetails(p) {
           <div class="stat u-p-10">
             <span>Número na Urna</span>
             <b class="u-fs-20 u-c-primary">${esc(tse.ballotNumber)}</b>
-            <span class="xs muted">Eleição de ${tse.electionYear} • ${esc(p.party || '')}</span>
+            <span class="xs muted">Eleição de ${esc(tse.electionYear)} • ${esc(p.eleitoPeloTse?.party || p.party || '')}</span>
           </div>
           <div class="stat u-p-10">
             <span>Patrimônio Declarado</span>
