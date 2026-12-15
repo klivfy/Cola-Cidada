@@ -15,6 +15,17 @@ const get = async (url, binary = false) => {
   return binary ? Buffer.from(await res.arrayBuffer()) : res.text();
 };
 
+const writeLatinFaces = async (cssText, filePrefix) => {
+  for (const block of cssText.split('/* ').slice(1)) {
+    const name = block.slice(0, block.indexOf(' */'));
+    if (name !== 'latin' && name !== 'latin-ext') continue;
+    const url = block.match(/url\((https:[^)]+)\)/)?.[1];
+    if (!url) throw new Error(`url ausente em ${filePrefix} (${name})`);
+    writeFileSync(join(root, `${filePrefix}-${name}.woff2`), await get(url, true));
+    console.log(`${filePrefix}-${name}: ${block.match(/unicode-range: ([^;]+);/)?.[1] ?? '?'}`);
+  }
+};
+
 const icons = readFileSync(join(root, 'icon-names.txt'), 'utf8').split('\n').filter(Boolean);
 if ([...icons].sort().join() !== icons.join()) throw new Error('icon-names.txt precisa estar em ordem alfabética');
 
@@ -25,12 +36,12 @@ const iconUrl = css.match(/url\((https:[^)]+)\)/)?.[1];
 if (!iconUrl) throw new Error('fonte de ícones não veio na resposta');
 writeFileSync(join(root, 'material-symbols.woff2'), await get(iconUrl, true));
 
-// Inter variável (texto): subconjuntos latinos que cobrem o português.
-const inter = await get('https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap');
-for (const block of inter.split('/* ').slice(1)) {
-  const name = block.slice(0, block.indexOf(' */'));
-  if (name !== 'latin' && name !== 'latin-ext') continue;
-  writeFileSync(join(root, `inter-${name}.woff2`), await get(block.match(/url\((https:[^)]+)\)/)[1], true));
-  console.log(`inter-${name}: ${block.match(/unicode-range: ([^;]+);/)[1]}`);
-}
+// Public Sans: corpo e UI (civic workhorse, OFL).
+const publicSans = await get('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap');
+await writeLatinFaces(publicSans, 'public-sans');
+
+// Archivo: display semi-condensado para cifras de placa / títulos.
+const archivo = await get('https://fonts.googleapis.com/css2?family=Archivo:wght@500..700&display=swap');
+await writeLatinFaces(archivo, 'archivo');
+
 console.log(`${icons.length} ícones`);

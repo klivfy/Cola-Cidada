@@ -9,7 +9,8 @@ const rootFiles = [
   'manifest.webmanifest',
   'icon.svg',
   '_headers',
-  'fonts/OFL-Inter.txt',
+  'fonts/OFL-Public-Sans.txt',
+  'fonts/OFL-Archivo.txt',
 ];
 const directories = new Map([
   ['src', new Set(['.js', '.css', '.json'])],
@@ -19,7 +20,11 @@ const directories = new Map([
   ['partidos', new Set(['.png', '.jpg', '.webp'])],
 ]);
 const maxAssetBytes = 25 * 1024 * 1024;
-const excludedMetadata = new Set([join('fonts', 'OFL-Inter.txt'), join('fonts', 'icon-names.txt')]);
+const excludedMetadata = new Set([
+  join('fonts', 'OFL-Public-Sans.txt'),
+  join('fonts', 'OFL-Archivo.txt'),
+  join('fonts', 'icon-names.txt'),
+]);
 let count = 0;
 let totalBytes = 0;
 

@@ -1,15 +1,42 @@
 /* ==========================================================================
-   MONITOR CIDADÃO — SISTEMA VISUAL
-   Tipografia: Inter e Material Symbols, servidas de /fonts (scripts/build-fonts.mjs):
-   nenhum pedido a terceiros, nem o IP de quem visita vai ao Google (LGPD), e os ícones não dependem de rede externa.
+   MONITOR CIDADÃO — SISTEMA VISUAL (Placa de Transparência)
+   Tipografia: Public Sans + Archivo e Material Symbols, servidas de /fonts
+   (scripts/build-fonts.mjs): nenhum pedido a terceiros em uso (LGPD).
    ========================================================================== */
 
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Public Sans';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('../fonts/inter-latin.woff2') format('woff2');
+  src: url('../fonts/public-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/public-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../fonts/archivo-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -25,61 +52,55 @@
 
 :root {
   /* ==========================================================================
-     PALETA CLARA — inspiração na bandeira brasileira, com neutros suaves
+     PALETA CLARA — placa de transparência municipal (azul-tinta + solo frio)
+     Âmbar só para estado/alerta; não é accent decorativo.
      ========================================================================== */
-  
-  /* Verde para ações e estados ativos; azul e ouro ficam reservados a apoio. */
-  --md-sys-color-primary: #006b26;
+
+  --md-sys-color-primary: #0a4560;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #dff2e1;
-  --md-sys-color-on-primary-container: #164c26;
+  --md-sys-color-primary-container: #cde7f2;
+  --md-sys-color-on-primary-container: #063041;
 
-  --md-sys-color-secondary: #3854c6;
+  --md-sys-color-secondary: #245c4a;
   --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #dde1ff;
-  --md-sys-color-on-secondary-container: #193aad;
+  --md-sys-color-secondary-container: #d3ebe2;
+  --md-sys-color-on-secondary-container: #0f3228;
 
-  /* Ouro suave, usado para destaques pontuais. */
-  --md-sys-color-tertiary: #6d5e00;
+  /* Âmbar de pintura de alerta — status, nunca chrome genérico */
+  --md-sys-color-tertiary: #8b5a00;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #ffe085;
-  --md-sys-color-on-tertiary-container: #493f00;
+  --md-sys-color-tertiary-container: #ffdf9a;
+  --md-sys-color-on-tertiary-container: #3d2700;
 
-  /* Erro / Alerta Destrutivo */
   --md-sys-color-error: #ba1a1a;
   --md-sys-color-on-error: #ffffff;
   --md-sys-color-error-container: #ffdad6;
   --md-sys-color-on-error-container: #410002;
 
-  /* Superfícies Tonais do Material Design 3 */
-  --md-sys-color-surface: #f9f9fc;
-  --md-sys-color-on-surface: #1a1c1e;
-  --md-sys-color-surface-dim: #dadadc;
-  --md-sys-color-surface-bright: #f9f9fc;
+  --md-sys-color-surface: #f2f5f4;
+  --md-sys-color-on-surface: #152028;
+  --md-sys-color-surface-dim: #d4dad8;
+  --md-sys-color-surface-bright: #f2f5f4;
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f3f3f6;
-  --md-sys-color-surface-container: #eeeef0;
-  --md-sys-color-surface-container-high: #e8e8ea;
-  --md-sys-color-surface-container-highest: #e2e2e5;
-  --md-sys-color-surface-variant: #e2e2e5;
-  --md-sys-color-on-surface-variant: #3e4a3d;
+  --md-sys-color-surface-container-low: #eceff0;
+  --md-sys-color-surface-container: #e4e9ea;
+  --md-sys-color-surface-container-high: #dde3e4;
+  --md-sys-color-surface-container-highest: #d5dcde;
+  --md-sys-color-surface-variant: #d5dcde;
+  --md-sys-color-on-surface-variant: #3f4d55;
 
-  /* Bordas e Contornos */
-  --md-sys-color-outline: #6e7a6c;
-  --md-sys-color-outline-variant: #becab9;
+  --md-sys-color-outline: #6a7680;
+  --md-sys-color-outline-variant: #b8c4cb;
 
-  /* Inversos */
-  --md-sys-color-inverse-surface: #2c332d;
-  --md-sys-color-inverse-on-surface: #f0f2ee;
-  --md-sys-color-inverse-primary: #9ad7aa;
+  --md-sys-color-inverse-surface: #273039;
+  --md-sys-color-inverse-on-surface: #e8eef1;
+  --md-sys-color-inverse-primary: #8ec8df;
 
-  /* Sombras e Scrim */
   --md-sys-color-shadow: #000000;
   --md-sys-color-scrim: #000000;
 
-  /* Mapeamentos de Compatibilidade com o Ecossistema do App */
   --primary: var(--md-sys-color-primary);
-  --primary-c: #006b26;
+  --primary-c: #0a4560;
   --on-primary: var(--md-sys-color-on-primary);
   --primary-container: var(--md-sys-color-primary-container);
   --on-primary-container: var(--md-sys-color-on-primary-container);
@@ -87,7 +108,7 @@
   --on-primary-soft: var(--md-sys-color-on-primary-container);
 
   --secondary: var(--md-sys-color-secondary);
-  --secondary-c: #718bff;
+  --secondary-c: #4a8f78;
   --on-secondary: var(--md-sys-color-on-secondary);
   --secondary-container: var(--md-sys-color-secondary-container);
   --on-secondary-container: var(--md-sys-color-on-secondary-container);
@@ -95,12 +116,12 @@
   --on-secondary-soft: var(--md-sys-color-on-secondary-container);
 
   --tertiary: var(--md-sys-color-tertiary);
-  --tertiary-c: #c4ab00;
+  --tertiary-c: #c48a1a;
   --on-tertiary: var(--md-sys-color-on-tertiary);
   --tertiary-container: var(--md-sys-color-tertiary-container);
   --on-tertiary-container: var(--md-sys-color-on-tertiary-container);
-  --tertiary-soft: #ffe085;
-  --on-tertiary-soft: #493f00;
+  --tertiary-soft: #ffdf9a;
+  --on-tertiary-soft: #3d2700;
 
   --error: var(--md-sys-color-error);
   --error-container: var(--md-sys-color-error-container);
@@ -108,13 +129,13 @@
   --error-soft: var(--md-sys-color-error-container);
   --on-error-soft: var(--md-sys-color-on-error-container);
 
-  --green: #006b26;
-  --blue: #3854c6;
-  --gold: #6d5e00;
+  --green: #245c4a;
+  --blue: #0a4560;
+  --gold: #8b5a00;
   --red: #ba1a1a;
-  --purple: #6750a4;
-  --purple-soft: #eee8f6;
-  --on-purple-soft: #45365f;
+  --purple: #5a4f6e;
+  --purple-soft: #ebe6f2;
+  --on-purple-soft: #3a3348;
   --teal: #176c64;
   --teal-soft: #dcefeb;
   --on-teal-soft: #153b37;
@@ -135,30 +156,24 @@
   --outline: var(--md-sys-color-outline);
   --outline-variant: var(--md-sys-color-outline-variant);
 
-  /* ==========================================================================
-     Elevação discreta para priorizar hierarquia e leitura
-     ========================================================================== */
   --md-sys-elevation-0: none;
-  --md-sys-elevation-1: 0 1px 2px rgba(25, 40, 30, 0.06);
-  --md-sys-elevation-2: 0 3px 10px rgba(25, 40, 30, 0.08);
-  --md-sys-elevation-3: 0 8px 20px rgba(25, 40, 30, 0.1);
-  --md-sys-elevation-4: 0 12px 28px rgba(25, 40, 30, 0.12);
-  --md-sys-elevation-5: 0 16px 36px rgba(25, 40, 30, 0.14);
+  --md-sys-elevation-1: 0 1px 2px rgba(10, 40, 55, 0.07);
+  --md-sys-elevation-2: 0 3px 10px rgba(10, 40, 55, 0.09);
+  --md-sys-elevation-3: 0 8px 20px rgba(10, 40, 55, 0.11);
+  --md-sys-elevation-4: 0 12px 28px rgba(10, 40, 55, 0.13);
+  --md-sys-elevation-5: 0 16px 36px rgba(10, 40, 55, 0.15);
 
   --shadow-xs: var(--md-sys-elevation-1);
   --shadow-sm: var(--md-sys-elevation-1);
   --shadow: var(--md-sys-elevation-2);
   --shadow-lg: var(--md-sys-elevation-3);
 
-  /* ==========================================================================
-     M3 FORMAS (SHAPE CORNERS)
-     ========================================================================== */
   --md-sys-shape-corner-none: 0px;
   --md-sys-shape-corner-extra-small: 4px;
   --md-sys-shape-corner-small: 8px;
   --md-sys-shape-corner-medium: 12px;
   --md-sys-shape-corner-large: 12px;
-  --md-sys-shape-corner-extra-large: 20px;
+  --md-sys-shape-corner-extra-large: 16px;
   --md-sys-shape-corner-full: 9999px;
 
   --r-xs: var(--md-sys-shape-corner-extra-small);
@@ -168,15 +183,11 @@
   --r-lg: var(--md-sys-shape-corner-extra-large);
   --r-full: var(--md-sys-shape-corner-full);
 
-  /* ==========================================================================
-     M3 TIPOGRAFIA — INTER
-     ========================================================================== */
-  /* Inter local em toda a interface, com pesos reais de 400 a 700. */
-  --md-sys-typescale-font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Public Sans = UI; Archivo = cifras/títulos de placa */
+  --md-sys-typescale-font: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Archivo', 'Public Sans', system-ui, sans-serif;
   font-family: var(--md-sys-typescale-font);
   color-scheme: light;
-
   /* ==========================================================================
      MOVIMENTO E MATERIAIS
      ========================================================================== */
@@ -201,48 +212,47 @@
    ========================================================================== */
 [data-theme='dark'] {
   color-scheme: dark;
-  --md-sys-color-primary: #8bd89a;
-  --md-sys-color-on-primary: #003911;
-  --md-sys-color-primary-container: #00531e;
-  --md-sys-color-on-primary-container: #a6f5b4;
+  --md-sys-color-primary: #8ec8df;
+  --md-sys-color-on-primary: #00344a;
+  --md-sys-color-primary-container: #0c5a78;
+  --md-sys-color-on-primary-container: #cde7f2;
 
-  --md-sys-color-secondary: #b6c4ff;
-  --md-sys-color-on-secondary: #002484;
-  --md-sys-color-secondary-container: #0037ac;
-  --md-sys-color-on-secondary-container: #dce1ff;
+  --md-sys-color-secondary: #9fd0bc;
+  --md-sys-color-on-secondary: #003828;
+  --md-sys-color-secondary-container: #1a4739;
+  --md-sys-color-on-secondary-container: #d3ebe2;
 
-  --md-sys-color-tertiary: #ffe085;
-  --md-sys-color-on-tertiary: #3d3000;
-  --md-sys-color-tertiary-container: #574500;
-  --md-sys-color-on-tertiary-container: #ffe082;
+  --md-sys-color-tertiary: #ffdf9a;
+  --md-sys-color-on-tertiary: #3d2700;
+  --md-sys-color-tertiary-container: #6a4500;
+  --md-sys-color-on-tertiary-container: #ffdf9a;
 
   --md-sys-color-error: #ffb4ab;
   --md-sys-color-on-error: #690005;
   --md-sys-color-error-container: #93000a;
   --md-sys-color-on-error-container: #ffdad6;
 
-  --md-sys-color-surface: #111412;
-  --md-sys-color-on-surface: #e1e3df;
-  --md-sys-color-surface-dim: #111412;
-  --md-sys-color-surface-bright: #353d37;
-  --md-sys-color-surface-container-lowest: #0d120e;
-  --md-sys-color-surface-container-low: #191f1a;
-  --md-sys-color-surface-container: #1d211e;
-  --md-sys-color-surface-container-high: #282b28;
-  --md-sys-color-surface-container-highest: #333a34;
-  --md-sys-color-surface-variant: #414a42;
-  --md-sys-color-on-surface-variant: #c2c9bd;
+  --md-sys-color-surface: #0e1519;
+  --md-sys-color-on-surface: #e2e8eb;
+  --md-sys-color-surface-dim: #0e1519;
+  --md-sys-color-surface-bright: #333c42;
+  --md-sys-color-surface-container-lowest: #090e11;
+  --md-sys-color-surface-container-low: #161d22;
+  --md-sys-color-surface-container: #1a2228;
+  --md-sys-color-surface-container-high: #252d33;
+  --md-sys-color-surface-container-highest: #30383e;
+  --md-sys-color-surface-variant: #3a444c;
+  --md-sys-color-on-surface-variant: #b8c4cb;
 
-  --md-sys-color-outline: #8c9388;
-  --md-sys-color-outline-variant: #424940;
+  --md-sys-color-outline: #849099;
+  --md-sys-color-outline-variant: #3a444c;
 
-  --md-sys-color-inverse-surface: #e2e8e2;
-  --md-sys-color-inverse-on-surface: #2c332d;
-  --md-sys-color-inverse-primary: #176b3a;
+  --md-sys-color-inverse-surface: #e2e8eb;
+  --md-sys-color-inverse-on-surface: #273039;
+  --md-sys-color-inverse-primary: #0a4560;
 
-  /* Aliases */
   --primary: var(--md-sys-color-primary);
-  --primary-c: #8bd89a;
+  --primary-c: #8ec8df;
   --on-primary: var(--md-sys-color-on-primary);
   --primary-container: var(--md-sys-color-primary-container);
   --on-primary-container: var(--md-sys-color-on-primary-container);
@@ -250,7 +260,7 @@
   --on-primary-soft: var(--md-sys-color-on-primary-container);
 
   --secondary: var(--md-sys-color-secondary);
-  --secondary-c: #b6c4ff;
+  --secondary-c: #9fd0bc;
   --on-secondary: var(--md-sys-color-on-secondary);
   --secondary-container: var(--md-sys-color-secondary-container);
   --on-secondary-container: var(--md-sys-color-on-secondary-container);
@@ -258,12 +268,12 @@
   --on-secondary-soft: var(--md-sys-color-on-secondary-container);
 
   --tertiary: var(--md-sys-color-tertiary);
-  --tertiary-c: #ffe085;
+  --tertiary-c: #ffdf9a;
   --on-tertiary: var(--md-sys-color-on-tertiary);
   --tertiary-container: var(--md-sys-color-tertiary-container);
   --on-tertiary-container: var(--md-sys-color-on-tertiary-container);
-  --tertiary-soft: #574500;
-  --on-tertiary-soft: #ffe082;
+  --tertiary-soft: #6a4500;
+  --on-tertiary-soft: #ffdf9a;
 
   --error: var(--md-sys-color-error);
   --error-container: var(--md-sys-color-error-container);
@@ -271,17 +281,16 @@
   --error-soft: var(--md-sys-color-error-container);
   --on-error-soft: var(--md-sys-color-on-error-container);
 
-  --green: #8bd89a;
-  --blue: #b6c4ff;
-  --gold: #ffe085;
+  --green: #9fd0bc;
+  --blue: #8ec8df;
+  --gold: #ffdf9a;
   --red: #ffb4ab;
-  --purple: #d0bcff;
-  --purple-soft: #392f4c;
-  --on-purple-soft: #e9dff7;
+  --purple: #c9bdd9;
+  --purple-soft: #2f2a3a;
+  --on-purple-soft: #ebe6f2;
   --teal: #8ed4c8;
   --teal-soft: #193d38;
   --on-teal-soft: #dcefeb;
-
   --bg: var(--md-sys-color-surface);
   --surface: var(--md-sys-color-surface);
   --surface-dim: var(--md-sys-color-surface-dim);
@@ -501,7 +510,7 @@ a {
   min-height: 100dvh;
 }
 
-/* Top App Bar M3 */
+/* Top App Bar — faixa de placa no mobile; superfície limpa no desktop */
 .top-header {
   min-height: calc(64px + env(safe-area-inset-top, 0px));
   background: var(--md-sys-color-surface);
@@ -515,7 +524,8 @@ a {
   top: 0;
   z-index: 60;
   margin-left: 256px;
-  transition: border-color var(--dur-short) var(--ease-standard), box-shadow var(--dur-short) var(--ease-standard);
+  transition: border-color var(--dur-short) var(--ease-standard), box-shadow var(--dur-short) var(--ease-standard),
+    background-color var(--dur-short) var(--ease-standard);
 }
 
 .header-brand {
@@ -534,9 +544,11 @@ a {
 
 .header-brand .brand-title {
   white-space: nowrap;
+  font-family: var(--font-display);
   font-size: 1.125rem;
+  font-weight: 650;
   line-height: 1.5rem;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -599,18 +611,38 @@ a {
   margin-top: -64px;
   background: var(--md-sys-color-surface-container-low);
   border-right: 1px solid var(--md-sys-color-outline-variant);
-  padding: 1.25rem 0.75rem;
+  padding: 0 0.75rem 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow-y: auto;
 }
-.side-main { display: flex; flex-direction: column; gap: 2rem; }
-.side-brand { display: flex; align-items: center; min-height: 44px; gap: 0.625rem; padding: 0 0.5rem; color: var(--text); text-decoration: none; }
-.side-brand img { width: 40px; height: 40px; border-radius: 8px; }
+.side-main { display: flex; flex-direction: column; gap: 1.5rem; }
+/* Faixa azul-tinta da placa — shell comprometido (signature) */
+.side-brand {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  gap: 0.625rem;
+  margin: 0 -0.75rem;
+  padding: 0.75rem 1.25rem;
+  color: var(--md-sys-color-on-primary);
+  text-decoration: none;
+  background: var(--md-sys-color-primary);
+}
+.side-brand img { width: 40px; height: 40px; border-radius: 8px; background: #fff; }
 .side-brand span { display: flex; flex-direction: column; gap: 0.15rem; }
-.side-brand b { font-size: 0.9375rem; }
-.side-brand small { color: var(--muted); font-size: 0.75rem; }
+.side-brand b {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.side-brand small {
+  /* mistura sólida (sem alpha) para manter contraste WCAG no shell claro/escuro */
+  color: color-mix(in srgb, var(--md-sys-color-on-primary) 88%, var(--md-sys-color-primary));
+  font-size: 0.75rem;
+}
 
 .nav {
   display: flex;
@@ -691,9 +723,27 @@ a {
 }
 
 .top h1 {
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 2vw, 2rem);
+  font-weight: 650;
   line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--md-sys-color-on-surface);
+}
+
+/* Cifras de placa — movimento-assinatura */
+.board-figure,
+.stat-value,
+.amount,
+.ceap-total,
+.gasto-valor,
+.metric-value,
+.row.between > b,
+dl dd > b {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .welcome-card {
@@ -733,7 +783,7 @@ a {
   min-width: 0;
   text-align: center;
   min-height: 44px;
-  border-radius: var(--md-sys-shape-corner-full);
+  border-radius: var(--md-sys-shape-corner-medium);
   font-family: var(--md-sys-typescale-font);
   font-size: 0.875rem;
   font-weight: 600;
@@ -1613,9 +1663,24 @@ a[href^='mailto:'] {
     margin-left: 0;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
+    background: var(--md-sys-color-primary);
+    border-bottom-color: transparent;
+    color: var(--md-sys-color-on-primary);
   }
 
   .header-brand { display: block; }
+  .header-brand .brand-title { color: var(--md-sys-color-on-primary); }
+  .header-brand .brand-subtitle {
+    color: color-mix(in srgb, var(--md-sys-color-on-primary) 88%, var(--md-sys-color-primary));
+  }
+  .header-user-btn {
+    background: color-mix(in srgb, var(--md-sys-color-on-primary) 14%, transparent);
+    color: var(--md-sys-color-on-primary);
+  }
+  .header-user-btn .user-avatar {
+    background: color-mix(in srgb, var(--md-sys-color-on-primary) 22%, transparent);
+    color: var(--md-sys-color-on-primary);
+  }
   .btn.header-following { display: none; }
 
   .g2 {
@@ -1848,6 +1913,47 @@ button.chip:active, a.chip:active,
 
   .mobile-nav {
     --mobile-nav-bg: var(--material-bar);
+  }
+}
+
+/* Mobile: masthead sólido da placa (vence o material translúcido acima) */
+@media (max-width: 900px) {
+  .top-header,
+  .top-header.scrolled {
+    background: var(--md-sys-color-primary);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+    box-shadow: none;
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .header-brand a,
+  .header-brand .brand-title {
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .header-brand .brand-subtitle {
+    color: color-mix(in srgb, var(--md-sys-color-on-primary) 88%, var(--md-sys-color-primary));
+  }
+
+  .header-actions .btn.ghost,
+  .header-actions .btn.icon {
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .header-user-btn {
+    background: color-mix(in srgb, var(--md-sys-color-on-primary) 14%, transparent);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .header-user-btn .user-avatar {
+    background: color-mix(in srgb, var(--md-sys-color-on-primary) 22%, transparent);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .header-user-btn .muted {
+    color: color-mix(in srgb, var(--md-sys-color-on-primary) 85%, var(--md-sys-color-primary));
   }
 }
 
@@ -2184,6 +2290,12 @@ button.chip:active, a.chip:active,
     -webkit-backdrop-filter: none;
   }
 
+  @media (max-width: 900px) {
+    .top-header {
+      background: var(--md-sys-color-primary);
+    }
+  }
+
   .mobile-nav {
     background: var(--md-sys-color-surface-container) !important;
     backdrop-filter: none !important;
@@ -2207,6 +2319,13 @@ button.chip:active, a.chip:active,
     background: var(--md-sys-color-surface);
     backdrop-filter: none;
     border-bottom-color: var(--md-sys-color-outline);
+  }
+
+  @media (max-width: 900px) {
+    .top-header, .top-header.scrolled {
+      background: var(--md-sys-color-primary);
+      border-bottom-color: transparent;
+    }
   }
 
   .card, .stat, .chip, .tabs, .modal {

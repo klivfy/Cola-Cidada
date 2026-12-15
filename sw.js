@@ -1,10 +1,13 @@
-const CACHE_NAME = 'monitor-cidadao-v47';
+const CACHE_NAME = 'monitor-cidadao-v48';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
   '/icon.svg',
   '/fonts/material-symbols.woff2',
-  '/fonts/inter-latin.woff2',
+  '/fonts/public-sans-latin.woff2',
+  '/fonts/public-sans-latin-ext.woff2',
+  '/fonts/archivo-latin.woff2',
+  '/fonts/archivo-latin-ext.woff2',
   '/src/styles.css',
   '/src/utilities.css',
   '/src/dynamic.js',

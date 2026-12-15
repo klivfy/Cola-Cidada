@@ -7,54 +7,146 @@
       "primary": {
         "role": "primary",
         "displayName": "Verde Bandeira Institucional",
-        "canonical": "#006b26",
-        "tonalRamp": ["#0a2e14", "#0d3f1a", "#164c26", "#006b26", "#2e8a45", "#5aad6e", "#9ad7aa", "#dff2e1"]
+        "canonical": "#0a4560",
+        "tonalRamp": [
+          "#0a2e14",
+          "#0d3f1a",
+          "#063041",
+          "#0a4560",
+          "#2e8a45",
+          "#5aad6e",
+          "#9ad7aa",
+          "#cde7f2"
+        ]
       },
       "secondary": {
         "role": "secondary",
         "displayName": "Azul Congresso",
-        "canonical": "#3854c6",
-        "tonalRamp": ["#101b4a", "#193aad", "#3854c6", "#5a74d9", "#718bff", "#a8b5ff", "#dde1ff", "#eef0ff"]
+        "canonical": "#0a4560",
+        "tonalRamp": [
+          "#101b4a",
+          "#193aad",
+          "#0a4560",
+          "#5a74d9",
+          "#718bff",
+          "#a8b5ff",
+          "#dde1ff",
+          "#eef0ff"
+        ]
       },
       "tertiary": {
         "role": "tertiary",
         "displayName": "Ouro de Destaque",
         "canonical": "#6d5e00",
-        "tonalRamp": ["#2a2400", "#493f00", "#6d5e00", "#8a7600", "#c4ab00", "#e0c84a", "#ffe085", "#fff6d0"]
+        "tonalRamp": [
+          "#2a2400",
+          "#493f00",
+          "#6d5e00",
+          "#8a7600",
+          "#c4ab00",
+          "#e0c84a",
+          "#ffe085",
+          "#fff6d0"
+        ]
       },
       "surface": {
         "role": "neutral",
         "displayName": "Cinza Leitura Clara",
         "canonical": "#f9f9fc",
-        "tonalRamp": ["#1a1c1e", "#2c332d", "#3e4a3d", "#6e7a6c", "#becab9", "#e2e2e5", "#eeeef0", "#f9f9fc"]
+        "tonalRamp": [
+          "#152028",
+          "#2c332d",
+          "#3f4d55",
+          "#6e7a6c",
+          "#b8c4cb",
+          "#e2e2e5",
+          "#e4e9ea",
+          "#f9f9fc"
+        ]
       },
       "on-surface": {
         "role": "neutral",
         "displayName": "Tinta Quase Preta",
-        "canonical": "#1a1c1e",
-        "tonalRamp": ["#1a1c1e", "#2c332d", "#3e4a3d", "#6e7a6c", "#becab9", "#e2e2e5", "#f3f3f6", "#ffffff"]
+        "canonical": "#152028",
+        "tonalRamp": [
+          "#152028",
+          "#2c332d",
+          "#3f4d55",
+          "#6e7a6c",
+          "#b8c4cb",
+          "#e2e2e5",
+          "#f3f3f6",
+          "#ffffff"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Títulos de tela raros." },
-      "headline": { "displayName": "Headline", "purpose": "H1 de rota." },
-      "title": { "displayName": "Title", "purpose": "Seções e cards." },
-      "body": { "displayName": "Body", "purpose": "Leitura corrida e listas." },
-      "label": { "displayName": "Label", "purpose": "Chips, captions, metadados." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Títulos de tela raros."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "H1 de rota."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Seções e cards."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Leitura corrida e listas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, captions, metadados."
+      }
     },
     "shadows": [
-      { "name": "elevation-1", "value": "0 1px 2px rgba(25, 40, 30, 0.06)", "purpose": "Pouso leve / app bar." },
-      { "name": "elevation-2", "value": "0 3px 10px rgba(25, 40, 30, 0.08)", "purpose": "Hover fino / overlay leve." },
-      { "name": "elevation-3", "value": "0 8px 20px rgba(25, 40, 30, 0.1)", "purpose": "Modal / sheet." }
+      {
+        "name": "elevation-1",
+        "value": "0 1px 2px rgba(25, 40, 30, 0.06)",
+        "purpose": "Pouso leve / app bar."
+      },
+      {
+        "name": "elevation-2",
+        "value": "0 3px 10px rgba(25, 40, 30, 0.08)",
+        "purpose": "Hover fino / overlay leve."
+      },
+      {
+        "name": "elevation-3",
+        "value": "0 8px 20px rgba(25, 40, 30, 0.1)",
+        "purpose": "Modal / sheet."
+      }
     ],
     "motion": [
-      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Transições de estado M3." },
-      { "name": "dur-short", "value": "180ms", "purpose": "Cor, borda, sombra de UI." },
-      { "name": "dur-press", "value": "100ms", "purpose": "Feedback de pressionar." }
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Transições de estado M3."
+      },
+      {
+        "name": "dur-short",
+        "value": "180ms",
+        "purpose": "Cor, borda, sombra de UI."
+      },
+      {
+        "name": "dur-press",
+        "value": "100ms",
+        "purpose": "Feedback de pressionar."
+      }
     ],
     "breakpoints": [
-      { "name": "mobile-nav", "value": "900px", "purpose": "Bottom nav e header compacto." },
-      { "name": "content-max", "value": "1200px", "purpose": "Largura máxima do conteúdo." }
+      {
+        "name": "mobile-nav",
+        "value": "900px",
+        "purpose": "Bottom nav e header compacto."
+      },
+      {
+        "name": "content-max",
+        "value": "1200px",
+        "purpose": "Largura máxima do conteúdo."
+      }
     ]
   },
   "components": [
@@ -64,7 +156,7 @@
       "refersTo": "button-primary",
       "description": "CTA principal — verde bandeira, pílula, alvo 44px.",
       "html": "<button type=\"button\" class=\"ds-btn-primary\">Acompanhar</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border:0;border-radius:9999px;background:#006b26;color:#fff;font:600 0.875rem/1.25rem Inter,system-ui,sans-serif;cursor:pointer;transition:background-color 180ms cubic-bezier(0.2,0,0,1)}.ds-btn-primary:hover{background:#164c26}.ds-btn-primary:focus-visible{outline:3px solid #3854c6;outline-offset:2px}"
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border:0;border-radius:12px;background:#0a4560;color:#fff;font:600 0.875rem/1.25rem 'Public Sans',system-ui,sans-serif;cursor:pointer;transition:background-color 180ms cubic-bezier(0.2,0,0,1)}.ds-btn-primary:hover{background:#063041}.ds-btn-primary:focus-visible{outline:3px solid #0a4560;outline-offset:2px}"
     },
     {
       "name": "Outlined Button",
@@ -72,7 +164,7 @@
       "refersTo": "button-outlined",
       "description": "Ação secundária com borda.",
       "html": "<button type=\"button\" class=\"ds-btn-outlined\">Ver ficha</button>",
-      "css": ".ds-btn-outlined{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #becab9;border-radius:9999px;background:transparent;color:#006b26;font:600 0.875rem/1.25rem Inter,system-ui,sans-serif;cursor:pointer}.ds-btn-outlined:hover{background:#dff2e1}.ds-btn-outlined:focus-visible{outline:3px solid #3854c6;outline-offset:2px}"
+      "css": ".ds-btn-outlined{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #b8c4cb;border-radius:12px;background:transparent;color:#0a4560;font:600 0.875rem/1.25rem 'Public Sans',system-ui,sans-serif;cursor:pointer}.ds-btn-outlined:hover{background:#cde7f2}.ds-btn-outlined:focus-visible{outline:3px solid #0a4560;outline-offset:2px}"
     },
     {
       "name": "Filter Chip",
@@ -80,7 +172,7 @@
       "refersTo": "chip",
       "description": "Filtro; selecionado usa primary-container.",
       "html": "<button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Todos</button><button type=\"button\" class=\"ds-chip ds-chip-on\" aria-pressed=\"true\">Economia</button>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border:1px solid #becab9;border-radius:9999px;background:#eeeef0;color:#3e4a3d;font:500 0.75rem/1rem Inter,system-ui,sans-serif;cursor:pointer}.ds-chip-on{background:#dff2e1;color:#164c26;border-color:transparent}.ds-chip:focus-visible{outline:3px solid #3854c6;outline-offset:2px}"
+      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border:1px solid #b8c4cb;border-radius:12px;background:#e4e9ea;color:#3f4d55;font:500 0.75rem/1rem 'Public Sans',system-ui,sans-serif;cursor:pointer}.ds-chip-on{background:#cde7f2;color:#063041;border-color:transparent}.ds-chip:focus-visible{outline:3px solid #0a4560;outline-offset:2px}"
     },
     {
       "name": "Surface Card",
@@ -88,7 +180,7 @@
       "refersTo": "card",
       "description": "Cartão tonal flat; sem side-tab colorida.",
       "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">Deputado federal</h3><p class=\"ds-card-body\">Dados da Câmara dos Deputados.</p></article>",
-      "css": ".ds-card{background:#fff;color:#1a1c1e;border:1px solid #becab9;border-radius:12px;padding:16px}.ds-card-title{margin:0 0 8px;font:600 1.25rem/1.5rem Inter,system-ui,sans-serif}.ds-card-body{margin:0;font:400 0.875rem/1.25rem Inter,system-ui,sans-serif;color:#3e4a3d}"
+      "css": ".ds-card{background:#fff;color:#152028;border:1px solid #b8c4cb;border-radius:12px;padding:16px}.ds-card-title{margin:0 0 8px;font:600 1.25rem/1.5rem 'Public Sans',system-ui,sans-serif}.ds-card-body{margin:0;font:400 0.875rem/1.25rem 'Public Sans',system-ui,sans-serif;color:#3f4d55}"
     },
     {
       "name": "Text Field",
@@ -96,7 +188,7 @@
       "refersTo": "input",
       "description": "Busca e formulários; altura ~48px.",
       "html": "<label class=\"ds-label\" for=\"ds-q\">Buscar</label><input class=\"ds-input\" id=\"ds-q\" type=\"search\" placeholder=\"Nome ou partido\">",
-      "css": ".ds-label{display:block;margin:0 0 4px;font:500 0.75rem/1rem Inter,system-ui,sans-serif;color:#3e4a3d}.ds-input{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #becab9;border-radius:8px;background:#fff;color:#1a1c1e;font:400 1rem/1.5rem Inter,system-ui,sans-serif}.ds-input:focus{outline:2px solid #006b26;outline-offset:0;border-color:#006b26}"
+      "css": ".ds-label{display:block;margin:0 0 4px;font:500 0.75rem/1rem 'Public Sans',system-ui,sans-serif;color:#3f4d55}.ds-input{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #b8c4cb;border-radius:8px;background:#fff;color:#152028;font:400 1rem/1.5rem 'Public Sans',system-ui,sans-serif}.ds-input:focus{outline:2px solid #0a4560;outline-offset:0;border-color:#0a4560}"
     },
     {
       "name": "Nav Active Item",
@@ -104,7 +196,7 @@
       "refersTo": "nav-active",
       "description": "Item ativo da sidebar / bottom nav em primary-container.",
       "html": "<a class=\"ds-nav-active\" href=\"#/painel\">Painel público</a>",
-      "css": ".ds-nav-active{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:9999px;background:#dff2e1;color:#164c26;font:600 0.875rem/1.25rem Inter,system-ui,sans-serif;text-decoration:none}.ds-nav-active:focus-visible{outline:3px solid #3854c6;outline-offset:2px}"
+      "css": ".ds-nav-active{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;background:#cde7f2;color:#063041;font:600 0.875rem/1.25rem 'Public Sans',system-ui,sans-serif;text-decoration:none}.ds-nav-active:focus-visible{outline:3px solid #0a4560;outline-offset:2px}"
     },
     {
       "name": "Table Caption",
@@ -112,7 +204,7 @@
       "refersTo": "card",
       "description": "Caption visível com período e fonte oficial.",
       "html": "<table class=\"ds-table\"><caption class=\"ds-caption\">Votos por partido · 12/2026 · Fonte: Câmara dos Deputados</caption><thead><tr><th>Partido</th><th>Sim</th></tr></thead><tbody><tr><th scope=\"row\">PT</th><td>12</td></tr></tbody></table>",
-      "css": ".ds-table{width:100%;border-collapse:collapse;font:400 0.8125rem/1.25 Inter,system-ui,sans-serif;color:#1a1c1e}.ds-caption{caption-side:top;text-align:left;padding:0 0 8px;font:400 0.75rem/1.25rem Inter,system-ui,sans-serif;color:#3e4a3d}.ds-table th,.ds-table td{padding:6px 10px;border-bottom:1px solid #becab9;text-align:right}.ds-table th:first-child,.ds-table td:first-child{text-align:left}"
+      "css": ".ds-table{width:100%;border-collapse:collapse;font:400 0.8125rem/1.25 'Public Sans',system-ui,sans-serif;color:#152028}.ds-caption{caption-side:top;text-align:left;padding:0 0 8px;font:400 0.75rem/1.25rem 'Public Sans',system-ui,sans-serif;color:#3f4d55}.ds-table th,.ds-table td{padding:6px 10px;border-bottom:1px solid #b8c4cb;text-align:right}.ds-table th:first-child,.ds-table td:first-child{text-align:left}"
     }
   ],
   "narrative": {
@@ -126,10 +218,26 @@
       "Fontes oficiais nomeadas na UI (captions, créditos, selos)"
     ],
     "rules": [
-      { "name": "The One Voice Rule", "body": "Verde é a voz de ação. Azul e ouro não usurpam CTA nem nav ativa.", "section": "colors" },
-      { "name": "The Honest Source Rule", "body": "Cor sozinha não carrega alerta: texto ou ícone acompanham erro/aviso.", "section": "colors" },
-      { "name": "The Ligature Safe Rule", "body": "Ícones .mi nunca herdam text-transform nem letter-spacing do pai.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "Em repouso, superfície flat. Sombra responde a estado (hover fine-pointer, modal, sheet).", "section": "elevation" }
+      {
+        "name": "The One Voice Rule",
+        "body": "Verde é a voz de ação. Azul e ouro não usurpam CTA nem nav ativa.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Source Rule",
+        "body": "Cor sozinha não carrega alerta: texto ou ícone acompanham erro/aviso.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ligature Safe Rule",
+        "body": "Ícones .mi nunca herdam text-transform nem letter-spacing do pai.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Em repouso, superfície flat. Sombra responde a estado (hover fine-pointer, modal, sheet).",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do abrir no Painel Público sem onboarding de conta ou voto.",

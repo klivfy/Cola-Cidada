@@ -126,7 +126,7 @@ Os testes de navegador bloqueiam as APIs públicas, então rodam offline e não 
   - **Layout responsivo:** barra lateral e painel em três colunas no desktop, navegação inferior e seções segmentadas no celular.
   - **Hierarquia editorial:** banner de fontes oficiais, cartões tonais, filtros e estados de seleção seguem os padrões visuais do material Stitch sem introduzir dados fictícios do protótipo.
 - **Identidade inspirada no Google Stitch e no Material Design 3:**
-  - **Tipografia Inter:** Fonte variável servida localmente em pesos de 400 a 700, sem pedidos do navegador a terceiros.
+  - **Tipografia Public Sans + Archivo:** UI e cifras de placa servidas localmente (OFL), sem pedidos do navegador a terceiros.
   - **Paleta Tonal M3 (`md-sys-color-*`):** Cores tonais dinâmicas adaptativas (Verde Cívico tonal 40/80, Azul Federal tonal 40/80, Ouro República tonal 40/80) com transição fluida entre Tema Claro e Tema Escuro (*Dark Mode*).
   - **Superfícies & Elevações Tonais:** Camadas de superfície escalonadas (`surface-container-lowest` até `highest`) e elevações padronizadas M3 (níveis 0 a 5).
   - **Formas & Raios M3 (`md-sys-shape-*`):** Cantos de 12px para cartões, 8px para inputs e chips, e 9999px para botões e indicadores ativos.

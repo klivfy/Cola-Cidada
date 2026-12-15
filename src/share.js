@@ -20,7 +20,7 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   ctx.roundRect(50, 50, 980, 980, 36);
   ctx.stroke();
 
-  const typeface = 'Inter, system-ui, sans-serif';
+  const typeface = '"Public Sans", system-ui, sans-serif';
   const brandMark = APP_NAME.toUpperCase();
 
   // 3. Cabeçalho Marca Cívica
