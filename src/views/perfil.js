@@ -52,7 +52,7 @@ export function render(root) {
       </div>
 
       <!-- Métricas Cívicas do Cidadão (Stitch) -->
-      <div class="grid u-cols-3760d4 u-gap-10 u-bt-1-solid-line u-pt-16">
+      <div class="profile-metrics grid u-cols-3760d4 u-gap-10 u-bt-1-solid-line u-pt-16">
         <div class="stat">
           <span>Pessoas acompanhadas</span>
           <b>${polCount}</b>

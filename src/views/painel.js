@@ -159,7 +159,7 @@ export async function render(root) {
   root.innerHTML = `
     <div class="top directory-intro">
       <div>
-        <span class="directory-eyebrow"><span class="mi" aria-hidden="true">verified</span>Dados públicos oficiais</span>
+        <span class="directory-eyebrow painel-source-seal"><span class="mi" aria-hidden="true">verified</span>Dados públicos oficiais</span>
         <h1>Painel público</h1>
         <p>Explore cargos e contas públicas, do Presidente aos vereadores das capitais e das maiores cidades de cada estado.</p>
         <p>Abra um perfil e escolha quem acompanhar. Sua lista fica só neste aparelho.</p>

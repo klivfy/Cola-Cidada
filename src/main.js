@@ -88,7 +88,7 @@ function shell() {
         </div>
 
         <div class="header-actions">
-          <span class="header-source-status"><span class="status-dot" aria-hidden="true"></span>Dados públicos oficiais</span>
+          <span class="header-source-status"><span class="mi" aria-hidden="true">verified</span>Dados públicos oficiais</span>
           <button class="btn icon ghost header-icon-btn" id="header-theme-btn" aria-label="Alternar tema claro/escuro">
             <span class="mi" aria-hidden="true" id="header-theme-icon">dark_mode</span>
           </button>
@@ -169,7 +169,6 @@ function shell() {
           <!-- 2. Sub-Banner Cívico Institucional -->
           <aside class="sub-civic-bar no-print" aria-label="Fontes oficiais e atalhos">
             <div class="civic-status">
-              <b><span class="status-dot" aria-hidden="true"></span>TRANSPARÊNCIA CÍVICA</b>
               <span class="civic-sources"><span class="mi u-fs-15 u-c-primary" aria-hidden="true">verified</span>Fontes oficiais: TSE • Câmara • Senado • Tesouro</span>
             </div>
 
@@ -220,7 +219,7 @@ function shell() {
             <div>
               <b class="u-fs-12_5 u-c-text u-d-block u-mb-6">Contato</b>
               <p class="u-fs-12 u-lh-1_5">
-                <a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
+                <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
               </p>
             </div>
           </div>
