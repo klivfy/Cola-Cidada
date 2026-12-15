@@ -630,7 +630,7 @@ a {
   text-decoration: none;
   background: var(--md-sys-color-primary);
 }
-.side-brand img { width: 40px; height: 40px; border-radius: 8px; background: #fff; }
+.side-brand img { width: 40px; height: 40px; border-radius: 8px; background: #009C3B; }
 .side-brand span { display: flex; flex-direction: column; gap: 0.15rem; }
 .side-brand b {
   font-family: var(--font-display);
