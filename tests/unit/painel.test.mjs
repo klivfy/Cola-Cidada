@@ -47,6 +47,11 @@ test('painel cobre Presidência, Congresso, governos, assembleias, prefeituras, 
   assert.ok(SECTIONS.every((s) => SECTION_GROUPS.some((g) => g.key === s.group)));
 });
 
+test('seção padrão (presidencia) pertence ao Executivo — filtro inicial do Painel', () => {
+  const home = SECTIONS.find((s) => s.key === 'presidencia');
+  assert.equal(home?.group, 'executivo');
+});
+
 test('contas: Presidência, Câmara, Senado e STF, e em cada estado o governo, a assembleia, a prefeitura e a câmara da capital', () => {
   assert.deepEqual(federalBodies().map((b) => b.key), ['presidencia', 'camara', 'senado', 'stf']);
   for (const u of FEDERATION_UNITS) {

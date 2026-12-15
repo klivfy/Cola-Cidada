@@ -81,8 +81,11 @@ export async function collectAlerts({ politicians = [], prefs = {} }, deps = {})
           for (const e of await expenses(d.camaraId, 30)) {
             if (!(e.value >= EXPENSE_THRESHOLD)) continue;
             out.push({
-              id: `ceap:${d.camaraId}:${e.docNumber || ''}:${e.date}:${e.value}`, ts: e.date || new Date().toISOString(), kind: 'gasto',
-              politicianId: d.id, url: e.receiptUrl || undefined,
+              id: `ceap:${d.camaraId}:${e.docNumber || e.id || e.type || 'x'}:${e.date}:${e.value}:${e.supplier || ''}`,
+              ts: e.date || new Date().toISOString(),
+              kind: 'gasto',
+              politicianId: d.id,
+              url: e.receiptUrl || undefined,
               text: `${d.name} (${d.party}/${d.uf}) usou ${brl(e.value)} da cota parlamentar${e.date ? ` em ${dateBr(e.date)}` : ''} — ${e.type}${e.supplier ? `, ${e.supplier}` : ''}`,
             });
           }

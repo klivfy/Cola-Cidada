@@ -50,7 +50,7 @@ test('rotas secundárias entram sob demanda; painel fica no caminho crítico', (
 });
 
 test('textos fictícios não voltaram', () => {
-  const banned = /Eleitor\(a\) Biométrico|Identificador Cívico|Framework Cívico|Atualizado a cada|ao vivo|Sincronia Oficial|Painel Ativo|Quórum Nominal|Eleitor Regular|Cidadão Conectado|Protocolo Cívico|Chave Criptográfica|Encerramento Automático|Total Auditado|Selo Digital|Aderência LAI|Impacto Financeiro|Quem Ganha e Quem Paga/i;
+  const banned = /Eleitor\(a\) Biométrico|Identificador Cívico|Framework Cívico|Atualizado a cada|ao vivo|Sincronia Oficial|Painel Ativo|Quórum Nominal|Eleitor Regular|Cidadão Conectado|Protocolo Cívico|Chave Criptográfica|Encerramento Automático|Total Auditado|Selo Digital|Aderência LAI|Impacto Financeiro|Quem Ganha e Quem Paga|AUDITORIA CÍVICA|Dossiê Oficial|Mandato Monitorado|PRIVACIDADE TOTAL|3215-5000/i;
   for (const f of sources) {
     const hit = read(f).match(banned);
     assert.equal(hit, null, `${f}: "${hit?.[0]}"`);

@@ -68,7 +68,7 @@ export function politicianCard(p, { heading = 3 } = {}) {
     <div class="pol-head">
       <div class="avatar-wrap">
         ${avatar(p)}
-        <span class="avatar-badge-icon" title="Mandato Monitorado">
+        <span class="avatar-badge-icon" title="Na sua lista de acompanhamento">
           <span class="mi u-fs-11" aria-hidden="true">check</span>
         </span>
       </div>
@@ -107,7 +107,7 @@ export function politicianCard(p, { heading = 3 } = {}) {
         <span>Ver ficha</span>
       </button>
       <div class="icon-group">
-      <button class="btn outlined sm icon" data-dossier="${p.id}" title="Gerar Dossiê Oficial em PDF" aria-label="Relatório PDF de ${esc(p.name)}">
+      <button class="btn outlined sm icon" data-dossier="${p.id}" title="Gerar relatório local em PDF" aria-label="Relatório PDF de ${esc(p.name)}">
         <span class="mi u-fs-16" aria-hidden="true">description</span>
       </button>
       <button class="btn outlined sm icon" data-share="${p.id}" title="Gerar Card Visual para WhatsApp / Redes" aria-label="Compartilhar card de ${esc(p.name)}">
@@ -377,7 +377,7 @@ export async function openPoliticianDetails(p) {
       ${
         isDeputy
           ? `
-        <button class="on" data-tab="gastos">Auditoria CEAP (Gastos)</button>
+        <button class="on" data-tab="gastos">Gastos (CEAP)</button>
         <button data-tab="projetos">Projetos de Lei (PLs)</button>
         <button data-tab="perfil">Gabinete Oficial</button>
         <button data-tab="emendas">Emendas</button>
@@ -403,7 +403,7 @@ export async function openPoliticianDetails(p) {
       isDeputy
         ? `
       <div id="tab-gastos" class="stack pol-pane u-mt-4">
-        ${skeleton('Auditando cota parlamentar (CEAP)…', 2)}
+        ${skeleton('Carregando despesas da cota (CEAP)…', 2)}
       </div>
       <div id="tab-projetos" class="stack pol-pane hidden u-mt-4">
         ${skeleton('Consultando projetos de lei…', 2)}
@@ -747,7 +747,7 @@ export async function openPoliticianDetails(p) {
             </div>
             <div class="stat u-p-10">
               <span>Telefone</span>
-              <b class="u-fs-13">(61) ${esc(prof.cabinet.phone || '3215-5000')}</b>
+              <b class="u-fs-13">${prof.cabinet.phone ? `(61) ${esc(prof.cabinet.phone)}` : 'Não informado pela Câmara'}</b>
             </div>
           </div>
           ${

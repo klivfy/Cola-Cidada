@@ -112,11 +112,13 @@ export function detectJabuti(title, summary, bodyText = '') {
 
   const hasJabuti = foreignMatches.length > 0;
   const highestIntensity = foreignMatches.reduce((max, m) => Math.max(max, m.intensity), 0);
-  const risk = highestIntensity >= 4 ? 'ALTO' : highestIntensity >= 2 ? 'MÉDIO' : 'BAIXO';
+  // Intensidade da estimativa local por palavras-chave — não é veredito jurídico.
+  const estimate = highestIntensity >= 4 ? 'alta' : highestIntensity >= 2 ? 'média' : 'baixa';
 
   return {
     hasJabuti,
-    risk: hasJabuti ? risk : 'BAIXO',
+    risk: hasJabuti ? estimate : 'baixa',
+    estimate: hasJabuti ? estimate : 'baixa',
     centralDomain: centralKey,
     centralLabel: THEMATIC_DOMAINS[centralKey]?.label || 'Matéria Geral',
     foreignMatches,
@@ -208,18 +210,18 @@ export function openAnalysisModal(item) {
               ${s.analysis.hasJabuti ? 'warning' : 'check_circle'}
             </span>
             <h4 class="u-fs-15 u-fw-700">
-              ${s.analysis.hasJabuti ? `Possível desvio temático (risco ${s.analysis.risk})` : 'Nenhum desvio temático estimado'}
+              ${s.analysis.hasJabuti ? `Possível desvio temático (estimativa ${s.analysis.estimate})` : 'Nenhum desvio temático estimado'}
             </h4>
           </div>
-          <span class="chip ${s.analysis.hasJabuti ? (s.analysis.risk === 'ALTO' ? 'red' : 'gold') : 'green'}">
-            ${s.analysis.hasJabuti ? `Risco ${s.analysis.risk}` : 'Coerente'}
+          <span class="chip ${s.analysis.hasJabuti ? (s.analysis.estimate === 'alta' ? 'red' : 'gold') : 'green'}">
+            ${s.analysis.hasJabuti ? `Estimativa ${s.analysis.estimate}` : 'Coerente'}
           </span>
         </div>
 
         <p class="sm u-c-text u-lh-1_4">
           ${
             s.analysis.hasJabuti
-              ? `A estimativa local achou termos que destoam do núcleo temático ("${esc(s.centralLabel)}"). Confira a ficha oficial.`
+              ? `A estimativa local achou termos que destoam do núcleo temático ("${esc(s.centralLabel)}"). Isso não é análise jurídica — confira a ficha oficial.`
               : `Pelas palavras-chave da ementa, o texto parece coerente com o tema central ("${esc(s.centralLabel)}").`
           }
         </p>
@@ -229,14 +231,14 @@ export function openAnalysisModal(item) {
         s.analysis.foreignMatches.length
           ? `
         <div class="stack u-gap-8">
-          <h4 class="h2 u-fs-14">Dispositivos / Desvios Temáticos Identificados:</h4>
+          <h4 class="h2 u-fs-14">Termos que destoam do tema estimado:</h4>
           ${s.analysis.foreignMatches
             .map(
               (m) => `
             <div class="card stack u-gap-4 u-bl-3-solid-red">
               <div class="row between sm">
-                <b>Núcleo Alheio: ${esc(m.domainLabel)}</b>
-                <span class="chip red sm">Intensidade: ${m.intensity}</span>
+                <b>Tema alheio estimado: ${esc(m.domainLabel)}</b>
+                <span class="chip red sm">Sinais: ${m.intensity}</span>
               </div>
               <p class="sm muted">${esc(m.reason)}</p>
               <span class="sm u-fs-11 u-c-muted">Termo disparador: <code>${esc(m.keyword)}</code></span>
@@ -335,8 +337,8 @@ export function openAnalysisModal(item) {
     simResult.innerHTML = `
       <div class="card stack verdict faint${testRes.hasJabuti ? ' bad' : ''}">
         <div class="row between">
-          <b>${testRes.hasJabuti ? `Possível desvio temático (risco ${testRes.risk})` : 'Texto coerente com o tema'}</b>
-          <span class="chip ${testRes.hasJabuti ? 'red' : 'green'} sm">${testRes.hasJabuti ? 'Discrepância alta' : 'Sem anomalia'}</span>
+          <b>${testRes.hasJabuti ? `Possível desvio temático (estimativa ${testRes.estimate})` : 'Texto coerente com o tema'}</b>
+          <span class="chip ${testRes.hasJabuti ? 'red' : 'green'} sm">${testRes.hasJabuti ? 'Estimativa local' : 'Sem anomalia'}</span>
         </div>
         <p class="sm">${
           testRes.hasJabuti

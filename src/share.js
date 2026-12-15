@@ -154,7 +154,7 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   ctx.fillStyle = '#68736b';
   ctx.font = `500 22px ${typeface}`;
   ctx.fillText('FONTE: DADOS ABERTOS OFICIAIS (CÂMARA / SENADO / TSE)', 90, 900);
-  ctx.fillText(`GERADO EM ${new Date().toLocaleDateString('pt-BR')} · PRIVACIDADE TOTAL (LGPD)`, 90, 935);
+  ctx.fillText(`GERADO EM ${new Date().toLocaleDateString('pt-BR')} · DADOS SÓ NESTE APARELHO (LGPD)`, 90, 935);
 
   return canvas;
 }
