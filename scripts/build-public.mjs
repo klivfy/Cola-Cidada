@@ -60,6 +60,56 @@ function applyBrandToHtml(html) {
     .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${description}">`);
 }
 
+/** Minifica JS/CSS no dist sem mudar caminhos (ESM nativo + SW APP_SHELL). */
+async function minifyPublicAssets(dir) {
+  let esbuild;
+  try {
+    esbuild = await import('esbuild');
+  } catch {
+    console.warn('esbuild ausente: pacote público sem minify (rode npm ci para habilitar).');
+    return { js: 0, css: 0, skipped: true };
+  }
+  const js = [];
+  const css = [];
+  async function walk(path) {
+    for (const entry of await readdir(path, { withFileTypes: true })) {
+      const file = join(path, entry.name);
+      if (entry.isDirectory()) await walk(file);
+      else if (entry.isFile()) {
+        const ext = extname(entry.name).toLowerCase();
+        if (ext === '.js') js.push(file);
+        else if (ext === '.css') css.push(file);
+      }
+    }
+  }
+  await walk(dir);
+  if (js.length) {
+    await esbuild.build({
+      entryPoints: js,
+      outdir: dir,
+      outbase: dir,
+      allowOverwrite: true,
+      minify: true,
+      legalComments: 'none',
+      target: ['es2022'],
+      format: 'esm',
+      logLevel: 'warning',
+    });
+  }
+  if (css.length) {
+    await esbuild.build({
+      entryPoints: css,
+      outdir: dir,
+      outbase: dir,
+      allowOverwrite: true,
+      minify: true,
+      legalComments: 'none',
+      logLevel: 'warning',
+    });
+  }
+  return { js: js.length, css: css.length };
+}
+
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
 for (const file of rootFiles) await addFile(file);
@@ -75,4 +125,8 @@ manifest.short_name = APP_NAME;
 manifest.description = APP_DESCRIPTION;
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
-console.log(`Pacote público: ${count} arquivos, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB em ${output}/`);
+const minified = await minifyPublicAssets(output);
+const minifyNote = minified.skipped
+  ? 'sem minify'
+  : `minificados ${minified.js} JS + ${minified.css} CSS`;
+console.log(`Pacote público: ${count} arquivos, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB em ${output}/ (${minifyNote})`);

@@ -52,8 +52,10 @@ const tsePhoto = (p) => (p.tse?.sq && p.tse?.year ? `/fotos/tse/${p.tse.year}/${
 
 export function avatar(p, cls = '') {
   const photo = photoUrl(p.photo || tsePhoto(p));
+  // width/height batem com .avatar / .sm / .xs em styles.css — reserva o box antes da imagem (CLS).
+  const size = /\bxs\b/.test(cls) ? 28 : /\bsm\b/.test(cls) ? 38 : 52;
   return photo
-    ? `<img class="avatar ${cls}" src="${esc(photo)}" alt="" data-name="${esc(p.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+    ? `<img class="avatar ${cls}" src="${esc(photo)}" alt="" width="${size}" height="${size}" data-name="${esc(p.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
     : `<div class="avatar ${cls}" aria-hidden="true">${esc(initials(p.name))}</div>`;
 }
 

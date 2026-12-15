@@ -18,7 +18,8 @@
   font-family: 'Material Symbols Outlined';
   font-style: normal;
   font-weight: 400 500;
-  font-display: block;
+  /* optional: evita deslocar o layout se a fonte atrasar; .no-icon-font cobre o fallback */
+  font-display: optional;
   src: url('../fonts/material-symbols.woff2') format('woff2');
 }
 
