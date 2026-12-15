@@ -91,10 +91,10 @@ Os testes de navegador bloqueiam as APIs públicas, então rodam offline e não 
 - **Fiscalização Cívica de Orçamento & "Emendas Pix":**
   - Guia descomplicado sobre Emendas Individuais de Transferência Especial (Emendas Pix - EC 105/2019) e transferências diretas para prefeituras.
   - Atalhos diretos para fiscalização cidadã no Portal da Transparência da CGU e no Painel Siga Brasil do Senado Federal.
-- **Relatório Cívico & Dossiê de Prestação de Contas (PDF):**
-  - Emissão instantânea de relatório oficial de mandato diretamente no navegador (`window.print()` e `@media print` otimizado para papel A4 e PDF).
-  - Inclui resumo da cota parlamentar (CEAP), notas fiscais recentes, projetos autorais e deliberações em plenário.
-  - **Selo Criptográfico SHA-256**: Geração de hash de integridade local via `crypto.subtle.digest` para atestar a fidelidade dos dados abertos na data de emissão.
+- **Relatório cívico local (PDF):**
+  - Emissão no navegador (`window.print()` e `@media print` para A4/PDF) a partir de dados abertos — não é documento oficial do órgão.
+  - Inclui amostra da cota parlamentar (CEAP), projetos autorais recentes e deliberações em plenário quando disponíveis.
+  - **Impressão digital SHA-256**: hash local (`crypto.subtle.digest`) do HTML deste relatório no aparelho; serve para conferir a mesma emissão, não como selo do órgão público.
 - **Cards Cívicos para Redes Sociais (Canvas / WhatsApp / Stories):**
   - Geração dinâmica em HTML5 Canvas de cards visuais elegantes (1080x1080) com foto oficial, dados do mandato e posicionamentos de voto.
   - Download em PNG e integração nativa com *Web Share API* para compartilhamento direto no WhatsApp, Telegram e redes sociais.

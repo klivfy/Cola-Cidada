@@ -532,6 +532,11 @@ test.describe('fluxos', () => {
     await go(page, 'painel');
     const power = page.locator('#painel-power');
     await expect(power).toBeVisible();
+    // Default: poder da seção atual (Presidência → Executivo), não "Todos".
+    await expect(power.locator('[data-power="executivo"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(power.locator('[data-power="all"]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#painel-tabs [data-section="presidencia"]')).toBeVisible();
+    await expect(page.locator('#painel-tabs [data-section="senado"]')).toBeHidden();
     await power.locator('[data-power="legislativo"]').click();
     await expect(page.locator('#painel-tabs [data-section="senado"]')).toBeVisible();
     await expect(page.locator('#painel-tabs [data-section="presidencia"]')).toBeHidden();

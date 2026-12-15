@@ -38,10 +38,27 @@ export async function go(page, route) {
   await page.waitForSelector('#view > *');
 }
 
+const SECTION_POWER = {
+  presidencia: 'executivo',
+  governadores: 'executivo',
+  prefeitos: 'executivo',
+  senado: 'legislativo',
+  camara: 'legislativo',
+  assembleias: 'legislativo',
+  vereadores: 'legislativo',
+  stf: 'judiciario',
+  orgaos: 'contas',
+};
+
 export async function chooseSection(page, section) {
   const picker = page.locator('#painel-section');
   await picker.waitFor({ state: 'attached' });
   await page.evaluate(() => document.fonts.ready);
+  // O Painel inicia no poder da seção atual; troca o filtro antes de escolher outro cargo.
+  const power = SECTION_POWER[section];
+  if (power) {
+    await page.locator(`#painel-power [data-power="${power}"]`).click();
+  }
   if (await picker.isVisible()) await picker.selectOption(section);
   else await page.locator(`#painel-tabs [data-section="${section}"]`).click();
   await expect(picker).toHaveValue(section);

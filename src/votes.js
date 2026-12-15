@@ -179,12 +179,13 @@ export function getThematicCategory(text = '') {
   }
   if (
     t.includes('inteligência') ||
-    t.includes('ia') ||
+    t.includes('inteligencia') ||
+    /\bia\b/.test(t) ||
     t.includes('tecnolog') ||
     t.includes('digital') ||
     t.includes('internet') ||
-    t.includes('dado') ||
-    t.includes('software')
+    t.includes('software') ||
+    t.includes('algoritmo')
   ) {
     return 'tecnologia';
   }

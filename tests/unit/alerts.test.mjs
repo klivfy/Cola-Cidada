@@ -16,6 +16,9 @@ const senado = async (pols) => [
 const expenses = async () => [
   { value: 7200.5, type: 'Divulgação', supplier: 'Gráfica X', date: '2026-08-20', docNumber: '99', receiptUrl: 'https://exemplo/nota.pdf' },
   { value: 120, type: 'Combustível', supplier: 'Posto', date: '2026-08-21', docNumber: '100' },
+  // Sem docNumber: o id ainda deve distinguir despesas do mesmo dia/valor pelo tipo/fornecedor.
+  { value: 5500, type: 'Passagem', supplier: 'Cia Aérea', date: '2026-08-22' },
+  { value: 5500, type: 'Hospedagem', supplier: 'Hotel Y', date: '2026-08-22' },
 ];
 const bills = async () => [{ id: 55, type: 'PL', number: 10, year: 2026, summary: 'Cria o programa Y.', date: '2026-08-15', url: 'https://exemplo/pl' }];
 const recent = (days) => new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
@@ -41,9 +44,11 @@ test('acompanhando, chegam votos, gastos acima do limite e projetos, mais recent
   const { alerts } = await collectAlerts({ politicians: [DEP, SEN], prefs: {} }, deps);
   const kinds = alerts.map((a) => a.kind);
   assert.equal(kinds.filter((k) => k === 'votacao').length, 2);
-  assert.equal(kinds.filter((k) => k === 'gasto').length, 2, 'a nota de R$ 120 fica de fora; entra a despesa grande do senador');
+  assert.equal(kinds.filter((k) => k === 'gasto').length, 4, 'R$ 120 fica de fora; entram CEAP do dep. (3) e CEAPS do senador (1)');
   assert.equal(kinds.filter((k) => k === 'proposicao').length, 1);
-  assert.equal(alerts.find((a) => a.kind === 'gasto' && a.politicianId === DEP.id).url, 'https://exemplo/nota.pdf');
+  const depGastos = alerts.filter((a) => a.kind === 'gasto' && a.politicianId === DEP.id);
+  assert.equal(depGastos.find((a) => a.url)?.url, 'https://exemplo/nota.pdf');
+  assert.equal(new Set(depGastos.map((a) => a.id)).size, depGastos.length, 'ids CEAP distintos mesmo sem docNumber');
   const sen = alerts.filter((a) => a.kind === 'gasto' && a.politicianId === SEN.id);
   assert.equal(sen.length, 1, 'só a despesa grande e recente');
   assert.match(sen[0].text, /Sen\. B \(PL\/RJ\) usou R\$\s9\.100,00 da cota parlamentar .* Gráfica Y/);

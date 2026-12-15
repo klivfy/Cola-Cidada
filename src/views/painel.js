@@ -160,12 +160,16 @@ function accountsHtml(b, data) {
 }
 
 export async function render(root) {
+  // Default: poder da seção atual (não "Todos") — evita parede de 9 cargos no primeiro viewport.
+  const initialPower =
+    SECTIONS.find((s) => s.key === view.section)?.group || SECTION_GROUPS[0]?.key || 'all';
+
   root.innerHTML = `
     <div class="top directory-intro"><h1>Painel público</h1></div>
     <div class="section-picker">
       <div class="painel-power-filters row u-gap-6" id="painel-power" role="group" aria-label="Filtrar por poder">
-        <button type="button" class="chip green" data-power="all" aria-pressed="true">Todos</button>
-        ${SECTION_GROUPS.map((g) => `<button type="button" class="chip" data-power="${g.key}" aria-pressed="false">${esc(g.label)}</button>`).join('')}
+        <button type="button" class="chip${initialPower === 'all' ? ' green' : ''}" data-power="all" aria-pressed="${initialPower === 'all'}">Todos</button>
+        ${SECTION_GROUPS.map((g) => `<button type="button" class="chip${g.key === initialPower ? ' green' : ''}" data-power="${g.key}" aria-pressed="${g.key === initialPower}">${esc(g.label)}</button>`).join('')}
       </div>
       <div class="tabs painel-tabs" id="painel-tabs" aria-label="Cargos e órgãos">
         ${SECTIONS.map((s) => `<button class="${s.key === view.section ? 'on' : ''}" data-section="${s.key}" data-group="${s.group}" title="${esc(s.hint || s.label)}">${esc(s.label)}</button>`).join('')}
@@ -203,7 +207,7 @@ export async function render(root) {
   const picker = $('#painel-section', root);
   const panel = $('#painel-panel', root);
   const powerBar = $('#painel-power', root);
-  let powerFilter = 'all';
+  let powerFilter = initialPower;
   picker.value = view.section;
   tablist(tabs, () => panel);
 
