@@ -51,11 +51,11 @@ window.addEventListener('cola:storage-error', onStorageError);
 
 // nav: false — a tela existe (links internos levam a ela), mas não ocupa lugar na navegação.
 const routes = {
-  painel: { icon: 'account_balance', label: 'Painel Público', short: 'Painel' },
-  inicio: { icon: 'feed', label: 'Acompanhamento', short: 'Início' },
-  'meus-politicos': { icon: 'bookmark_added', label: 'Quem Acompanho', short: 'Acompanho', nav: false },
-  poderes: { icon: 'balance', label: 'Gastos por Poder', short: 'Poderes', nav: false },
-  comparador: { icon: 'compare_arrows', label: 'Comparador Cívico', short: 'Comparar' },
+  painel: { icon: 'account_balance', label: 'Painel público', short: 'Painel' },
+  inicio: { icon: 'feed', label: 'Resumo', short: 'Resumo' },
+  'meus-politicos': { label: 'Quem acompanho', parent: 'inicio', nav: false },
+  poderes: { label: 'Gastos por Poder', parent: 'painel', nav: false },
+  comparador: { icon: 'compare_arrows', label: 'Comparar votos', short: 'Comparar' },
   alertas: { icon: 'notifications', label: 'Alertas', short: 'Alertas' },
   perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
 };
@@ -78,7 +78,7 @@ function shell() {
       <!-- 1. Top Global Header (Conforme Stitch) -->
       <header class="top-header" role="banner">
         <div class="header-brand">
-          <a href="#/inicio" class="u-d-flex u-ai-center u-gap-10 u-c-inherit">
+          <a href="#/inicio" aria-label="${APP_NAME}, resumo" class="u-d-flex u-ai-center u-gap-10 u-c-inherit">
             <img class="header-mark" src="/icon.svg" alt="" width="36" height="36">
             <div class="brand-badge">
               <span class="brand-title">${APP_NAME}</span>
@@ -87,8 +87,10 @@ function shell() {
           </a>
         </div>
 
+        <a class="btn ghost header-following" href="#/meus-politicos">
+          <span class="mi" aria-hidden="true">bookmark_added</span>Quem acompanho
+        </a>
         <div class="header-actions">
-          <span class="header-source-status"><span class="mi" aria-hidden="true">verified</span>Dados públicos oficiais</span>
           <button class="btn icon ghost header-icon-btn" id="header-theme-btn" aria-label="Alternar tema claro/escuro">
             <span class="mi" aria-hidden="true" id="header-theme-icon">dark_mode</span>
           </button>
@@ -114,7 +116,7 @@ function shell() {
       <div class="shell">
         <aside class="side" aria-label="Menu lateral">
           <div class="side-main">
-            <a class="side-brand" href="#/inicio" aria-label="${APP_NAME}, início">
+            <a class="side-brand" href="#/inicio" aria-label="${APP_NAME}, resumo">
               <img src="/icon.svg" alt="" width="40" height="40">
               <span><b>${APP_NAME}</b><small>${APP_BLURB}</small></span>
             </a>
@@ -139,16 +141,16 @@ function shell() {
             </button>
 
             <!-- Toggle Claro / Escuro -->
-            <div class="row between u-p-4-6">
-              <div class="row u-gap-8">
+            <label class="row between preference-row u-p-4-6">
+              <span class="row u-gap-8">
                 <span class="mi u-fs-18 u-c-muted" aria-hidden="true" id="theme-icon">light_mode</span>
                 <span class="sm u-fw-600" id="theme-label">Tema Claro</span>
-              </div>
-              <label class="switch" title="Alternar entre Tema Claro e Escuro">
+              </span>
+              <span class="switch">
                 <input type="checkbox" id="theme-toggle-check" role="switch" aria-label="Tema escuro">
                 <i></i>
-              </label>
-            </div>
+              </span>
+            </label>
 
             <!-- Card de Segurança LGPD -->
             <div class="user-quick-card">
@@ -166,20 +168,6 @@ function shell() {
         </aside>
 
         <div class="main-col">
-          <!-- 2. Sub-Banner Cívico Institucional -->
-          <aside class="sub-civic-bar no-print" aria-label="Fontes oficiais e atalhos">
-            <div class="civic-status">
-              <span class="civic-sources"><span class="mi u-fs-15 u-c-primary" aria-hidden="true">verified</span>Fontes oficiais: TSE • Câmara • Senado • Tesouro</span>
-            </div>
-
-            <div class="row civic-chips u-gap-8">
-              <a href="#/painel" class="chip u-cursor-pointer u-text-decoration-none" aria-label="Painel Público"><span class="mi u-fs-14" aria-hidden="true">dashboard</span>Painel</a>
-              <a href="#/comparador" class="chip u-cursor-pointer u-text-decoration-none"><span class="mi u-fs-14" aria-hidden="true">gavel</span>Votações</a>
-              <a href="#/meus-politicos" class="chip u-cursor-pointer u-text-decoration-none" aria-label="Quem Acompanho"><span class="mi u-fs-14" aria-hidden="true">bookmark_added</span>Acompanho</a>
-            </div>
-          </aside>
-
-          <!-- Main Content -->
           <main class="content" id="view" role="main"></main>
         </div>
       </div>
@@ -202,7 +190,7 @@ function shell() {
 
       <!-- 5. Rodapé Institucional Corporativo (Conforme Stitch) -->
       <footer class="footer-corporate no-print" role="contentinfo">
-        <div class="u-maxw-1400 u-m-0-auto u-p-0-32">
+        <div class="footer-inner u-maxw-1400 u-m-0-auto">
           <div class="footer-top">
             <div>
               <div class="row u-gap-8 u-mb-8">
@@ -359,9 +347,9 @@ async function render({ moveFocus = false } = {}) {
 
   // Atualiza active na sidebar e no mobile nav
   $$('.nav a, .mobile-nav a').forEach((a) => {
-    const active = a.dataset.route === key;
+    const active = a.dataset.route === (route.parent || key);
     a.classList.toggle('active', active);
-    if (active) a.setAttribute('aria-current', 'page');
+    if (active) a.setAttribute('aria-current', route.parent ? 'location' : 'page');
     else a.removeAttribute('aria-current');
   });
 

@@ -2,8 +2,8 @@
 // então as views declaram a intenção em atributos/classes e o ajuste é feito aqui pelo CSSOM, que a CSP permite:
 //  - data-w="42": preenchimento de barra de progresso em %. Em `.bar > i` vira transform (compositor, sem layout),
 //    animado só na primeira exibição de cada tela; nas demais partes (placar de votos) segue como largura;
-//  - .tabs, .civic-chips, [data-edge-fade]: faixas rolagem horizontal esmaecem só do lado onde ainda há conteúdo.
-const EDGE = '.tabs, .civic-chips, [data-edge-fade]';
+//  - .tabs, [data-edge-fade]: faixas de rolagem horizontal esmaecem só do lado onde ainda há conteúdo.
+const EDGE = '.tabs, [data-edge-fade]';
 const FADE = '1.5rem';
 const watched = new WeakSet();
 

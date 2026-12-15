@@ -140,12 +140,12 @@ test.describe('leitor de tela e teclado', () => {
     await expect(page.getByRole('textbox', { name: /Buscar votações/ })).toBeVisible();
   });
 
-  test('no toque, chips e botões do topo têm 44px de área clicável', async ({ page, isMobile }) => {
+  test('no toque, a marca e os botões do topo têm 44px de área clicável', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'área ampliada só em ponteiro grosso');
     await seed(page);
     await go(page, 'inicio');
     const misses = await page.evaluate(() =>
-      [...document.querySelectorAll('.civic-chips .chip, .header-icon-btn')]
+      [...document.querySelectorAll('.top-header a, .top-header button')]
         .filter((el) => { const b = el.getBoundingClientRect(); return b.width && b.left >= 0 && b.right <= innerWidth; })
         .flatMap((el) => {
           const b = el.getBoundingClientRect();
@@ -162,7 +162,7 @@ test.describe('leitor de tela e teclado', () => {
       await go(page, r);
       await expect(page.locator('.overlay'), r).toHaveCount(0);
       await expect(page.locator('#global-fab'), r).toHaveCount(0);
-      await expect(page.locator('#view a[href="#/painel"], #painel-tabs').first(), r).toBeVisible();
+      await expect(page.locator('nav a[data-route="painel"]:visible'), r).toBeVisible();
     }
   });
 
@@ -204,10 +204,16 @@ test.describe('leitor de tela e teclado', () => {
     expect(m.top, 'folha não passa do topo da área visível').toBeGreaterThanOrEqual(0);
   });
 
-  test('barra de fontes e atalhos aparece só no desktop (no celular repete a navegação inferior)', async ({ page, isMobile }) => {
+  test('subrotas mantêm o destino pai ativo e o caminho de volta', async ({ page }) => {
     await seed(page);
     await go(page, 'inicio');
-    await expect(page.locator('.sub-civic-bar')).toBeVisible({ visible: !isMobile });
+    await page.locator('#view a[href="#/meus-politicos"]').click();
+    await expect(page.locator('#view h1')).toHaveText('Quem acompanho');
+    await expect(page.locator('nav a[aria-current="location"]:visible')).toHaveAttribute('data-route', 'inicio');
+    await page.locator('#view a[href="#/inicio"]').click();
+    await expect(page.locator('nav a[aria-current="page"]:visible')).toHaveAttribute('data-route', 'inicio');
+    await go(page, 'poderes');
+    await expect(page.locator('nav a[aria-current="location"]:visible')).toHaveAttribute('data-route', 'painel');
   });
 });
 

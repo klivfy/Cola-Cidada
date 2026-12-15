@@ -308,7 +308,7 @@ function bindFollow(el, p) {
       });
     } else {
       store.addPolitician(p);
-      toast(`Você passou a acompanhar ${p.name}. Veja em Início, Comparador e Alertas.`);
+      toast(`Você passou a acompanhar ${p.name}. Veja a lista em Resumo.`);
     }
     paint();
   };
@@ -905,9 +905,9 @@ export function render(root) {
   root.innerHTML = `
     <div class="top">
       <div>
-        <span class="directory-eyebrow"><span class="mi" aria-hidden="true">bookmark_added</span>Seu acompanhamento</span>
+        <p><a href="#/inicio">Voltar ao resumo</a></p>
         <h1>Quem acompanho</h1>
-        <p>Atalhos para as pessoas que você escolheu acompanhar depois de ver o perfil delas. A lista fica só neste aparelho.</p>
+        <p>Sua lista fica só neste aparelho.</p>
       </div>
       <div class="row">
         <a class="btn primary" href="#/painel"><span class="mi" aria-hidden="true">account_balance</span>Painel Público</a>

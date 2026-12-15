@@ -22,7 +22,7 @@ test.describe('telas', () => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow, `${r} mais larga que a tela`).toBeLessThanOrEqual(0);
     }
-    expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))).toBe(21);
+    expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))).toBe(24);
     const nav = page.locator('.mobile-nav a');
     if (await nav.first().isVisible()) {
       const boxes = await nav.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().right));
@@ -368,7 +368,7 @@ test.describe('navegação entre telas', () => {
     // ao tratá-los, já leria o endereço final (inicio → inicio, sem transição)
     await expect(page.locator('#view h1')).toContainText('Comparador');
     await page.goBack(); // para trás
-    await expect(page.locator('#view h1')).toContainText('Acompanhamento');
+    await expect(page.locator('#view h1')).toHaveText('Resumo do acompanhamento');
     const diag = async () => `ambiente: ${JSON.stringify(env)} chamadas: ${JSON.stringify(await page.evaluate(() => window.__vt))} hash: ${await page.evaluate(() => location.hash)}`;
     await expect.poll(() => page.evaluate(() => window.__vt.join(',')), await diag()).toBe('fwd,back');
     await expect.poll(() => page.evaluate(() => 'navDir' in document.documentElement.dataset), 'marca some ao fim').toBe(false);

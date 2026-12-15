@@ -18,18 +18,15 @@ export async function render(root) {
       <div class="stack u-gap-24">
         <div class="top">
           <div>
-            <h1>Acompanhamento</h1>
-            <p>Aqui aparecem as votações e os gastos de quem você escolher acompanhar. Por enquanto, ninguém.</p>
+            <h1>Resumo do acompanhamento</h1>
+            <p>Você ainda não acompanha ninguém.</p>
           </div>
         </div>
         <div class="card stack u-gap-12 u-p-24 welcome-card">
           <span class="mi welcome-icon" aria-hidden="true">account_balance</span>
-          <h2 class="h2">Comece pelo Painel Público</h2>
-          <p class="sm u-lh-1_5">
-            Presidente, ministros do STF, senadores, deputados, governadores, prefeitos e vereadores das capitais estão todos abertos para consulta,
-            com as contas de cada órgão. Abra o perfil de quem quiser; se fizer sentido, toque em <b>Acompanhar</b> lá dentro.
-          </p>
-          <p class="xs muted">Acompanhar é opcional e não diz em quem você votou. A lista fica só neste aparelho e pode ser apagada no Perfil.</p>
+          <h2 class="h2">Escolha quem acompanhar</h2>
+          <p>Abra uma ficha no Painel e selecione <b>Acompanhar</b>. Você pode consultar votações e contas sem criar uma lista.</p>
+          <p class="sm muted">A lista fica só neste aparelho e não indica em quem você votou.</p>
           <div class="row u-gap-12">
             <a href="#/painel" class="btn primary"><span class="mi" aria-hidden="true">account_balance</span>Abrir o Painel Público</a>
             <a href="#/comparador" class="btn outlined"><span class="mi" aria-hidden="true">gavel</span>Ver votações abertas</a>
@@ -44,13 +41,12 @@ export async function render(root) {
     <!-- Topo da Visão Geral -->
     <div class="top civic-dashboard-header">
       <div>
-        <span class="directory-eyebrow"><span class="mi" aria-hidden="true">verified</span>Seu resumo cívico</span>
-        <h1>Acompanhamento</h1>
-        <p>Votações recentes das <b>${politicians.length} pessoas que você acompanha</b>. Consulte os gastos nos perfis individuais.</p>
+        <h1>Resumo do acompanhamento</h1>
+        <p>Você acompanha ${politicians.length} ${politicians.length === 1 ? 'pessoa' : 'pessoas'}. Consulte os gastos nas fichas individuais.</p>
       </div>
       <div class="row page-actions">
-        <button class="btn outlined" id="btn-refresh"><span class="mi" aria-hidden="true">sync</span>Atualizar Feed</button>
-        <a class="btn primary" href="#/painel"><span class="mi" aria-hidden="true">account_balance</span>Painel Público</a>
+        <button class="btn primary" id="btn-refresh"><span class="mi" aria-hidden="true">sync</span>Atualizar atividade</button>
+        <a class="btn outlined" href="#/meus-politicos"><span class="mi" aria-hidden="true">bookmark_added</span>Quem acompanho</a>
       </div>
     </div>
 
@@ -89,7 +85,7 @@ export async function render(root) {
         <div class="row between">
           <div class="row u-gap-8">
             <span class="mi u-c-primary u-fs-22" aria-hidden="true">timeline</span>
-            <h2 id="feed-title" class="h2">Linha do Tempo Cívica</h2>
+            <h2 id="feed-title" class="h2">Atividade recente</h2>
           </div>
           <span class="sm muted">Câmara e Senado</span>
         </div>
@@ -129,20 +125,6 @@ export async function render(root) {
           </div>
         </div>
 
-        <!-- 3. Fontes oficiais -->
-        <div class="card stack u-gap-10">
-          <div class="row u-gap-6">
-            <span class="mi u-c-primary u-fs-18" aria-hidden="true">verified_user</span>
-            <h3 class="h3">Fontes Oficiais</h3>
-          </div>
-          <div class="stack xs muted u-gap-6">
-            <div>● Câmara dos Deputados — API de Dados Abertos</div>
-            <div>● Senado Federal — Dados Abertos</div>
-            <div>● TSE — Candidaturas e bens declarados (2022/2024)</div>
-            <div>● Tesouro Nacional — Siconfi (contas públicas)</div>
-          </div>
-        </div>
-
       </aside>
     </div>
   `;
@@ -150,6 +132,7 @@ export async function render(root) {
   $('#btn-refresh', root).onclick = () => {
     clearLiveCache();
     render(root);
+    $('#btn-refresh', root)?.focus({ preventScroll: true });
   };
 
   root.querySelectorAll('.dashboard-segments button').forEach((button) => {
