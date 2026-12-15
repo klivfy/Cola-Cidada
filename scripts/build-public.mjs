@@ -1,6 +1,5 @@
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
-import * as esbuild from 'esbuild';
 import { APP_DESCRIPTION, APP_NAME, COMPANY_NAME, SITE_ORIGIN } from '../src/brand.js';
 
 const output = 'dist';
@@ -63,6 +62,13 @@ function applyBrandToHtml(html) {
 
 /** Minifica JS/CSS no dist sem mudar caminhos (ESM nativo + SW APP_SHELL). */
 async function minifyPublicAssets(dir) {
+  let esbuild;
+  try {
+    esbuild = await import('esbuild');
+  } catch {
+    console.warn('esbuild ausente: pacote público sem minify (rode npm ci para habilitar).');
+    return { js: 0, css: 0, skipped: true };
+  }
   const js = [];
   const css = [];
   async function walk(path) {
@@ -120,7 +126,7 @@ manifest.description = APP_DESCRIPTION;
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
 const minified = await minifyPublicAssets(output);
-console.log(
-  `Pacote público: ${count} arquivos, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB em ${output}/ ` +
-    `(minificados ${minified.js} JS + ${minified.css} CSS)`
-);
+const minifyNote = minified.skipped
+  ? 'sem minify'
+  : `minificados ${minified.js} JS + ${minified.css} CSS`;
+console.log(`Pacote público: ${count} arquivos, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB em ${output}/ (${minifyNote})`);
