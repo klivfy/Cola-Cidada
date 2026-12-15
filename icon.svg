@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#0a4560"/>
-  <rect x="72" y="104" width="368" height="304" rx="18" fill="#f2f5f4"/>
-  <rect x="72" y="104" width="368" height="76" fill="#0a4560"/>
-  <rect x="112" y="224" width="176" height="22" rx="5" fill="#152028"/>
-  <rect x="112" y="268" width="264" height="14" rx="4" fill="#6a7680"/>
-  <rect x="112" y="302" width="220" height="14" rx="4" fill="#6a7680"/>
-  <rect x="112" y="348" width="148" height="36" rx="8" fill="#245c4a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Monitor Cidadão">
+  <!-- Marca: gramática da bandeira (verde, losango, azul) + Cruz do Sul. Sem texto. -->
+  <rect width="512" height="512" fill="#009C3B"/>
+  <polygon points="256,36 476,256 256,476 36,256" fill="#FFDF00"/>
+  <circle cx="256" cy="256" r="120" fill="#002776"/>
+  <!--
+    Cruz do Sul inclinada (como na bandeira):
+    α Crucis (maior, base), β (topo), γ (esquerda), δ (direita), ε (menor, offset).
+  -->
+  <g fill="#FFFFFF" transform="rotate(-28 256 256)">
+    <circle cx="256" cy="172" r="13"/>
+    <circle cx="256" cy="348" r="20"/>
+    <circle cx="178" cy="248" r="12"/>
+    <circle cx="334" cy="248" r="12"/>
+    <circle cx="302" cy="302" r="8"/>
+  </g>
 </svg>

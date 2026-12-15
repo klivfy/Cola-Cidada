@@ -34,7 +34,7 @@ PWA instalável (shell + service worker). Rotas principais: Painel Público (e C
 
 ## Brand Commitments
 
-Nome: **Monitor Cidadão**. Desenvolvido pela **Klivfy Tecnologia**. Identidade **Placa de Transparência**: azul-tinta municipal (`#0a4560`) no shell e ações; solo frio de placa; âmbar (`#8b5a00`) só em estado/alerta; tipografia Public Sans (UI) + Archivo (cifras/títulos). Voz direta, cívica, em português do Brasil; sem jargão de marketing de campanha.
+Nome: **Monitor Cidadão**. Desenvolvido pela **Klivfy Tecnologia**. Identidade **Placa de Transparência**: azul-tinta municipal (`#0a4560`) no shell e ações; solo frio de placa; âmbar (`#8b5a00`) só em estado/alerta; tipografia Public Sans (UI) + Archivo (cifras/títulos). Marca/favicon (`icon.svg`): gramática da bandeira (verde `#009C3B`, losango `#FFDF00`, disco `#002776`, Cruz do Sul). Voz direta, cívica, em português do Brasil; sem jargão de marketing de campanha.
 
 ## Evidence on Hand
 
