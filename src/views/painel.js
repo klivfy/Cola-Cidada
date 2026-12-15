@@ -207,19 +207,19 @@ export async function render(root) {
   picker.value = view.section;
   tablist(tabs, () => panel);
 
-  // A faixa continua mensurável quando oculta. Só um dos controles recebe foco.
+  // A faixa de abas continua mensurável quando oculta. Filtros por poder ficam sempre
+  // visíveis: no modo compacto o <select> herda o mesmo filtro via options ocultas.
   const adapt = () => {
-    const visibleTabs = [...tabs.querySelectorAll('button[data-section]:not([hidden])')];
     const compact = tabs.scrollWidth > tabs.clientWidth + 1;
     const transferFocus = compact ? tabs.contains(document.activeElement) : document.activeElement === picker;
     tabs.classList.toggle('compact', compact);
     picker.parentElement.hidden = !compact;
-    powerBar.hidden = compact;
     const selected = tabs.querySelector('[aria-selected="true"]:not([hidden])') || tabs.querySelector('[aria-selected="true"]');
     if (compact) {
       panel.setAttribute('role', 'region');
       panel.removeAttribute('aria-labelledby');
-      panel.setAttribute('aria-label', picker.selectedOptions[0].text);
+      const label = picker.selectedOptions[0]?.text || selected?.textContent || 'Painel';
+      panel.setAttribute('aria-label', label);
     } else {
       panel.setAttribute('role', 'tabpanel');
       panel.removeAttribute('aria-label');
@@ -232,9 +232,23 @@ export async function render(root) {
     tabs.querySelectorAll('button[data-section]').forEach((b) => {
       b.hidden = !(powerFilter === 'all' || b.dataset.group === powerFilter);
     });
+    picker.querySelectorAll('option').forEach((o) => {
+      const section = SECTIONS.find((s) => s.key === o.value);
+      o.hidden = !(powerFilter === 'all' || section?.group === powerFilter);
+      o.disabled = o.hidden;
+    });
+    picker.querySelectorAll('optgroup').forEach((g) => {
+      g.hidden = ![...g.querySelectorAll('option')].some((o) => !o.hidden);
+    });
     const visibleTabs = [...tabs.querySelectorAll('button[data-section]:not([hidden])')];
     if (!visibleTabs.some((b) => b.dataset.section === view.section) && visibleTabs[0]) {
       visibleTabs[0].click();
+    } else if (picker.options.length && picker.selectedOptions[0]?.hidden) {
+      const next = [...picker.options].find((o) => !o.hidden);
+      if (next) {
+        picker.value = next.value;
+        tabs.querySelector(`[data-section="${next.value}"]`)?.click();
+      }
     }
     adapt();
   };

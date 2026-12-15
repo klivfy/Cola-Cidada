@@ -527,6 +527,33 @@ test.describe('fluxos', () => {
     await expect(page.locator('#theme-select')).toHaveValue('light');
   });
 
+  test('painel: filtros por poder ficam visíveis e restringem abas e o seletor compacto', async ({ page }) => {
+    await seed(page);
+    await go(page, 'painel');
+    const power = page.locator('#painel-power');
+    await expect(power).toBeVisible();
+    await power.locator('[data-power="legislativo"]').click();
+    await expect(page.locator('#painel-tabs [data-section="senado"]')).toBeVisible();
+    await expect(page.locator('#painel-tabs [data-section="presidencia"]')).toBeHidden();
+    await expect(page.locator('#painel-tabs [data-section="orgaos"]')).toBeHidden();
+    await power.locator('[data-power="contas"]').click();
+    const picker = page.locator('#painel-section');
+    if (await picker.isVisible()) {
+      await expect(picker.locator('option[value="orgaos"]')).toBeEnabled();
+      await expect(picker.locator('option[value="senado"]')).toBeDisabled();
+    } else {
+      await expect(page.locator('#painel-tabs [data-section="orgaos"]')).toBeVisible();
+      await expect(page.locator('#painel-tabs [data-section="senado"]')).toBeHidden();
+    }
+    await power.locator('[data-power="all"]').click();
+    await expect(page.locator('#painel-section option[value="presidencia"]')).toBeEnabled();
+    if (await picker.isVisible()) {
+      await expect(picker).toContainText('Presidência');
+    } else {
+      await expect(page.locator('#painel-tabs [data-section="presidencia"]')).toBeVisible();
+    }
+  });
+
   test('painel: assembleia abre no estado do domicílio; acompanhar só dentro do perfil e grava o mandato da UF', async ({ page }) => {
     await seed(page, { politicians: [], domicile: { state: 'MG', city: 'Belo Horizonte' } });
     await go(page, 'painel');
