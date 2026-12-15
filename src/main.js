@@ -11,15 +11,37 @@ import {
   COMPANY_NAME,
   pageTitle,
 } from './brand.js';
+// Painel é a rota padrão: fica no caminho crítico. As demais telas entram sob demanda.
 import * as painel from './views/painel.js';
-import * as inicio from './views/inicio.js';
-import * as politicos from './views/politicos.js';
-import * as comparador from './views/comparador.js';
-import * as alertas from './views/alertas.js';
-import * as perfil from './views/perfil.js';
-import * as poderes from './views/poderes.js';
 import { refreshFollowed } from './refresh.js';
 import { unreadCount } from './alerts.js';
+
+const viewCache = new Map([['painel', painel]]);
+const viewLoaders = {
+  painel: () => import('./views/painel.js'),
+  inicio: () => import('./views/inicio.js'),
+  'meus-politicos': () => import('./views/politicos.js'),
+  poderes: () => import('./views/poderes.js'),
+  comparador: () => import('./views/comparador.js'),
+  alertas: () => import('./views/alertas.js'),
+  perfil: () => import('./views/perfil.js'),
+};
+
+async function loadView(key) {
+  const cached = viewCache.get(key);
+  if (cached) return cached;
+  const load = viewLoaders[key] || viewLoaders.painel;
+  const mod = await load();
+  viewCache.set(key, mod);
+  return mod;
+}
+
+function prefetchViews() {
+  for (const [key, load] of Object.entries(viewLoaders)) {
+    if (viewCache.has(key)) continue;
+    load().then((mod) => viewCache.set(key, mod)).catch(() => {});
+  }
+}
 
 const onStorageError = () => {
   toast('Não foi possível guardar a alteração neste aparelho. Confira o espaço disponível e exporte um backup.', 'error');
@@ -29,13 +51,19 @@ window.addEventListener('cola:storage-error', onStorageError);
 
 // nav: false — a tela existe (links internos levam a ela), mas não ocupa lugar na navegação.
 const routes = {
-  painel: { icon: 'account_balance', label: 'Painel Público', short: 'Painel', view: painel },
-  inicio: { icon: 'feed', label: 'Acompanhamento', short: 'Início', view: inicio },
-  'meus-politicos': { icon: 'bookmark_added', label: 'Quem Acompanho', short: 'Acompanho', view: politicos, nav: false },
-  poderes: { icon: 'balance', label: 'Gastos por Poder', short: 'Poderes', view: poderes, nav: false },
-  comparador: { icon: 'compare_arrows', label: 'Comparador Cívico', short: 'Comparar', view: comparador },
-  alertas: { icon: 'notifications', label: 'Alertas', short: 'Alertas', view: alertas },
-  perfil: { icon: 'person', label: 'Perfil', short: 'Perfil', view: perfil },
+  painel: { icon: 'account_balance', label: 'Painel Público', short: 'Painel' },
+  inicio: { icon: 'feed', label: 'Acompanhamento', short: 'Início' },
+  'meus-politicos': { icon: 'bookmark_added', label: 'Quem Acompanho', short: 'Acompanho', nav: false },
+  poderes: { icon: 'balance', label: 'Gastos por Poder', short: 'Poderes', nav: false },
+  comparador: { icon: 'compare_arrows', label: 'Comparador Cívico', short: 'Comparar' },
+  alertas: { icon: 'notifications', label: 'Alertas', short: 'Alertas' },
+  perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
+};
+
+const routeKeys = Object.keys(routes);
+const routeOf = () => {
+  const k = location.hash.replace('#/', '') || 'painel';
+  return routes[k] ? k : 'painel';
 };
 
 const app = $('#app');
@@ -327,12 +355,12 @@ let cleanup;
 let renderId = 0;
 async function render({ moveFocus = false } = {}) {
   const myRender = ++renderId;
-  const key = location.hash.replace('#/', '') || 'painel';
-  const route = routes[key] || routes.painel;
+  const key = routeOf();
+  const route = routes[key];
 
   // Atualiza active na sidebar e no mobile nav
   $$('.nav a, .mobile-nav a').forEach((a) => {
-    const active = a.dataset.route === (routes[key] ? key : 'painel');
+    const active = a.dataset.route === key;
     a.classList.toggle('active', active);
     if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -340,9 +368,15 @@ async function render({ moveFocus = false } = {}) {
 
   const root = $('#view');
   if (typeof cleanup === 'function') cleanup();
+  cleanup = undefined;
   document.title = pageTitle(route.label);
-  const next = await route.view.render(root);
+  if (!viewCache.has(key)) {
+    root.innerHTML = `<div class="card" aria-busy="true" aria-live="polite"><p class="muted">Carregando…</p></div>`;
+  }
+  const view = await loadView(key);
   // uma renderização mais nova começou enquanto esta esperava: o que ela montou é que vale
+  if (myRender !== renderId) return;
+  const next = await view.render(root);
   if (myRender !== renderId) return typeof next === 'function' && next();
   cleanup = next;
   if (moveFocus && !document.querySelector('.overlay')) focusViewHeading();
@@ -381,8 +415,8 @@ store.subscribe((s) => {
     return;
   }
   // telas que sabem se atualizar no lugar não são remontadas (o usuário não perde busca, rolagem nem foco)
-  const route = routes[routeOf()];
-  if (route?.view.onStore) return route.view.onStore($('#view'), s);
+  const view = viewCache.get(routeOf());
+  if (view?.onStore) return view.onStore($('#view'), s);
   render();
 });
 
@@ -390,11 +424,6 @@ store.subscribe((s) => {
 // O navegador não restaura a rolagem de uma tela que é remontada; guardamos por rota.
 // Clicar num link do app abre a tela do topo; Voltar/Avançar devolve ao ponto onde o usuário estava.
 history.scrollRestoration = 'manual';
-const routeKeys = Object.keys(routes);
-const routeOf = () => {
-  const k = location.hash.replace('#/', '') || 'painel';
-  return routes[k] ? k : 'painel';
-};
 let currentKey = routeOf();
 const scrollByRoute = new Map();
 let freshNav = false;
@@ -476,3 +505,7 @@ refreshFollowed()
     if (changed && shouldRefreshUiAfterFollowedUpdate()) render();
   })
   .catch(() => {});
+
+// Depois da primeira pintura, aquece as outras rotas no ócio (offline/SW já as listam no shell).
+if (typeof requestIdleCallback === 'function') requestIdleCallback(() => prefetchViews(), { timeout: 4000 });
+else setTimeout(prefetchViews, 2000);

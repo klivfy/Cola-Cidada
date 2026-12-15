@@ -35,6 +35,20 @@ test('service worker guarda todos os módulos do app', () => {
   for (const f of sources.filter((f) => f.startsWith('src/'))) assert.ok(sw.includes(`'/${f}'`), `${f} fora do APP_SHELL`);
 });
 
+test('rotas secundárias entram sob demanda; painel fica no caminho crítico', () => {
+  const main = read('src/main.js');
+  assert.match(main, /import \* as painel from '\.\/views\/painel\.js'/);
+  assert.match(main, /import\('\.\/views\/inicio\.js'\)/);
+  assert.match(main, /import\('\.\/views\/politicos\.js'\)/);
+  assert.match(main, /import\('\.\/views\/comparador\.js'\)/);
+  assert.match(main, /import\('\.\/views\/alertas\.js'\)/);
+  assert.match(main, /import\('\.\/views\/perfil\.js'\)/);
+  assert.match(main, /import\('\.\/views\/poderes\.js'\)/);
+  assert.doesNotMatch(main, /import \* as inicio from/);
+  assert.doesNotMatch(main, /import \* as politicos from/);
+  assert.doesNotMatch(main, /import \* as comparador from/);
+});
+
 test('textos fictícios não voltaram', () => {
   const banned = /Eleitor\(a\) Biométrico|Identificador Cívico|Framework Cívico|Atualizado a cada|ao vivo|Sincronia Oficial|Painel Ativo|Quórum Nominal|Eleitor Regular|Cidadão Conectado|Protocolo Cívico|Chave Criptográfica|Encerramento Automático|Total Auditado|Selo Digital|Aderência LAI|Impacto Financeiro|Quem Ganha e Quem Paga/i;
   for (const f of sources) {

@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
+import * as esbuild from 'esbuild';
 import { APP_DESCRIPTION, APP_NAME, COMPANY_NAME, SITE_ORIGIN } from '../src/brand.js';
 
 const output = 'dist';
@@ -60,6 +61,49 @@ function applyBrandToHtml(html) {
     .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${description}">`);
 }
 
+/** Minifica JS/CSS no dist sem mudar caminhos (ESM nativo + SW APP_SHELL). */
+async function minifyPublicAssets(dir) {
+  const js = [];
+  const css = [];
+  async function walk(path) {
+    for (const entry of await readdir(path, { withFileTypes: true })) {
+      const file = join(path, entry.name);
+      if (entry.isDirectory()) await walk(file);
+      else if (entry.isFile()) {
+        const ext = extname(entry.name).toLowerCase();
+        if (ext === '.js') js.push(file);
+        else if (ext === '.css') css.push(file);
+      }
+    }
+  }
+  await walk(dir);
+  if (js.length) {
+    await esbuild.build({
+      entryPoints: js,
+      outdir: dir,
+      outbase: dir,
+      allowOverwrite: true,
+      minify: true,
+      legalComments: 'none',
+      target: ['es2022'],
+      format: 'esm',
+      logLevel: 'warning',
+    });
+  }
+  if (css.length) {
+    await esbuild.build({
+      entryPoints: css,
+      outdir: dir,
+      outbase: dir,
+      allowOverwrite: true,
+      minify: true,
+      legalComments: 'none',
+      logLevel: 'warning',
+    });
+  }
+  return { js: js.length, css: css.length };
+}
+
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
 for (const file of rootFiles) await addFile(file);
@@ -75,4 +119,8 @@ manifest.short_name = APP_NAME;
 manifest.description = APP_DESCRIPTION;
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
-console.log(`Pacote público: ${count} arquivos, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB em ${output}/`);
+const minified = await minifyPublicAssets(output);
+console.log(
+  `Pacote público: ${count} arquivos, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB em ${output}/ ` +
+    `(minificados ${minified.js} JS + ${minified.css} CSS)`
+);
