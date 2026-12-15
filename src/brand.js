@@ -1,9 +1,9 @@
 /** Marca e empresa — fonte única para UI, títulos e metadados. */
 export const APP_NAME = 'Monitor Cidadão';
-export const APP_TAGLINE = 'Acompanhe seu mandato';
+export const APP_TAGLINE = 'Consulta pública de mandatos';
 export const APP_BLURB = 'Transparência pública';
 export const APP_DESCRIPTION =
-  'Acompanhe votações, presença e gastos dos representantes que você elegeu.';
+  'Consulte votações, presença e gastos de agentes públicos no exercício do cargo. Acompanhar é opcional e fica só no seu aparelho.';
 export const COMPANY_NAME = 'Klivfy Tecnologia';
 export const COMPANY_BLURB =
   'Desenvolvimento de software de alta conformidade e soluções para integridade cívica, inteligência legislativa e auditoria de dados públicos abertos.';

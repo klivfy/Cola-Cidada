@@ -1,7 +1,7 @@
 {
   "name": "Monitor Cidadão",
   "short_name": "Monitor Cidadão",
-  "description": "Acompanhe votações, presença e gastos dos representantes que você elegeu.",
+  "description": "Consulte votações, presença e gastos de agentes públicos no exercício do cargo. Acompanhar é opcional e fica só no seu aparelho.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f9f9fc",

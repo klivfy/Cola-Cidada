@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { matches, placeOf, SECTIONS } from '../../src/directory.js';
+import { matches, placeOf, SECTION_GROUPS, SECTIONS } from '../../src/directory.js';
 import { federalBodies, stateBodies } from '../../src/contas.js';
 import { FEDERATION_UNITS } from '../../src/data/federation.js';
 
@@ -28,8 +28,23 @@ test('a busca por vice encontra a mesma ficha, sem duplicar o titular', () => {
   assert.equal(matches({ name: 'Clécio Luís', vice: null }, 'undefined'), false);
 });
 
-test('painel cobre Presidência, STF, Congresso, governos, assembleias, prefeituras, câmaras e contas', () => {
-  assert.deepEqual(SECTIONS.map((s) => s.key), ['presidencia', 'stf', 'senado', 'camara', 'governadores', 'assembleias', 'prefeitos', 'vereadores', 'orgaos']);
+test('painel cobre Presidência, Congresso, governos, assembleias, prefeituras, câmaras, STF e contas', () => {
+  assert.deepEqual(
+    SECTION_GROUPS.map((g) => g.key),
+    ['executivo', 'legislativo', 'judiciario', 'contas']
+  );
+  assert.deepEqual(SECTIONS.map((s) => s.key), [
+    'presidencia',
+    'governadores',
+    'prefeitos',
+    'senado',
+    'camara',
+    'assembleias',
+    'vereadores',
+    'stf',
+    'orgaos',
+  ]);
+  assert.ok(SECTIONS.every((s) => SECTION_GROUPS.some((g) => g.key === s.group)));
 });
 
 test('contas: Presidência, Câmara, Senado e STF, e em cada estado o governo, a assembleia, a prefeitura e a câmara da capital', () => {

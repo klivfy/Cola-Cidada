@@ -43,7 +43,7 @@ async function addDirectory(path, extensions) {
 }
 
 function applyBrandToHtml(html) {
-  const pageTitle = `${APP_NAME} — Acompanhe quem você elegeu`;
+  const pageTitle = `${APP_NAME} — Consulte mandatos com dados oficiais`;
   const description = `${APP_DESCRIPTION} Transparência pública pela ${COMPANY_NAME}.`;
   const origin = SITE_ORIGIN.replace(/\/$/, '');
   return html

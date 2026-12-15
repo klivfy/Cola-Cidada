@@ -13,16 +13,23 @@ import {
 } from './api.js';
 import { defaultMandate } from './ui.js';
 
+export const SECTION_GROUPS = [
+  { key: 'executivo', label: 'Executivo' },
+  { key: 'legislativo', label: 'Legislativo' },
+  { key: 'judiciario', label: 'Judiciário' },
+  { key: 'contas', label: 'Contas' },
+];
+
 export const SECTIONS = [
-  { key: 'presidencia', label: 'Presidência', icon: 'account_balance', hint: 'Presidente e vice-presidente da República' },
-  { key: 'stf', label: 'STF', icon: 'gavel', hint: 'Ministros do Supremo Tribunal Federal' },
-  { key: 'senado', label: 'Senado', icon: 'groups', hint: 'Senadores em exercício', filter: 'uf' },
-  { key: 'camara', label: 'Câmara', icon: 'how_to_vote', hint: 'Deputados federais em exercício', filter: 'uf' },
-  { key: 'governadores', label: 'Governadores', icon: 'flag', hint: 'Governadores dos 26 estados e do DF', filter: 'uf' },
-  { key: 'assembleias', label: 'Assembleias', icon: 'apartment', hint: 'Deputados estaduais e distritais', filter: 'uf', requiresUf: true },
-  { key: 'prefeitos', label: 'Prefeitos', icon: 'location_city', hint: 'Prefeitos das 26 capitais e das duas maiores cidades de cada estado (por PIB)', filter: 'uf' },
-  { key: 'vereadores', label: 'Vereadores', icon: 'diversity_3', hint: 'Vereadores das capitais e das duas maiores cidades de cada estado (por PIB)', filter: 'uf', requiresUf: true },
-  { key: 'orgaos', label: 'Contas', icon: 'receipt_long', hint: 'Transparência e contas de cada órgão' },
+  { key: 'presidencia', label: 'Presidência', group: 'executivo', icon: 'account_balance', hint: 'Presidente e vice-presidente da República' },
+  { key: 'governadores', label: 'Governadores', group: 'executivo', icon: 'flag', hint: 'Governadores dos 26 estados e do DF', filter: 'uf' },
+  { key: 'prefeitos', label: 'Prefeitos', group: 'executivo', icon: 'location_city', hint: 'Prefeitos das 26 capitais e das duas maiores cidades de cada estado (por PIB)', filter: 'uf' },
+  { key: 'senado', label: 'Senado', group: 'legislativo', icon: 'groups', hint: 'Senadores em exercício', filter: 'uf' },
+  { key: 'camara', label: 'Câmara', group: 'legislativo', icon: 'how_to_vote', hint: 'Deputados federais em exercício', filter: 'uf' },
+  { key: 'assembleias', label: 'Assembleias', group: 'legislativo', icon: 'apartment', hint: 'Deputados estaduais e distritais', filter: 'uf', requiresUf: true },
+  { key: 'vereadores', label: 'Vereadores', group: 'legislativo', icon: 'diversity_3', hint: 'Vereadores das capitais e das duas maiores cidades de cada estado (por PIB)', filter: 'uf', requiresUf: true },
+  { key: 'stf', label: 'STF', group: 'judiciario', icon: 'gavel', hint: 'Ministros do Supremo Tribunal Federal' },
+  { key: 'orgaos', label: 'Contas', group: 'contas', icon: 'receipt_long', hint: 'Transparência e contas de cada órgão' },
 ];
 
 const ufName = (uf) => FEDERATION_UNITS.find((u) => u.uf === uf)?.name || uf;

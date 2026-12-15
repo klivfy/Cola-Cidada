@@ -8,7 +8,8 @@ test('o acompanhamento não atribui despesas sem dados oficiais', async ({ page 
   await go(page, 'inicio');
   await expect(page.locator('#feed')).toContainText('Sem votações nominais recentes');
   await expect(page.locator('#feed')).not.toContainText('Reembolso de Verba');
-  await expect(page.locator('#feed-filters')).not.toContainText('Auditorias CEAP');
+  await expect(page.locator('#feed')).not.toContainText('Auditorias CEAP');
+  await expect(page.locator('#feed-filters')).toHaveCount(0);
 });
 
 test('falha das fontes aparece como indisponibilidade e oferece nova tentativa', async ({ page }) => {

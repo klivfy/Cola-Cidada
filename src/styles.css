@@ -711,18 +711,6 @@ a {
   background: var(--md-sys-color-primary-container);
 }
 
-#feed-filters {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  max-width: 100%;
-  padding-block: 0.25rem;
-}
-
-#feed-filters .chip {
-  flex-shrink: 0;
-  min-height: 2.75rem;
-}
-
 .top p {
   color: var(--md-sys-color-on-surface-variant);
   margin-top: 0.25rem;
@@ -2543,6 +2531,18 @@ a.card:active {
   position: relative;
   margin-bottom: 0.75rem;
 }
+#painel-power {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+#painel-power[hidden] {
+  display: none;
+}
+#painel-power button {
+  min-height: 40px;
+}
 #painel-tabs {
   display: flex;
   width: 100%;
@@ -2553,10 +2553,25 @@ a.card:active {
   padding-inline: 0.75rem;
   font-size: 0.875rem;
 }
+#painel-tabs button[hidden] {
+  display: none;
+}
 #painel-tabs.compact {
   position: absolute;
   visibility: hidden;
   top: 0;
+}
+.comparador-themes-wrap {
+  margin-block: 0.25rem 0.5rem;
+}
+.comparador-themes-wrap > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+  list-style-position: outside;
+}
+.comparador-themes-wrap[hidden] {
+  display: none;
 }
 #painel-hint { max-width: 72ch; }
 #painel-results { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }

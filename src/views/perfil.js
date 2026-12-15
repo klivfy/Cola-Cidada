@@ -36,6 +36,19 @@ export function render(root) {
       </form>
 
       <section class="stack settings-section">
+        <h2 class="h2">Aparência</h2>
+        <p class="muted">Claro, escuro ou o mesmo do aparelho.</p>
+        <div class="stack u-gap-4">
+          <label class="label" for="theme-select">Tema</label>
+          <select class="input" id="theme-select" aria-label="Tema da interface">
+            <option value="system">Seguir o aparelho</option>
+            <option value="light">Claro</option>
+            <option value="dark">Escuro</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="stack settings-section">
         <h2 class="h2">Dados neste aparelho</h2>
         <p id="local-summary"></p>
         <p class="muted">Acompanhar alguém não indica em quem você votou.</p>
@@ -99,6 +112,11 @@ export function render(root) {
     city.value = data.domicile?.city || 'São Paulo';
     updateSave();
   }
+  const themeSelect = $('#theme-select', root);
+  const savedTheme = store.get().theme;
+  themeSelect.value = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'system';
+  themeSelect.onchange = () => store.set({ theme: themeSelect.value });
+
   syncProfile();
   form.oninput = updateSave;
   form.onsubmit = (event) => {

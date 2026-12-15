@@ -165,8 +165,8 @@ export function openAnalysisModal(item) {
     <!-- Navegação de Abas -->
     <div class="row u-gap-8 u-mt-12 u-bb-1-solid-line u-pb-8" id="analysis-tabs" aria-label="Seções da análise">
       <button class="btn sm active" id="tab-summary-btn"><span class="mi" aria-hidden="true">menu_book</span>Resumo Oficial</button>
-      <button class="btn sm ghost" id="tab-jabuti-btn"><span class="mi" aria-hidden="true">pest_control</span>Scanner de Jabutis</button>
-      <button class="btn sm ghost" id="tab-simulator-btn"><span class="mi" aria-hidden="true">tune</span>Simulador de Texto</button>
+      <button class="btn sm ghost" id="tab-jabuti-btn"><span class="mi" aria-hidden="true">pest_control</span>Estimativa de temas</button>
+      <button class="btn sm ghost" id="tab-simulator-btn"><span class="mi" aria-hidden="true">tune</span>Simulador de texto</button>
     </div>
 
     <!-- Conteúdo da Aba 1: Sumário Didático -->
@@ -208,19 +208,19 @@ export function openAnalysisModal(item) {
               ${s.analysis.hasJabuti ? 'warning' : 'check_circle'}
             </span>
             <h4 class="u-fs-15 u-fw-700">
-              ${s.analysis.hasJabuti ? `Alerta de Potencial Jabuti (${s.analysis.risk} Risco)` : 'Nenhuma Matéria Estranha Detectada'}
+              ${s.analysis.hasJabuti ? `Possível desvio temático (risco ${s.analysis.risk})` : 'Nenhum desvio temático estimado'}
             </h4>
           </div>
           <span class="chip ${s.analysis.hasJabuti ? (s.analysis.risk === 'ALTO' ? 'red' : 'gold') : 'green'}">
-            ${s.analysis.hasJabuti ? `Risco ${s.analysis.risk}` : 'Texto Íntegro'}
+            ${s.analysis.hasJabuti ? `Risco ${s.analysis.risk}` : 'Coerente'}
           </span>
         </div>
 
         <p class="sm u-c-text u-lh-1_4">
           ${
             s.analysis.hasJabuti
-              ? `O algoritmo identificou termos que destoam do núcleo temático ("${esc(s.centralLabel)}").`
-              : `A redação analisada mantém coerência temática estrita com o objeto central da matéria ("${esc(s.centralLabel)}").`
+              ? `A estimativa local achou termos que destoam do núcleo temático ("${esc(s.centralLabel)}"). Confira a ficha oficial.`
+              : `Pelas palavras-chave da ementa, o texto parece coerente com o tema central ("${esc(s.centralLabel)}").`
           }
         </p>
       </div>
@@ -273,8 +273,8 @@ export function openAnalysisModal(item) {
       </div>
 
       <div class="row">
-        <button class="btn primary sm" id="btn-run-sim"><span class="mi" aria-hidden="true">radar</span>Escanear Discrepância Temática</button>
-        <button class="btn ghost sm" id="btn-sample-jabuti"><span class="mi" aria-hidden="true">lightbulb</span>Carregar Exemplo Real de Jabuti</button>
+        <button class="btn primary sm" id="btn-run-sim"><span class="mi" aria-hidden="true">radar</span>Estimar desvio temático</button>
+        <button class="btn ghost sm" id="btn-sample-jabuti"><span class="mi" aria-hidden="true">lightbulb</span>Carregar exemplo de desvio</button>
       </div>
 
       <div id="sim-result-container" class="u-d-none u-mt-8"></div>
@@ -308,7 +308,6 @@ export function openAnalysisModal(item) {
   tabSimulatorBtn.onclick = () => showTab('simulator');
   tablist(el.querySelector('#analysis-tabs'), (b) => el.querySelector('#' + b.id.replace('-btn', '-content')));
 
-  // Simulador de Jabutis
   const btnRunSim = el.querySelector('#btn-run-sim');
   const btnSample = el.querySelector('#btn-sample-jabuti');
   const inputMainTheme = el.querySelector('#sim-main-theme');
@@ -327,7 +326,7 @@ export function openAnalysisModal(item) {
 
     if (!text) {
       simResult.classList.remove('u-d-none');
-      simResult.innerHTML = '<p class="sm u-c-red">Por favor, insira algum texto para escanear.</p>';
+      simResult.innerHTML = '<p class="sm u-c-red">Insira um trecho para estimar.</p>';
       return;
     }
 
@@ -336,13 +335,13 @@ export function openAnalysisModal(item) {
     simResult.innerHTML = `
       <div class="card stack verdict faint${testRes.hasJabuti ? ' bad' : ''}">
         <div class="row between">
-          <b>${testRes.hasJabuti ? `🚨 Jabuti Identificado! Risco ${testRes.risk}` : '✅ Texto Coerente (Sem Matéria Estranha)'}</b>
-          <span class="chip ${testRes.hasJabuti ? 'red' : 'green'} sm">${testRes.hasJabuti ? 'Discrepância Alta' : 'Sem Anomalia'}</span>
+          <b>${testRes.hasJabuti ? `Possível desvio temático (risco ${testRes.risk})` : 'Texto coerente com o tema'}</b>
+          <span class="chip ${testRes.hasJabuti ? 'red' : 'green'} sm">${testRes.hasJabuti ? 'Discrepância alta' : 'Sem anomalia'}</span>
         </div>
         <p class="sm">${
           testRes.hasJabuti
-            ? `O texto inserido contém fortes traços de <b>${testRes.foreignMatches.map((m) => m.domainLabel).join(', ')}</b>, totalmente alheio a <b>${esc(mainTheme)}</b>.`
-            : `O vocabulário se mantém dentro do escopo esperado para <b>${esc(mainTheme)}</b>.`
+            ? `A estimativa local achou traços de <b>${testRes.foreignMatches.map((m) => m.domainLabel).join(', ')}</b>, alheios a <b>${esc(mainTheme)}</b>.`
+            : `O vocabulário se mantém no escopo esperado para <b>${esc(mainTheme)}</b>.`
         }</p>
       </div>
     `;

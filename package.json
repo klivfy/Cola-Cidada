@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Monitor Cidadão — acompanhe votações, presença e gastos dos representantes que você elegeu. Desenvolvido pela Klivfy Tecnologia.",
+  "description": "Monitor Cidadão — consulte votações, presença e gastos de agentes públicos no exercício do cargo. Desenvolvido pela Klivfy Tecnologia.",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",

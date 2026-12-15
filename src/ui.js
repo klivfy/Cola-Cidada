@@ -505,6 +505,7 @@ export function tablist(container, panelFor) {
     document.fonts?.ready.then(() => place(true));
   }
 
+  const visible = () => tabs.filter((t) => !t.hidden);
   const select = (tab) => {
     tabs.forEach((t) => {
       t.setAttribute('aria-selected', String(t === tab));
@@ -530,14 +531,19 @@ export function tablist(container, panelFor) {
       }
     });
   });
-  select(tabs.find((t) => t.classList.contains('on') || t.classList.contains('active')) || tabs[0]);
+  select(
+    tabs.find((t) => !t.hidden && (t.classList.contains('on') || t.classList.contains('active'))) ||
+      visible()[0] ||
+      tabs[0]
+  );
   container.addEventListener('keydown', (e) => {
-    const i = tabs.indexOf(document.activeElement);
+    const shown = visible();
+    const i = shown.indexOf(document.activeElement);
     if (i < 0) return;
-    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: shown.length - 1 }[e.key];
     if (next === undefined) return;
     e.preventDefault();
-    const tab = tabs[(next + tabs.length) % tabs.length];
+    const tab = shown[(next + shown.length) % shown.length];
     tab.focus();
     tab.click();
   });

@@ -2,7 +2,7 @@
 // e só acontece dentro do perfil, depois de a pessoa ver os dados.
 import { store } from '../store.js';
 import { FEDERATION_UNITS, loadStf, loadExecutive, loadCidades, loadCnpjs } from '../api.js';
-import { SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
+import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
 import { openPoliticianDetails } from './politicos.js';
@@ -163,13 +163,20 @@ export async function render(root) {
   root.innerHTML = `
     <div class="top directory-intro"><h1>Painel público</h1></div>
     <div class="section-picker">
+      <div class="painel-power-filters row u-gap-6" id="painel-power" role="group" aria-label="Filtrar por poder">
+        <button type="button" class="chip green" data-power="all" aria-pressed="true">Todos</button>
+        ${SECTION_GROUPS.map((g) => `<button type="button" class="chip" data-power="${g.key}" aria-pressed="false">${esc(g.label)}</button>`).join('')}
+      </div>
       <div class="tabs painel-tabs" id="painel-tabs" aria-label="Cargos e órgãos">
-        ${SECTIONS.map((s) => `<button class="${s.key === view.section ? 'on' : ''}" data-section="${s.key}">${esc(s.label)}</button>`).join('')}
+        ${SECTIONS.map((s) => `<button class="${s.key === view.section ? 'on' : ''}" data-section="${s.key}" data-group="${s.group}" title="${esc(s.hint || s.label)}">${esc(s.label)}</button>`).join('')}
       </div>
       <div class="section-select" hidden>
         <label class="label" for="painel-section">Cargo ou órgão</label>
         <select class="input" id="painel-section" aria-controls="painel-panel">
-          ${SECTIONS.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}
+          ${SECTION_GROUPS.map((g) => {
+            const items = SECTIONS.filter((s) => s.group === g.key);
+            return `<optgroup label="${esc(g.label)}">${items.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}</optgroup>`;
+          }).join('')}
         </select>
       </div>
     </div>
@@ -195,15 +202,20 @@ export async function render(root) {
   const tabs = $('#painel-tabs', root);
   const picker = $('#painel-section', root);
   const panel = $('#painel-panel', root);
+  const powerBar = $('#painel-power', root);
+  let powerFilter = 'all';
   picker.value = view.section;
   tablist(tabs, () => panel);
+
   // A faixa continua mensurável quando oculta. Só um dos controles recebe foco.
   const adapt = () => {
+    const visibleTabs = [...tabs.querySelectorAll('button[data-section]:not([hidden])')];
     const compact = tabs.scrollWidth > tabs.clientWidth + 1;
     const transferFocus = compact ? tabs.contains(document.activeElement) : document.activeElement === picker;
     tabs.classList.toggle('compact', compact);
     picker.parentElement.hidden = !compact;
-    const selected = tabs.querySelector('[aria-selected="true"]');
+    powerBar.hidden = compact;
+    const selected = tabs.querySelector('[aria-selected="true"]:not([hidden])') || tabs.querySelector('[aria-selected="true"]');
     if (compact) {
       panel.setAttribute('role', 'region');
       panel.removeAttribute('aria-labelledby');
@@ -211,14 +223,38 @@ export async function render(root) {
     } else {
       panel.setAttribute('role', 'tabpanel');
       panel.removeAttribute('aria-label');
-      panel.setAttribute('aria-labelledby', selected.id);
+      if (selected) panel.setAttribute('aria-labelledby', selected.id);
     }
-    if (transferFocus) (compact ? picker : selected).focus({ preventScroll: true });
+    if (transferFocus) (compact ? picker : selected)?.focus({ preventScroll: true });
   };
-  picker.onchange = () => tabs.querySelector(`[data-section="${picker.value}"]`).click();
+
+  const applyPowerFilter = () => {
+    tabs.querySelectorAll('button[data-section]').forEach((b) => {
+      b.hidden = !(powerFilter === 'all' || b.dataset.group === powerFilter);
+    });
+    const visibleTabs = [...tabs.querySelectorAll('button[data-section]:not([hidden])')];
+    if (!visibleTabs.some((b) => b.dataset.section === view.section) && visibleTabs[0]) {
+      visibleTabs[0].click();
+    }
+    adapt();
+  };
+
+  powerBar.querySelectorAll('button[data-power]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      powerFilter = btn.dataset.power;
+      powerBar.querySelectorAll('button[data-power]').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('green', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      applyPowerFilter();
+    });
+  });
+
+  picker.onchange = () => tabs.querySelector(`[data-section="${picker.value}"]`)?.click();
   const observer = new ResizeObserver(adapt);
   observer.observe(tabs);
-  tabs.querySelectorAll('button').forEach((b) => {
+  tabs.querySelectorAll('button[data-section]').forEach((b) => {
     observer.observe(b);
     b.addEventListener('click', () => {
       picker.value = b.dataset.section;
@@ -233,7 +269,7 @@ export async function render(root) {
       renderPanel(panel);
     });
   });
-  adapt();
+  applyPowerFilter();
   await renderPanel(panel);
   return () => observer.disconnect();
 }

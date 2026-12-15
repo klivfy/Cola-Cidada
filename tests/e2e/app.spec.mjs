@@ -516,15 +516,15 @@ test.describe('fluxos', () => {
     expect(await scale('a.card:active')).toBe('scale(0.985)');
   });
 
-  test('tema segue o sistema e o botão do cabeçalho alterna', async ({ page, isMobile }) => {
+  test('tema segue o sistema e o seletor do Perfil alterna', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await seed(page, { theme: 'system' });
     await go(page, 'inicio');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    if (isMobile) {
-      await page.locator('#header-theme-btn').click();
-      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    }
+    await go(page, 'perfil');
+    await page.locator('#theme-select').selectOption('light');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('#theme-select')).toHaveValue('light');
   });
 
   test('painel: assembleia abre no estado do domicílio; acompanhar só dentro do perfil e grava o mandato da UF', async ({ page }) => {

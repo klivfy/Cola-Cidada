@@ -695,7 +695,7 @@ export async function openPoliticianDetails(p) {
                   </a>` : ''}
                   <button class="btn ghost sm btn-analyze-proj u-p-4-8 u-fs-11_5" data-index="${idx}">
                     <span class="mi u-fs-14 u-c-primary" aria-hidden="true">psychology</span>
-                    <span>Scanner de Jabutis</span>
+                    <span>Estimativa local de temas</span>
                   </button>
                 </div>
               </div>`

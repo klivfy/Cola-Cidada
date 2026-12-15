@@ -182,7 +182,7 @@ export async function render(root) {
 
   root.innerHTML = `
     <header class="top comparador-top">
-      <h1>Comparador de votações</h1>
+      <h1>Comparador</h1>
     </header>
     <div class="comparador-filters stack u-gap-8 u-mb-16">
       <div class="tabs" id="house-tabs" aria-label="Casa legislativa e outras consultas">
@@ -198,15 +198,18 @@ export async function render(root) {
         </div>
         <button class="btn ghost sm" id="btn-glossary"><span class="mi" aria-hidden="true">menu_book</span>Glossário</button>
       </div>
-      <fieldset class="comparador-themes row u-gap-6" id="theme-chips" data-edge-fade>
-        <legend class="sr-only">Filtrar por tema</legend>
-        <button type="button" class="chip green u-cursor-pointer" data-filter="all" aria-pressed="true">Todos os temas</button>
-        <button type="button" class="chip u-cursor-pointer" data-filter="economia">Economia e impostos</button>
-        <button type="button" class="chip u-cursor-pointer" data-filter="tecnologia">Tecnologia e dados</button>
-        <button type="button" class="chip u-cursor-pointer" data-filter="social-saude">Social e saúde</button>
-        <button type="button" class="chip u-cursor-pointer" data-filter="meio-ambiente">Meio ambiente e terras</button>
-        <button type="button" class="chip u-cursor-pointer" data-filter="seguranca">Segurança</button>
-      </fieldset>
+      <details class="comparador-themes-wrap" id="theme-chips-wrap">
+        <summary class="sm">Filtrar por tema (opcional)</summary>
+        <fieldset class="comparador-themes row u-gap-6 u-mt-8" id="theme-chips" data-edge-fade>
+          <legend class="sr-only">Filtrar por tema</legend>
+          <button type="button" class="chip green u-cursor-pointer" data-filter="all" aria-pressed="true">Todos os temas</button>
+          <button type="button" class="chip u-cursor-pointer" data-filter="economia">Economia e impostos</button>
+          <button type="button" class="chip u-cursor-pointer" data-filter="tecnologia">Tecnologia e dados</button>
+          <button type="button" class="chip u-cursor-pointer" data-filter="social-saude">Social e saúde</button>
+          <button type="button" class="chip u-cursor-pointer" data-filter="meio-ambiente">Meio ambiente e terras</button>
+          <button type="button" class="chip u-cursor-pointer" data-filter="seguranca">Segurança</button>
+        </fieldset>
+      </details>
     </div>
 
     ${followedList(politicians)}
@@ -382,7 +385,7 @@ export async function render(root) {
       confrontoPane.classList.toggle('hidden', house !== 'confronto');
       $('.comparador-search', root).classList.toggle('hidden', house === 'confronto');
       $('label[for="search-filter"]', root).textContent = house === 'executivo' ? 'Buscar medidas provisórias' : 'Buscar votações';
-      $('#theme-chips', root).classList.toggle('hidden', house === 'executivo' || house === 'confronto');
+      $('#theme-chips-wrap', root).classList.toggle('hidden', house === 'executivo' || house === 'confronto');
       if (house === 'executivo') loadMpvList();
       if (house === 'confronto') computeConfrontation();
     };

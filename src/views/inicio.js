@@ -19,14 +19,13 @@ export async function render(root) {
         <div class="top">
           <div>
             <h1>Resumo do acompanhamento</h1>
-            <p>Você ainda não acompanha ninguém.</p>
+            <p>A consulta pública não exige lista. Acompanhar alguém é opcional.</p>
           </div>
         </div>
         <div class="card stack u-gap-12 u-p-24 welcome-card">
           <span class="mi welcome-icon" aria-hidden="true">account_balance</span>
-          <h2 class="h2">Escolha quem acompanhar</h2>
-          <p>Abra uma ficha no Painel e selecione <b>Acompanhar</b>. Você pode consultar votações e contas sem criar uma lista.</p>
-          <p class="sm muted">A lista fica só neste aparelho e não indica em quem você votou.</p>
+          <h2 class="h2">Comece pelo Painel Público</h2>
+          <p>Abra uma ficha, veja os dados oficiais e, se quiser, selecione <b>Acompanhar</b>. A lista fica só neste aparelho e não indica voto.</p>
           <div class="row u-gap-12">
             <a href="#/painel" class="btn primary"><span class="mi" aria-hidden="true">account_balance</span>Abrir o Painel Público</a>
             <a href="#/comparador" class="btn outlined"><span class="mi" aria-hidden="true">gavel</span>Ver votações abertas</a>
@@ -91,10 +90,7 @@ export async function render(root) {
         </div>
 
         <!-- Filtros Rápidos do Feed (Stitch) -->
-        <div class="row u-gap-6" id="feed-filters" role="toolbar" aria-label="Filtrar linha do tempo">
-          <button class="chip green u-cursor-pointer" data-filter="all" aria-pressed="true">Tudo</button>
-          <button class="chip u-cursor-pointer" data-filter="votacao" aria-pressed="false">Votações Nominais</button>
-        </div>
+        <p class="sm muted" id="feed-filters-note">Votações nominais recentes de quem você acompanha.</p>
 
         <div id="feed" class="stack">
           ${
@@ -248,7 +244,7 @@ export async function render(root) {
                 <div class="row u-gap-6">
                   <button class="btn ghost sm btn-feed-analyze u-p-2-8 u-fs-11" data-index="${idx}">
                     <span class="mi u-fs-14 u-c-primary" aria-hidden="true">psychology</span>
-                    <span>Analisar Jabutis & Síntese</span>
+                    <span>Estimativa local de temas</span>
                   </button>
                   <span class="xs muted">${fmtDate(it.date)}</span>
                 </div>
@@ -288,19 +284,6 @@ export async function render(root) {
     }
 
     renderFeedCards('all');
-
-    // Filtros de chips do feed
-    root.querySelectorAll('#feed-filters button').forEach((btn) => {
-      btn.onclick = () => {
-        root.querySelectorAll('#feed-filters button').forEach((b) => {
-          b.classList.remove('green');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('green');
-        btn.setAttribute('aria-pressed', 'true');
-        renderFeedCards(btn.dataset.filter);
-      };
-    });
   } catch (err) {
     feed.innerHTML = '<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span><p>Falha temporária ao carregar as votações do Congresso.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>';
     feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));

@@ -55,7 +55,7 @@ const routes = {
   inicio: { icon: 'feed', label: 'Resumo', short: 'Resumo' },
   'meus-politicos': { label: 'Quem acompanho', parent: 'inicio', nav: false },
   poderes: { label: 'Gastos por Poder', parent: 'painel', nav: false },
-  comparador: { icon: 'compare_arrows', label: 'Comparar votos', short: 'Comparar' },
+  comparador: { icon: 'compare_arrows', label: 'Comparador', short: 'Comparador' },
   alertas: { icon: 'notifications', label: 'Alertas', short: 'Alertas' },
   perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
 };
@@ -78,7 +78,7 @@ function shell() {
       <!-- 1. Top Global Header (Conforme Stitch) -->
       <header class="top-header" role="banner">
         <div class="header-brand">
-          <a href="#/inicio" aria-label="${APP_NAME}, resumo" class="u-d-flex u-ai-center u-gap-10 u-c-inherit">
+          <a href="#/painel" aria-label="${APP_NAME}, Painel público" class="u-d-flex u-ai-center u-gap-10 u-c-inherit">
             <img class="header-mark" src="/icon.svg" alt="" width="36" height="36">
             <div class="brand-badge">
               <span class="brand-title">${APP_NAME}</span>
@@ -91,10 +91,6 @@ function shell() {
           <span class="mi" aria-hidden="true">bookmark_added</span>Quem acompanho
         </a>
         <div class="header-actions">
-          <button class="btn icon ghost header-icon-btn" id="header-theme-btn" aria-label="Alternar tema claro/escuro">
-            <span class="mi" aria-hidden="true" id="header-theme-icon">dark_mode</span>
-          </button>
-
           <a href="#/alertas" class="btn icon ghost u-position-relative" id="header-alerts" title="Central de Alertas" aria-label="Alertas, ${unreadAlerts} ${unreadAlerts === 1 ? 'não lido' : 'não lidos'}">
             <span class="mi" aria-hidden="true">notifications</span>
             <span id="header-unread-dot" class="u-position-absolute u-top-4 u-right-4 u-width-8 u-height-8 u-br-50pct u-bg-primary-c" ${unreadAlerts ? '' : 'hidden'}></span>
@@ -116,7 +112,7 @@ function shell() {
       <div class="shell">
         <aside class="side" aria-label="Menu lateral">
           <div class="side-main">
-            <a class="side-brand" href="#/inicio" aria-label="${APP_NAME}, resumo">
+            <a class="side-brand" href="#/painel" aria-label="${APP_NAME}, Painel público">
               <img src="/icon.svg" alt="" width="40" height="40">
               <span><b>${APP_NAME}</b><small>${APP_BLURB}</small></span>
             </a>
@@ -139,18 +135,6 @@ function shell() {
               <span class="mi" aria-hidden="true">install_mobile</span>
               <span>Instalar Aplicativo</span>
             </button>
-
-            <!-- Toggle Claro / Escuro -->
-            <label class="row between preference-row u-p-4-6">
-              <span class="row u-gap-8">
-                <span class="mi u-fs-18 u-c-muted" aria-hidden="true" id="theme-icon">light_mode</span>
-                <span class="sm u-fw-600" id="theme-label">Tema Claro</span>
-              </span>
-              <span class="switch">
-                <input type="checkbox" id="theme-toggle-check" role="switch" aria-label="Tema escuro">
-                <i></i>
-              </span>
-            </label>
 
             <!-- Card de Segurança LGPD -->
             <div class="user-quick-card">
@@ -240,17 +224,6 @@ function shell() {
     focusViewHeading({ scroll: true });
   };
 
-  const themeCheck = $('#theme-toggle-check');
-  if (themeCheck) {
-    themeCheck.checked = resolvedTheme() === 'dark';
-    themeCheck.onchange = () => {
-      store.set({ theme: themeCheck.checked ? 'dark' : 'light' });
-    };
-  }
-
-  const themeBtn = $('#header-theme-btn');
-  if (themeBtn) themeBtn.onclick = () => store.set({ theme: resolvedTheme() === 'dark' ? 'light' : 'dark' });
-
   const installBtn = $('#pwa-install');
   if (installBtn) {
     installBtn.onclick = async () => {
@@ -283,16 +256,11 @@ function resolvedTheme() {
 function paintTheme() {
   const t = resolvedTheme();
   document.documentElement.dataset.theme = t;
-  const label = $('#theme-label'),
-    icon = $('#theme-icon'),
-    check = $('#theme-toggle-check'),
-    headerIcon = $('#header-theme-icon');
-  if (label) {
-    label.textContent = t === 'dark' ? 'Tema Escuro' : 'Tema Claro';
-    icon.textContent = t === 'dark' ? 'dark_mode' : 'light_mode';
+  const themeSelect = $('#theme-select');
+  if (themeSelect) {
+    const saved = store.get().theme;
+    themeSelect.value = saved === 'light' || saved === 'dark' ? saved : 'system';
   }
-  if (check) check.checked = t === 'dark';
-  if (headerIcon) headerIcon.textContent = t === 'dark' ? 'light_mode' : 'dark_mode';
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-surface').trim();
 }
