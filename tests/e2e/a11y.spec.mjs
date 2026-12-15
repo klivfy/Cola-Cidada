@@ -279,8 +279,10 @@ test.describe('abas por teclado (padrão WAI-ARIA)', () => {
   test('painel público: um só painel, setas trocam o cargo e o foco fica na aba', async ({ page }) => {
     await seed(page);
     await go(page, 'painel');
-    const tabs = page.locator('#painel-tabs [role=tab]');
+    // Default: filtro por poder da seção (Executivo) — End vai à última aba visível, não à Contas oculta.
+    const tabs = page.locator('#painel-tabs [role=tab]:not([hidden])');
     await expect(page.locator('#painel-tabs [role=tab][tabindex="0"]')).toHaveCount(1);
+    await expect(page.locator('#painel-power [data-power="executivo"]')).toHaveAttribute('aria-pressed', 'true');
     await tabs.first().focus();
     await page.keyboard.press('ArrowRight');
     await expect(tabs.nth(1)).toBeFocused();
@@ -292,6 +294,7 @@ test.describe('abas por teclado (padrão WAI-ARIA)', () => {
     await page.keyboard.press('End');
     await expect(tabs.last()).toBeFocused();
     await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.last()).not.toHaveAttribute('hidden', '');
   });
 
   test('comparador', async ({ page }) => {
