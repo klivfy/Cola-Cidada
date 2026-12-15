@@ -95,7 +95,7 @@ export async function render(root) {
         </div>
 
         <!-- Filtros Rápidos do Feed (Stitch) -->
-        <div class="row u-gap-6" id="feed-filters" aria-label="Filtrar linha do tempo">
+        <div class="row u-gap-6" id="feed-filters" role="group" aria-label="Filtrar linha do tempo">
           <button class="chip green u-cursor-pointer" data-filter="all" aria-pressed="true">Tudo</button>
           <button class="chip u-cursor-pointer" data-filter="votacao" aria-pressed="false">Votações Nominais</button>
         </div>

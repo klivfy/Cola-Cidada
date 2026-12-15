@@ -270,7 +270,7 @@ export async function render(root) {
       </div>
 
       <!-- Chips Temáticos -->
-      <div class="row u-gap-6" id="theme-chips" aria-label="Filtrar por tema">
+      <div class="row u-gap-6" id="theme-chips" role="group" aria-label="Filtrar por tema">
         <button class="chip green u-cursor-pointer" data-filter="all" aria-pressed="true">Todas as Matérias</button>
         <button class="chip u-cursor-pointer" data-filter="economia">Economia & Tributos</button>
         <button class="chip u-cursor-pointer" data-filter="tecnologia">Tecnologia & Dados</button>
