@@ -2,8 +2,9 @@
 // e quanto do limite da LRF isso representa. Dados abertos, sem cadastro; instantâneo do RGF (Siconfi).
 import { store } from '../store.js';
 import { FEDERATION_UNITS, loadPoderes } from '../api.js';
+import { SICONFI_URL } from '../contas.js';
 import { POWERS, FUNCTIONS, STATE_LIMITS, status, kindLabel, entesOfState, rankStates, rankFunction, functionRows } from '../poderes.js';
-import { esc, skeleton, tablist, $ } from '../ui.js';
+import { esc, fmtDate, skeleton, tablist, $ } from '../ui.js';
 
 const view = { tab: 'estado', uf: '', measure: 'p:E' };
 
@@ -11,7 +12,21 @@ const compact = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'B
 const money = (v) => (v == null ? 'não informado' : compact.format(v));
 const pct = (v) => (v == null ? 'não informado' : `${v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`);
 const usePct = (v) => `${Math.round(v * 100)}%`;
-const period = (p) => `12 meses até o ${p.periodo}º quadrimestre de ${p.ano}`;
+const period = (p) => {
+  const month = ['abril', 'agosto', 'dezembro'][p.periodo - 1];
+  return month && p.ano ? `12 meses até ${month} de ${p.ano}` : 'Período não informado';
+};
+
+// O Tesouro nem sempre tem o mesmo período para todos os estados.
+function tablePeriod(periods) {
+  const unique = new Set(periods);
+  if (!unique.size) return 'Período não informado';
+  return unique.size === 1 ? periods[0] : null;
+}
+
+function stateHeading(ente, rowPeriod) {
+  return `<th scope="row">${esc(ente.nome)}${rowPeriod ? `<span class="xs muted u-d-block">${esc(rowPeriod)}</span>` : ''}</th>`;
+}
 
 const homeUf = () => {
   const d = store.get().domicile || {};
@@ -20,9 +35,9 @@ const homeUf = () => {
 
 function powerBlock(power, p) {
   const head = (chip) => `<div class="row between"><h3 class="u-fw-600">${power.name}</h3>${chip}</div>`;
-  if (!p) return `<div class="stack u-gap-8">${head('')}<p class="sm muted">Sem relatório entregue ao Tesouro nos últimos períodos.</p></div>`;
+  if (!p) return `<div class="stack u-gap-8">${head('')}<p class="sm muted">Sem relatório disponível no Tesouro. Isso não significa gasto zero.</p></div>`;
   if (p.nota) {
-    return `<div class="stack u-gap-8">${head('<span class="chip">sem comparação</span>')}<p class="sm muted">${esc(p.nota)}</p></div>`;
+    return `<div class="stack u-gap-8">${head('')}<p class="sm muted">${esc(p.nota)}</p><p class="xs muted">${esc(period(p))}.</p></div>`;
   }
   const st = status(p.uso);
   const orgs = p.orgaos.map((o) => o.nome).join(', ') + (p.orgaosTotal > p.orgaos.length ? ` e mais ${p.orgaosTotal - p.orgaos.length}` : '');
@@ -31,8 +46,8 @@ function powerBlock(power, p) {
     ${head(`<span class="chip ${st.tone}">${esc(st.label)}</span>`)}
     <p class="xs muted">${esc(orgs)}</p>
     <dl class="painel-figures">
-      <div><dt>Pessoal (líquida)</dt><dd><b>${money(p.liquida)}</b><span class="xs muted">${pct(p.pctRcl)} da receita corrente líquida</span></dd></div>
-      ${p.limite != null ? `<div><dt>Limite máximo informado</dt><dd><b>${money(p.limite)}</b></dd></div>` : ''}
+      <div><dt>Gasto líquido com pessoal</dt><dd><b>${money(p.liquida)}</b><span class="xs muted">${p.pctRcl == null ? 'Percentual da receita não informado' : `${pct(p.pctRcl)} da receita corrente líquida`}</span></dd></div>
+      <div><dt>Limite máximo</dt><dd><b>${money(p.limite)}</b></dd></div>
     </dl>
     ${
       p.uso != null
@@ -43,15 +58,15 @@ function powerBlock(power, p) {
   </div>`;
 }
 
-const pctShare = (v) => `${(v * 100).toLocaleString('pt-BR', { maximumFractionDigits: v < 0.1 ? 1 : 0 })}%`;
+const pctShare = (v) => Number.isFinite(v) ? pct(v * 100) : 'não informado';
 
 function functionBlock(f) {
+  if (!f) return '<p class="sm muted">Sem declaração anual de gastos por função no Tesouro.</p>';
   const rows = functionRows(f);
-  if (!rows.length) return '<p class="sm muted">Despesa por função: sem declaração anual no Tesouro.</p>';
   return `
   <div class="stack u-gap-8">
     <h3 class="u-fw-600">Despesa total por função</h3>
-    <p class="xs muted">Gasto liquidado em ${f.ano}: <b>${money(f.total)}</b>. Função não é Poder: aposentadorias e outros gastos de cada Poder podem estar em outras funções.</p>
+    <p class="xs muted">Gasto liquidado em ${esc(f.ano)}: <b>${money(f.total)}</b>. A função indica a finalidade do gasto, não qual Poder gastou.</p>
     <dl class="painel-figures">
       ${rows
         .map((r) => `<div><dt>${esc(r.name)}<span class="xs muted"> · ${esc(r.hint)}</span></dt><dd><b>${money(r.valor)}</b><span class="xs muted">${pctShare(r.pct)} do total</span></dd></div>`)
@@ -65,7 +80,6 @@ function enteCard(e) {
   return `
   <li class="card painel-card poder-card">
     <div class="painel-card-head">
-      <span class="painel-icon"><span class="mi" aria-hidden="true">${isCity ? 'location_city' : 'flag'}</span></span>
       <div class="painel-card-text">
         <h2 class="painel-name">${esc(e.nome)}${e.uf && isCity ? ` — ${esc(e.uf)}` : ''}</h2>
         <p class="sm muted">${kindLabel(e)}</p>
@@ -83,13 +97,13 @@ function stateTab(data) {
   const list = [...data.entes.filter((e) => e.tipo === 'uniao'), ...entesOfState(data, uf)];
   const name = FEDERATION_UNITS.find((u) => u.uf === uf)?.name || uf;
   return `
-    <p class="sm u-fw-600" role="status" aria-live="polite">${list.length} entes: a União e, em ${esc(name)}, o governo${list.length > 2 ? ', a capital e as duas maiores cidades' : ''}</p>
+    <p class="sm muted" role="status">União e ${esc(name)}${list.length > 2 ? ': governo estadual, capital e duas cidades-polo' : ''}. Valores em reais (R$). Fonte: Tesouro Nacional (Siconfi).</p>
     <ul class="painel-grid painel-bodies" aria-label="Gastos por Poder">${list.map(enteCard).join('')}</ul>`;
 }
 
 const MEASURES = [
-  ...POWERS.map((w) => ({ id: `p:${w.key}`, label: `${w.name}: pessoal sobre a receita (limite da LRF)` })),
-  ...FUNCTIONS.slice(0, 3).map((f) => ({ id: `f:${f.key}`, label: `${f.name}: parcela do gasto total do estado` })),
+  ...POWERS.map((w) => ({ id: `p:${w.key}`, label: `${w.name}: gasto com pessoal` })),
+  ...FUNCTIONS.slice(0, 3).map((f) => ({ id: `f:${f.key}`, label: `Função ${f.name}: parcela do gasto total` })),
 ];
 
 function compareTab(data) {
@@ -97,16 +111,17 @@ function compareTab(data) {
   if (kind === 'f') {
     const fn = FUNCTIONS.find((f) => f.key === key);
     const rows = rankFunction(data, key);
+    const year = tablePeriod(rows.filter(({ f }) => f).map(({ f }) => f.ano || 'Ano não informado'));
     return `
-    <p class="sm muted">Os 27 estados pela parcela da despesa total (liquidada, DCA) que vai à função <b>${esc(fn.name)}</b> (${esc(fn.hint)}).
-    Função não é Poder: aposentadorias e outros gastos de cada Poder podem estar em outras funções.</p>
+    <p class="sm muted">Os estados aparecem da maior para a menor parcela do gasto com ${esc(fn.hint)}.
+    Função não é Poder: uma aposentadoria, por exemplo, pode entrar em outra função.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Estados por parcela da função ${esc(fn.name)}">
       <table class="party-table">
-        <caption class="sr-only">Despesa da função ${esc(fn.name)} em cada estado</caption>
+        <caption class="table-caption">Gasto liquidado na função ${esc(fn.name)} por estado (R$ e % da despesa total) · ${esc(year ?? 'Ano indicado em cada estado')} · Fonte: Tesouro Nacional (Siconfi, DCA)</caption>
         <thead><tr><th scope="col">Estado</th><th scope="col">Gasto na função</th><th scope="col">% da despesa total</th></tr></thead>
         <tbody>${rows
           .map(({ ente, f, valor, pct: share }) =>
-            f ? `<tr><th scope="row">${esc(ente.nome)}</th><td>${money(valor)}</td><td>${pctShare(share)}</td></tr>`
+            f ? `<tr>${stateHeading(ente, year ? null : f.ano || 'Ano não informado')}<td>${money(valor)}</td><td>${valor == null ? 'não informado' : pctShare(share)}</td></tr>`
               : `<tr><th scope="row">${esc(ente.nome)}</th><td colspan="2" class="muted">sem declaração</td></tr>`)
           .join('')}</tbody>
       </table>
@@ -115,18 +130,19 @@ function compareTab(data) {
   const power = POWERS.find((w) => w.key === key);
   const rows = rankStates(data, power.key);
   const limit = STATE_LIMITS[power.key];
+  const commonPeriod = tablePeriod(rows.filter(({ p }) => p).map(({ p }) => period(p)));
   return `
-    <p class="sm muted">Os 27 estados do que mais para o que menos pesa em ${power.name} (despesa líquida com pessoal sobre a receita corrente líquida).
-    O teto da LRF para este Poder nos estados é de <b>${limit}%</b> da receita, somando todos os órgãos dele.</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Estados por peso do ${power.name}">
+    <p class="sm muted">Os estados aparecem do maior para o menor percentual da receita corrente líquida usado com pessoal.
+    Para o ${power.name} estadual, a Lei de Responsabilidade Fiscal fixa o limite em <b>${limit}%</b> dessa receita.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Gasto com pessoal do ${power.name} por estado">
       <table class="party-table">
-        <caption class="sr-only">Despesa com pessoal do ${power.name} em cada estado</caption>
+        <caption class="table-caption">Gasto líquido com pessoal do ${power.name} por estado (R$ e %) · ${esc(commonPeriod ?? 'Período indicado em cada estado')} · Fonte: Tesouro Nacional (Siconfi, RGF)</caption>
         <thead><tr><th scope="col">Estado</th><th scope="col">Pessoal</th><th scope="col">% da receita</th><th scope="col">Uso do limite</th></tr></thead>
         <tbody>${rows
           .map(({ ente, p }) => {
             if (!p) return `<tr><th scope="row">${esc(ente.nome)}</th><td colspan="3" class="muted">sem relatório</td></tr>`;
             const st = status(p.uso);
-            return `<tr><th scope="row">${esc(ente.nome)}</th><td>${money(p.liquida)}</td><td>${pct(p.pctRcl)}</td>
+            return `<tr>${stateHeading(ente, commonPeriod ? null : period(p))}<td>${money(p.liquida)}</td><td>${pct(p.pctRcl)}</td>
               <td>${p.uso == null ? 'não informado' : `${usePct(p.uso)} <span class="chip ${st.tone}">${esc(st.label)}</span>`}</td></tr>`;
           })
           .join('')}</tbody>
@@ -137,14 +153,13 @@ function compareTab(data) {
 export async function render(root) {
   if (!view.uf) view.uf = homeUf();
   root.innerHTML = `
-    <div class="top">
+    <header class="top poderes-top">
       <div>
+        <a class="poderes-back row sm" href="#/painel"><span class="mi" aria-hidden="true">arrow_back</span>Voltar ao Painel › Contas</a>
         <h1>Gastos por Poder</h1>
-        <p>Quanto o Executivo, o Legislativo e o Judiciário gastam com pessoal na União, nos estados, nas capitais e nas duas maiores cidades de cada estado,
-        e quanto do limite da Lei de Responsabilidade Fiscal isso já consome. Tudo aberto, sem cadastro.</p>
-        <p><a href="#/painel">Voltar ao Painel público</a></p>
+        <p>Quanto cada Poder gasta com pessoal e quanto do limite já usou?</p>
       </div>
-    </div>
+    </header>
     <div class="tabs painel-tabs" id="poderes-tabs" aria-label="Formas de ver">
       <button class="${view.tab === 'estado' ? 'on' : ''}" data-tab="estado"><span class="mi u-fs-18" aria-hidden="true">map</span>Por estado e cidades</button>
       <button class="${view.tab === 'comparar' ? 'on' : ''}" data-tab="comparar"><span class="mi u-fs-18" aria-hidden="true">leaderboard</span>Comparar estados</button>
@@ -160,7 +175,7 @@ export async function render(root) {
       panel.setAttribute('aria-labelledby', b.id);
       if (b.dataset.tab === view.tab) return;
       view.tab = b.dataset.tab;
-      paint();
+      if (data) paint();
     })
   );
 
@@ -187,10 +202,13 @@ export async function render(root) {
         }
       </div>
       <div id="poderes-body" class="stack u-gap-14">${isState ? stateTab(data) : compareTab(data)}</div>
-      <p class="xs muted">Dados que cada ente entrega ao Tesouro Nacional (Siconfi): Relatório de Gestão Fiscal (RGF, Anexo 01) para o pessoal de cada Poder e Declaração de Contas Anuais (DCA, Anexo I-E) para a despesa por função, consultados em ${new Date(data.geradoEm + 'T12:00').toLocaleDateString('pt-BR')}.
-      É a <b>despesa líquida com pessoal</b> (ativos, aposentados e pensionistas, descontadas as parcelas que a lei exclui), e não o gasto total do Poder:
-      custeio e investimentos não entram. Cada ente informa o próprio limite; quando ele aparece acima de 100%, é o que consta no relatório entregue.
-      <a href="https://siconfi.tesouro.gov.br/siconfi/index.jsf" target="_blank" rel="noopener noreferrer">Siconfi<span class="sr-only"> (abre em nova aba)</span></a>.</p>`;
+      <p class="xs muted">A falta de dados não significa gasto zero.
+        Fonte: <a href="${SICONFI_URL}" target="_blank" rel="noopener noreferrer">Tesouro Nacional (Siconfi)<span class="sr-only"> (abre em nova aba)</span></a>, consultado em ${fmtDate(data.geradoEm)}.</p>
+      <details class="sm muted">
+        <summary>O que entra nesses valores?</summary>
+        <p>O Relatório de Gestão Fiscal (RGF, anexo 01) mostra a despesa líquida com pessoal: servidores ativos, aposentados e pensionistas, com os descontos previstos em lei. Não inclui custeio nem investimentos. Acima de 100%, o gasto supera o limite informado no relatório.</p>
+        <p>A Declaração de Contas Anuais (DCA, anexo I-E) reúne os gastos por função, não só os de pessoal.</p>
+      </details>`;
     $('#poderes-uf', panel)?.addEventListener('change', (ev) => {
       view.uf = ev.target.value;
       $('#poderes-body', panel).innerHTML = stateTab(data);
