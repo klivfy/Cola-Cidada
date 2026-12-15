@@ -6,262 +6,254 @@ import { esc, fmtDate, toast, $ } from '../ui.js';
 import { APP_NAME } from '../brand.js';
 
 const KINDS = {
-  plenario: { label: 'Plenário', icon: 'gavel', chip: 'blue', link: '' },
-  votacao: { label: 'Voto de quem acompanho', icon: 'how_to_vote', chip: 'green', link: '' },
-  gasto: { label: 'Gasto da cota', icon: 'receipt_long', chip: 'gold', link: 'Ver nota fiscal' },
-  proposicao: { label: 'Projeto de lei', icon: 'description', chip: 'purple', link: 'Ver tramitação' },
+  plenario: { label: 'Plenário' },
+  votacao: { label: 'Votos' },
+  gasto: { label: 'Gastos', link: 'Ver nota fiscal' },
+  proposicao: { label: 'Projetos', link: 'Ver tramitação' },
 };
-// alertas gravados antes desta versão não têm tipo: eram todos votos de quem a pessoa acompanha
-const kindOf = (a) => (KINDS[a.kind] ? a.kind : 'votacao');
-
-// O filtro escolhido continua valendo enquanto a tela é refeita (verificar, mudar preferência).
+// Alertas sem tipo de versões anteriores eram votos de quem a pessoa acompanha.
+const kindOf = (a) => (Object.hasOwn(KINDS, a.kind) ? a.kind : 'votacao');
 let activeFilter = 'all';
 
-export function render(root) {
-  const { prefs, alerts, politicians } = store.get();
-  const hasNotificationSupport = 'Notification' in window;
-  const isNotificationGranted = hasNotificationSupport && Notification.permission === 'granted';
+function alertItem(a) {
+  const kind = kindOf(a);
+  const { label, link } = KINDS[kind];
+  const url = safeUrl(a.url);
+  const action = a.read === true ? 'Marcar como não lido' : 'Marcar como lido';
+  return `
+    <article class="settings-section alert-item" data-kind="${kind}" data-alert-id="${esc(a.id)}">
+      <div class="row between sm">
+        <b>${label}</b>
+        <span class="muted">${fmtDate(a.ts) || 'Data não informada'}</span>
+      </div>
+      <p>${esc(a.text)}</p>
+      <div class="row">
+        <button type="button" class="btn ghost sm" data-alert-read="${esc(a.id)}" aria-label="${action}: ${esc(a.text.slice(0, 80))}">${action}</button>
+        ${link && url ? `<a class="btn outlined sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${link}<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-14" aria-hidden="true">open_in_new</span></a>` : ''}
+      </div>
+    </article>`;
+}
 
+function applyFilter(root) {
+  const items = root.querySelectorAll('.alert-item');
+  let shown = 0;
+  for (const item of items) {
+    item.hidden = activeFilter !== 'all' && item.dataset.kind !== activeFilter;
+    if (!item.hidden) shown++;
+  }
+  $('#alerts-empty-filter', root).hidden = !items.length || shown > 0;
+  const count = shown === 1 ? '1 alerta' : `${shown} alertas`;
+  $('#alerts-count', root).textContent = activeFilter === 'all' ? count : `${count} de ${items.length}`;
+}
+
+// Não remontar o formulário, o filtro nem o botão da consulta a cada gravação.
+let displayedAlerts;
+export function onStore(root, { prefs, alerts }) {
+  const stream = $('#alerts-stream', root);
+  if (!stream) return;
+  root.querySelectorAll('[data-pref]').forEach((input) => {
+    input.checked = prefOn(prefs, input.dataset.pref);
+  });
+  if (alerts === displayedAlerts) return;
+  displayedAlerts = alerts;
+  const focused = document.activeElement;
+  const item = focused.closest('.alert-item');
+  const unread = unreadCount(alerts);
+  $('#alerts-unread', root).textContent = `${unread} ${unread === 1 ? 'não lido' : 'não lidos'} no total`;
+  $('#alerts-summary', root).hidden = !alerts.length;
+  $('#alerts-empty', root).hidden = alerts.length > 0;
+  $('#mark-all-read', root).parentElement.hidden = !unread;
+  stream.innerHTML = alerts.map(alertItem).join('');
+  applyFilter(root);
+  if (item) {
+    const next = [...stream.children].find((el) => el.dataset.alertId === item.dataset.alertId && !el.hidden);
+    (next?.querySelector(focused.localName) || $('#alert-filters', root)).focus();
+  } else if (!unread && focused.id === 'mark-all-read') {
+    $('#check', root).focus();
+  }
+}
+
+export function render(root) {
   const limiar = EXPENSE_THRESHOLD.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   const toggles = [
-    ['plenario', 'Votações do Plenário', 'Novas votações nominais na Câmara e no Senado, para qualquer pessoa, sem acompanhar ninguém.'],
-    ['rollcall', 'Votos de quem você acompanha', 'Como cada deputado ou senador que você acompanha votou nessas votações.'],
-    ['expenses', `Gastos da cota acima de ${limiar}`, 'Despesas CEAP dos deputados e registros CEAPS recentes dos senadores que você acompanha. Valor alto não indica irregularidade.'],
-    ['bills', 'Projetos de lei apresentados', 'PLs e PECs de autoria dos deputados federais que você acompanha.'],
+    ['plenario', 'Votações do Plenário', 'Votações nominais da Câmara e do Senado, mesmo sem acompanhar ninguém.'],
+    ['rollcall', 'Votos de quem você acompanha', 'Como votaram os deputados e senadores que você acompanha.'],
+    ['expenses', `Gastos da cota a partir de ${limiar}`, 'Despesas de quem você acompanha na Câmara (CEAP) e no Senado (CEAPS). O valor não indica irregularidade.'],
+    ['bills', 'Projetos de lei e PECs', 'Propostas dos deputados federais que você acompanha.'],
   ];
-  const counts = Object.fromEntries(Object.keys(KINDS).map((k) => [k, alerts.filter((a) => kindOf(a) === k).length]));
-  const unread = unreadCount(alerts);
-  if (activeFilter !== 'all' && !KINDS[activeFilter]) activeFilter = 'all';
 
   root.innerHTML = `
-    <!-- Top Header da Central de Alertas (Stitch) -->
     <div class="top">
       <div>
-        <div class="row u-gap-8 u-mb-4">
-          <span class="chip green xs">SOB DEMANDA</span>
-          <span class="xs muted">Notificações e Avisos Oficiais</span>
-        </div>
-        <div class="row u-gap-10">
-          <div class="u-width-36 u-height-36 u-br-10 u-bg-primary-soft u-c-primary u-d-grid u-place-items-center">
-            <span class="mi u-fs-22" aria-hidden="true">notifications_active</span>
-          </div>
-          <h1>Central de Alertas</h1>
-        </div>
-        <p>Novas votações do Congresso e, se você acompanha alguém, os votos, gastos e projetos dessas pessoas. A consulta acontece quando você toca em "Verificar agora".</p>
+        <h1>Alertas</h1>
+        <p>A consulta só acontece quando você pede.</p>
       </div>
       <div class="row page-actions">
-        <button class="btn primary" id="check"><span class="mi" aria-hidden="true">sync</span>Verificar Agora</button>
-        ${unread ? '<button class="btn outlined" id="mark-all-read">Marcar todos como lidos</button>' : ''}
+        <button type="button" class="btn primary" id="check"><span class="mi" aria-hidden="true">sync</span>Verificar agora</button>
       </div>
     </div>
-
-    <!-- Filtros de Alerta (Conforme Stitch) -->
-    <div class="row u-gap-8 u-mb-20" id="alert-filters" role="toolbar" aria-label="Filtrar alertas">
-      <button class="chip ${activeFilter === 'all' ? 'green' : ''} u-cursor-pointer u-p-6-14 u-fs-12" data-filter="all" aria-pressed="${activeFilter === 'all'}">
-        Todos (${alerts.length})
-      </button>
-      ${Object.entries(KINDS)
-        .map(
-          ([k, v]) => `<button class="chip ${activeFilter === k ? 'green' : ''} u-cursor-pointer u-p-6-14 u-fs-12" data-filter="${k}" aria-pressed="${activeFilter === k}">
-        ${v.label} (${counts[k]})
-      </button>`
-        )
-        .join('')}
-    </div>
-
     <div class="grid g2 u-ai-start">
-      
-      <!-- COLUNA PRINCIPAL: Lista de Alertas -->
-      <div class="stack" id="alerts-stream">
-        ${
-          hasNotificationSupport && !isNotificationGranted
-            ? `
-          <div class="card soft row between u-p-16 u-bg-secondary-soft u-bl-4-solid-secondary">
-            <div>
-              <b class="u-c-on-secondary-soft u-fs-14">Ativar Notificações no Dispositivo</b>
-              <p class="xs u-c-on-secondary-soft u-mt-2">Receba um aviso no dispositivo quando a verificação encontrar alertas novos.</p>
-            </div>
-            <button class="btn primary sm" id="btn-enable-notify">
-              <span class="mi" aria-hidden="true">notifications</span>Ativar
-            </button>
-          </div>`
-            : ''
-        }
-
-        ${
-          alerts.length
-            ? `
-          <div class="stack u-gap-14">
-            <div class="row between xs muted u-fw-700 u-tt-uppercase">
-              <span>● Registros Mais Recentes</span>
-              <span>${unread} ${unread === 1 ? 'não lido' : 'não lidos'} · ${alerts.length} eventos</span>
-            </div>
-            <p class="sm muted" id="alerts-empty-filter" hidden>Nenhum alerta deste tipo ainda.</p>
-            ${alerts
-              .map((a) => {
-                const k = KINDS[kindOf(a)];
-                return `
-              <article class="card stack u-gap-10 u-bl-4-solid-primary alert-item" data-kind="${kindOf(a)}" data-alert-id="${esc(a.id)}">
-                <div class="row between">
-                  <span class="chip ${k.chip} xs"><span class="mi u-fs-12" aria-hidden="true">${k.icon}</span>${k.label}</span>
-                  <span class="xs muted">${fmtDate(a.ts)}</span>
-                </div>
-                <p class="u-fs-14 u-fw-600 u-lh-1_45">${esc(a.text)}</p>
-                <button type="button" class="btn ghost sm u-align-self-flex-start" data-alert-read="${esc(a.id)}" aria-label="${a.read === true ? 'Marcar como não lido' : 'Marcar como lido'}: ${esc(a.text.slice(0, 80))}">${a.read === true ? 'Marcar como não lido' : 'Marcar como lido'}</button>
-                ${
-                  safeUrl(a.url) && k.link
-                    ? `<a class="btn outlined sm u-align-self-flex-start" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer">${k.link}<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-14" aria-hidden="true">open_in_new</span></a>`
-                    : ''
-                }
-              </article>`;
-              })
-              .join('')}
-          </div>`
-            : `
-          <div class="card empty">
-            <span class="mi" aria-hidden="true">notifications_off</span>
-            <h2>Nenhum alerta ainda</h2>
-            <p>Toque em "Verificar agora" para ver as votações recentes do Plenário. Para receber também votos, gastos e projetos de alguém, acompanhe essa pessoa pelo perfil no <a href="#/painel">Painel Público</a>.</p>
-          </div>`
-        }
-
-        <!-- Card Stitch: Fiscalização Cívica Direcionada -->
-        <div class="card stack u-gap-10 u-p-18 u-bg-s1 u-border-1-solid-line u-mt-10">
-          <div class="row u-gap-8">
-            <span class="mi u-c-primary u-fs-22" aria-hidden="true">verified</span>
-            <b class="u-fs-14">Como os alertas funcionam</b>
-          </div>
-          <p class="sm muted u-lh-1_5">
-            As votações do Plenário valem para todo mundo. ${
-              politicians.length
-                ? `Votos das pessoas acompanhadas aparecem quando a fonte registra o voto. Gastos CEAP de deputados e CEAPS de senadores são consultados acima do limite informado; projetos de lei autorais cobrem deputados federais. Você acompanha <b>${politicians.length} pessoas</b>.`
-                : 'Votos, gastos e projetos aparecem quando você acompanha alguém.'
-            } A consulta acontece quando você toca em "Verificar agora"; com as notificações do aparelho ativadas, o primeiro alerta novo também aparece como notificação.
-          </p>
-          <div class="row between sm u-mt-6">
-            <span class="xs muted">Fonte: APIs da Câmara e do Senado</span>
-            <a href="#/perfil" class="btn sm outlined">Configurar Preferências</a>
+      <section class="stack" aria-label="Registros">
+        <p class="sm muted">Fontes: Câmara dos Deputados e Senado Federal.</p>
+        <p id="check-status" role="status" hidden></p>
+        <div>
+          <label class="label" for="alert-filters">Tipo de alerta</label>
+          <select class="input u-maxw-320" id="alert-filters">
+            <option value="all">Todos</option>
+            ${Object.entries(KINDS).map(([key, { label }]) => `<option value="${key}">${label}</option>`).join('')}
+          </select>
+        </div>
+        <div id="alerts-summary">
+          <div class="row between">
+            <p class="sm muted" role="status"><span id="alerts-count"></span> · <span id="alerts-unread"></span></p>
+            <div><button type="button" class="btn outlined sm" id="mark-all-read">Marcar todos como lidos</button></div>
           </div>
         </div>
-      </div>
+        <p id="alerts-empty">Nenhum alerta ainda. Para incluir votos, gastos e projetos, acompanhe parlamentares no <a href="#/painel">Painel Público</a>.</p>
+        <p id="alerts-empty-filter" class="muted" hidden>Nenhum alerta deste tipo ainda.</p>
+        <div class="stack" id="alerts-stream"></div>
+      </section>
 
-      <!-- COLUNA LATERAL: Preferências de Notificação (Stitch) -->
-      <aside class="card stack u-gap-16 u-p-20 u-position-sticky u-top-80">
-        <div class="row between">
-          <div class="row u-gap-8">
-            <span class="mi u-c-primary u-fs-20" aria-hidden="true">tune</span>
-            <h2 class="h2">Gatilhos de Notificação</h2>
-          </div>
-        </div>
-
-        <p class="xs muted u-lh-1_5">
-          Defina quais matérias acionam alertas locais no seu navegador. Os dados são processados inteiramente no seu dispositivo.
-        </p>
-
-        <div class="stack u-gap-12">
-          ${toggles
-            .map(
-              ([k, t, d]) => `
-            <div class="card soft row between u-p-12-14 u-gap-12">
-              <div class="u-flex-1">
-                <b class="u-fs-13 u-d-block">${t}</b>
-                <span class="xs muted u-lh-1_4">${d}</span>
-              </div>
-              <label class="switch">
-                <input type="checkbox" role="switch" data-pref="${k}" aria-label="${t}" ${prefOn(prefs, k) ? 'checked' : ''}>
+      <aside class="stack" aria-labelledby="preferences-title">
+        <h2 class="h2" id="preferences-title">Preferências</h2>
+        <div class="settings-section">
+          ${toggles.map(([key, title, description]) => `
+            <label class="preference-row">
+              <span class="u-flex-1">
+                <b class="sm u-d-block" id="pref-${key}">${title}</b>
+                <span class="sm muted" id="detail-${key}">${description}</span>
+              </span>
+              <span class="switch">
+                <input type="checkbox" role="switch" data-pref="${key}" aria-labelledby="pref-${key}" aria-describedby="detail-${key}">
                 <i></i>
-              </label>
-            </div>`
-            )
-            .join('')}
+              </span>
+            </label>`).join('')}
+          <p id="preference-error" role="alert" class="u-c-error" hidden></p>
         </div>
-
-        <div class="card soft stack u-gap-8 u-p-12 u-fs-12 u-bg-s2">
-          <div class="row u-gap-6 u-c-primary">
-            <span class="mi u-fs-16" aria-hidden="true">security</span>
-            <b>Privacidade LGPD</b>
-          </div>
-          <p class="xs muted">Nenhum servidor externo recebe a lista de deputados ou convicções que você monitora.</p>
-        </div>
+        ${'Notification' in window ? `
+          <div class="stack u-gap-8">
+            <h3 class="h3">Notificações no dispositivo</h3>
+            <p class="sm muted" id="notification-status" role="status"></p>
+            <div><button type="button" class="btn outlined sm" id="btn-enable-notify">Ativar notificações</button></div>
+          </div>` : ''}
       </aside>
-
     </div>`;
 
-  const btnNotify = $('#btn-enable-notify', root);
-  if (btnNotify) {
-    btnNotify.onclick = async () => {
-      const permission = await Notification.requestPermission();
-      if (permission === 'granted') {
-        toast('Notificações no dispositivo ativadas!');
-        render(root);
-      } else {
-        toast('Permissão de notificação negada.', 'info');
+  const filter = $('#alert-filters', root);
+  filter.value = activeFilter;
+  filter.onchange = () => {
+    activeFilter = filter.value;
+    applyFilter(root);
+  };
+  displayedAlerts = undefined;
+  onStore(root, store.get());
+
+  const error = $('#preference-error', root);
+  root.querySelectorAll('[data-pref]').forEach((input) => {
+    input.onchange = () => {
+      const key = input.dataset.pref;
+      error.hidden = true;
+      try {
+        store.setPref(key, input.checked);
+      } catch {
+        input.checked = prefOn(store.get().prefs, key);
+        error.textContent = 'Não foi possível salvar a preferência. Confira o espaço disponível e tente novamente.';
+        error.hidden = false;
+      }
+    };
+  });
+
+  const notify = $('#btn-enable-notify', root);
+  if (notify) {
+    const status = $('#notification-status', root);
+    const showPermission = (permission) => {
+      status.textContent = permission === 'granted'
+        ? 'Você receberá um aviso para o primeiro alerta novo de cada consulta.'
+        : permission === 'denied'
+          ? 'Notificações bloqueadas. Para ativar, altere a permissão nas configurações do navegador.'
+          : 'Receba um aviso para o primeiro alerta novo de cada consulta.';
+      if (permission !== 'default' && document.activeElement === notify) {
+        status.tabIndex = -1;
+        status.focus();
+      }
+      notify.parentElement.hidden = permission !== 'default';
+    };
+    showPermission(Notification.permission);
+    notify.onclick = async () => {
+      if (notify.hasAttribute('aria-busy')) return;
+      notify.setAttribute('aria-busy', 'true');
+      try {
+        const permission = await Notification.requestPermission();
+        if (notify.isConnected) showPermission(permission);
+      } catch {
+        status.textContent = 'Não foi possível ativar as notificações. Tente novamente.';
+      } finally {
+        notify.removeAttribute('aria-busy');
       }
     };
   }
 
-  root.querySelectorAll('[data-pref]').forEach((i) => {
-    i.onchange = () => {
-      store.setPref(i.dataset.pref, i.checked);
-      toast('Preferência de notificação salva.');
-    };
-  });
-
-  const applyFilter = () => {
-    let shown = 0;
-    root.querySelectorAll('.alert-item').forEach((el) => {
-      el.hidden = activeFilter !== 'all' && el.dataset.kind !== activeFilter;
-      if (!el.hidden) shown++;
-    });
-    const none = $('#alerts-empty-filter', root);
-    if (none) none.hidden = shown > 0;
+  $('#mark-all-read', root).onclick = () => {
+    try {
+      store.markAllAlertsRead();
+    } catch {
+      // O aviso global de armazenamento já explica a falha.
+    }
   };
-  root.querySelectorAll('#alert-filters [data-filter]').forEach((b) => {
-    b.onclick = () => {
-      activeFilter = b.dataset.filter;
-      root.querySelectorAll('#alert-filters [data-filter]').forEach((x) => {
-        const on = x === b;
-        x.classList.toggle('green', on);
-        x.setAttribute('aria-pressed', String(on));
-      });
-      applyFilter();
-    };
-  });
-  applyFilter();
-
-  $('#mark-all-read', root)?.addEventListener('click', () => {
-    store.markAllAlertsRead();
-    $('#check', root)?.focus();
-  });
-  root.querySelectorAll('[data-alert-read]').forEach((button) => {
-    button.onclick = () => {
-      const id = button.dataset.alertRead;
-      const read = store.get().alerts.find((a) => a.id === id)?.read === true;
+  $('#alerts-stream', root).onclick = (event) => {
+    const button = event.target.closest('[data-alert-read]');
+    if (!button) return;
+    const id = button.dataset.alertRead;
+    const read = store.get().alerts.find((a) => a.id === id)?.read === true;
+    try {
       store.markAlertRead(id, !read);
-      [...root.querySelectorAll('[data-alert-read]')].find((el) => el.dataset.alertRead === id)?.focus();
-    };
-  });
+    } catch {
+      // O aviso global de armazenamento já explica a falha.
+    }
+  };
 
-  $('#check', root).onclick = async (e) => {
-    const btn = e.currentTarget;
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spin"></span><span>Consultando Congresso…</span>';
-
+  const check = $('#check', root);
+  const status = $('#check-status', root);
+  check.onclick = async () => {
+    if (check.hasAttribute('aria-busy')) return;
+    check.setAttribute('aria-busy', 'true');
+    check.setAttribute('aria-disabled', 'true');
+    status.hidden = false;
+    status.textContent = 'Consultando o Congresso…';
+    const snapshot = store.get();
     try {
       clearLiveCache();
-      const { alerts: fresh, failures } = await collectAlerts(store.get());
-      const count = store.addAlerts(fresh);
-      const found = count > 0 ? `${count} ${count === 1 ? 'alerta novo' : 'alertas novos'}.` : 'Nada novo desde a última verificação.';
-      // um aviso só: o toast seguinte apagaria o anterior antes de ser lido
-      if (failures.length) toast(`${found} Não foi possível consultar: ${failures.join(', ')}.`, 'error');
-      else toast(found, count > 0 ? 'check_circle' : 'info');
-      if (count > 0 && 'Notification' in window && Notification.permission === 'granted') {
+      const { alerts: fresh, failures } = await collectAlerts(snapshot);
+      if (!check.isConnected || location.hash !== '#/alertas') return;
+      const { politicians, prefs, alerts } = store.get();
+      if (prefs !== snapshot.prefs || politicians !== snapshot.politicians) {
+        status.textContent = 'A lista ou as preferências mudaram. Verifique novamente.';
+        return;
+      }
+      let count;
+      try {
+        count = store.addAlerts(fresh);
+      } catch {
+        status.textContent = 'Não foi possível salvar os alertas. Confira o espaço disponível e tente novamente.';
+        return;
+      }
+      const found = count === 1 ? '1 alerta novo.' : `${count} alertas novos.`;
+      status.textContent = failures.length
+        ? `${count ? `${found} ` : ''}Não foi possível consultar: ${failures.join(', ')}. Tente novamente.`
+        : count ? found : 'Nenhum alerta novo.';
+      if (count && 'Notification' in window && Notification.permission === 'granted') {
         const first = fresh.find((a) => !alerts.some((old) => old.id === a.id));
-        if (first) new Notification(APP_NAME, { body: first.text, icon: '/icon.svg' });
+        try {
+          if (first) new Notification(APP_NAME, { body: first.text, icon: '/icon.svg' });
+        } catch {
+          toast('Alertas salvos, mas o aparelho não pôde exibir a notificação.', 'info');
+        }
       }
     } catch {
-      toast('Erro temporário ao consultar as bases de dados abertas.', 'error');
+      status.textContent = 'Não foi possível consultar as fontes. Tente novamente.';
+    } finally {
+      check.removeAttribute('aria-busy');
+      check.removeAttribute('aria-disabled');
     }
-    render(root);
   };
 }
