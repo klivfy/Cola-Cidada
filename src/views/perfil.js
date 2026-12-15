@@ -17,7 +17,7 @@ export function render(root) {
     <div class="top"><h1>Perfil e dados</h1></div>
 
     <div class="stack u-gap-24 u-maxw-680">
-      <form class="settings-section" id="card-domicile">
+      <form class="stack settings-section" id="card-domicile">
         <h2 class="h2">Domicílio eleitoral</h2>
         <p class="muted">Usado para sugerir a Assembleia e a Câmara Municipal da sua região.</p>
         <div class="grid g2">
@@ -35,14 +35,14 @@ export function render(root) {
         <button type="submit" class="btn outlined u-align-self-flex-start" id="btn-save-domicile">Salvar domicílio</button>
       </form>
 
-      <section class="settings-section">
+      <section class="stack settings-section">
         <h2 class="h2">Dados neste aparelho</h2>
         <p id="local-summary"></p>
         <p class="muted">Acompanhar alguém não indica em quem você votou.</p>
         <a class="btn outlined u-align-self-flex-start" href="#/meus-politicos">Quem acompanho</a>
       </section>
 
-      <section class="settings-section">
+      <section class="stack settings-section">
         <h2 class="h2">Backup & Portabilidade (Art. 18 LGPD)</h2>
         <p class="muted" id="backup-limit">Para restaurar, escolha um arquivo JSON de até 5 MB.</p>
         <div class="row page-actions">
@@ -57,7 +57,7 @@ export function render(root) {
         <p id="backup-error" class="u-c-error" role="alert" hidden></p>
       </section>
 
-      <section class="settings-section">
+      <section class="stack settings-section">
         <h2 class="h2">Privacidade & LGPD</h2>
         <p class="muted">
           O ${APP_NAME} opera sob o princípio da <b>minimização absoluta de dados</b> (Art. 6º, III da Lei 13.709/18). Suas escolhas eleitorais e histórico de auditoria são dados pessoais sensíveis e <b>nunca são transmitidos para servidores remotos</b>.

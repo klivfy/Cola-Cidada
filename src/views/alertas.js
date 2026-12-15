@@ -21,7 +21,7 @@ function alertItem(a) {
   const url = safeUrl(a.url);
   const action = a.read === true ? 'Marcar como não lido' : 'Marcar como lido';
   return `
-    <article class="settings-section alert-item" data-kind="${kind}" data-alert-id="${esc(a.id)}">
+    <article class="stack settings-section alert-item" data-kind="${kind}" data-alert-id="${esc(a.id)}">
       <div class="row between sm">
         <b>${label}</b>
         <span class="muted">${fmtDate(a.ts) || 'Data não informada'}</span>
@@ -47,15 +47,15 @@ function applyFilter(root) {
 }
 
 // Não remontar o formulário, o filtro nem o botão da consulta a cada gravação.
-let displayedAlerts;
+const displayedAlerts = new WeakMap();
 export function onStore(root, { prefs, alerts }) {
   const stream = $('#alerts-stream', root);
   if (!stream) return;
   root.querySelectorAll('[data-pref]').forEach((input) => {
     input.checked = prefOn(prefs, input.dataset.pref);
   });
-  if (alerts === displayedAlerts) return;
-  displayedAlerts = alerts;
+  if (alerts === displayedAlerts.get(stream)) return;
+  displayedAlerts.set(stream, alerts);
   const focused = document.activeElement;
   const item = focused.closest('.alert-item');
   const unread = unreadCount(alerts);
@@ -116,7 +116,7 @@ export function render(root) {
 
       <aside class="stack" aria-labelledby="preferences-title">
         <h2 class="h2" id="preferences-title">Preferências</h2>
-        <div class="settings-section">
+        <div class="stack settings-section">
           ${toggles.map(([key, title, description]) => `
             <label class="preference-row">
               <span class="u-flex-1">
@@ -145,7 +145,6 @@ export function render(root) {
     activeFilter = filter.value;
     applyFilter(root);
   };
-  displayedAlerts = undefined;
   onStore(root, store.get());
 
   const error = $('#preference-error', root);

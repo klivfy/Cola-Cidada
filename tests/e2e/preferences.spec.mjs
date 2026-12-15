@@ -21,7 +21,7 @@ test('perfil: o domicílio em edição e o foco sobrevivem à atualização do r
   await seed(page, { politicians: [] });
   await go(page, 'perfil');
   await expect(page.locator('#view h1')).toHaveText('Perfil e dados');
-  await expect(page.getByRole('link', { name: 'Quem acompanho', exact: true })).toHaveAttribute('href', '#/meus-politicos');
+  await expect(page.locator('#view').getByRole('link', { name: 'Quem acompanho' })).toHaveAttribute('href', '#/meus-politicos');
   const city = page.getByLabel('Município', { exact: true });
   const save = page.locator('#btn-save-domicile');
   await expect(save).toBeDisabled();
@@ -51,7 +51,8 @@ test('backup: Tab, Enter e Espaço; cancelar e confirmar a prévia devolvem o fo
   await page.keyboard.press('Shift+Tab');
   const open = async (key) => {
     const chooser = page.waitForEvent('filechooser');
-    await page.keyboard.press(key);
+    await expect(restore).toBeFocused();
+    await restore.press(key);
     return chooser;
   };
   const first = await open('Enter');
