@@ -829,7 +829,8 @@ test.describe('fluxos', () => {
     await page.locator('#house-tabs [data-house=confronto]').click();
     await page.locator('#sel-pol-a').selectOption('1');
     await page.locator('#sel-pol-b').selectOption('3');
-    await expect(page.locator('#confronto-results')).toContainText('100% de Alinhamento');
+    await expect(page.locator('#confronto-results')).toContainText('100% de votos iguais');
+    await expect(page.locator('#confronto-results caption')).toContainText('Fonte: Câmara dos Deputados');
   });
 
   test('alertas: sem acompanhar ninguém chegam as votações do Plenário; os filtros escondem o que não é do tipo', async ({ page }) => {
@@ -846,10 +847,10 @@ test.describe('fluxos', () => {
     await expect(page.locator('.alert-item[data-kind=plenario]')).toHaveCount(1);
     await expect(page.locator('.alert-item[data-kind=plenario]')).toContainText('Câmara — Aprovado o projeto de saneamento');
     // alerta antigo, sem tipo, conta como voto de quem a pessoa acompanha
-    await page.locator('#alert-filters [data-filter=plenario]').click();
-    await expect(page.locator('#alert-filters [data-filter=plenario]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#alert-filters').selectOption('plenario');
+    await expect(page.locator('#alert-filters')).toHaveValue('plenario');
     await expect(page.locator('.alert-item:visible')).toHaveCount(1);
-    await page.locator('#alert-filters [data-filter=gasto]').click();
+    await page.locator('#alert-filters').selectOption('gasto');
     await expect(page.locator('.alert-item:visible')).toHaveCount(0);
     await expect(page.locator('#alerts-empty-filter')).toBeVisible();
   });

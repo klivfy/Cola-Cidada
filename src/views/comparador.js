@@ -198,14 +198,15 @@ export async function render(root) {
         </div>
         <button class="btn ghost sm" id="btn-glossary"><span class="mi" aria-hidden="true">menu_book</span>Glossário</button>
       </div>
-      <div class="row u-gap-6" id="theme-chips" role="group" aria-label="Filtrar por tema" data-edge-fade>
-        <button class="chip green u-cursor-pointer" data-filter="all" aria-pressed="true">Todos os temas</button>
-        <button class="chip u-cursor-pointer" data-filter="economia">Economia e impostos</button>
-        <button class="chip u-cursor-pointer" data-filter="tecnologia">Tecnologia e dados</button>
-        <button class="chip u-cursor-pointer" data-filter="social-saude">Social e saúde</button>
-        <button class="chip u-cursor-pointer" data-filter="meio-ambiente">Meio ambiente e terras</button>
-        <button class="chip u-cursor-pointer" data-filter="seguranca">Segurança</button>
-      </div>
+      <fieldset class="comparador-themes row u-gap-6" id="theme-chips" data-edge-fade>
+        <legend class="sr-only">Filtrar por tema</legend>
+        <button type="button" class="chip green u-cursor-pointer" data-filter="all" aria-pressed="true">Todos os temas</button>
+        <button type="button" class="chip u-cursor-pointer" data-filter="economia">Economia e impostos</button>
+        <button type="button" class="chip u-cursor-pointer" data-filter="tecnologia">Tecnologia e dados</button>
+        <button type="button" class="chip u-cursor-pointer" data-filter="social-saude">Social e saúde</button>
+        <button type="button" class="chip u-cursor-pointer" data-filter="meio-ambiente">Meio ambiente e terras</button>
+        <button type="button" class="chip u-cursor-pointer" data-filter="seguranca">Segurança</button>
+      </fieldset>
     </div>
 
     ${followedList(politicians)}

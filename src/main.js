@@ -474,24 +474,12 @@ window.addEventListener('hashchange', () => {
   }
 });
 
-function shouldRefreshUiAfterFollowedUpdate() {
-  if (document.querySelector('.overlay:not(.closing)')) return false;
-  const el = document.activeElement;
-  if (el && (el.matches?.('input, textarea, select, [contenteditable="true"]') || el.isContentEditable)) {
-    return false;
-  }
-  return true;
-}
-
 // Nada a escolher no primeiro acesso: o Painel abre direto, com tudo público.
 // Refresh de fichas roda em segundo plano: APIs oficiais não devem segurar a primeira tela
 // (e os e2e bloqueiam a rede externa — um await aqui travava #view).
+// store.set no refresh já notifica os assinantes (onStore no lugar, ou render); não remontar de novo.
 render();
-refreshFollowed()
-  .then((changed) => {
-    if (changed && shouldRefreshUiAfterFollowedUpdate()) render();
-  })
-  .catch(() => {});
+refreshFollowed().catch(() => {});
 
 // Depois da primeira pintura, aquece as outras rotas no ócio (offline/SW já as listam no shell).
 if (typeof requestIdleCallback === 'function') requestIdleCallback(() => prefetchViews(), { timeout: 4000 });

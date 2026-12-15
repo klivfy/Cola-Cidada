@@ -203,6 +203,8 @@ export async function refreshFollowed() {
     return next;
   });
 
+  // Importação ou limpeza durante a consulta: a lista em memória já não é a que lemos.
+  if (store.get().politicians !== list) return false;
   if (changed) store.set({ politicians: nextList });
   return changed;
 }

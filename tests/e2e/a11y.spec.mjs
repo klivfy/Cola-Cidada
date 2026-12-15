@@ -106,7 +106,10 @@ test.describe('leitor de tela e teclado', () => {
     for (const r of ROUTES) {
       await go(page, r);
       const tree = await page.locator('#app').ariaSnapshot();
-      const leaked = [...ICONS].filter((name) => new RegExp(`\\b${name}\\b`).test(tree));
+      // ariaSnapshot nomeia o papel no início da linha (`- group "…":`); isso colide com
+      // nomes de ícone (ex.: group) e não é vazamento de ligadura.
+      const withoutRoles = tree.replace(/(^|\n)(\s*-\s*)([a-z0-9_-]+)\b/g, '$1$2');
+      const leaked = [...ICONS].filter((name) => new RegExp(`\\b${name}\\b`).test(withoutRoles));
       expect(leaked, `${r}: ícones lidos em voz alta`).toEqual([]);
     }
   });
