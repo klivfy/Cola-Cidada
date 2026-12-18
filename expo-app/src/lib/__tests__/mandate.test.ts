@@ -1,17 +1,17 @@
 import { defaultMandate, formatDate, mandateProgress, ROLES } from '../mandate';
 
 describe('defaultMandate', () => {
-  it('usa as datas oficiais de cada cargo', () => {
-    expect(defaultMandate('dep-federal')).toEqual(['2023-02-01', '2027-01-31']);
-    expect(defaultMandate('senador')).toEqual(['2023-02-01', '2031-01-31']);
+  it('usa as datas oficiais de cada cargo (ciclo 2027–2031)', () => {
+    expect(defaultMandate('dep-federal')).toEqual(['2027-02-01', '2031-01-31']);
+    expect(defaultMandate('senador')).toEqual(['2027-02-01', '2035-01-31']);
     expect(defaultMandate('vereador')).toEqual(['2025-01-01', '2028-12-31']);
-    expect(defaultMandate('governador')).toEqual(['2023-01-01', '2027-01-05']);
+    expect(defaultMandate('governador')).toEqual(['2027-01-06', '2031-01-05']);
   });
 
-  it('deputado estadual de SP começa em 15/03/2023 (posse da ALESP); os demais, em 01/02/2023', () => {
-    expect(defaultMandate('dep-estadual', 'SP')).toEqual(['2023-03-15', '2027-01-31']);
-    expect(defaultMandate('dep-estadual', 'sp')?.[0]).toBe('2023-03-15');
-    expect(defaultMandate('dep-estadual', 'MG')).toEqual(['2023-02-01', '2027-01-31']);
+  it('deputado estadual: posse em 1/fev/2027 em todas as UFs (inclusive SP)', () => {
+    expect(defaultMandate('dep-estadual', 'SP')).toEqual(['2027-02-01', '2031-01-31']);
+    expect(defaultMandate('dep-estadual', 'sp')?.[0]).toBe('2027-02-01');
+    expect(defaultMandate('dep-estadual', 'MG')).toEqual(['2027-02-01', '2031-01-31']);
   });
 
   it('todo cargo tem rótulo; todos, menos ministro do STF, têm mandato', () => {
@@ -41,28 +41,28 @@ describe('formatDate', () => {
 });
 
 describe('mandateProgress', () => {
-  const p = { roleKey: 'dep-federal' as const, uf: 'SP', mandate: ['2023-02-01', '2027-01-31'] as [string, string] };
+  const p = { roleKey: 'dep-federal' as const, uf: 'SP', mandate: ['2027-02-01', '2031-01-31'] as [string, string] };
 
   it('calcula a porcentagem e os dias restantes', () => {
-    const r = mandateProgress(p, new Date('2025-02-01T12:00:00Z'));
+    const r = mandateProgress(p, new Date('2029-02-01T12:00:00Z'));
     expect(r.pct).toBeGreaterThan(48);
     expect(r.pct).toBeLessThan(52);
     expect(r.label).toMatch(/^\d+ dias restantes$/);
-    expect(r.end).toBe('31/01/2027');
+    expect(r.end).toBe('31/01/2031');
     expect(r.ended).toBe(false);
   });
 
   it('antes do início fica em 0%; depois do fim, em 100% e encerrado', () => {
     expect(mandateProgress(p, new Date('2020-01-01')).pct).toBe(0);
-    const done = mandateProgress(p, new Date('2030-01-01'));
+    const done = mandateProgress(p, new Date('2032-01-01'));
     expect(done.pct).toBe(100);
     expect(done.ended).toBe(true);
     expect(done.label).toBe('Mandato encerrado');
   });
 
   it('sem mandato salvo usa o padrão do cargo', () => {
-    const r = mandateProgress({ roleKey: 'senador', uf: 'SP' }, new Date('2027-01-31'));
-    expect(r.end).toBe('31/01/2031');
+    const r = mandateProgress({ roleKey: 'senador', uf: 'SP' }, new Date('2031-01-31'));
+    expect(r.end).toBe('31/01/2035');
     expect(r.pct).toBeGreaterThan(40);
   });
 });

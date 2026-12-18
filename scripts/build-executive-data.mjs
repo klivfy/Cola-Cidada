@@ -1,9 +1,9 @@
 // Gera src/data/executivo.json (Presidente, 27 Governadores e 26 Prefeitos de capitais, com seus vices)
-// a partir dos dados abertos do TSE (consulta_cand de 2022 e 2024).
+// a partir dos dados abertos do TSE.
 //
-// Uso:
-//   node scripts/build-executive-data.mjs <dir-consulta-cand-2022> <dir-consulta-cand-2024>
-// Os zips ficam em https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_{2022,2024}.zip
+// Uso (ciclo 2026 → posse 2027; prefeitos de capital continuam 2024):
+//   node scripts/build-executive-data.mjs <dir-consulta-cand-2026> <dir-consulta-cand-2024>
+// Zips: https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_{2026,2024}.zip
 //
 // O TSE registra quem foi eleito, não quem ocupa o cargo hoje. Renúncias e afastamentos entram em
 // src/data/titulares.json (aplicado por cima, com fonte e data), nunca editando o arquivo gerado.
@@ -12,9 +12,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FEDERATION_UNITS } from '../src/data/federation.js';
 
-const [cand22, cand24] = process.argv.slice(2);
+const [cand26, cand24] = process.argv.slice(2);
 if (!cand24) {
-  console.error('Uso: build-executive-data.mjs <cand2022> <cand2024>');
+  console.error('Uso: build-executive-data.mjs <cand2026> <cand2024>');
   process.exit(1);
 }
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
@@ -48,7 +48,6 @@ const isElected = (r) => /^ELEITO/.test(r.DS_SIT_TOT_TURNO) && !/N[ÃA]O ELEITO/
 const clean = (v) => (v && !v.startsWith('#') ? v : null);
 const urna = (r) => titleCase(clean(r.NM_URNA_CANDIDATO) || r.NM_CANDIDATO);
 
-// Chapa eleita: mesma SQ do titular não serve para o vice, então casamos pela coligação/partido e UE.
 function elected(rows, cargo, ue) {
   const seen = new Set();
   return rows.filter(
@@ -84,14 +83,11 @@ function entry(r, vice, { id, role, roleKey, prefix, house, source, city, year, 
   };
 }
 
-// O vice da chapa é o candidato do mesmo cargo-vice, na mesma UE, com a mesma coligação.
 const viceOf = (rows, viceCargo, r) =>
   elected(rows, viceCargo, r.SG_UE).find((v) => v.SQ_COLIGACAO === r.SQ_COLIGACAO && v.NR_PARTIDO !== undefined) ||
   elected(rows, viceCargo, r.SG_UE)[0] ||
   null;
 
-// Quem ocupa o cargo hoje (titulares.json) vale mais do que quem foi eleito (TSE). Se for a mesma pessoa,
-// a ficha do TSE continua valendo; se não for, a ficha fica com o eleito e o ocupante aparece sem ela.
 const words = (s) => norm(s).replace(/[^A-Z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
 function samePerson(current, e) {
   const known = new Set([...words(e.name), ...words(e.fullName)]);
@@ -104,7 +100,6 @@ function applyHolder(e, h, label) {
   const prefix = e.name.split(' ')[0];
   const out = {
     ...e,
-    // nome e partido de hoje: o nome de urna do TSE é curto ("Clécio") e o partido muda
     name: `${prefix} ${h.name}`,
     fullName: same ? e.fullName : h.name,
     party: h.party,
@@ -112,7 +107,6 @@ function applyHolder(e, h, label) {
     ...(h.desde ? { desde: h.desde } : {}),
     ...(h.nota ? { nota: h.nota } : {}),
   };
-  // o vice do TSE só vale para quem foi eleito; um sucessor assume sem vice, salvo informação em contrário
   if (h.vice) out.vice = { name: h.vice };
   else if (!same) delete out.vice;
   if (!same) {
@@ -122,7 +116,8 @@ function applyHolder(e, h, label) {
     if (h.desde) out.mandate = [h.desde, e.mandate[1]];
     delete out.tse;
     out.pageUrl = 'https://divulgacandcontas.tse.jus.br/divulga/';
-  } else if (since && h.desde > `${e.tse.year + 1}-01-01`) {
+  } else if (since && h.desde > e.mandate[0]) {
+    // Só anuncia "desde" se o ocupante assumiu depois do início do mandato eleito
     out.situacao = `${label} desde ${since}`;
   }
   return out;
@@ -131,27 +126,30 @@ function applyHolder(e, h, label) {
 const bySort = (a, b) => a.name.localeCompare(b.name, 'pt-BR');
 const result = { consultadoEm: titulares.consultadoEm, fonteOcupantes: titulares.fonte, presidente: [], governadores: [], prefeitos: [] };
 
-const br = parseCsv(join(cand22, 'consulta_cand_2022_BR.csv'));
+// EC 111/2021: posse em 6/jan; mandato 2027–2031
+const EXEC_MANDATE = ['2027-01-06', '2031-01-05'];
+
+const br = parseCsv(join(cand26, 'consulta_cand_2026_BR.csv'));
 for (const r of elected(br, 'PRESIDENTE')) {
   result.presidente.push(
     entry(r, viceOf(br, 'VICE-PRESIDENTE', r), {
       id: 'exe-presidente', role: 'Presidente da República', roleKey: 'presidente', prefix: 'Presidente',
-      house: 'Presidência da República', source: 'executivo', year: 2022, mandate: ['2023-01-01', '2027-01-05'],
+      house: 'Presidência da República', source: 'executivo', year: 2026, mandate: EXEC_MANDATE,
     })
   );
 }
 
 for (const u of FEDERATION_UNITS) {
-  const rows22 = parseCsv(join(cand22, `consulta_cand_2022_${u.uf}.csv`));
-  for (const r of elected(rows22, 'GOVERNADOR')) {
+  const rows26 = parseCsv(join(cand26, `consulta_cand_2026_${u.uf}.csv`));
+  for (const r of elected(rows26, 'GOVERNADOR')) {
     result.governadores.push(
-      entry(r, viceOf(rows22, 'VICE-GOVERNADOR', r), {
+      entry(r, viceOf(rows26, 'VICE-GOVERNADOR', r), {
         id: `exe-gov-${u.uf.toLowerCase()}`, role: 'Governador', roleKey: 'governador', prefix: 'Gov.',
-        house: `Governo do Estado — ${u.name}`, source: 'executivo', year: 2022, mandate: ['2023-01-01', '2027-01-05'],
+        house: `Governo do Estado — ${u.name}`, source: 'executivo', year: 2026, mandate: EXEC_MANDATE,
       })
     );
   }
-  if (!u.hasCouncil) continue; // o DF não elege prefeito
+  if (!u.hasCouncil) continue;
   const rows24 = parseCsv(join(cand24, `consulta_cand_2024_${u.uf}.csv`));
   const cap = norm(u.capital);
   const capRows = rows24.filter((r) => norm(r.NM_UE) === cap);

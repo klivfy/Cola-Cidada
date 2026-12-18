@@ -266,6 +266,15 @@ export const PARTIDOS = {
   "pagina": "https://commons.wikimedia.org/wiki/File:Logomarca_O_Democrata_35.png",
   "restricoes": "trademarked"
  },
+ "DEMOCRATA": {
+  "sigla": "DEMOCRATA",
+  "nome": "Democrata (antigo PMB)",
+  "arquivo": "/partidos/DEMOCRATA.png",
+  "licenca": "Public domain",
+  "autor": "Democrata 35",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Logomarca_O_Democrata_35.png",
+  "restricoes": "trademarked"
+ },
  "MISSAO": {
   "sigla": "MISSÃO",
   "nome": "Partido Missão",

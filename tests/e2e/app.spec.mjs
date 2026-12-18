@@ -574,7 +574,7 @@ test.describe('fluxos', () => {
     await expect(follow).toHaveAttribute('aria-pressed', 'true');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('monitor-cidadao:v1')).politicians[0]);
     expect(saved.uf).toBe('MG');
-    expect(saved.mandate).toEqual(['2023-02-01', '2027-01-31']);
+    expect(saved.mandate).toEqual(['2027-02-01', '2031-01-31']);
     expect(saved.tse?.ballotNumber).toBeTruthy();
     // a lista atrás do diálogo não foi remontada: o selo aparece no cartão e a busca continua lá
     await page.keyboard.press('Escape');
@@ -587,10 +587,13 @@ test.describe('fluxos', () => {
     await go(page, 'painel');
     await chooseSection(page, 'governadores');
     await expect(page.locator('#painel-count')).toContainText('27 resultados');
-    await page.locator('#painel-q').fill('minas');
+    // prefeitos de capital ainda registram sucessões mid-term (ciclo 2024); governadores 2027 = eleitos TSE
+    await chooseSection(page, 'prefeitos');
+    await page.locator('#painel-q').fill('belo horizonte');
     await expect(page.locator('#painel-count')).toHaveText('1 resultado');
     await page.locator('.painel-open').click();
-    await expect(page.locator('.office-list')).toContainText('Eleito(a) na chapa original');
+    // o modal do prefeito tem vários .office-list (cidade, emendas, cargo); a chapa fica no modal
+    await expect(page.locator('.overlay .modal')).toContainText('Eleito(a) na chapa original');
     await page.keyboard.press('Escape');
     await chooseSection(page, 'stf');
     await page.locator('.painel-open').first().click();
@@ -739,7 +742,7 @@ test.describe('fluxos', () => {
     await expect(page.locator('.painel-card')).toHaveCount(24); // a lista mostra 24 de cada vez
     await expect(page.locator('.painel-card img.flag[src^="/partidos/"]').first()).toBeVisible();
     await expect(page.locator('.painel-card .chip', { hasText: 'Natural de' })).toHaveCount(0);
-    await expect.poll(() => page.locator('.painel-card img.avatar[src^="/fotos/tse/2022/"]').count()).toBeGreaterThan(15);
+    await expect.poll(() => page.locator('.painel-card img.avatar[src^="/fotos/tse/2026/"]').count()).toBeGreaterThan(15);
     await expect.poll(() => loaded(page.locator('.painel-card img.avatar'))).toBe(true);
   });
 
@@ -768,14 +771,14 @@ test.describe('fluxos', () => {
     await expect(page.locator('.pol-card', { hasText: 'Danilo Balas' }).locator('img.flag[src="/partidos/PL.png"]')).toBeVisible();
   });
 
-  test('créditos das imagens: fotos do STF com autor e licença, e as bandeiras de 31 partidos e 27 estados', async ({ page }) => {
+  test('créditos das imagens: fotos do STF com autor e licença, e as bandeiras de 32 partidos e 27 estados', async ({ page }) => {
     await seed(page, { politicians: [] });
     await go(page, 'painel');
     await page.locator('#creditos-btn').focus(); // pelo teclado: as barras fixas do celular cobrem o botão no clique
     await page.keyboard.press('Enter');
     await expect(page.locator('#creditos')).toContainText('Fotos dos ministros do STF (Wikimedia Commons)');
     await expect(page.locator('#creditos')).toContainText('Marcelo Camargo/Agência Brasil · CC BY 3.0 br');
-    await expect(page.locator('#creditos li')).toHaveCount(10 + 31 + 27);
+    await expect(page.locator('#creditos li')).toHaveCount(10 + 32 + 27);
     await expect(page.locator('#creditos')).toContainText('não têm vínculo partidário');
   });
 
@@ -816,7 +819,7 @@ test.describe('fluxos', () => {
     test('cadastro antigo com data da ALESP exibe o mandato correto', async ({ page }) => {
       await seed(page);
       await go(page, 'meus-politicos');
-      await expect(page.locator('.pol-card').nth(2)).toContainText('31/01/2027');
+      await expect(page.locator('.pol-card').nth(2)).toContainText('31/01/2031');
     });
   });
 

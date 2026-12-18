@@ -151,18 +151,19 @@ Atuação como relator e financiamento de campanha foram removidos: eram valores
 ## Atualizando os dados regionais
 
 ```bash
-# baixar e extrair consulta_cand_{2022,2024}.zip e bem_candidato_{2022,2024}.zip de
+# baixar e extrair consulta_cand_{2026,2024}.zip e bem_candidato_{2026,2024}.zip de
 # https://cdn.tse.jus.br/estatistica/sead/odsele/{consulta_cand,bem_candidato}/
-node scripts/build-regional-data.mjs <cand2022> <cand2024> <bem2022> <bem2024>
+# (2026 = assembleias / mandato 2027–2031; 2024 = vereadores de capital / 2025–2028)
+node scripts/build-regional-data.mjs <cand2026> <cand2024> <bem2026> <bem2024>
 ```
 
 ## Executivo, STF e contas
 
 - **Presidente, governadores e prefeitos das capitais:** `scripts/build-executive-data.mjs` gera `src/data/executivo.json` a partir do
-  `consulta_cand` do TSE (2022 e 2024) e aplica por cima `src/data/titulares.json`, que registra quem ocupa o cargo hoje (renúncias para
-  disputar 2026, sucessões, interinos e a eleição indireta do Amazonas). Quem assumiu no lugar do eleito aparece sem a ficha do TSE, com a
+  `consulta_cand` do TSE (2026 para Presidente/governadores; 2024 para prefeitos de capital) e aplica por cima `src/data/titulares.json`,
+  que registra quem ocupa o cargo hoje quando difere do eleito. Quem assumiu no lugar do eleito aparece sem a ficha do TSE, com a
   data de posse e o nome de quem venceu a eleição. A data da conferência aparece no Painel. Para atualizar, edite `titulares.json` e rode
-  `node scripts/build-executive-data.mjs <consulta_cand_2022> <consulta_cand_2024>`.
+  `node scripts/build-executive-data.mjs <consulta_cand_2026> <consulta_cand_2024>`.
 - **Cidades-polo (as duas maiores economias de cada estado, fora a capital):** `scripts/build-cidades.mjs` consulta o IBGE (SIDRA: PIB dos
   Municípios, tabela 5938, e população do Censo 2022, tabela 4709), escolhe as duas maiores cidades por PIB em cada um dos 26 estados com
   capital municipal (o DF é uma cidade só) e junta os prefeitos e vereadores eleitos em 2024 (TSE). Gera `src/data/cidades.json` (catálogo

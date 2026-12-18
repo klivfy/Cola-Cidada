@@ -440,28 +440,6 @@
   "photo": "/fotos/tse/2024/130002053458.jpg"
  },
  {
-  "id": "cm-mg-130001975802",
-  "name": "Ver. Leonardo Ângelo da Itatiaia",
-  "fullName": "Leonardo Ângelo da Silva",
-  "party": "CIDADANIA",
-  "role": "Vereador",
-  "house": "Câmara Municipal de Belo Horizonte (CMBH)",
-  "source": "cm-mg",
-  "state": "MG",
-  "city": "Belo Horizonte",
-  "situacao": "Eleito(a) em 2024 · mandato 2025–2028 (TSE)",
-  "tse": {
-   "year": 2024,
-   "sq": "130001975802",
-   "ballotNumber": "23456",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 894621.62,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/41238/130001975802",
-  "photo": "/fotos/tse/2024/130001975802.jpg"
- },
- {
   "id": "cm-mg-130002033549",
   "name": "Ver. Loíde Gonçalves",
   "fullName": "Elizete Loide Gonçalves Tavares",
@@ -482,28 +460,6 @@
   },
   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/41238/130002033549",
   "photo": "/fotos/tse/2024/130002033549.jpg"
- },
- {
-  "id": "cm-mg-130001997684",
-  "name": "Ver. Lucas Ganem",
-  "fullName": "Lucas do Carmo Navarro",
-  "party": "PODE",
-  "role": "Vereador",
-  "house": "Câmara Municipal de Belo Horizonte (CMBH)",
-  "source": "cm-mg",
-  "state": "MG",
-  "city": "Belo Horizonte",
-  "situacao": "Eleito(a) em 2024 · mandato 2025–2028 (TSE)",
-  "tse": {
-   "year": 2024,
-   "sq": "130001997684",
-   "ballotNumber": "20100",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 30000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/41238/130001997684",
-  "photo": "/fotos/tse/2024/130001997684.jpg"
  },
  {
   "id": "cm-mg-130002172496",
@@ -720,7 +676,7 @@
    "ballotNumber": "20789",
    "coalition": "PARTIDO ISOLADO",
    "declaredAssets": 1583780,
-   "status": "ELEITO POR MÉDIA"
+   "status": "ELEITO POR QP"
   },
   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/41238/130001997715",
   "photo": "/fotos/tse/2024/130001997715.jpg"
@@ -746,6 +702,50 @@
   },
   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/41238/130001998164",
   "photo": "/fotos/tse/2024/130001998164.jpg"
+ },
+ {
+  "id": "cm-mg-130001975796",
+  "name": "Ver. Reinaldinho",
+  "fullName": "Reinaldo Oliveira Batista",
+  "party": "PSDB",
+  "role": "Vereador",
+  "house": "Câmara Municipal de Belo Horizonte (CMBH)",
+  "source": "cm-mg",
+  "state": "MG",
+  "city": "Belo Horizonte",
+  "situacao": "Eleito(a) em 2024 · mandato 2025–2028 (TSE)",
+  "tse": {
+   "year": 2024,
+   "sq": "130001975796",
+   "ballotNumber": "45200",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/41238/130001975796",
+  "photo": "/fotos/tse/2024/130001975796.jpg"
+ },
+ {
+  "id": "cm-mg-130001997676",
+  "name": "Ver. Rubão",
+  "fullName": "Rubem Rodrigues de Oliveira Junior",
+  "party": "PODE",
+  "role": "Vereador",
+  "house": "Câmara Municipal de Belo Horizonte (CMBH)",
+  "source": "cm-mg",
+  "state": "MG",
+  "city": "Belo Horizonte",
+  "situacao": "Eleito(a) em 2024 · mandato 2025–2028 (TSE)",
+  "tse": {
+   "year": 2024,
+   "sq": "130001997676",
+   "ballotNumber": "20220",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 36643.24,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/41238/130001997676",
+  "photo": "/fotos/tse/2024/130001997676.jpg"
  },
  {
   "id": "cm-mg-130002033670",

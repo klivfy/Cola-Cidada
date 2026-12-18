@@ -60,7 +60,7 @@
    "ballotNumber": "40123",
    "coalition": "PARTIDO ISOLADO",
    "declaredAssets": 15096995.59,
-   "status": "ELEITO POR MÉDIA"
+   "status": "ELEITO POR QP"
   },
   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/73440/270002196070",
   "photo": "/fotos/tse/2024/270002196070.jpg"
@@ -220,28 +220,6 @@
   "photo": "/fotos/tse/2024/270002012350.jpg"
  },
  {
-  "id": "cm-to-270002012349",
-  "name": "Ver. Juarez Rigol",
-  "fullName": "Juarez Rigol da Silva",
-  "party": "PL",
-  "role": "Vereador",
-  "house": "Câmara Municipal de Palmas (CMP)",
-  "source": "cm-to",
-  "state": "TO",
-  "city": "Palmas",
-  "situacao": "Eleito(a) em 2024 · mandato 2025–2028 (TSE)",
-  "tse": {
-   "year": 2024,
-   "sq": "270002012349",
-   "ballotNumber": "22333",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1340530.92,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/73440/270002012349",
-  "photo": "/fotos/tse/2024/270002012349.jpg"
- },
- {
   "id": "cm-to-270002189993",
   "name": "Ver. Karina Café",
   "fullName": "Karina Rodrigues Coelho de Sá",
@@ -350,6 +328,28 @@
   },
   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/73440/270002283466",
   "photo": "/fotos/tse/2024/270002283466.jpg"
+ },
+ {
+  "id": "cm-to-270002065509",
+  "name": "Ver. Nonatão da Quatro",
+  "fullName": "Raimundo Nonato Ribeiro de Souza",
+  "party": "PP",
+  "role": "Vereador",
+  "house": "Câmara Municipal de Palmas (CMP)",
+  "source": "cm-to",
+  "state": "TO",
+  "city": "Palmas",
+  "situacao": "Eleito(a) em 2024 · mandato 2025–2028 (TSE)",
+  "tse": {
+   "year": 2024,
+   "sq": "270002065509",
+   "ballotNumber": "11444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 657400,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/619/73440/270002065509",
+  "photo": "/fotos/tse/2024/270002065509.jpg"
  },
  {
   "id": "cm-to-270002189999",

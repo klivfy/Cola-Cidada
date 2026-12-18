@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monitor-cidadao-v51';
+const CACHE_NAME = 'monitor-cidadao-v52';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
