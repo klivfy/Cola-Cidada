@@ -5,6 +5,7 @@ import { avatar, esc, fmtDate, tablist, $, skeleton } from '../ui.js';
 import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
 import { safeUrl } from '../urls.js';
+import { pageTitle } from '../brand.js';
 
 function voteLabel(vote) {
   const shown = voteDisplay(vote);
@@ -175,23 +176,37 @@ function mpvCard(m) {
   </article>`;
 }
 
+
+// Um job por superfície: Votações (Câmara/Senado) · Confrontar · Medidas.
+const JOBS = {
+  votacoes: { title: 'Votações', blurb: 'Votações nominais recentes da Câmara e do Senado.' },
+  confronto: { title: 'Confrontar deputados', blurb: 'Compare como dois deputados federais votaram nas mesmas matérias.' },
+  medidas: { title: 'Medidas e emendas', blurb: 'Medidas provisórias recentes e guia das emendas Pix.' },
+};
+
 export async function render(root) {
   const { politicians } = store.get();
   const deputies = politicians.filter((p) => p.camaraId);
   const senators = politicians.filter((p) => p.senadoId);
+  let job = 'votacoes';
+  let house = 'camara';
 
   root.innerHTML = `
     <header class="top comparador-top">
-      <h1>Comparador</h1>
+      <h1>${JOBS.votacoes.title}</h1>
+      <p class="sm muted" id="comparador-blurb">${JOBS.votacoes.blurb}</p>
     </header>
     <div class="comparador-filters stack u-gap-8 u-mb-16">
-      <div class="tabs" id="house-tabs" aria-label="Casa legislativa e outras consultas">
+      <div class="tabs" id="job-tabs" aria-label="O que consultar">
+        <button class="on" data-job="votacoes">Votações</button>
+        <button data-job="confronto">Confrontar</button>
+        <button data-job="medidas">Medidas</button>
+      </div>
+      <div class="tabs painel-tabs" id="house-tabs" aria-label="Casa legislativa">
         <button class="on" data-house="camara">Câmara</button>
         <button data-house="senado">Senado</button>
-        <button data-house="executivo">Medidas e emendas</button>
-        <button data-house="confronto">Comparar deputados</button>
       </div>
-      <div class="row between">
+      <div class="row between" id="comparador-tools">
         <div class="comparador-search u-flex-1">
           <label class="label" for="search-filter">Buscar votações</label>
           <input class="input" id="search-filter" placeholder="Palavra-chave ou tema">
@@ -214,15 +229,22 @@ export async function render(root) {
 
     ${followedList(politicians)}
 
-    <div id="camara-pane" class="stack">
-      <div id="camara-list" class="stack">${skeleton('Carregando votações da Câmara dos Deputados…', 2)}</div>
+    <div id="votacoes-pane" class="stack">
+      <div id="camara-pane" class="stack">
+        <div id="camara-list" class="stack">${skeleton('Carregando votações da Câmara dos Deputados…', 2)}</div>
+      </div>
+      <div id="senado-pane" class="stack hidden">
+        <div id="senado-list" class="stack">${skeleton('Carregando votações do Senado Federal…', 2)}</div>
+      </div>
     </div>
 
-    <div id="senado-pane" class="stack hidden">
-      <div id="senado-list" class="stack">${skeleton('Carregando votações do Senado Federal…', 2)}</div>
+    <div id="confronto-pane" class="stack hidden">
+      <h2 class="h2 u-fs-16">Como votaram os dois deputados?</h2>
+      <p class="sm muted">Escolha dois deputados federais. A comparação considera apenas as votações recentes em que há registro de voto dos dois.</p>
+      <div id="confronto-form" class="stack u-gap-14">${skeleton('Carregando a lista de deputados das votações recentes…', 1)}</div>
     </div>
 
-    <div id="executivo-pane" class="stack hidden">
+    <div id="medidas-pane" class="stack hidden">
       <details class="emendas-guide">
         <summary>Como acompanhar as emendas Pix da sua cidade?</summary>
         <div class="stack sm u-gap-8">
@@ -250,22 +272,19 @@ export async function render(root) {
         ${skeleton('Carregando Medidas Provisórias…', 2)}
       </div>
     </div>
-
-    <div id="confronto-pane" class="stack hidden">
-      <h2 class="h2 u-fs-16">Como votaram os dois deputados?</h2>
-      <p class="sm muted">Escolha dois deputados federais. A comparação considera apenas as votações recentes em que há registro de voto dos dois.</p>
-      <div id="confronto-form" class="stack u-gap-14">${skeleton('Carregando a lista de deputados das votações recentes…', 1)}</div>
-    </div>
   `;
 
   $('#btn-glossary', root).onclick = () => openGlossaryModal();
 
-  // Tabs do Comparador
-  const tabButtons = root.querySelectorAll('#house-tabs button');
+  const jobTabs = root.querySelectorAll('#job-tabs button');
+  const houseTabs = root.querySelectorAll('#house-tabs button');
+  const votacoesPane = $('#votacoes-pane', root);
   const camaraPane = $('#camara-pane', root);
   const senadoPane = $('#senado-pane', root);
-  const executivoPane = $('#executivo-pane', root);
   const confrontoPane = $('#confronto-pane', root);
+  const medidasPane = $('#medidas-pane', root);
+  const titleEl = $('h1', root);
+  const blurbEl = $('#comparador-blurb', root);
 
   let mpvLoaded = false;
 
@@ -374,23 +393,48 @@ export async function render(root) {
     }
   }
 
-  tabButtons.forEach((btn) => {
+  function paintJob() {
+    const meta = JOBS[job] || JOBS.votacoes;
+    titleEl.textContent = meta.title;
+    blurbEl.textContent = meta.blurb;
+    document.title = pageTitle(meta.title);
+    jobTabs.forEach((b) => b.classList.toggle('on', b.dataset.job === job));
+    votacoesPane.classList.toggle('hidden', job !== 'votacoes');
+    confrontoPane.classList.toggle('hidden', job !== 'confronto');
+    medidasPane.classList.toggle('hidden', job !== 'medidas');
+    $('#house-tabs', root).hidden = job !== 'votacoes';
+    $('#theme-chips-wrap', root).classList.toggle('hidden', job !== 'votacoes');
+    $('.comparador-search', root).classList.toggle('hidden', job === 'confronto');
+    $('label[for="search-filter"]', root).textContent =
+      job === 'medidas' ? 'Buscar medidas provisórias' : 'Buscar votações';
+    if (job === 'votacoes') paintHouse();
+    if (job === 'medidas') loadMpvList();
+    if (job === 'confronto') computeConfrontation();
+  }
+
+  function paintHouse() {
+    houseTabs.forEach((b) => b.classList.toggle('on', b.dataset.house === house));
+    camaraPane.classList.toggle('hidden', house !== 'camara');
+    senadoPane.classList.toggle('hidden', house !== 'senado');
+  }
+
+  jobTabs.forEach((btn) => {
     btn.onclick = () => {
-      tabButtons.forEach((b) => b.classList.remove('on'));
-      btn.classList.add('on');
-      const house = btn.dataset.house;
-      camaraPane.classList.toggle('hidden', house !== 'camara');
-      senadoPane.classList.toggle('hidden', house !== 'senado');
-      executivoPane.classList.toggle('hidden', house !== 'executivo');
-      confrontoPane.classList.toggle('hidden', house !== 'confronto');
-      $('.comparador-search', root).classList.toggle('hidden', house === 'confronto');
-      $('label[for="search-filter"]', root).textContent = house === 'executivo' ? 'Buscar medidas provisórias' : 'Buscar votações';
-      $('#theme-chips-wrap', root).classList.toggle('hidden', house === 'executivo' || house === 'confronto');
-      if (house === 'executivo') loadMpvList();
-      if (house === 'confronto') computeConfrontation();
+      if (btn.dataset.job === job) return;
+      job = btn.dataset.job;
+      paintJob();
     };
   });
+  houseTabs.forEach((btn) => {
+    btn.onclick = () => {
+      if (btn.dataset.house === house) return;
+      house = btn.dataset.house;
+      paintHouse();
+    };
+  });
+  tablist($('#job-tabs', root), (b) => $(`#${b.dataset.job}-pane`, root));
   tablist($('#house-tabs', root), (b) => $(`#${b.dataset.house}-pane`, root));
+  paintJob();
 
   // Filtros combinados
   let activeTheme = 'all';

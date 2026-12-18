@@ -366,7 +366,7 @@ test.describe('navegação entre telas', () => {
     await navLink(page, 'comparador').click(); // adiante na navegação
     // espera a tela nova montar antes de voltar: com a página lenta os dois hashchange se acumulariam e o app,
     // ao tratá-los, já leria o endereço final (inicio → inicio, sem transição)
-    await expect(page.locator('#view h1')).toContainText('Comparador');
+    await expect(page.locator('#view h1')).toContainText('Votações');
     await page.goBack(); // para trás
     await expect(page.locator('#view h1')).toHaveText('Resumo do acompanhamento');
     const diag = async () => `ambiente: ${JSON.stringify(env)} chamadas: ${JSON.stringify(await page.evaluate(() => window.__vt))} hash: ${await page.evaluate(() => location.hash)}`;
@@ -384,7 +384,7 @@ test.describe('navegação entre telas', () => {
     });
     await navLink(page, 'comparador').click();
     await expect(page).toHaveURL(/#\/comparador$/);
-    await expect(page.locator('#view h1')).toContainText('Comparador');
+    await expect(page.locator('#view h1')).toContainText('Votações');
     expect(await page.evaluate(() => window.__dirs)).toEqual([]);
   });
 });
@@ -393,8 +393,8 @@ test.describe('abas e carregamento', () => {
   test('o indicador acompanha a aba ativa e desliza ao trocar; o painel entra com esmaecimento', async ({ page }) => {
     await seed(page);
     await go(page, 'comparador');
-    const tabs = page.locator('#house-tabs > button');
-    const ind = page.locator('#house-tabs > .tab-ind');
+    const tabs = page.locator('#job-tabs > button');
+    const ind = page.locator('#job-tabs > .tab-ind');
     const gap = async (tab) => {
       const [a, b] = await Promise.all([ind.boundingBox(), tab.boundingBox()]);
       return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.width - b.width), Math.abs(a.height - b.height));
@@ -405,7 +405,7 @@ test.describe('abas e carregamento', () => {
     expect(await tabs.nth(0).evaluate((b) => getComputedStyle(b).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
 
     const anim = await page.evaluate(() => {
-      const btn = document.querySelectorAll('#house-tabs > button')[1];
+      const btn = document.querySelectorAll('#job-tabs > button')[1];
       btn.click();
       const panel = document.getElementById(btn.getAttribute('aria-controls'));
       return getComputedStyle(panel).animationName;
@@ -858,11 +858,42 @@ test.describe('fluxos', () => {
     // quem não estava presente (NA) não entra na lista
     await page.locator('#senado-list details.vote-details summary').click();
     await expect(page.locator('#senado-list .vote-list li')).toHaveCount(1);
-    await page.locator('#house-tabs [data-house=confronto]').click();
+    await page.locator('#job-tabs [data-job=confronto]').click();
     await page.locator('#sel-pol-a').selectOption('1');
     await page.locator('#sel-pol-b').selectOption('3');
     await expect(page.locator('#confronto-results')).toContainText('100% de votos iguais');
     await expect(page.locator('#confronto-results caption')).toContainText('Fonte: Câmara dos Deputados');
+  });
+
+  test('comparador: Medidas carrega MPVs e atualiza o título da aba', async ({ page }) => {
+    await page.route(/dadosabertos\.camara\.leg\.br\/api\/v2\/proposicoes\?/, (r) =>
+      r.fulfill({
+        json: {
+          dados: [
+            {
+              id: 1,
+              numero: 1234,
+              ano: 2026,
+              ementa: 'Dispõe sobre saneamento básico.',
+              dataApresentacao: '2026-09-01T00:00:00',
+              uri: 'https://dadosabertos.camara.leg.br/api/v2/proposicoes/1',
+              statusProposicao: { uriRelatorio: 'https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=1' },
+            },
+          ],
+        },
+      })
+    );
+    await page.route(/dadosabertos\.camara\.leg\.br\/api\/v2\/votacoes\?/, (r) => r.fulfill({ json: { dados: [] } }));
+    await page.route(/legis\.senado\.leg\.br\/dadosabertos\/votacao\?/, (r) => r.fulfill({ json: [] }));
+    await seed(page, { politicians: [] });
+    await go(page, 'comparador');
+    await expect(page).toHaveTitle(/Votações/);
+    await page.locator('#job-tabs [data-job=medidas]').click();
+    await expect(page.locator('#view h1')).toHaveText('Medidas e emendas');
+    await expect(page).toHaveTitle(/Medidas e emendas/);
+    await expect(page.locator('#house-tabs')).toBeHidden();
+    await expect(page.locator('#medidas-pane .emendas-guide')).toBeVisible();
+    await expect(page.locator('#mpv-list')).toContainText('Medida provisória 1234/2026');
   });
 
   test('alertas: sem acompanhar ninguém chegam as votações do Plenário; os filtros escondem o que não é do tipo', async ({ page }) => {

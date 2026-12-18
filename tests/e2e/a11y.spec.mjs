@@ -300,6 +300,7 @@ test.describe('abas por teclado (padrão WAI-ARIA)', () => {
   test('comparador', async ({ page }) => {
     await seed(page);
     await go(page, 'comparador');
+    await checkTabs(page, '#job-tabs');
     await checkTabs(page, '#house-tabs');
   });
 
