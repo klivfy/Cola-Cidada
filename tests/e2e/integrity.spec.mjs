@@ -53,6 +53,8 @@ test('falha ao carregar assembleia aparece como erro e a nova tentativa recupera
     attempts++;
     return attempts === 1 ? route.fulfill({ status: 503, body: 'indisponível' }) : route.continue();
   });
+  // Sem domicílio o Painel não inventa SP: precisa de UF (seed ou select) para tentar carregar.
+  await seed(page, { politicians: [], domicile: { state: 'SP', city: 'São Paulo' } });
   await go(page, 'painel');
   await chooseSection(page, 'assembleias');
   await expect(page.locator('#painel-results')).toContainText('Não foi possível carregar');

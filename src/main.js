@@ -166,11 +166,9 @@ function shell() {
       <footer class="footer-corporate no-print" role="contentinfo">
         <div class="footer-inner u-maxw-1400 u-m-0-auto">
           <div class="footer-bottom u-border-none u-pt-0">
-            <div class="u-fs-12">
-              © ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}
-              · <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
-            </div>
+            <div class="u-fs-12">© ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}</div>
             <div class="footer-badges">
+              <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
               <span class="footer-badge-item">
                 <span class="mi u-fs-14 u-c-primary" aria-hidden="true">lock</span>
                 Dados só neste dispositivo
