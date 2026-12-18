@@ -153,6 +153,8 @@ function compareTab(data) {
     </div>`;
 }
 
+export function onStore() {}
+
 export async function render(root) {
   if (!view.uf) view.uf = homeUf();
   root.innerHTML = `

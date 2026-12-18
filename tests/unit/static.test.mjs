@@ -30,9 +30,29 @@ test('ícones escritos literalmente estão no subconjunto da fonte', () => {
   assert.deepEqual([...missing], []);
 });
 
-test('service worker guarda todos os módulos do app', () => {
+test('service worker guarda o shell do Painel, sem JSON/views pesados', () => {
   const sw = read('sw.js');
-  for (const f of sources.filter((f) => f.startsWith('src/'))) assert.ok(sw.includes(`'/${f}'`), `${f} fora do APP_SHELL`);
+  for (const f of [
+    'src/main.js',
+    'src/api.js',
+    'src/views/painel.js',
+    'src/data/executivo.json',
+    'src/data/stf.json',
+  ]) {
+    assert.ok(sw.includes(`'/${f}'`), `${f} fora do APP_SHELL`);
+  }
+  for (const f of [
+    'src/views/comparador.js',
+    'src/views/politicos.js',
+    'src/dossier.js',
+    'src/share.js',
+    'src/data/ceaps.json',
+    'src/data/poderes.json',
+    'src/data/emendas.json',
+  ]) {
+    assert.equal(sw.includes(`'/${f}'`), false, `${f} não deveria estar no APP_SHELL`);
+  }
+  assert.match(sw, /camara\.leg\.br.*\n[\s\S]*respondWith\(fetch\(e\.request\)\)/, 'Congresso deve ir só pela rede');
 });
 
 test('rotas secundárias entram sob demanda; painel fica no caminho crítico', () => {
@@ -47,6 +67,9 @@ test('rotas secundárias entram sob demanda; painel fica no caminho crítico', (
   assert.doesNotMatch(main, /import \* as inicio from/);
   assert.doesNotMatch(main, /import \* as politicos from/);
   assert.doesNotMatch(main, /import \* as comparador from/);
+  // ficha/dossiê fora do grafo estático do Painel
+  assert.doesNotMatch(read('src/views/painel.js'), /import \{ openPoliticianDetails \} from/);
+  assert.match(read('src/views/painel.js'), /import\('\.\/politicos\.js'\)/);
 });
 
 test('textos fictícios não voltaram', () => {

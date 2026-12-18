@@ -13,12 +13,32 @@ let cacheEpoch = 0;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 15_000;
 
+// Trabalho “vivo” da rota atual: ao trocar de tela, cancela fetches do Congresso ainda em curso.
+let liveController = null;
+
+/** Aborta o trabalho da rota anterior e abre um novo ciclo (chamar no início de cada render). */
+export function beginLiveWork() {
+  liveController?.abort();
+  pending.clear();
+  liveController = new AbortController();
+  return liveController.signal;
+}
+
+/** True se a rota atual já foi substituída (não atualizar o DOM). */
+export function isLiveAborted() {
+  return !!liveController?.signal?.aborted;
+}
+
 export function clearLiveCache() {
   cacheEpoch++;
   cache.clear();
   pending.clear();
   deputiesCache = null;
   senatorsCache = null;
+}
+
+function abortedError(url) {
+  return Object.assign(new Error(`Consulta cancelada: ${url}`), { aborted: true, final: true, name: 'AbortError' });
 }
 
 // A API da Câmara derruba conexões sob rajadas de requisições: repete falhas de rede, 429 e 5xx com espera crescente.
@@ -38,12 +58,20 @@ async function requestJson(url, headers, epoch) {
   let lastError;
   let retryDelay = 0;
   for (let attempt = 0; attempt < 4; attempt++) {
+    const live = liveController?.signal;
+    if (live?.aborted) throw abortedError(url);
     if (attempt) await new Promise((r) => setTimeout(r, Math.max(600 * attempt, retryDelay)));
+    if (live?.aborted) throw abortedError(url);
     retryDelay = 0;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), REQUEST_TIMEOUT_MS);
+    const onLiveAbort = () => timeout.abort();
+    live?.addEventListener('abort', onLiveAbort, { once: true });
+    const signal =
+      live && typeof AbortSignal.any === 'function' ? AbortSignal.any([timeout.signal, live]) : timeout.signal;
     try {
-      const res = await fetch(url, { headers: { Accept: 'application/json', ...headers }, signal: controller.signal });
+      const res = await fetch(url, { headers: { Accept: 'application/json', ...headers }, signal });
+      if (live?.aborted) throw abortedError(url);
       if (res.status === 429 || res.status >= 500) {
         lastError = new Error(`HTTP ${res.status} para ${url}`);
         if (res.status === 429) {
@@ -56,13 +84,16 @@ async function requestJson(url, headers, epoch) {
       }
       if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} para ${url}`), { final: true });
       const json = await res.json();
+      if (live?.aborted) throw abortedError(url);
       if (epoch === cacheEpoch) cache.set(url, { json, at: Date.now() });
       return json;
     } catch (err) {
-      if (err.final) throw err;
+      if (err.final || err.aborted) throw err;
+      if (live?.aborted) throw abortedError(url);
       lastError = err?.name === 'AbortError' ? new Error(`Consulta excedeu ${REQUEST_TIMEOUT_MS / 1000}s: ${url}`) : err;
     } finally {
       clearTimeout(timer);
+      live?.removeEventListener('abort', onLiveAbort);
     }
   }
   throw lastError;

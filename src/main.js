@@ -14,6 +14,7 @@ import {
 import * as painel from './views/painel.js';
 import { refreshFollowed } from './refresh.js';
 import { unreadCount } from './alerts.js';
+import { beginLiveWork } from './api.js';
 
 const viewCache = new Map([['painel', painel]]);
 const viewLoaders = {
@@ -35,10 +36,11 @@ async function loadView(key) {
   return mod;
 }
 
+// Só aquece rotas próximas do uso diário — não puxa ficha/Comparador/Alertas todas de uma vez.
 function prefetchViews() {
-  for (const [key, load] of Object.entries(viewLoaders)) {
+  for (const key of ['inicio', 'perfil']) {
     if (viewCache.has(key)) continue;
-    load().then((mod) => viewCache.set(key, mod)).catch(() => {});
+    viewLoaders[key]().then((mod) => viewCache.set(key, mod)).catch(() => {});
   }
 }
 
@@ -275,6 +277,8 @@ async function render({ moveFocus = false } = {}) {
   const myRender = ++renderId;
   const key = routeOf();
   const route = routes[key];
+  // cancela fetches do Congresso da rota anterior antes de montar a nova
+  beginLiveWork();
 
   // Atualiza active na sidebar e no mobile nav
   $$('.nav a, .mobile-nav a').forEach((a) => {

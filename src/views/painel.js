@@ -5,9 +5,14 @@ import { FEDERATION_UNITS, loadStf, loadExecutive, loadCidades, loadCnpjs } from
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
-import { openPoliticianDetails } from './politicos.js';
 import { creditsHtml } from '../creditos.js';
 import { safeUrl } from '../urls.js';
+
+// Ficha/dossiê/share/plenário ficam fora do caminho crítico do Painel.
+const openPoliticianDetails = async (p) => {
+  const { openPoliticianDetails: open } = await import('./politicos.js');
+  return open(p);
+};
 
 const PAGE = 24;
 
