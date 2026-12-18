@@ -22,10 +22,13 @@ describe('Painel público', () => {
     const govs = await loadSection('governadores');
     expect(govs).toHaveLength(27);
     expect(new Set(govs.map((g) => g.uf)).size).toBe(27);
-    const swapped = govs.filter((g) => g.eleitoPeloTse);
-    expect(swapped.length).toBeGreaterThan(0);
-    for (const g of swapped) expect(g.tse).toBeUndefined();
+    // ciclo 2027: governadores = eleitos TSE 2026 (sem sucessão mid-term)
+    expect(govs.filter((g) => g.eleitoPeloTse)).toHaveLength(0);
+    expect(govs.every((g) => g.tse?.year === 2026)).toBe(true);
     const prefeitos = await loadSection('prefeitos');
+    const swappedPref = prefeitos.filter((p) => p.eleitoPeloTse);
+    expect(swappedPref.length).toBeGreaterThan(0);
+    for (const p of swappedPref) expect(p.tse).toBeUndefined();
     // 26 capitais + 2 cidades-polo em cada um dos 26 estados com capital municipal
     expect(prefeitos).toHaveLength(78);
     expect(prefeitos.filter((p) => p.uf === 'SC').map((p) => p.city).sort()).toEqual(['Florianópolis', 'Itajaí', 'Joinville']);
