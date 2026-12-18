@@ -92,3 +92,15 @@ test('leitura dos alertas persiste e atualiza o indicador do cabeçalho', async 
   });
   expect(backedUp).toBe(true);
 });
+
+test('relatório não trata consulta que falhou como ausência de registros', async ({ page }) => {
+  await page.route('https://dadosabertos.camara.leg.br/**', (route) => route.fulfill({ status: 404, body: 'não encontrado' }));
+  await seed(page);
+  await go(page, 'meus-politicos');
+  await page.locator('[data-dossier]').first().click();
+  const report = page.locator('#dossier-content');
+  await expect(report).toContainText('Consultas indisponíveis nesta emissão', { timeout: 30_000 });
+  await expect(report).toContainText('despesas da cota parlamentar (CEAP)');
+  await expect(report).toContainText('não significa que não haja registros');
+  await expect(report).not.toContainText('Soma da amostra');
+});

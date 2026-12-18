@@ -41,18 +41,25 @@ export async function openDossierModal(p) {
     let propositions = [];
     let votes = [];
     let plenary = null;
+    // Consulta que falha não pode parecer "sem registros": fica listada no relatório como indisponível.
+    const unavailable = [];
+    const attempt = (label, promise, fallback) =>
+      promise.catch(() => {
+        unavailable.push(label);
+        return fallback;
+      });
 
     if (p.source === 'camara') {
       [profile, expenses, propositions, plenary] = await Promise.all([
-        deputyProfile(p.camaraId).catch(() => null),
-        deputyExpenses(p.camaraId, 80).catch(() => []),
-        deputyPropositions(p.camaraId, 10).catch(() => []),
-        deputyPlenaryStats(p.camaraId).catch(() => null),
+        attempt('perfil civil', deputyProfile(p.camaraId), null),
+        attempt('despesas da cota parlamentar (CEAP)', deputyExpenses(p.camaraId, 80), []),
+        attempt('projetos autorais', deputyPropositions(p.camaraId, 10), []),
+        attempt('presença em Plenário', deputyPlenaryStats(p.camaraId), null),
       ]);
     } else if (p.source === 'senado') {
       [votes, plenary] = await Promise.all([
-        senatorVotes(p.senadoId, 15).catch(() => []),
-        senatorPlenaryStats(p.senadoId).catch(() => null),
+        attempt('deliberações nominais do Senado', senatorVotes(p.senadoId, 15), []),
+        attempt('presença em Plenário', senatorPlenaryStats(p.senadoId), null),
       ]);
     }
 
@@ -94,6 +101,16 @@ export async function openDossierModal(p) {
             </div>
           </div>
         </div>
+
+        ${
+          unavailable.length
+            ? `
+        <div class="card soft stack u-gap-4" role="note">
+          <b class="sm">Consultas indisponíveis nesta emissão</b>
+          <p class="sm muted">A fonte oficial não respondeu para: ${unavailable.map(esc).join('; ')}. A ausência dessas seções <b>não significa que não haja registros</b>; gere o relatório de novo mais tarde.</p>
+        </div>`
+            : ''
+        }
 
         ${
           tse.available

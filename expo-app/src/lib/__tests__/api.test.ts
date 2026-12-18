@@ -34,6 +34,37 @@ describe('getJson', () => {
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
+  it('cancela a consulta que passa do prazo e tenta de novo', async () => {
+    jest.useFakeTimers();
+    try {
+      fetchMock
+        .mockImplementationOnce((_url: string, init: { signal: AbortSignal }) => new Promise((_res, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('aborted'), { name: 'AbortError' })))))
+        .mockResolvedValueOnce(ok({ d: 4 }));
+      const result = getJson('https://x/6', 1);
+      await jest.advanceTimersByTimeAsync(16_000);
+      await expect(result).resolves.toEqual({ d: 4 });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('espera o Retry-After antes de repetir um 429', async () => {
+    jest.useFakeTimers();
+    try {
+      fetchMock
+        .mockResolvedValueOnce({ ok: false, status: 429, headers: { get: () => '3' }, json: async () => ({}) })
+        .mockResolvedValueOnce(ok({ e: 5 }));
+      const result = getJson('https://x/7', 1);
+      await jest.advanceTimersByTimeAsync(2_000);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      await jest.advanceTimersByTimeAsync(2_000);
+      await expect(result).resolves.toEqual({ e: 5 });
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('reaproveita a resposta em cache', async () => {
     fetchMock.mockResolvedValue(ok({ c: 3 }));
     await getJson('https://x/5');
