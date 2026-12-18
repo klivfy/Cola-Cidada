@@ -2706,13 +2706,13 @@ a.card:active {
 #painel-results { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
 #painel-results > a { justify-self: start; }
 
-#house-tabs, #theme-chips, #alert-filters, #pol-tabs {
+#job-tabs, #house-tabs, #theme-chips, #alert-filters, #pol-tabs {
   max-width: 100%;
   overflow-x: auto;
   flex-wrap: nowrap;
   padding-block: 0.25rem;
 }
-#house-tabs button, #theme-chips button, #alert-filters button, #pol-tabs button {
+#job-tabs button, #house-tabs button, #theme-chips button, #alert-filters button, #pol-tabs button {
   flex-shrink: 0;
   min-height: 44px;
 }
@@ -2909,6 +2909,12 @@ a.card:active {
 }
 
 /* ===== Comparador: filtros, bancada e votos de todos ===== */
+.comparador-filters #house-tabs {
+  margin-top: 0.25rem;
+}
+.comparador-filters #house-tabs[hidden] {
+  display: none;
+}
 .comparador-top h1 {
   margin-bottom: 0;
 }

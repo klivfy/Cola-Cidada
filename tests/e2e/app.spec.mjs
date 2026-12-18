@@ -393,8 +393,8 @@ test.describe('abas e carregamento', () => {
   test('o indicador acompanha a aba ativa e desliza ao trocar; o painel entra com esmaecimento', async ({ page }) => {
     await seed(page);
     await go(page, 'comparador');
-    const tabs = page.locator('#house-tabs > button');
-    const ind = page.locator('#house-tabs > .tab-ind');
+    const tabs = page.locator('#job-tabs > button');
+    const ind = page.locator('#job-tabs > .tab-ind');
     const gap = async (tab) => {
       const [a, b] = await Promise.all([ind.boundingBox(), tab.boundingBox()]);
       return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.width - b.width), Math.abs(a.height - b.height));
@@ -405,7 +405,7 @@ test.describe('abas e carregamento', () => {
     expect(await tabs.nth(0).evaluate((b) => getComputedStyle(b).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
 
     const anim = await page.evaluate(() => {
-      const btn = document.querySelectorAll('#house-tabs > button')[1];
+      const btn = document.querySelectorAll('#job-tabs > button')[1];
       btn.click();
       const panel = document.getElementById(btn.getAttribute('aria-controls'));
       return getComputedStyle(panel).animationName;
@@ -858,7 +858,7 @@ test.describe('fluxos', () => {
     // quem não estava presente (NA) não entra na lista
     await page.locator('#senado-list details.vote-details summary').click();
     await expect(page.locator('#senado-list .vote-list li')).toHaveCount(1);
-    await page.locator('#house-tabs [data-house=confronto]').click();
+    await page.locator('#job-tabs [data-job=confronto]').click();
     await page.locator('#sel-pol-a').selectOption('1');
     await page.locator('#sel-pol-b').selectOption('3');
     await expect(page.locator('#confronto-results')).toContainText('100% de votos iguais');
