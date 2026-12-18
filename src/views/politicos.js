@@ -916,9 +916,6 @@ export function bindPoliticianActions(root) {
   });
 }
 
-// Refresh de roster não remonta a lista (evita reflow enquanto o usuário navega).
-export function onStore() {}
-
 export function render(root) {
   const { politicians } = store.get();
   root.innerHTML = `
