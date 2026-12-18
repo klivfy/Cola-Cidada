@@ -35,7 +35,7 @@ export async function createCardImage({ politician, title, highlight, badge, bad
 
   ctx.fillStyle = '#465149';
   ctx.font = `600 24px ${typeface}`;
-  ctx.fillText('CONTROLE SOCIAL E FISCALIZAÇÃO DO MANDATO', 90, 170);
+  ctx.fillText('CONSULTA A DADOS ABERTOS · MANDATO EM EXERCÍCIO', 90, 170);
 
   ctx.fillStyle = '#c5cec6';
   ctx.fillRect(90, 200, 900, 2);

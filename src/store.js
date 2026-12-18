@@ -8,7 +8,8 @@ const defaults = () => ({
   politicians: [], // {id, source:'camara'|'manual', camaraId?, name, party, uf, role, photo?, mandateEnd}
   prefs: { plenario: true, rollcall: true, expenses: true, bills: true },
   alerts: [], // {id, ts, politicianId, text}
-  domicile: { state: 'SP', city: 'São Paulo' },
+  // Vazio até o cidadão escolher — nunca inventar SP por omissão.
+  domicile: { state: '', city: '' },
   onboardingDone: false,
   auditCount: 0,
 });
@@ -72,6 +73,15 @@ function persist(next) {
   listeners.forEach((fn) => fn(state));
 }
 
+/** UF do domicílio só se o cidadão definiu (2 letras). Sem default inventado. */
+export function domicileUf() {
+  const d = state.domicile || {};
+  const uf = String(d.state || d.uf || '')
+    .toUpperCase()
+    .trim();
+  return /^[A-Z]{2}$/.test(uf) ? uf : '';
+}
+
 export const store = {
   get: () => state,
   subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
@@ -82,8 +92,9 @@ export const store = {
   incrementAuditCount() {
     this.set({ auditCount: (state.auditCount || 0) + 1 });
   },
+  domicileUf,
   setDomicile(stateUf, city) {
-    this.set({ domicile: { state: stateUf, city } });
+    this.set({ domicile: { state: String(stateUf || '').toUpperCase(), city: String(city || '').trim() } });
   },
   addPolitician(p) {
     if (state.politicians.some((x) => x.id === p.id)) return false;
@@ -119,7 +130,9 @@ export const store = {
         version: next.schemaVersion || 'anterior',
         politicians: next.politicians.length,
         alerts: next.alerts.length,
-        domicile: `${next.domicile.city} - ${next.domicile.state}`,
+        domicile: next.domicile?.state
+          ? `${next.domicile.city || '—'} - ${next.domicile.state}`
+          : 'não definido',
         theme: next.theme,
       };
     } catch {

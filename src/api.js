@@ -396,15 +396,18 @@ export async function recentProvisionalMeasures(limit = 10) {
 
 const stateDepCache = new Map();
 
-export async function allStateDeputies(uf = 'SP') {
-  const key = (uf || 'SP').toLowerCase();
+export async function allStateDeputies(uf) {
+  const key = String(uf || '')
+    .toLowerCase()
+    .trim();
+  if (!/^[a-z]{2}$/.test(key)) throw new Error('UF obrigatória para deputados estaduais');
   if (stateDepCache.has(key)) return stateDepCache.get(key);
   const data = await staticJson(`/src/data/states/${key}.json`);
   stateDepCache.set(key, data);
   return data;
 }
 
-export async function searchStateDeputies(uf = 'SP', query = '') {
+export async function searchStateDeputies(uf, query = '') {
   const list = await allStateDeputies(uf);
   const q = query.trim().toLowerCase();
   if (!q) return list.slice(0, 16);
@@ -419,15 +422,18 @@ export async function searchStateDeputies(uf = 'SP', query = '') {
 
 const capitalCouncilCache = new Map();
 
-export async function allCapitalCouncilors(uf = 'SP') {
-  const key = (uf || 'SP').toLowerCase();
+export async function allCapitalCouncilors(uf) {
+  const key = String(uf || '')
+    .toLowerCase()
+    .trim();
+  if (!/^[a-z]{2}$/.test(key)) throw new Error('UF obrigatória para vereadores da capital');
   if (capitalCouncilCache.has(key)) return capitalCouncilCache.get(key);
   const data = await staticJson(`/src/data/capitais/${key}.json`);
   capitalCouncilCache.set(key, data);
   return data;
 }
 
-export async function searchCapitalCouncilors(uf = 'SP', query = '') {
+export async function searchCapitalCouncilors(uf, query = '') {
   const list = await allCapitalCouncilors(uf);
   const q = query.trim().toLowerCase();
   if (!q) return list.slice(0, 16);

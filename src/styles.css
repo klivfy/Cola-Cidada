@@ -108,6 +108,7 @@
   --on-primary-soft: var(--md-sys-color-on-primary-container);
 
   --secondary: var(--md-sys-color-secondary);
+  /* Acento de superfície — não usar como cor de texto (AA); texto = on-* / muted */
   --secondary-c: #4a8f78;
   --on-secondary: var(--md-sys-color-on-secondary);
   --secondary-container: var(--md-sys-color-secondary-container);
@@ -1262,6 +1263,7 @@ a.chip {
 
 .tabs button {
   padding: 0.5rem 1.125rem;
+  min-height: 44px;
   border-radius: var(--md-sys-shape-corner-full);
   font-family: var(--md-sys-typescale-font);
   font-size: 0.8125rem;

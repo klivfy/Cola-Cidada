@@ -28,10 +28,7 @@ function stateHeading(ente, rowPeriod) {
   return `<th scope="row">${esc(ente.nome)}${rowPeriod ? `<span class="xs muted u-d-block">${esc(rowPeriod)}</span>` : ''}</th>`;
 }
 
-const homeUf = () => {
-  const d = store.get().domicile || {};
-  return String(d.state || d.uf || 'SP').toUpperCase();
-};
+const homeUf = () => store.domicileUf();
 
 function powerBlock(power, p) {
   const head = (chip) => `<div class="row between"><h3 class="u-fw-600">${power.name}</h3>${chip}</div>`;
@@ -94,6 +91,12 @@ function enteCard(e) {
 
 function stateTab(data) {
   const uf = view.uf;
+  if (!uf) {
+    return `<div class="card empty directory-empty" role="status">
+      <p class="muted">Escolha o estado para ver União e contas regionais. O app não assume São Paulo por omissão.</p>
+      <p class="sm muted">Ou defina o domicílio em <a href="#/perfil">Perfil</a>.</p>
+    </div>`;
+  }
   const list = [...data.entes.filter((e) => e.tipo === 'uniao'), ...entesOfState(data, uf)];
   const name = FEDERATION_UNITS.find((u) => u.uf === uf)?.name || uf;
   return `
@@ -196,7 +199,7 @@ export async function render(root) {
         ${
           isState
             ? `<div class="painel-field"><label class="label" for="poderes-uf">Estado e cidades</label>
-               <select class="input" id="poderes-uf">${FEDERATION_UNITS.map((u) => `<option value="${u.uf}" ${u.uf === view.uf ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select></div>`
+               <select class="input" id="poderes-uf"><option value="">Selecione o estado</option>${FEDERATION_UNITS.map((u) => `<option value="${u.uf}" ${u.uf === view.uf ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select></div>`
             : `<div class="painel-field"><label class="label" for="poderes-poder">O que comparar</label>
                <select class="input" id="poderes-poder">${MEASURES.map((m) => `<option value="${m.id}" ${m.id === view.measure ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}</select></div>`
         }

@@ -76,7 +76,7 @@ export function politicianCard(p, { heading = 3 } = {}) {
         <h${heading} class="h2 u-fs-15_5 u-fw-700">${esc(p.name)}</h${heading}>
         ${p.rosterMissing ? '<span class="chip gold xs">Fora do roster atual</span>' : ''}
         <span class="sm muted u-d-block u-mt-2">
-          ${ROLES[p.roleKey]?.label || 'Parlamentar'}${isMagistrate(p) ? '' : ` • ${esc(p.uf || 'BR')}`}
+          ${ROLES[p.roleKey]?.label || 'Parlamentar'}${isMagistrate(p) ? '' : ` • ${esc(p.uf || 'UF não informada')}`}
           ${p.refreshedAt ? ` · ficha de ${esc(fmtDate(p.refreshedAt))}` : ''}
         </span>
         <div class="row u-gap-6 u-mt-8">
@@ -344,7 +344,7 @@ export async function openPoliticianDetails(p) {
               <h3 class="h2 u-fs-18">${esc(p.name)}</h3>
               ${partyChip(p, 'green')}
             </div>
-            <span class="sm muted">${ROLES[p.roleKey]?.label || ''}${isMagistrate(p) ? '' : ` • ${esc(p.city ? `${p.city}/${p.uf}` : p.uf || 'BR')}`}</span>
+            <span class="sm muted">${ROLES[p.roleKey]?.label || ''}${isMagistrate(p) ? '' : ` • ${esc(p.city ? `${p.city}/${p.uf}` : p.uf || 'UF não informada')}`}</span>
             ${creditHtml(p)}
           </div>
         </div>
@@ -883,8 +883,8 @@ export function bindPoliticianActions(root) {
         const m = mandateProgress(p);
         openShareModal({
           politician: p,
-          title: 'Fiscalização de Mandato',
-          highlight: `Mandato em exercício • ${partyOrBirth(p) || p.uf || 'BR'}`,
+          title: 'Consulta de mandato',
+          highlight: `Mandato em exercício • ${partyOrBirth(p) || p.uf || 'UF não informada'}`,
           badge: APP_NAME.toUpperCase(),
           badgeColor: '#176b3a',
           detailText: `Término previsto: ${m.end}`,

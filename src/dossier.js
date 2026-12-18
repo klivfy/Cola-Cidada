@@ -19,7 +19,7 @@ export async function openDossierModal(p) {
     <div class="row between no-print">
       <div class="row">
         <span class="mi u-c-primary u-fs-24" aria-hidden="true">description</span>
-        <h3 class="h2 u-fs-16">Dossiê Cívico de Prestação de Contas</h3>
+        <h3 class="h2 u-fs-16">Consulta salva neste aparelho</h3>
       </div>
       <div class="row">
         <button class="btn primary sm" id="btn-print-dossier"><span class="mi" aria-hidden="true">print</span>Imprimir / Salvar PDF</button>

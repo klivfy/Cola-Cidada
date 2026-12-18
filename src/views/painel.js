@@ -31,14 +31,14 @@ const loadEntes = () => (entesPromise ||= fetch('/src/data/entes.json')
     throw err;
   }));
 
-const homeUf = () => {
-  const d = store.get().domicile || {};
-  return String(d.state || d.uf || 'SP').toUpperCase();
-};
+const homeUf = () => store.domicileUf();
 
 function ufOptions(section, selected) {
   const units = section.key === 'vereadores' || section.key === 'prefeitos' ? FEDERATION_UNITS.filter((u) => u.hasCouncil) : FEDERATION_UNITS;
-  const all = section.requiresUf || section.key === 'orgaos' ? '' : `<option value="">Todos os estados</option>`;
+  const needsPick = section.requiresUf || section.key === 'orgaos';
+  const all = needsPick
+    ? `<option value="">${selected ? 'Selecione o estado' : 'Selecione o estado'}</option>`
+    : `<option value="">Todos os estados</option>`;
   return (
     all +
     units
@@ -348,6 +348,39 @@ async function renderPanel(panel) {
 
   if (section.key === 'orgaos') return renderBodies(results, count, ufSel);
 
+  // Os controles já valem enquanto a lista carrega: trocar o estado nesse intervalo não pode ser ignorado.
+  let loaded = false;
+  let timer;
+  if (search)
+    search.addEventListener('input', () => {
+      clearTimeout(timer);
+      view.q = search.value;
+      view.shown = PAGE;
+      timer = setTimeout(() => {
+        if (loaded && search.isConnected) paint();
+      }, 200);
+    });
+  if (ufSel)
+    ufSel.onchange = () => {
+      view.uf = ufSel.value;
+      view.city = '';
+      view.shown = PAGE;
+      if (section.requiresUf) {
+        renderPanel(panel);
+        $('#painel-uf', panel)?.focus();
+      } else if (loaded) paint();
+    };
+
+  // Sem UF inventada: seções estaduais pedem escolha explícita (ou domicílio no Perfil).
+  if (section.requiresUf && !view.uf) {
+    count.textContent = '';
+    results.innerHTML = `<div class="card empty directory-empty" role="status">
+      <p class="muted">Escolha o estado para ver ${esc(section.label.toLowerCase())}. O app não assume São Paulo nem outra UF por omissão.</p>
+      <p class="sm muted">Ou defina o domicílio eleitoral em <a href="#/perfil">Perfil</a>.</p>
+    </div>`;
+    return;
+  }
+
   let list = [];
   const paint = () => {
     const filtered = list.filter((p) => (!view.uf || p.uf === view.uf) && (!view.city || p.city === view.city) && matches(p, view.q));
@@ -380,29 +413,6 @@ async function renderPanel(panel) {
         results.querySelectorAll('.painel-open')[first]?.focus();
       };
   };
-
-  // Os controles já valem enquanto a lista carrega: trocar o estado nesse intervalo não pode ser ignorado.
-  let loaded = false;
-  let timer;
-  if (search)
-    search.addEventListener('input', () => {
-      clearTimeout(timer);
-      view.q = search.value;
-      view.shown = PAGE;
-      timer = setTimeout(() => {
-        if (loaded && search.isConnected) paint();
-      }, 200);
-    });
-  if (ufSel)
-    ufSel.onchange = () => {
-      view.uf = ufSel.value;
-      view.city = '';
-      view.shown = PAGE;
-      if (section.requiresUf) {
-        renderPanel(panel);
-        $('#painel-uf', panel)?.focus();
-      } else if (loaded) paint();
-    };
 
   let stfNote = '';
   let source;
@@ -456,6 +466,20 @@ async function renderPanel(panel) {
 }
 
 async function renderBodies(results, count, ufSel) {
+  if (ufSel)
+    ufSel.onchange = () => {
+      view.uf = ufSel.value;
+      renderBodies(results, count, ufSel);
+      ufSel.focus();
+    };
+  if (!view.uf) {
+    count.textContent = '';
+    results.innerHTML = `<div class="card empty directory-empty" role="status">
+      <p class="muted">Escolha o estado para ver órgãos e contas regionais. Órgãos federais aparecem junto com o estado selecionado.</p>
+      <p class="sm muted">Ou defina o domicílio em <a href="#/perfil">Perfil</a>.</p>
+    </div>`;
+    return;
+  }
   let entes, cidades, cnpjs;
   try {
     [entes, { cidades }, cnpjs] = await Promise.all([loadEntes(), loadCidades(), loadCnpjs()]);

@@ -6,7 +6,6 @@ import {
   APP_BLURB,
   APP_NAME,
   APP_TAGLINE,
-  COMPANY_BLURB,
   COMPANY_EMAIL,
   COMPANY_NAME,
   pageTitle,
@@ -136,15 +135,6 @@ function shell() {
               <span>Instalar Aplicativo</span>
             </button>
 
-            <!-- Card de Segurança LGPD -->
-            <div class="user-quick-card">
-              <span class="mi citizen-shield" aria-hidden="true">shield</span>
-              <div class="u-flex-1">
-                <b class="u-fs-11_5 u-d-block">Privacidade LGPD</b>
-                <span class="xs muted">Dados salvos só neste dispositivo</span>
-              </div>
-            </div>
-
             <small class="muted u-fs-10_5 u-p-0-4">
               © ${new Date().getFullYear()} ${COMPANY_NAME}
             </small>
@@ -172,43 +162,18 @@ function shell() {
           .join('')}
       </nav>
 
-      <!-- 5. Rodapé Institucional Corporativo (Conforme Stitch) -->
+      <!-- 5. Rodapé curto — detalhes de LGPD ficam no Perfil -->
       <footer class="footer-corporate no-print" role="contentinfo">
         <div class="footer-inner u-maxw-1400 u-m-0-auto">
-          <div class="footer-top">
-            <div>
-              <div class="row u-gap-8 u-mb-8">
-                <div class="u-width-24 u-height-24 u-br-6 u-bg-primary u-d-grid u-place-items-center u-c-fff">
-                  <span class="mi fill u-fs-15" aria-hidden="true">balance</span>
-                </div>
-                <b class="u-fs-14 u-c-text">${COMPANY_NAME}</b>
-              </div>
-              <p class="u-fs-12 u-lh-1_5 u-maxw-440">
-                ${COMPANY_BLURB}
-              </p>
+          <div class="footer-bottom u-border-none u-pt-0">
+            <div class="u-fs-12">
+              © ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}
+              · <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
             </div>
-
-            <div>
-              <b class="u-fs-12_5 u-c-text u-d-block u-mb-6">Contato</b>
-              <p class="u-fs-12 u-lh-1_5">
-                <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
-              </p>
-            </div>
-          </div>
-
-          <div class="footer-bottom">
-            <div>
-              © ${new Date().getFullYear()} ${APP_NAME} • ${COMPANY_NAME}
-            </div>
-
             <div class="footer-badges">
               <span class="footer-badge-item">
                 <span class="mi u-fs-14 u-c-primary" aria-hidden="true">lock</span>
                 Dados só neste dispositivo
-              </span>
-              <span class="footer-badge-item">
-                <span class="mi u-fs-14 u-c-primary" aria-hidden="true">database</span>
-                Dados abertos: Câmara • Senado • TSE • Tesouro
               </span>
             </div>
           </div>

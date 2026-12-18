@@ -19,17 +19,18 @@ export function render(root) {
     <div class="stack u-gap-24 u-maxw-680">
       <form class="stack settings-section" id="card-domicile">
         <h2 class="h2">Domicílio eleitoral</h2>
-        <p class="muted">Usado para sugerir a Assembleia e a Câmara Municipal da sua região.</p>
+        <p class="muted">Opcional. Quando definido, sugere Assembleia e Câmara Municipal da sua região — sem isso, o Painel não assume nenhum estado.</p>
         <div class="grid g2">
           <div>
             <label class="label" for="dom-state">Estado (UF)</label>
-            <select class="input" id="dom-state" required>
+            <select class="input" id="dom-state">
+              <option value="">Não definido</option>
               ${FEDERATION_UNITS.map((u) => `<option value="${u.uf}">${esc(u.name)} (${u.uf})</option>`).join('')}
             </select>
           </div>
           <div>
             <label class="label" for="dom-city">Município</label>
-            <input class="input" id="dom-city" required pattern=".*\\S.*" title="Informe o município" enterkeyhint="done">
+            <input class="input" id="dom-city" pattern=".*\\S.*" title="Informe o município" enterkeyhint="done" placeholder="Opcional até escolher a UF">
           </div>
         </div>
         <button type="submit" class="btn outlined u-align-self-flex-start" id="btn-save-domicile">Salvar domicílio</button>
@@ -72,8 +73,15 @@ export function render(root) {
 
       <section class="stack settings-section">
         <h2 class="h2">Privacidade & LGPD</h2>
+        <div class="user-quick-card u-mb-12" aria-hidden="true">
+          <span class="mi citizen-shield" aria-hidden="true">shield</span>
+          <div class="u-flex-1">
+            <b class="u-fs-11_5 u-d-block">Dados só neste dispositivo</b>
+            <span class="xs muted">Lista, alertas e preferências não saem do aparelho</span>
+          </div>
+        </div>
         <p class="muted">
-          O ${APP_NAME} opera sob o princípio da <b>minimização absoluta de dados</b> (Art. 6º, III da Lei 13.709/18). Suas escolhas eleitorais e histórico de auditoria são dados pessoais sensíveis e <b>nunca são transmitidos para servidores remotos</b>.
+          O ${APP_NAME} segue a <b>minimização de dados</b> (Art. 6º, III da Lei 13.709/18). A lista de quem você acompanha e o histórico de consultas neste aparelho são dados sensíveis e <b>nunca são enviados a servidores remotos</b>.
         </p>
         <h3 class="h3">De onde vêm os dados</h3>
         <div class="stack muted u-gap-8">
@@ -97,19 +105,23 @@ export function render(root) {
   const city = $('#dom-city', root);
   const save = $('#btn-save-domicile', root);
   function updateSave() {
-    const saved = store.get().domicile;
-    const changed = state.value !== saved?.state || city.value.trim() !== saved?.city;
-    // Manter o foco após salvar, inclusive quando a ação volta a ficar indisponível.
-    save.setAttribute('aria-disabled', String(!changed));
-    save.classList.toggle('primary', changed);
-    save.classList.toggle('outlined', !changed);
+    const saved = store.get().domicile || { state: '', city: '' };
+    const nextState = state.value;
+    const nextCity = city.value.trim();
+    // UF e município andam juntos: limpar UF limpa município; UF exige município.
+    const incomplete = Boolean(nextState) !== Boolean(nextCity);
+    const changed = nextState !== (saved.state || '') || nextCity !== (saved.city || '');
+    const canSave = changed && !incomplete;
+    save.setAttribute('aria-disabled', String(!canSave));
+    save.classList.toggle('primary', canSave);
+    save.classList.toggle('outlined', !canSave);
   }
   function syncProfile() {
     // Uma importação que também troca o tema não passa pelo onStore da tela.
     const data = store.get();
     onStore(root, data);
-    state.value = data.domicile?.state || 'SP';
-    city.value = data.domicile?.city || 'São Paulo';
+    state.value = data.domicile?.state || '';
+    city.value = data.domicile?.city || '';
     updateSave();
   }
   const themeSelect = $('#theme-select', root);
@@ -118,6 +130,10 @@ export function render(root) {
   themeSelect.onchange = () => store.set({ theme: themeSelect.value });
 
   syncProfile();
+  state.addEventListener('change', () => {
+    if (!state.value) city.value = '';
+    updateSave();
+  });
   form.oninput = updateSave;
   form.onsubmit = (event) => {
     event.preventDefault();
