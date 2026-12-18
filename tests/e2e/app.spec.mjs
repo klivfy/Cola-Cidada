@@ -592,7 +592,8 @@ test.describe('fluxos', () => {
     await page.locator('#painel-q').fill('belo horizonte');
     await expect(page.locator('#painel-count')).toHaveText('1 resultado');
     await page.locator('.painel-open').click();
-    await expect(page.locator('.office-list')).toContainText('Eleito(a) na chapa original');
+    // o modal do prefeito tem vários .office-list (cidade, emendas, cargo); a chapa fica no modal
+    await expect(page.locator('.overlay .modal')).toContainText('Eleito(a) na chapa original');
     await page.keyboard.press('Escape');
     await chooseSection(page, 'stf');
     await page.locator('.painel-open').first().click();
