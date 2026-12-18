@@ -574,7 +574,7 @@ test.describe('fluxos', () => {
     await expect(follow).toHaveAttribute('aria-pressed', 'true');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('monitor-cidadao:v1')).politicians[0]);
     expect(saved.uf).toBe('MG');
-    expect(saved.mandate).toEqual(['2023-02-01', '2027-01-31']);
+    expect(saved.mandate).toEqual(['2027-02-01', '2031-01-31']);
     expect(saved.tse?.ballotNumber).toBeTruthy();
     // a lista atrás do diálogo não foi remontada: o selo aparece no cartão e a busca continua lá
     await page.keyboard.press('Escape');
@@ -816,7 +816,7 @@ test.describe('fluxos', () => {
     test('cadastro antigo com data da ALESP exibe o mandato correto', async ({ page }) => {
       await seed(page);
       await go(page, 'meus-politicos');
-      await expect(page.locator('.pol-card').nth(2)).toContainText('31/01/2027');
+      await expect(page.locator('.pol-card').nth(2)).toContainText('31/01/2031');
     });
   });
 

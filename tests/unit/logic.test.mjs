@@ -26,15 +26,17 @@ test('velocidade usa só as amostras dos últimos 100 ms', () => {
   assert.equal(Math.round(velocityFrom([{ v: 0, t: 0 }, { v: 40, t: 108 }])), 370);
 });
 
-test('mandato estadual: SP começa em 15/03, demais em 01/02; todos terminam em 31/01/2027', () => {
-  assert.deepEqual(defaultMandate('dep-estadual', 'SP'), ['2023-03-15', '2027-01-31']);
-  assert.deepEqual(defaultMandate('dep-estadual', 'mg'), ['2023-02-01', '2027-01-31']);
+test('mandato estadual/federal 2027–2031; municipal 2025–2028', () => {
+  assert.deepEqual(defaultMandate('dep-estadual', 'SP'), ['2027-02-01', '2031-01-31']);
+  assert.deepEqual(defaultMandate('dep-estadual', 'mg'), ['2027-02-01', '2031-01-31']);
+  assert.deepEqual(defaultMandate('dep-federal'), ['2027-02-01', '2031-01-31']);
+  assert.deepEqual(defaultMandate('governador'), ['2027-01-06', '2031-01-05']);
   assert.deepEqual(defaultMandate('vereador'), ['2025-01-01', '2028-12-31']);
 });
 
-test('cadastro antigo com a data da ALESP é recalculado pela UF', () => {
+test('cadastro antigo com a data da ALESP é recalculado para o ciclo atual', () => {
   const legacy = { roleKey: 'dep-estadual', uf: 'BA', mandate: ['2023-03-15', '2027-03-14'] };
-  assert.equal(mandateProgress(legacy).end, '31/01/2027');
+  assert.equal(mandateProgress(legacy).end, '31/01/2031');
   const custom = { roleKey: 'governador', mandate: ['2023-01-01', '2026-12-31'] };
   assert.equal(mandateProgress(custom).end, '31/12/2026');
 });

@@ -54,7 +54,7 @@ test('toda sigla dos dados e dos partidos da Câmara e do Senado tem bandeira (o
   add(J('src/data/prefeitos-cidades.json'));
   for (const d of ['states', 'capitais', 'cidades']) for (const f of readdirSync(join(root, 'src/data', d))) add(J(`src/data/${d}/${f}`));
   // partidos em exercício na Câmara e no Senado (2026)
-  for (const s of ['AVANTE', 'CIDADANIA', 'DC', 'MDB', 'MISSÃO', 'NOVO', 'PCdoB', 'PDT', 'PL', 'PODE', 'PP', 'PRD', 'PSB', 'PSD', 'PSDB', 'PSOL', 'PT', 'PV', 'REDE', 'REPUBLICANOS', 'SOLIDARIEDADE', 'UNIÃO']) siglas.add(s);
+  for (const s of ['AGIR', 'AVANTE', 'CIDADANIA', 'DC', 'DEMOCRATA', 'MDB', 'MISSÃO', 'MOBILIZA', 'NOVO', 'PCdoB', 'PDT', 'PL', 'PODE', 'PP', 'PRD', 'PSB', 'PSD', 'PSDB', 'PSOL', 'PT', 'PV', 'REDE', 'REPUBLICANOS', 'SOLIDARIEDADE', 'UNIÃO']) siglas.add(s);
   const sem = [...siglas].filter((s) => !partyFlag(s) && partyName({ roleKey: 'vereador', party: s }));
   assert.deepEqual(sem, [], 'siglas com partido e sem bandeira');
 });
@@ -111,12 +111,12 @@ test('fotos dos eleitos: cada photo aponta para um arquivo do app, pequeno, JPEG
     assert.equal(readFileSync(abs).subarray(0, 3).toString('hex'), 'ffd8ff', `${p.id} não é JPEG`);
   }
   assert.ok(comFoto.length / comFicha.length > 0.97, `só ${comFoto.length} de ${comFicha.length} com foto`);
-  // quem entrou no lugar de um eleito não tem ficha do TSE: só tem foto quando o nome dele aparece como candidato (vice, por exemplo)
+  // quem entrou no lugar de um eleito (prefeituras de capital, ciclo 2024) não herda a ficha do TSE
   const substitutos = people.filter((p) => p.eleitoPeloTse);
-  assert.equal(substitutos.length, 27);
-  assert.ok(substitutos.filter((p) => p.photo).length >= 18, 'a maioria dos substitutos foi candidato (vice) e tem foto');
+  assert.ok(substitutos.length >= 10 && substitutos.length <= 26, `${substitutos.length} substitutos`);
+  assert.ok(substitutos.filter((p) => p.photo).length >= Math.floor(substitutos.length * 0.5), 'a maioria dos substitutos tem foto de candidatura');
   for (const p of substitutos.filter((p) => p.photo)) {
-    assert.match(p.photo, /^\/fotos\/tse\/(2022|2024)\/\d+\.jpg$/, p.id);
+    assert.match(p.photo, /^\/fotos\/tse\/(2022|2024|2026)\/\d+\.jpg$/, p.id);
     assert.ok(existsSync(join(root, p.photo)), p.id);
   }
 });

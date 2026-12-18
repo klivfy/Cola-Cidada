@@ -1,6 +1,6 @@
 {
- "consultadoEm": "2026-10-14",
- "fonteOcupantes": "Wikipédia (Lista de governadores das unidades federativas do Brasil; Lista de prefeitos das capitais do Brasil), conferida com o TSE",
+ "consultadoEm": "2026-12-18",
+ "fonteOcupantes": "TSE consulta_cand_2026 (eleitos para mandato 2027–2031); prefeitos de capital e cidades-polo: conferência anterior sobre TSE 2024",
  "presidente": [
   {
    "id": "exe-presidente",
@@ -12,166 +12,298 @@
    "house": "Presidência da República",
    "source": "executivo",
    "state": "BR",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
     "name": "Geraldo Alckmin",
-    "fullName": "Geraldo José Rodrigues Alckmin Filho",
+    "fullName": "Geraldo Jose Rodrigues Alckmin Filho",
     "party": "PSB"
    },
    "tse": {
-    "year": 2022,
-    "sq": "280001607829",
+    "year": 2026,
+    "sq": "280002542548",
     "ballotNumber": "13",
-    "coalition": "PT/PC do B/PV",
+    "coalition": "13-PT/65-PC do B/43-PV",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/545/BR/280001607829",
-   "photo": "/fotos/tse/2022/280001607829.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6258/BR/280002542548",
+   "photo": "/fotos/tse/2026/280002542548.jpg"
   }
  ],
  "governadores": [
   {
-   "id": "exe-gov-ma",
-   "name": "Gov. Carlos Brandão Júnior",
-   "fullName": "Carlos Orleans Brandão Júnior",
-   "party": "MDB",
+   "id": "exe-gov-rr",
+   "name": "Gov. Arthur Henrique",
+   "fullName": "Arthur Henrique Brandao Machado",
+   "party": "PL",
    "role": "Governador",
    "roleKey": "governador",
-   "house": "Governo do Estado — Maranhão",
+   "house": "Governo do Estado — Roraima",
    "source": "executivo",
-   "state": "MA",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "state": "RR",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Felipe Camarão"
+    "name": "Haroldo Cathedral"
    },
    "tse": {
-    "year": 2022,
-    "sq": "100001667487",
-    "ballotNumber": "40",
-    "coalition": "PARA O BEM DO MARANHÃO",
+    "year": 2026,
+    "sq": "230002549223",
+    "ballotNumber": "22",
+    "coalition": "UNIDOS POR RORAIMA",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/MA/100001667487",
-   "desde": "2022-04-02",
-   "photo": "/fotos/tse/2022/100001667487.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549223",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/230002549223.jpg"
   },
   {
-   "id": "exe-gov-df-celina-leao",
+   "id": "exe-gov-rn",
+   "name": "Gov. Cadu de Lula",
+   "fullName": "Carlos Eduardo Xavier",
+   "party": "PT",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Rio Grande do Norte",
+   "source": "executivo",
+   "state": "RN",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Larissa"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "200002534001",
+    "ballotNumber": "13",
+    "coalition": "13-PT/65-PC do B/43-PV",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6260/RN/200002534001",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/200002534001.jpg"
+  },
+  {
+   "id": "exe-gov-df",
    "name": "Gov. Celina Leão",
-   "fullName": "Celina Leão",
+   "fullName": "Celina Leao Hizim Ferreira",
    "party": "PP",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Distrito Federal",
    "source": "executivo",
    "state": "DF",
-   "situacao": "Governador(a) desde 30/03/2026 (substituiu quem foi eleito em 2022)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2026-03-30",
-    "2027-01-05"
-   ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "desde": "2026-03-30",
-   "eleitoPeloTse": {
-    "name": "Ibaneis Rocha",
-    "party": "MDB",
-    "year": 2022
-   },
-   "photo": "/fotos/tse/2022/70001651045.jpg"
-  },
-  {
-   "id": "exe-gov-ap",
-   "name": "Gov. Clécio Luís",
-   "fullName": "Clécio Luís Vilhena Vieira",
-   "party": "UNIÃO",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Amapá",
-   "source": "executivo",
-   "state": "AP",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
-   "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Teles Junior"
+    "name": "Gustavo Rocha"
    },
    "tse": {
-    "year": 2022,
-    "sq": "30001619676",
-    "ballotNumber": "77",
-    "coalition": "AMAPÁ PARA TODOS ",
+    "year": 2026,
+    "sq": "70002553055",
+    "ballotNumber": "11",
+    "coalition": "44-UNIÃO/11-PP",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AP/30001619676",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/30001619676.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6260/DF/70002553055",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/70002553055.jpg"
   },
   {
-   "id": "exe-gov-go-daniel-vilela",
+   "id": "exe-gov-mg",
+   "name": "Gov. Cleitinho Azevedo",
+   "fullName": "Cleiton Gontijo de Azevedo",
+   "party": "REPUBLICANOS",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Minas Gerais",
+   "source": "executivo",
+   "state": "MG",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Falcão"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "130002552296",
+    "ballotNumber": "10",
+    "coalition": "MINAS É DO POVO",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002552296",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/130002552296.jpg"
+  },
+  {
+   "id": "exe-gov-go",
    "name": "Gov. Daniel Vilela",
-   "fullName": "Daniel Vilela",
+   "fullName": "Daniel Elias Carvalho Vilela",
    "party": "MDB",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Goiás",
    "source": "executivo",
    "state": "GO",
-   "situacao": "Governador(a) desde 31/03/2026 (substituiu quem foi eleito em 2022)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2026-03-31",
-    "2027-01-05"
-   ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "desde": "2026-03-31",
-   "eleitoPeloTse": {
-    "name": "Ronaldo Caiado",
-    "party": "UNIÃO",
-    "year": 2022
-   },
-   "photo": "/fotos/tse/2022/90001646327.jpg"
-  },
-  {
-   "id": "exe-gov-rs",
-   "name": "Gov. Eduardo Leite",
-   "fullName": "Eduardo Figueiredo Cavalheiro Leite",
-   "party": "PSD",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Rio Grande do Sul",
-   "source": "executivo",
-   "state": "RS",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
-   "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Gabriel Souza"
+    "name": "Luiz do Carmo"
    },
    "tse": {
-    "year": 2022,
-    "sq": "210001609847",
-    "ballotNumber": "45",
-    "coalition": "PSDB/CIDADANIA",
+    "year": 2026,
+    "sq": "90002540993",
+    "ballotNumber": "15",
+    "coalition": "PRA GOIÁS SEGUIR EM FRENTE",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/RS/210001609847",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/210001609847.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/GO/90002540993",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/90002540993.jpg"
+  },
+  {
+   "id": "exe-gov-rj",
+   "name": "Gov. Douglas Ruas",
+   "fullName": "Douglas Ruas dos Santos",
+   "party": "PL",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Rio de Janeiro",
+   "source": "executivo",
+   "state": "RJ",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Fernanda Louback"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "190002542887",
+    "ballotNumber": "22",
+    "coalition": "RIO REAL",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002542887",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/190002542887.jpg"
+  },
+  {
+   "id": "exe-gov-pa",
+   "name": "Gov. Dr. Daniel",
+   "fullName": "Daniel Barbosa Santos",
+   "party": "PODE",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Pará",
+   "source": "executivo",
+   "state": "PA",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Ellayne D Almeida"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "140002549930",
+    "ballotNumber": "20",
+    "coalition": " O PARÁ É DO POVO! ",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549930",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/140002549930.jpg"
+  },
+  {
+   "id": "exe-gov-ap",
+   "name": "Gov. Dr. Furlan",
+   "fullName": "Antonio Paulo de Oliveira Furlan",
+   "party": "PSD",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Amapá",
+   "source": "executivo",
+   "state": "AP",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Luciana Gurgel"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "30002530014",
+    "ballotNumber": "55",
+    "coalition": "TRABALHAR PARA TRANSFORMAR O AMAPÁ",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002530014",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/30002530014.jpg"
+  },
+  {
+   "id": "exe-gov-ma",
+   "name": "Gov. Eduardo Braide",
+   "fullName": "Eduardo Salim Braide",
+   "party": "PSD",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Maranhão",
+   "source": "executivo",
+   "state": "MA",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Elaine Carneiro"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "100002545679",
+    "ballotNumber": "55",
+    "coalition": "PRA TRANSFORMAR O MARANHÃO",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MA/100002545679",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/100002545679.jpg"
   },
   {
    "id": "exe-gov-ms",
@@ -183,25 +315,25 @@
    "house": "Governo do Estado — Mato Grosso do Sul",
    "source": "executivo",
    "state": "MS",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
     "name": "Barbosinha"
    },
    "tse": {
-    "year": 2022,
-    "sq": "120001635628",
-    "ballotNumber": "45",
-    "coalition": "PSDB/CIDADANIA",
+    "year": 2026,
+    "sq": "120002536582",
+    "ballotNumber": "11",
+    "coalition": "44-UNIÃO/11-PP",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/MS/120001635628",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/120001635628.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MS/120002536582",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/120002536582.jpg"
   },
   {
    "id": "exe-gov-ce",
@@ -213,139 +345,115 @@
    "house": "Governo do Estado — Ceará",
    "source": "executivo",
    "state": "CE",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Jade Romero"
+    "name": "Gabriella Aguiar"
    },
    "tse": {
-    "year": 2022,
-    "sq": "60001633585",
+    "year": 2026,
+    "sq": "60002543969",
     "ballotNumber": "13",
-    "coalition": "PT/PC do B/PV",
+    "coalition": "13-PT/65-PC do B/43-PV",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633585",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/60001633585.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002543969",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/60002543969.jpg"
   },
   {
    "id": "exe-gov-se",
-   "name": "Gov. Fábio Mitidieri",
-   "fullName": "Fábio Cruz Mitidieri",
+   "name": "Gov. Fábio",
+   "fullName": "Fabio Cruz Mitidieri",
    "party": "PSD",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Sergipe",
    "source": "executivo",
    "state": "SE",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Zezinho Sobral"
+    "name": "Jeferson Andrade"
    },
    "tse": {
-    "year": 2022,
-    "sq": "260001612779",
+    "year": 2026,
+    "sq": "260002542491",
     "ballotNumber": "55",
-    "coalition": "NOVO TEMPO PRA SERGIPE",
+    "coalition": "SERGIPE CRESCE COM VOCÊ",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/SE/260001612779",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/260001612779.jpg"
-  },
-  {
-   "id": "exe-gov-rn",
-   "name": "Gov. Fátima Bezerra",
-   "fullName": "Maria de Fatima Bezerra",
-   "party": "PT",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Rio Grande do Norte",
-   "source": "executivo",
-   "state": "RN",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
-   "mandate": [
-    "2023-01-01",
-    "2027-01-05"
-   ],
-   "vice": {
-    "name": "Walter Alves"
-   },
-   "tse": {
-    "year": 2022,
-    "sq": "200001608810",
-    "ballotNumber": "13",
-    "coalition": "PT/PC do B/PV",
-    "declaredAssets": null,
-    "status": "ELEITO"
-   },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001608810",
-   "desde": "2019-01-01",
-   "photo": "/fotos/tse/2022/200001608810.jpg"
-  },
-  {
-   "id": "exe-gov-pa-hana-ghassan",
-   "name": "Gov. Hana Ghassan",
-   "fullName": "Hana Ghassan",
-   "party": "MDB",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Pará",
-   "source": "executivo",
-   "state": "PA",
-   "situacao": "Governador(a) desde 02/04/2026 (substituiu quem foi eleito em 2022)",
-   "mandate": [
-    "2026-04-02",
-    "2027-01-05"
-   ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "desde": "2026-04-02",
-   "eleitoPeloTse": {
-    "name": "Helder",
-    "party": "MDB",
-    "year": 2022
-   },
-   "photo": "/fotos/tse/2022/140001651992.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002542491",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/260002542491.jpg"
   },
   {
    "id": "exe-gov-ba",
    "name": "Gov. Jerônimo Rodrigues",
-   "fullName": "Jerônimo Rodrigues Souza",
+   "fullName": "Jeronimo Rodrigues Souza",
    "party": "PT",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Bahia",
    "source": "executivo",
    "state": "BA",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
     "name": "Geraldo Júnior"
    },
    "tse": {
-    "year": 2022,
-    "sq": "50001603638",
+    "year": 2026,
+    "sq": "50002536314",
     "ballotNumber": "13",
-    "coalition": "PT/PC do B/PV",
+    "coalition": "13-PT/65-PC do B/43-PV",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/BA/50001603638",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/50001603638.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002536314",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/50002536314.jpg"
+  },
+  {
+   "id": "exe-gov-al",
+   "name": "Gov. Jhc",
+   "fullName": "João Henrique Holanda Caldas",
+   "party": "PSDB",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Alagoas",
+   "source": "executivo",
+   "state": "AL",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Célia Rocha"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "20002553350",
+    "ballotNumber": "45",
+    "coalition": "45-PSDB/23-CIDADANIA",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002553350",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/20002553350.jpg"
   },
   {
    "id": "exe-gov-sc",
@@ -357,181 +465,205 @@
    "house": "Governo do Estado — Santa Catarina",
    "source": "executivo",
    "state": "SC",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Delegada Marilisa"
+    "name": "Adriano Silva"
    },
    "tse": {
-    "year": 2022,
-    "sq": "240001611127",
+    "year": 2026,
+    "sq": "240002537073",
     "ballotNumber": "22",
-    "coalition": "PARTIDO ISOLADO",
+    "coalition": "FÉ NO TRABALHO E PÉ NA TÁBUA",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/SC/240001611127",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/240001611127.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002537073",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/240002537073.jpg"
   },
   {
-   "id": "exe-gov-pb-lucas-ribeiro",
+   "id": "exe-gov-es",
+   "name": "Gov. Lorenzo Pazolini",
+   "fullName": "Lorenzo Silva de Pazolini",
+   "party": "REPUBLICANOS",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Espírito Santo",
+   "source": "executivo",
+   "state": "ES",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Eliane Leal"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "80002552682",
+    "ballotNumber": "10",
+    "coalition": "PAZ PRA VIVER UM NOVO TEMPO",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6260/ES/80002552682",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/80002552682.jpg"
+  },
+  {
+   "id": "exe-gov-pb",
    "name": "Gov. Lucas Ribeiro",
-   "fullName": "Lucas Ribeiro",
+   "fullName": "Lucas Ribeiro Novais de Araujo",
    "party": "PP",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Paraíba",
    "source": "executivo",
    "state": "PB",
-   "situacao": "Governador(a) desde 02/04/2026 (substituiu quem foi eleito em 2022)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2026-04-02",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "desde": "2026-04-02",
-   "eleitoPeloTse": {
-    "name": "João",
-    "party": "PSB",
-    "year": 2022
+   "vice": {
+    "name": "Ligia Feliciano"
    },
-   "photo": "/fotos/tse/2022/150001613756.jpg"
+   "tse": {
+    "year": 2026,
+    "sq": "150002551789",
+    "ballotNumber": "11",
+    "coalition": "44-UNIÃO/11-PP",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002551789",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/150002551789.jpg"
   },
   {
-   "id": "exe-gov-ac-mailza-assis",
+   "id": "exe-gov-ac",
    "name": "Gov. Mailza Assis",
-   "fullName": "Mailza Assis",
+   "fullName": "Mailza Assis Cameli",
    "party": "PP",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Acre",
    "source": "executivo",
    "state": "AC",
-   "situacao": "Governador(a) desde 02/04/2026 (substituiu quem foi eleito em 2022)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2026-04-02",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "desde": "2026-04-02",
-   "eleitoPeloTse": {
-    "name": "Gladson Cameli",
-    "party": "PP",
-    "year": 2022
+   "vice": {
+    "name": "Jessica Sales"
    },
-   "photo": "/fotos/tse/2022/10001612477.jpg"
+   "tse": {
+    "year": 2026,
+    "sq": "10002544107",
+    "ballotNumber": "11",
+    "coalition": "44-UNIÃO/11-PP",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6260/AC/10002544107",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/10002544107.jpg"
   },
   {
    "id": "exe-gov-ro",
-   "name": "Gov. Marcos Rocha",
-   "fullName": "Marcos José Rocha dos Santos",
-   "party": "PSD",
+   "name": "Gov. Marcos Rogério",
+   "fullName": "Marcos Rogerio da Silva Brito",
+   "party": "PL",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Rondônia",
    "source": "executivo",
    "state": "RO",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Sérgio Alves"
+    "name": "Delegado Camargo"
    },
    "tse": {
-    "year": 2022,
-    "sq": "220001609511",
-    "ballotNumber": "44",
-    "coalition": "COMPROMISSO, TRABALHO E FÉ",
+    "year": 2026,
+    "sq": "220002541939",
+    "ballotNumber": "22",
+    "coalition": "JUNTOS POR RONDONIA",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/RO/220001609511",
-   "desde": "2019-01-01",
-   "photo": "/fotos/tse/2022/220001609511.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002541939",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/220002541939.jpg"
   },
   {
-   "id": "exe-gov-mg-mateus-simoes",
-   "name": "Gov. Mateus Simões",
-   "fullName": "Mateus Simões",
+   "id": "exe-gov-am",
+   "name": "Gov. Omar Aziz",
+   "fullName": "Omar Jose Abdelaziz",
    "party": "PSD",
    "role": "Governador",
    "roleKey": "governador",
-   "house": "Governo do Estado — Minas Gerais",
+   "house": "Governo do Estado — Amazonas",
    "source": "executivo",
-   "state": "MG",
-   "situacao": "Governador(a) desde 22/03/2026 (substituiu quem foi eleito em 2022)",
+   "state": "AM",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2026-03-22",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "desde": "2026-03-22",
-   "eleitoPeloTse": {
-    "name": "Zema",
-    "party": "NOVO",
-    "year": 2022
+   "vice": {
+    "name": "Alessandra Campelo"
    },
-   "photo": "/fotos/tse/2022/130001701691.jpg"
+   "tse": {
+    "year": 2026,
+    "sq": "40002532272",
+    "ballotNumber": "55",
+    "coalition": "FORÇA AMAZONAS",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6260/AM/40002532272",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/40002532272.jpg"
   },
   {
-   "id": "exe-gov-mt-otaviano-pivetta",
+   "id": "exe-gov-mt",
    "name": "Gov. Otaviano Pivetta",
-   "fullName": "Otaviano Pivetta",
+   "fullName": "Otaviano Olavo Pivetta",
    "party": "REPUBLICANOS",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Mato Grosso",
    "source": "executivo",
    "state": "MT",
-   "situacao": "Governador(a) desde 31/03/2026 (substituiu quem foi eleito em 2022)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2026-03-31",
-    "2027-01-05"
-   ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "desde": "2026-03-31",
-   "eleitoPeloTse": {
-    "name": "Mauro Mendes",
-    "party": "UNIÃO",
-    "year": 2022
-   },
-   "photo": "/fotos/tse/2022/110001643542.jpg"
-  },
-  {
-   "id": "exe-gov-al",
-   "name": "Gov. Paulo Dantas",
-   "fullName": "Paulo Suruagy do Amaral Dantas",
-   "party": "MDB",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Alagoas",
-   "source": "executivo",
-   "state": "AL",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
-   "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Ronaldo Lessa"
+    "name": "Gisela Simona"
    },
    "tse": {
-    "year": 2022,
-    "sq": "20001697934",
-    "ballotNumber": "15",
-    "coalition": "ALAGOAS DAQUI PRA MELHOR",
+    "year": 2026,
+    "sq": "110002551480",
+    "ballotNumber": "10",
+    "coalition": "MATO GROSSO NÃO PODE PARAR",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/AL/20001697934",
-   "desde": "2022-05-15",
-   "photo": "/fotos/tse/2022/20001697934.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002551480",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/110002551480.jpg"
   },
   {
    "id": "exe-gov-pi",
@@ -543,25 +675,25 @@
    "house": "Governo do Estado — Piauí",
    "source": "executivo",
    "state": "PI",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Themístocles Filho"
+    "name": "Washington Bandeira"
    },
    "tse": {
-    "year": 2022,
-    "sq": "180001604027",
+    "year": 2026,
+    "sq": "180002532987",
     "ballotNumber": "13",
-    "coalition": "PT/PC do B/PV",
+    "coalition": "13-PT/65-PC do B/43-PV",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PI/180001604027",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/180001604027.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002532987",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/180002532987.jpg"
   },
   {
    "id": "exe-gov-pe",
@@ -573,162 +705,59 @@
    "house": "Governo do Estado — Pernambuco",
    "source": "executivo",
    "state": "PE",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
     "name": "Priscila Krause"
    },
    "tse": {
-    "year": 2022,
-    "sq": "170001604087",
-    "ballotNumber": "45",
-    "coalition": "PSDB/CIDADANIA",
+    "year": 2026,
+    "sq": "170002537227",
+    "ballotNumber": "55",
+    "coalition": "PERNAMBUCO DE CORAÇÃO",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/PE/170001604087",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/170001604087.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002537227",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/170002537227.jpg"
   },
   {
    "id": "exe-gov-pr",
-   "name": "Gov. Ratinho Júnior",
-   "fullName": "Carlos Roberto Massa Junior",
-   "party": "PSD",
+   "name": "Gov. Sergio Moro",
+   "fullName": "Sergio Fernando Moro",
+   "party": "PL",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Paraná",
    "source": "executivo",
    "state": "PR",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Darci Piana"
+    "name": "Edson Vasconcelos"
    },
    "tse": {
-    "year": 2022,
-    "sq": "160001614467",
-    "ballotNumber": "55",
-    "coalition": "A MUDANÇA NÃO PARA. PRA FRENTE PARANÁ",
+    "year": 2026,
+    "sq": "160002540833",
+    "ballotNumber": "22",
+    "coalition": "FORTALEZA PARANÁ",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PR/160001614467",
-   "desde": "2019-01-01",
-   "photo": "/fotos/tse/2022/160001614467.jpg"
-  },
-  {
-   "id": "exe-gov-rj-ricardo-couto",
-   "name": "Gov. Ricardo Couto",
-   "fullName": "Ricardo Couto",
-   "party": "S/PARTIDO",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Rio de Janeiro",
-   "source": "executivo",
-   "state": "RJ",
-   "situacao": "Governador(a) interino(a) desde 23/03/2026 (substituiu quem foi eleito em 2022)",
-   "mandate": [
-    "2026-03-23",
-    "2027-01-05"
-   ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "condicao": "interino",
-   "desde": "2026-03-23",
-   "nota": "Governador(a) interino(a), na linha de sucessão.",
-   "eleitoPeloTse": {
-    "name": "Cláudio Castro",
-    "party": "PL",
-    "year": 2022
-   }
-  },
-  {
-   "id": "exe-gov-es-ricardo-ferraco",
-   "name": "Gov. Ricardo Ferraço",
-   "fullName": "Ricardo Ferraço",
-   "party": "MDB",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Espírito Santo",
-   "source": "executivo",
-   "state": "ES",
-   "situacao": "Governador(a) desde 02/03/2026 (substituiu quem foi eleito em 2022)",
-   "mandate": [
-    "2026-03-02",
-    "2027-01-05"
-   ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "desde": "2026-03-02",
-   "eleitoPeloTse": {
-    "name": "Renato Casagrande",
-    "party": "PSB",
-    "year": 2022
-   },
-   "photo": "/fotos/tse/2022/80001649124.jpg"
-  },
-  {
-   "id": "exe-gov-am-roberto-cidade",
-   "name": "Gov. Roberto Cidade",
-   "fullName": "Roberto Cidade",
-   "party": "UNIÃO",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Amazonas",
-   "source": "executivo",
-   "state": "AM",
-   "situacao": "Governador(a) desde 04/04/2026 (substituiu quem foi eleito em 2022)",
-   "mandate": [
-    "2026-04-04",
-    "2027-01-05"
-   ],
-   "vice": {
-    "name": "Serafim Corrêa"
-   },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "condicao": "eleito pela Assembleia",
-   "desde": "2026-04-04",
-   "nota": "Eleito pela Assembleia Legislativa em eleição indireta, em maio de 2026, para completar o mandato.",
-   "eleitoPeloTse": {
-    "name": "Wilson Lima",
-    "party": "UNIÃO",
-    "year": 2022
-   },
-   "photo": "/fotos/tse/2022/40001618472.jpg"
-  },
-  {
-   "id": "exe-gov-rr-soldado-sampaio",
-   "name": "Gov. Soldado Sampaio",
-   "fullName": "Soldado Sampaio",
-   "party": "REPUBLICANOS",
-   "role": "Governador",
-   "roleKey": "governador",
-   "house": "Governo do Estado — Roraima",
-   "source": "executivo",
-   "state": "RR",
-   "situacao": "Governador(a) interino(a) desde 30/04/2026 (substituiu quem foi eleito em 2022)",
-   "mandate": [
-    "2026-04-30",
-    "2027-01-05"
-   ],
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/",
-   "condicao": "interino",
-   "desde": "2026-04-30",
-   "nota": "Governador(a) interino(a), na linha de sucessão.",
-   "eleitoPeloTse": {
-    "name": "Antonio Denarium",
-    "party": "PP",
-    "year": 2022
-   }
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002540833",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/160002540833.jpg"
   },
   {
    "id": "exe-gov-sp",
-   "name": "Gov. Tarcísio de Freitas",
+   "name": "Gov. Tarcísio",
    "fullName": "Tarcisio Gomes de Freitas",
    "party": "REPUBLICANOS",
    "role": "Governador",
@@ -736,55 +765,85 @@
    "house": "Governo do Estado — São Paulo",
    "source": "executivo",
    "state": "SP",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
     "name": "Felicio Ramuth"
    },
    "tse": {
-    "year": 2022,
-    "sq": "250001615967",
+    "year": 2026,
+    "sq": "250002541303",
     "ballotNumber": "10",
-    "coalition": "SÃO PAULO PODE MAIS",
+    "coalition": "CORAGEM PARA SEGUIR AVANÇANDO",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/547/SP/250001615967",
-   "desde": "2023-01-01",
-   "photo": "/fotos/tse/2022/250001615967.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002541303",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/250002541303.jpg"
   },
   {
    "id": "exe-gov-to",
-   "name": "Gov. Wanderlei Barbosa",
-   "fullName": "Wanderlei Barbosa Castro",
-   "party": "REPUBLICANOS",
+   "name": "Gov. Vicentinho Júnior",
+   "fullName": "Vicente Alves de Oliveira Júnior",
+   "party": "PSDB",
    "role": "Governador",
    "roleKey": "governador",
    "house": "Governo do Estado — Tocantins",
    "source": "executivo",
    "state": "TO",
-   "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2023-01-01",
-    "2027-01-05"
+    "2027-01-06",
+    "2031-01-05"
    ],
    "vice": {
-    "name": "Laurez Moreira"
+    "name": "Amélio Cayres"
    },
    "tse": {
-    "year": 2022,
-    "sq": "270001652198",
-    "ballotNumber": "10",
-    "coalition": "União pelo Tocantins",
+    "year": 2026,
+    "sq": "270002544544",
+    "ballotNumber": "45",
+    "coalition": "45-PSDB/23-CIDADANIA",
     "declaredAssets": null,
     "status": "ELEITO"
    },
-   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001652198",
-   "desde": "2022-03-11",
-   "photo": "/fotos/tse/2022/270001652198.jpg"
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6260/TO/270002544544",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/270002544544.jpg"
+  },
+  {
+   "id": "exe-gov-rs",
+   "name": "Gov. Zucco",
+   "fullName": "Luciano Lorenzini Zucco",
+   "party": "PL",
+   "role": "Governador",
+   "roleKey": "governador",
+   "house": "Governo do Estado — Rio Grande do Sul",
+   "source": "executivo",
+   "state": "RS",
+   "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+   "mandate": [
+    "2027-01-06",
+    "2031-01-05"
+   ],
+   "vice": {
+    "name": "Silvana Covatti"
+   },
+   "tse": {
+    "year": 2026,
+    "sq": "210002547857",
+    "ballotNumber": "22",
+    "coalition": "O RIO GRANDE PODE MAIS",
+    "declaredAssets": null,
+    "status": "ELEITO"
+   },
+   "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002547857",
+   "desde": "2027-01-06",
+   "photo": "/fotos/tse/2026/210002547857.jpg"
   }
  ],
  "prefeitos": [

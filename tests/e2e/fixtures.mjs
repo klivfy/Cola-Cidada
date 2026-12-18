@@ -5,8 +5,8 @@ import { contentSecurityPolicy } from '../../scripts/csp-from-headers.mjs';
 // Os testes não dependem das APIs públicas nem de terceiros: tudo fora do servidor local é bloqueado (fontes e ícones
 // vêm do próprio app), então as telas são exercitadas também nos estados de erro/vazio.
 export const POLITICIANS = [
-  { id: 'camara-160561', source: 'camara', camaraId: 160561, name: 'Deputado Teste', party: 'PL', uf: 'SP', roleKey: 'dep-federal', mandate: ['2023-02-01', '2027-01-31'] },
-  { id: 'senado-5982', source: 'senado', senadoId: '5982', name: 'Senador Teste', party: 'MDB', uf: 'SE', roleKey: 'senador', mandate: ['2023-02-01', '2031-01-31'] },
+  { id: 'camara-160561', source: 'camara', camaraId: 160561, name: 'Deputado Teste', party: 'PL', uf: 'SP', roleKey: 'dep-federal', mandate: ['2027-02-01', '2031-01-31'] },
+  { id: 'senado-5982', source: 'senado', senadoId: '5982', name: 'Senador Teste', party: 'MDB', uf: 'SE', roleKey: 'senador', mandate: ['2027-02-01', '2035-01-31'] },
   { id: 'mg-1', source: 'al-mg', name: 'Dep. Estadual Teste', party: 'PT', uf: 'MG', roleKey: 'dep-estadual', house: 'Assembleia Legislativa de Minas Gerais (ALMG)', mandate: ['2023-03-15', '2027-03-14'] },
 ];
 

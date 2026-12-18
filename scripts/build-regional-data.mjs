@@ -1,17 +1,17 @@
 // Gera src/data/states/{uf}.json e src/data/capitais/{uf}.json a partir dos
-// dados abertos do TSE (consulta_cand e bem_candidato de 2022 e 2024).
+// dados abertos do TSE (consulta_cand e bem_candidato).
 //
-// Uso:
-//   node scripts/build-regional-data.mjs <dir-consulta-cand-2022> <dir-consulta-cand-2024> <dir-bem-2022> <dir-bem-2024>
-// Os zips ficam em https://cdn.tse.jus.br/estatistica/sead/odsele/{consulta_cand,bem_candidato}/*_{2022,2024}.zip
+// Uso (ciclo 2026 → posse 2027; vereadores de capital continuam 2024):
+//   node scripts/build-regional-data.mjs <dir-consulta-cand-2026> <dir-consulta-cand-2024> <dir-bem-2026> <dir-bem-2024>
+// Zips: https://cdn.tse.jus.br/estatistica/sead/odsele/{consulta_cand,bem_candidato}/*_{2026,2024}.zip
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FEDERATION_UNITS } from '../src/data/federation.js';
 
-const [cand22, cand24, bem22, bem24] = process.argv.slice(2);
+const [cand26, cand24, bem26, bem24] = process.argv.slice(2);
 if (!bem24) {
-  console.error('Uso: build-regional-data.mjs <cand2022> <cand2024> <bem2022> <bem2024>');
+  console.error('Uso: build-regional-data.mjs <cand2026> <cand2024> <bem2026> <bem2024>');
   process.exit(1);
 }
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
@@ -82,21 +82,21 @@ mkdirSync(join(root, 'capitais'), { recursive: true });
 for (const u of FEDERATION_UNITS) {
   const uf = u.uf, lc = uf.toLowerCase();
 
-  // Deputados estaduais / distritais (eleição de 2022, mandato 2023-2027)
-  const f22 = join(cand22, `consulta_cand_2022_${uf}.csv`);
-  const a22 = assetsBySq(join(bem22, `bem_candidato_2022_${uf}.csv`));
+  // Deputados estaduais / distritais (eleição de 2026, mandato 2027-2031)
+  const f26 = join(cand26, `consulta_cand_2026_${uf}.csv`);
+  const a26 = assetsBySq(join(bem26, `bem_candidato_2026_${uf}.csv`));
   const cargo = uf === 'DF' ? 'DEPUTADO DISTRITAL' : 'DEPUTADO ESTADUAL';
   const seen = new Set();
-  const deps = parseCsv(f22)
+  const deps = parseCsv(f26)
     .filter((r) => r.DS_CARGO === cargo && isElected(r) && !seen.has(r.SQ_CANDIDATO) && seen.add(r.SQ_CANDIDATO))
-    .map((r, i) => ({
+    .map((r) => ({
       id: `${lc}-${r.SQ_CANDIDATO}`,
-      ...build(r, a22, {
+      ...build(r, a26, {
         prefix: 'Dep.', role: uf === 'DF' ? 'Deputado Distrital' : 'Deputado Estadual',
         house: `${u.house} (${u.assembly})`, source: `al-${lc}`,
-        situacao: 'Eleito(a) em 2022 · mandato 2023–2027 (TSE)',
+        situacao: 'Eleito(a) em 2026 · mandato 2027–2031 (TSE)',
       }),
-      pageUrl: `https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/${r.CD_ELEICAO}/${uf}/${r.SQ_CANDIDATO}`,
+      pageUrl: `https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/${r.CD_ELEICAO}/${uf}/${r.SQ_CANDIDATO}`,
     }))
     .sort(bySort);
   writeFileSync(join(root, 'states', `${lc}.json`), JSON.stringify(deps, null, 1));

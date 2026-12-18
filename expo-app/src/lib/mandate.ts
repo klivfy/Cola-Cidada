@@ -12,22 +12,21 @@ export const ROLES: Record<RoleKey, { label: string; term: number }> = {
 };
 
 /**
- * Mandatos eleitos em 2022 começam em 1/jan/2023 (Presidente e Governadores) ou 1/fev/2023
- * (Legislativo federal e estadual) e terminam 4 anos depois. Senadores eleitos em 2018 terminam em
- * 31/jan/2027 e os de 2022, em 31/jan/2031. Vereadores eleitos em 2024: 1/jan/2025 a 31/dez/2028.
+ * Mandatos eleitos em 2026: posse em 6/jan/2027 (Presidente e Governadores, EC 111) ou 1/fev/2027
+ * (Legislativo). Senadores eleitos em 2026 vão até 31/jan/2035 (a API sobrescreve; a classe de 2022
+ * segue até 2031). Vereadores/prefeitos eleitos em 2024: 1/jan/2025 a 31/dez/2028.
  */
 export function defaultMandate(role: RoleKey, uf?: string): [string, string] | undefined {
-  // a posse seguinte de Presidente e governadores passa a 6/jan (EC 111/2021): o mandato atual vai até 5/jan/2027
   const dates: Partial<Record<RoleKey, [string, string]>> = {
-    presidente: ['2023-01-01', '2027-01-05'],
-    governador: ['2023-01-01', '2027-01-05'],
+    presidente: ['2027-01-06', '2031-01-05'],
+    governador: ['2027-01-06', '2031-01-05'],
     prefeito: ['2025-01-01', '2028-12-31'],
-    'dep-federal': ['2023-02-01', '2027-01-31'],
-    // a ALESP tomou posse em 15/mar/2023 e antecipou a posse seguinte para 1/fev/2027
-    'dep-estadual': String(uf || '').toUpperCase() === 'SP' ? ['2023-03-15', '2027-01-31'] : ['2023-02-01', '2027-01-31'],
-    senador: ['2023-02-01', '2031-01-31'],
+    'dep-federal': ['2027-02-01', '2031-01-31'],
+    'dep-estadual': ['2027-02-01', '2031-01-31'],
+    senador: ['2027-02-01', '2035-01-31'],
     vereador: ['2025-01-01', '2028-12-31'],
   };
+  void uf;
   return dates[role];
 }
 
