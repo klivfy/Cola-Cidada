@@ -1,7 +1,8 @@
 /* ==========================================================================
-   MONITOR CIDADÃO — SISTEMA VISUAL (Placa de Transparência)
+   MONITOR CIDADÃO — SISTEMA VISUAL (Placa de Transparência · minimal)
    Tipografia: Public Sans + Archivo e Material Symbols, servidas de /fonts
    (scripts/build-fonts.mjs): nenhum pedido a terceiros em uso (LGPD).
+   Agrupamento por superfície e espaço; borda só em input, foco e contraste+.
    ========================================================================== */
 
 @font-face {
@@ -158,11 +159,11 @@
   --outline-variant: var(--md-sys-color-outline-variant);
 
   --md-sys-elevation-0: none;
-  --md-sys-elevation-1: 0 1px 2px rgba(10, 40, 55, 0.07);
-  --md-sys-elevation-2: 0 3px 10px rgba(10, 40, 55, 0.09);
-  --md-sys-elevation-3: 0 8px 20px rgba(10, 40, 55, 0.11);
-  --md-sys-elevation-4: 0 12px 28px rgba(10, 40, 55, 0.13);
-  --md-sys-elevation-5: 0 16px 36px rgba(10, 40, 55, 0.15);
+  --md-sys-elevation-1: none;
+  --md-sys-elevation-2: 0 1px 2px rgba(10, 40, 55, 0.06);
+  --md-sys-elevation-3: 0 4px 16px rgba(10, 40, 55, 0.08);
+  --md-sys-elevation-4: 0 8px 24px rgba(10, 40, 55, 0.1);
+  --md-sys-elevation-5: 0 12px 32px rgba(10, 40, 55, 0.12);
 
   --shadow-xs: var(--md-sys-elevation-1);
   --shadow-sm: var(--md-sys-elevation-1);
@@ -308,10 +309,10 @@
   --outline: var(--md-sys-color-outline);
   --outline-variant: var(--md-sys-color-outline-variant);
 
-  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.18);
-  --md-sys-elevation-2: 0 3px 10px rgba(0, 0, 0, 0.22);
-  --md-sys-elevation-3: 0 8px 20px rgba(0, 0, 0, 0.26);
-  --md-sys-elevation-4: 0 12px 28px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-1: none;
+  --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --md-sys-elevation-3: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --md-sys-elevation-4: 0 8px 24px rgba(0, 0, 0, 0.32);
   --material-chrome: color-mix(in srgb, var(--md-sys-color-surface) 78%, transparent);
   --material-bar: color-mix(in srgb, var(--md-sys-color-surface-container) 82%, transparent);
 }
@@ -515,7 +516,7 @@ a {
 .top-header {
   min-height: calc(64px + env(safe-area-inset-top, 0px));
   background: var(--md-sys-color-surface);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: 1px solid transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -611,7 +612,7 @@ a {
   height: 100dvh;
   margin-top: -64px;
   background: var(--md-sys-color-surface-container-low);
-  border-right: 1px solid var(--md-sys-color-outline-variant);
+  border-right: none;
   padding: 0 0.75rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -688,7 +689,8 @@ a {
   flex-direction: column;
   gap: 0.75rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: none;
+  margin-top: 0.5rem;
 }
 
 .user-quick-card {
@@ -749,7 +751,8 @@ dl dd > b {
 
 .welcome-card {
   max-width: 48rem;
-  border-top: 3px solid var(--md-sys-color-primary);
+  box-shadow: inset 0 3px 0 var(--md-sys-color-primary);
+  border-top: none;
 }
 
 .welcome-icon {
@@ -937,28 +940,28 @@ dl dd > b {
    COMPONENTES M3 — CARDS
    ========================================================================== */
 
-/* Elevated Card M3 */
+/* Card — superfície preenchida, sem caixa */
 .card {
   background: var(--md-sys-color-surface-container-lowest);
   border-radius: var(--md-sys-shape-corner-large);
   padding: 1.25rem 1.375rem;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  box-shadow: var(--md-sys-elevation-0);
+  border: none;
+  box-shadow: none;
   transition: var(--t-ui);
   position: relative;
 }
 
 @media (hover: hover) and (pointer: fine) {
   a.card:hover {
-    box-shadow: var(--md-sys-elevation-2);
-    border-color: var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container);
+    box-shadow: none;
   }
 }
 
-/* Filled Card M3 */
+/* Filled Card */
 .card.soft {
   background: var(--md-sys-color-surface-container);
-  border-color: transparent;
+  border: none;
   box-shadow: none;
 }
 
@@ -970,24 +973,24 @@ dl dd > b {
 }
 
 .card.tonal-low {
-  background: var(--md-sys-color-surface-container-lowest);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  border: none;
 }
 
 .card.highlight {
-  border-left: 5px solid var(--md-sys-color-primary);
+  box-shadow: inset 4px 0 0 var(--md-sys-color-primary);
 }
 
-/* Hero Alert Card M3 */
+/* Hero Alert — tom de superfície, sem moldura */
 .alert-card-hero {
-  background: linear-gradient(135deg, var(--md-sys-color-tertiary-container) 0%, var(--md-sys-color-surface-container) 100%);
-  border: 1px solid var(--md-sys-color-tertiary);
+  background: var(--md-sys-color-tertiary-container);
+  border: none;
   color: var(--md-sys-color-on-tertiary-container);
   border-radius: var(--md-sys-shape-corner-large);
   padding: 1.375rem;
   position: relative;
   overflow: hidden;
-  box-shadow: var(--md-sys-elevation-1);
+  box-shadow: inset 4px 0 0 var(--md-sys-color-tertiary);
 }
 
 .alert-card-hero h3 {
@@ -1028,7 +1031,7 @@ dl dd > b {
   letter-spacing: 0.5px;
   background: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-on-surface-variant);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: none;
   max-width: 100%;
   transition: var(--t-ui);
 }
@@ -1104,8 +1107,8 @@ a.chip {
   color: var(--md-sys-color-on-surface);
   display: grid;
   place-items: center;
-  border: 2px solid var(--md-sys-color-surface-container-lowest);
-  box-shadow: var(--md-sys-elevation-1);
+  border: none;
+  box-shadow: none;
 }
 
 .avatar.sm {
@@ -1257,7 +1260,7 @@ a.chip {
   padding: 0.25rem;
   background: var(--md-sys-color-surface-container);
   border-radius: var(--md-sys-shape-corner-full);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: none;
   gap: 0.25rem;
 }
 
@@ -1325,7 +1328,7 @@ a.chip {
   gap: 1.125rem;
   box-shadow: var(--md-sys-elevation-3);
   animation: pop 0.25s cubic-bezier(0.2, 0, 0, 1);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: none;
 }
 
 /* Toast Notification M3 (Snackbar) */
@@ -1427,7 +1430,7 @@ a.chip {
   background: var(--md-sys-color-surface-container-low);
   border-radius: var(--md-sys-shape-corner-medium);
   padding: 0.875rem 1rem;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: none;
 }
 
 /* Métricas dentro de um card: sem chrome de card aninhado */
@@ -1488,7 +1491,7 @@ a.chip {
   color: var(--md-sys-color-on-surface-variant);
   background: var(--md-sys-color-surface-container-low);
   border-radius: var(--md-sys-shape-corner-large);
-  border: 1.5px dashed var(--md-sys-color-outline-variant);
+  border: none;
 }
 
 .empty .mi {
@@ -1578,7 +1581,7 @@ a.chip {
 .footer-corporate {
   margin-top: 4rem;
   padding: 2.25rem 0 1.75rem;
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: none;
   color: var(--md-sys-color-on-surface-variant);
   font-size: 0.75rem;
   background: var(--md-sys-color-surface-container-low);
@@ -1604,7 +1607,7 @@ a.chip {
   align-items: center;
   justify-content: space-between;
   padding-top: 1.125rem;
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: none;
   font-size: 0.75rem;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -1703,13 +1706,13 @@ a[href^='mailto:'] {
     min-height: 80px;
     padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
     background: var(--md-sys-color-surface-container);
-    border-top: 1px solid var(--md-sys-color-outline-variant);
+    border-top: none;
     z-index: 80;
     justify-content: space-around;
     align-items: center;
     padding-left: max(4px, env(safe-area-inset-left, 0px));
     padding-right: max(4px, env(safe-area-inset-right, 0px));
-    box-shadow: var(--md-sys-elevation-2);
+    box-shadow: none;
   }
 
   .mobile-nav a {
@@ -1959,10 +1962,10 @@ button.chip:active, a.chip:active,
   }
 }
 
-/* Divisória só quando há conteúdo passando por baixo (efeito de borda de rolagem) */
+/* Divisória só quando há conteúdo passando por baixo */
 .top-header.scrolled {
-  border-bottom-color: var(--md-sys-color-outline-variant);
-  box-shadow: 0 6px 16px -12px rgba(0, 0, 0, 0.35);
+  border-bottom-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  box-shadow: none;
 }
 
 .header-icon-btn {
@@ -2320,7 +2323,7 @@ button.chip:active, a.chip:active,
   .top-header, .top-header.scrolled {
     background: var(--md-sys-color-surface);
     backdrop-filter: none;
-    border-bottom-color: var(--md-sys-color-outline);
+    border-bottom: 1px solid var(--md-sys-color-outline);
   }
 
   @media (max-width: 900px) {
@@ -2330,8 +2333,13 @@ button.chip:active, a.chip:active,
     }
   }
 
-  .card, .stat, .chip, .tabs, .modal {
-    border-color: var(--md-sys-color-outline);
+  /* Contraste alto: devolve contorno fino onde a superfície sozinha não basta */
+  .card, .stat, .chip, .tabs, .modal, .mandate-list, .table-wrap, .bancada-list > li, .empty {
+    border: 1px solid var(--md-sys-color-outline);
+  }
+
+  .side {
+    border-right: 1px solid var(--md-sys-color-outline);
   }
 }
 
@@ -2794,7 +2802,7 @@ a.card:active {
 .mandate-list {
   container-type: inline-size;
   display: block;
-  border: 1px solid var(--line);
+  border: none;
   border-radius: var(--md-sys-shape-corner-large);
   background: var(--card);
 }
@@ -2945,7 +2953,7 @@ a.card:active {
   flex: 0 0 auto;
   min-width: min(12rem, 70vw);
   padding: 8px 10px;
-  border: 1px solid var(--line);
+  border: none;
   border-radius: var(--r-md);
   background: var(--s2);
 }
@@ -3004,8 +3012,9 @@ a.card:active {
   overflow-x: auto;
   max-height: 320px;
   overflow-y: auto;
-  border: 1px solid var(--line);
+  border: none;
   border-radius: var(--r-md);
+  background: var(--md-sys-color-surface-container-low);
 }
 .party-table {
   width: 100%;
@@ -3072,7 +3081,9 @@ a.card:active {
   object-fit: contain;
   border-radius: 2px;
   background: #fff;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  /* Contorno mínimo: bandeiras claras somem no fundo claro */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 70%, transparent);
+  border: none;
 }
 
 /* Créditos das imagens, no fim do Painel */
