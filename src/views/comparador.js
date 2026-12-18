@@ -5,6 +5,7 @@ import { avatar, esc, fmtDate, tablist, $, skeleton } from '../ui.js';
 import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
 import { safeUrl } from '../urls.js';
+import { pageTitle } from '../brand.js';
 
 function voteLabel(vote) {
   const shown = voteDisplay(vote);
@@ -396,6 +397,7 @@ export async function render(root) {
     const meta = JOBS[job] || JOBS.votacoes;
     titleEl.textContent = meta.title;
     blurbEl.textContent = meta.blurb;
+    document.title = pageTitle(meta.title);
     jobTabs.forEach((b) => b.classList.toggle('on', b.dataset.job === job));
     votacoesPane.classList.toggle('hidden', job !== 'votacoes');
     confrontoPane.classList.toggle('hidden', job !== 'confronto');

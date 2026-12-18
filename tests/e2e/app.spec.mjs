@@ -865,6 +865,37 @@ test.describe('fluxos', () => {
     await expect(page.locator('#confronto-results caption')).toContainText('Fonte: Câmara dos Deputados');
   });
 
+  test('comparador: Medidas carrega MPVs e atualiza o título da aba', async ({ page }) => {
+    await page.route(/dadosabertos\.camara\.leg\.br\/api\/v2\/proposicoes\?/, (r) =>
+      r.fulfill({
+        json: {
+          dados: [
+            {
+              id: 1,
+              numero: 1234,
+              ano: 2026,
+              ementa: 'Dispõe sobre saneamento básico.',
+              dataApresentacao: '2026-09-01T00:00:00',
+              uri: 'https://dadosabertos.camara.leg.br/api/v2/proposicoes/1',
+              statusProposicao: { uriRelatorio: 'https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=1' },
+            },
+          ],
+        },
+      })
+    );
+    await page.route(/dadosabertos\.camara\.leg\.br\/api\/v2\/votacoes\?/, (r) => r.fulfill({ json: { dados: [] } }));
+    await page.route(/legis\.senado\.leg\.br\/dadosabertos\/votacao\?/, (r) => r.fulfill({ json: [] }));
+    await seed(page, { politicians: [] });
+    await go(page, 'comparador');
+    await expect(page).toHaveTitle(/Votações/);
+    await page.locator('#job-tabs [data-job=medidas]').click();
+    await expect(page.locator('#view h1')).toHaveText('Medidas e emendas');
+    await expect(page).toHaveTitle(/Medidas e emendas/);
+    await expect(page.locator('#house-tabs')).toBeHidden();
+    await expect(page.locator('#medidas-pane .emendas-guide')).toBeVisible();
+    await expect(page.locator('#mpv-list')).toContainText('Medida provisória 1234/2026');
+  });
+
   test('alertas: sem acompanhar ninguém chegam as votações do Plenário; os filtros escondem o que não é do tipo', async ({ page }) => {
     await page.route(/dadosabertos\.camara\.leg\.br\/api\/v2\/votacoes\?/, (r) =>
       r.fulfill({ json: { dados: /pagina=1(&|$)/.test(r.request().url()) ? [{ id: '9-1', descricao: 'Aprovado o projeto de saneamento. Sim: 2; Não: 1; Total: 3.', data: '2026-09-01', siglaOrgao: 'PLEN', aprovacao: 1 }] : [] } })
