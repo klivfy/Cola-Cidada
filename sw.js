@@ -1,4 +1,5 @@
-const CACHE_NAME = 'monitor-cidadao-v52';
+const CACHE_NAME = 'monitor-cidadao-v53';
+// Shell mínimo para a rota padrão (Painel). Demais views/JSON pesados entram sob demanda.
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -17,15 +18,8 @@ const APP_SHELL = [
   '/src/urls.js',
   '/src/ui.js',
   '/src/motion.js',
-  '/src/plenary.js',
-  '/src/views/plenaryPanel.js',
   '/src/api.js',
   '/src/legislature.js',
-  '/src/votes.js',
-  '/src/share.js',
-  '/src/dossier.js',
-  '/src/glossary.js',
-  '/src/analysis.js',
   '/src/data/federation.js',
   '/src/data/simbolos.js',
   '/src/simbolos.js',
@@ -36,20 +30,11 @@ const APP_SHELL = [
   '/src/data/entes.json',
   '/src/data/cidades.json',
   '/src/data/prefeitos-cidades.json',
-  '/src/data/ceaps.json',
-  '/src/data/poderes.json',
   '/src/data/cnpjs.json',
   '/src/directory.js',
   '/src/contas.js',
   '/src/alerts.js',
   '/src/views/painel.js',
-  '/src/views/poderes.js',
-  '/src/poderes.js',
-  '/src/views/alertas.js',
-  '/src/views/comparador.js',
-  '/src/views/inicio.js',
-  '/src/views/perfil.js',
-  '/src/views/politicos.js',
 ];
 
 self.addEventListener('install', (e) => {
@@ -75,19 +60,10 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
 
-  // APIs do Congresso (Câmara e Senado): Network-First com fallback para Cache
+  // Congresso: só rede (o app já tem cache em memória com TTL de 5 min).
+  // Evita cache SW eterno que incha e serve voto velho após "Atualizar".
   if (url.hostname.includes('camara.leg.br') || url.hostname.includes('senado.leg.br')) {
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
-          }
-          return res;
-        })
-        .catch(() => caches.match(e.request))
-    );
+    e.respondWith(fetch(e.request));
     return;
   }
 
@@ -98,14 +74,15 @@ self.addEventListener('fetch', (e) => {
   // App Shell estático: Stale-While-Revalidate
   e.respondWith(
     caches.match(cacheKey).then((cached) => {
-      const fetchPromise = fetch(e.request).then((networkRes) => {
-        if (networkRes.ok) {
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
-        }
-        return networkRes;
-      }).catch(() => cached);
-
+      const fetchPromise = fetch(e.request)
+        .then((networkRes) => {
+          if (networkRes.ok) {
+            const clone = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+          }
+          return networkRes;
+        })
+        .catch(() => cached);
       return cached || fetchPromise;
     })
   );

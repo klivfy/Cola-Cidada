@@ -1,11 +1,14 @@
 import { store } from '../store.js';
-import { normName, recentProvisionalMeasures } from '../api.js';
+import { isLiveAborted, normName, recentProvisionalMeasures } from '../api.js';
 import { loadComparison, loadSenatePublic, partyBreakdown, voteDisplay } from '../votes.js';
 import { avatar, esc, fmtDate, tablist, $, skeleton } from '../ui.js';
 import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
 import { safeUrl } from '../urls.js';
 import { pageTitle } from '../brand.js';
+
+// Refresh de roster no boot não remonta o Comparador (evita segunda tempestade de API).
+export function onStore() {}
 
 function voteLabel(vote) {
   const shown = voteDisplay(vote);
@@ -499,6 +502,7 @@ export async function render(root) {
   const camaraRows = loadComparison(politicians, 14, () => { partial = true; });
   camaraRows
     .then((rows) => {
+      if (isLiveAborted()) return;
       rowsByHouse.camara = rows;
       camaraList.innerHTML = rows.length
         ? `<p class="xs muted">Votações recentes · ${votePeriod(rows)} · Fonte: Câmara dos Deputados</p>` +
@@ -508,7 +512,8 @@ export async function render(root) {
       applyFilters();
       fillConfrontoForm(rows);
     })
-    .catch(() => {
+    .catch((err) => {
+      if (isLiveAborted() || err?.aborted) return;
       camaraList.innerHTML =
         '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar a Câmara dos Deputados.</p></div>';
       $('#confronto-form', confrontoPane).innerHTML = '<p class="muted">Sem as votações da Câmara não há o que comparar agora.</p>';
@@ -552,15 +557,18 @@ export async function render(root) {
   const senadoList = $('#senado-list', root);
   try {
     const rows = await loadSenatePublic(politicians, 14);
+    if (isLiveAborted()) return;
     rowsByHouse.senado = rows;
     senadoList.innerHTML = rows.length
       ? `<p class="xs muted">Votações recentes · ${votePeriod(rows)} · Fonte: Senado Federal</p>` +
         rows.map((v, i) => senadoVotingCard(v, senators, i)).join('')
       : '<div class="card empty"><p class="muted">Sem votações nominais recentes no Senado.</p></div>';
     applyFilters();
-  } catch {
-    senadoList.innerHTML =
-      '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar o Senado Federal.</p></div>';
+  } catch (err) {
+    if (!isLiveAborted() && !err?.aborted) {
+      senadoList.innerHTML =
+        '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar o Senado Federal.</p></div>';
+    }
   }
   await camaraRows.catch(() => {});
 }

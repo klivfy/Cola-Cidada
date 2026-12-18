@@ -575,9 +575,17 @@ export async function openPoliticianDetails(p) {
 
   if (isDeputy || isSenator) {
     const paneEmendas = el.querySelector('#tab-emendas');
-    authorEmendas(p.name)
-      .then((e) => (paneEmendas.innerHTML = emendasHtml(e)))
-      .catch(() => (paneEmendas.innerHTML = '<p class="muted">Não foi possível carregar as emendas agora.</p>'));
+    // emendas.json ~588 KB: só parseia quando a aba abre
+    let emendasStarted = false;
+    const loadEmendas = () => {
+      if (emendasStarted || !paneEmendas) return;
+      emendasStarted = true;
+      paneEmendas.innerHTML = '<p class="muted">Carregando emendas…</p>';
+      authorEmendas(p.name)
+        .then((e) => (paneEmendas.innerHTML = emendasHtml(e)))
+        .catch(() => (paneEmendas.innerHTML = '<p class="muted">Não foi possível carregar as emendas agora.</p>'));
+    };
+    el.querySelector('#pol-tabs [data-tab=emendas]')?.addEventListener('click', loadEmendas);
   }
 
   if (isDeputy) {
@@ -586,10 +594,17 @@ export async function openPoliticianDetails(p) {
     const panePerfil = el.querySelector('#tab-perfil');
     const panePlenario = el.querySelector('#tab-plenario');
 
-    // Presença e fidelidade (carrega em paralelo, sem bloquear as demais abas)
-    deputyPlenaryStats(p.camaraId)
-      .then((stats) => (panePlenario.innerHTML = plenaryPanelHtml(stats)))
-      .catch((err) => (panePlenario.innerHTML = `<p class="muted">Não foi possível calcular agora: ${esc(err.message)}</p>`));
+    // Plenário (~55 requests): só sob demanda quando a aba abre
+    let plenaryStarted = false;
+    const loadPlenary = () => {
+      if (plenaryStarted || !panePlenario) return;
+      plenaryStarted = true;
+      panePlenario.innerHTML = '<p class="muted">Consultando sessões e orientações…</p>';
+      deputyPlenaryStats(p.camaraId)
+        .then((stats) => (panePlenario.innerHTML = plenaryPanelHtml(stats)))
+        .catch((err) => (panePlenario.innerHTML = `<p class="muted">Não foi possível calcular agora: ${esc(err.message)}</p>`));
+    };
+    el.querySelector('#pol-tabs [data-tab=plenario]')?.addEventListener('click', loadPlenary);
 
     // 1. Carrega Gastos CEAP
     try {
@@ -802,9 +817,16 @@ export async function openPoliticianDetails(p) {
           : '<p class="muted">Nenhuma comissão ativa registrada para este senador.</p>';
       })
       .catch(() => (paneComissoes.innerHTML = '<p class="muted">Não foi possível consultar as comissões agora.</p>'));
-    senatorPlenaryStats(p.senadoId)
-      .then((stats) => (panePlenario.innerHTML = plenaryPanelHtml(stats)))
-      .catch((err) => (panePlenario.innerHTML = `<p class="muted">Não foi possível calcular agora: ${esc(err.message)}</p>`));
+    let senPlenaryStarted = false;
+    const loadSenPlenary = () => {
+      if (senPlenaryStarted || !panePlenario) return;
+      senPlenaryStarted = true;
+      panePlenario.innerHTML = '<p class="muted">Consultando sessões e orientações…</p>';
+      senatorPlenaryStats(p.senadoId)
+        .then((stats) => (panePlenario.innerHTML = plenaryPanelHtml(stats)))
+        .catch((err) => (panePlenario.innerHTML = `<p class="muted">Não foi possível calcular agora: ${esc(err.message)}</p>`));
+    };
+    el.querySelector('#pol-tabs [data-tab=plenario]')?.addEventListener('click', loadSenPlenary);
     try {
       const votes = await senatorVotes(p.senadoId, 12);
       if (!votes.length) {
@@ -893,6 +915,9 @@ export function bindPoliticianActions(root) {
     };
   });
 }
+
+// Refresh de roster não remonta a lista (evita reflow enquanto o usuário navega).
+export function onStore() {}
 
 export function render(root) {
   const { politicians } = store.get();

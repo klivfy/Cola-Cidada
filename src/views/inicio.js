@@ -3,8 +3,11 @@ import { loadComparison, loadSenateComparison, voteDisplay } from '../votes.js';
 import { esc, fmtDate, $, skeleton } from '../ui.js';
 import { politicianCard, bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
-import { upcomingAgenda, clearLiveCache } from '../api.js';
+import { upcomingAgenda, clearLiveCache, isLiveAborted } from '../api.js';
 import { safeUrl } from '../urls.js';
+
+// Refresh de roster não remonta o Resumo no meio do carregamento de votações.
+export function onStore() {}
 
 export async function render(root) {
   const { politicians } = store.get();
@@ -161,6 +164,8 @@ export async function render(root) {
       }
     }
 
+    if (isLiveAborted()) return;
+
     if (!items.length) {
       feed.innerHTML = unavailable.length
         ? `<div class="card empty" role="status"><p>Não foi possível consultar ${esc(unavailable.join(' e '))} agora.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>`
@@ -211,7 +216,8 @@ export async function render(root) {
         }
       };
     });
-  } catch {
+  } catch (err) {
+    if (isLiveAborted() || err?.aborted) return;
     feed.innerHTML =
       '<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span><p>Falha temporária ao carregar as votações do Congresso.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>';
     feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
@@ -227,6 +233,7 @@ async function loadAgenda(root) {
   };
   try {
     const events = await upcomingAgenda(5);
+    if (isLiveAborted()) return;
     if (!events.length) {
       list.innerHTML = '<p class="muted sm">Nenhum evento oficial agendado para os próximos 7 dias.</p>';
       return;
