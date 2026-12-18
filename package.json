@@ -8,8 +8,8 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build:public": "node scripts/build-public.mjs",
-    "deploy": "npx wrangler@4.154.0 deploy",
-    "preview": "npx wrangler@4.154.0 dev",
+    "deploy": "npx wrangler@4.176.0 deploy",
+    "preview": "npx wrangler@4.176.0 dev",
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:e2e": "playwright test"
