@@ -29,6 +29,7 @@ const viewLoaders = {
   alertas: () => import('./views/alertas.js'),
   perfil: () => import('./views/perfil.js'),
   'minha-regiao': () => import('./views/regiao.js'),
+  cookies: () => import('./views/cookies.js'),
 };
 
 async function loadView(key) {
@@ -64,6 +65,7 @@ const routes = {
   alertas: { icon: 'notifications', label: 'Alertas', short: 'Alertas' },
   perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
   'minha-regiao': { label: 'Minha região', parent: 'perfil', nav: false },
+  cookies: { label: 'Política de Cookies', parent: 'perfil', nav: false },
 };
 
 const routeKeys = Object.keys(routes);
@@ -178,6 +180,7 @@ function shell() {
           <div class="footer-bottom u-border-none u-pt-0">
             <div class="u-fs-12">© ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}</div>
             <div class="footer-badges">
+              <a class="footer-email" href="#/cookies">Política de Cookies</a>
               <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
               <span class="footer-badge-item">
                 <span class="mi u-fs-14 u-c-primary" aria-hidden="true">lock</span>

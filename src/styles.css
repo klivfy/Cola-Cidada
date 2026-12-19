@@ -3158,3 +3158,12 @@ a.card:active {
 img.avatar {
   object-position: 50% 15%;
 }
+
+/* Política de Cookies: tabelas de texto (a .party-table alinha números à direita) */
+.cookie-table-wrap { max-height: none; }
+.cookie-table { min-width: 36rem; }
+.cookie-table th,
+.cookie-table td { text-align: left; vertical-align: top; line-height: 1.4; }
+.cookie-table thead th { position: static; }
+.cookie-policy code { overflow-wrap: anywhere; }
+.cookie-policy a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
