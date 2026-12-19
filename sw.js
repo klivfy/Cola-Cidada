@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monitor-cidadao-v54';
+const CACHE_NAME = 'monitor-cidadao-v55';
 // Shell mínimo para a rota padrão (Painel). Demais views/JSON pesados entram sob demanda.
 const APP_SHELL = [
   '/',
