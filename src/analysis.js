@@ -209,7 +209,7 @@ export function openAnalysisModal(item) {
             <span class="mi u-fs-24 ${s.analysis.hasJabuti ? 'u-c-red' : 'u-c-green'}" aria-hidden="true">
               ${s.analysis.hasJabuti ? 'warning' : 'check_circle'}
             </span>
-            <h4 class="u-fs-15 u-fw-700">
+            <h4 class="u-fs-16 u-fw-700">
               ${s.analysis.hasJabuti ? `Possível desvio temático (estimativa ${s.analysis.estimate})` : 'Nenhum desvio temático estimado'}
             </h4>
           </div>
@@ -241,7 +241,7 @@ export function openAnalysisModal(item) {
                 <span class="chip red sm">Sinais: ${m.intensity}</span>
               </div>
               <p class="sm muted">${esc(m.reason)}</p>
-              <span class="sm u-fs-11 u-c-muted">Termo disparador: <code>${esc(m.keyword)}</code></span>
+              <span class="sm u-fs-13 u-c-muted">Termo disparador: <code>${esc(m.keyword)}</code></span>
             </div>`
             )
             .join('')}
@@ -254,7 +254,7 @@ export function openAnalysisModal(item) {
           <span class="mi u-c-primary" aria-hidden="true">gavel</span>
           <b>Entendimento Constitucional (STF)</b>
         </div>
-        <p class="sm muted u-fs-12 u-lh-1_4">
+        <p class="sm muted u-fs-13 u-lh-1_4">
           ${esc(s.analysis.stfSummary)}
         </p>
       </div>

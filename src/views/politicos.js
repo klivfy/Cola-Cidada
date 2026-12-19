@@ -76,11 +76,11 @@ export function politicianCard(p, { heading = 3 } = {}) {
       <div class="avatar-wrap">
         ${avatar(p)}
         <span class="avatar-badge-icon" title="Na sua lista de acompanhamento">
-          <span class="mi u-fs-11" aria-hidden="true">check</span>
+          <span class="mi u-fs-13" aria-hidden="true">check</span>
         </span>
       </div>
       <div class="pol-head-text">
-        <h${heading} class="h2 u-fs-15_5 u-fw-700">${esc(p.name)}</h${heading}>
+        <h${heading} class="h2 u-fs-16 u-fw-700">${esc(p.name)}</h${heading}>
         ${p.rosterMissing ? '<span class="chip gold xs" title="Não aparece na lista de parlamentares em exercício publicada pela Câmara ou pelo Senado">Fora da lista oficial atual</span>' : ''}
         <span class="sm muted u-d-block u-mt-2">
           ${ROLES[p.roleKey]?.label || 'Parlamentar'}${isMagistrate(p) ? '' : ` • ${esc(p.uf || 'UF não informada')}`}
@@ -181,7 +181,7 @@ function officeHtml(p, magistrate) {
       }</p>
       ${
         magistrate && court
-          ? `<a href="${esc(court.portal)}" target="_blank" rel="noopener noreferrer" class="btn outlined sm u-jc-center">${esc(court.portalLabel)}<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-15" aria-hidden="true">open_in_new</span></a>`
+          ? `<a href="${esc(court.portal)}" target="_blank" rel="noopener noreferrer" class="btn outlined sm u-jc-center">${esc(court.portalLabel)}<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-16" aria-hidden="true">open_in_new</span></a>`
           : ''
       }
     </div>`;
@@ -468,7 +468,7 @@ export async function openPoliticianDetails(p) {
           </div>
           <div>
             <span class="xs muted u-tt-uppercase u-fw-700">Nome Parlamentar</span>
-            <p class="u-fw-700 u-fs-15">${esc(p.name)}</p>
+            <p class="u-fw-700 u-fs-16">${esc(p.name)}</p>
           </div>
           ${
             p.baseEleitoral
@@ -516,7 +516,7 @@ export async function openPoliticianDetails(p) {
               ? `
             <div class="row u-mt-4">
               <a href="${esc(safeUrl(p.pageUrl))}" target="_blank" rel="noopener noreferrer" class="btn primary sm u-width-100pct u-jc-center">
-                <span>Página Oficial na Casa Legislativa</span><span class="mi u-fs-15" aria-hidden="true">open_in_new</span>
+                <span>Página Oficial na Casa Legislativa</span><span class="mi u-fs-16" aria-hidden="true">open_in_new</span>
               </a>
             </div>`
               : ''
@@ -560,7 +560,7 @@ export async function openPoliticianDetails(p) {
         <p class="xs muted">Prestação de contas de campanha (arrecadação e doadores): consulte a ficha oficial no TSE.</p>
         ${safeUrl(tse.tseUrl) ? `<div class="row u-mt-4">
           <a href="${esc(safeUrl(tse.tseUrl))}" target="_blank" rel="noopener noreferrer" class="btn primary sm u-width-100pct u-jc-center">
-            <span>Consultar Ficha Eleitoral no TSE (DivulgaCandContas)</span><span class="mi u-fs-15" aria-hidden="true">open_in_new</span>
+            <span>Consultar Ficha Eleitoral no TSE (DivulgaCandContas)</span><span class="mi u-fs-16" aria-hidden="true">open_in_new</span>
           </a>
         </div>` : ''}
       </div>
@@ -642,7 +642,7 @@ export async function openPoliticianDetails(p) {
           <div class="card soft row between u-p-14 u-bg-primary-soft">
             <div>
               <span class="xs muted u-tt-uppercase u-fw-700">${sum.partial ? 'Soma parcial dos reembolsos consultados' : 'Soma dos reembolsos da legislatura'}</span>
-              <h2 class="u-fs-22 u-c-primary u-fw-800 u-mt-2">${brl(sum.total)}</h2>
+              <h2 class="u-fs-24 u-c-primary u-fw-700 u-mt-2">${brl(sum.total)}</h2>
               <span class="xs muted" id="ceap-sample">${esc(expenseSampleText(sum))}${sum.partial ? ' Não é o total da legislatura.' : ''}</span>
             </div>
             <span class="chip green">${currentLegislatureLabel()}</span>
@@ -728,7 +728,7 @@ export async function openPoliticianDetails(p) {
                   </a>` : ''}
                   <span class="row">
                     ${saveButtonHtml(projectRecord(item), idx, `${item.type} ${item.number}/${item.year}`)}
-                    <button class="btn ghost sm btn-analyze-proj u-p-4-8 u-fs-11_5" data-index="${idx}">
+                    <button class="btn ghost sm btn-analyze-proj u-p-4-8 u-fs-13" data-index="${idx}">
                       <span class="mi u-fs-14 u-c-primary" aria-hidden="true">psychology</span>
                       <span>Estimativa local de temas</span>
                     </button>
@@ -868,7 +868,7 @@ export async function openPoliticianDetails(p) {
                   <span class="chip blue">${esc(v.matter)}</span>
                   <span class="vote ${VOTE_CLASS[v.vote] || ''}">${esc(v.vote)}</span>
                 </div>
-                <p class="u-fs-13 u-fw-500 u-lh-1_4">${esc(v.summary || 'Deliberação no Plenário')}</p>
+                <p class="u-fs-13 u-fw-600 u-lh-1_4">${esc(v.summary || 'Deliberação no Plenário')}</p>
                 <div class="row between xs muted">
                   <span>Resultado: <b>${esc(v.result || 'Concluído')}</b></span>
                   <span>${fmtDate(v.date)}</span>
@@ -890,7 +890,7 @@ export async function openPoliticianDetails(p) {
 // Botão "Guardar" de um registro da ficha: alterna em store.saved sem remontar a lista.
 const saveButtonHtml = (record, index, label) => {
   const saved = store.isSaved(record.id);
-  return `<button type="button" class="btn ghost sm u-p-4-8 u-fs-11_5" data-save="${index}" aria-pressed="${saved}" aria-label="Guardar para ler depois: ${esc(label.slice(0, 70))}">${saved ? 'Guardado' : 'Guardar'}</button>`;
+  return `<button type="button" class="btn ghost sm u-p-4-8 u-fs-13" data-save="${index}" aria-pressed="${saved}" aria-label="Guardar para ler depois: ${esc(label.slice(0, 70))}">${saved ? 'Guardado' : 'Guardar'}</button>`;
 };
 function wireSaveButtons(container, records) {
   container.querySelectorAll('[data-save]').forEach((b) => {

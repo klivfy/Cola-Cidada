@@ -130,7 +130,7 @@ export async function openDossierModal(p) {
         <div class="row between u-bb-2-solid-primary u-pb-12">
           <div>
             <span class="sm u-ls-1 u-tt-uppercase u-fw-700 u-c-primary">${APP_NAME.toUpperCase()} · CONSULTA CÍVICA LOCAL</span>
-            <h2 class="u-fs-20 u-fw-800 u-mt-2">Relatório local a partir de dados abertos</h2>
+            <h2 class="u-fs-20 u-fw-700 u-mt-2">Relatório local a partir de dados abertos</h2>
             <span class="sm muted">Gerado neste aparelho pelo cidadão — não é documento oficial do órgão público</span>
           </div>
           <div class="u-ta-right">
@@ -184,7 +184,7 @@ export async function openDossierModal(p) {
           </div>
           <div class="u-bg-s1 u-p-10 u-br-8">
             <span class="sm muted u-d-block">Patrimônio declarado no registro de candidatura:</span>
-            <b class="u-fs-15 u-c-primary">${tse.declaredAssets != null ? brl(tse.declaredAssets) : 'Não informado na base local'}</b>
+            <b class="u-fs-16 u-c-primary">${tse.declaredAssets != null ? brl(tse.declaredAssets) : 'Não informado na base local'}</b>
           </div>
         </div>`
             : ''
@@ -304,11 +304,11 @@ export async function openDossierModal(p) {
             <span>Código local (SHA-256 do conteúdo verificável abaixo):</span>
             <span>Gerado neste aparelho — não é selo do órgão</span>
           </div>
-          <code class="sm u-d-block u-mt-4 u-word-break-break-all u-fs-10 u-c-muted u-bg-s2 u-p-6 u-br-6" id="dossier-sha">${sealed.sha256}</code>
+          <code class="sm u-d-block u-mt-4 u-word-break-break-all u-fs-13 u-c-muted u-bg-s2 u-p-6 u-br-6" id="dossier-sha">${sealed.sha256}</code>
           <p class="xs muted u-mt-4">O código só mostra que o conteúdo abaixo não foi alterado depois de gerado: mudar qualquer valor muda o código. Não certifica a origem nem a exatidão dos dados. Para conferir, calcule o SHA-256 do texto exato abaixo (por exemplo com <code>sha256sum</code>).</p>
           <details class="u-mt-4">
             <summary class="sm">Ver o conteúdo verificável (JSON)</summary>
-            <pre class="xs u-fs-10 u-p-6 u-bg-s2 u-br-6 u-word-break-break-all u-ws-pre-wrap" id="dossier-json">${esc(sealed.json)}</pre>
+            <pre class="xs u-fs-13 u-p-6 u-bg-s2 u-br-6 u-word-break-break-all u-ws-pre-wrap" id="dossier-json">${esc(sealed.json)}</pre>
           </details>
         </div>
       </div>
