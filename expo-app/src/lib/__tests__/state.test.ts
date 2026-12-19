@@ -81,4 +81,23 @@ describe('reduce', () => {
     expect(h.prefs).toEqual({ plenario: true, rollcall: false, expenses: true, bills: true });
     expect(reduce(h, { type: 'setPref', key: 'bills', value: false }).prefs.bills).toBe(false);
   });
+
+  it('guardar alterna, remover tira e a lista fica limitada', () => {
+    const item = { id: 'alerta:1', kind: 'alerta', title: 'Voto', url: null, source: 'Votos' };
+    let s = reduce(initialState(), { type: 'toggleSaved', item });
+    expect(s.saved).toHaveLength(1);
+    s = reduce(s, { type: 'toggleSaved', item });
+    expect(s.saved).toHaveLength(0);
+    for (let i = 0; i < 205; i++) s = reduce(s, { type: 'toggleSaved', item: { ...item, id: `c:${i}` } });
+    expect(s.saved).toHaveLength(200);
+    expect(s.saved[0].id).toBe('c:204');
+    expect(reduce(s, { type: 'removeSaved', id: 'c:204' }).saved).toHaveLength(199);
+  });
+
+  it('estado salvo antes dos guardados continua válido', () => {
+    const old = JSON.stringify({ politicians: [], alerts: [], prefs: {}, domicile: { state: 'SP', city: 'São Paulo' } });
+    const s = reduce(initialState(), { type: 'hydrate', state: parseStoredState(old) });
+    expect(s.saved).toEqual([]);
+    expect(s.queries).toEqual([]);
+  });
 });

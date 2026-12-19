@@ -1,11 +1,15 @@
 import { defaultMandate } from './mandate';
-import type { Alert, AppState, Politician, Prefs } from './types';
+import type { Alert, AppState, Politician, Prefs, SavedItem } from './types';
+
+export const SAVED_LIMIT = 200;
 
 export const defaultPrefs = (): Prefs => ({ plenario: true, rollcall: true, expenses: true, bills: true });
 
 export const initialState = (): AppState => ({
   politicians: [],
   alerts: [],
+  saved: [],
+  queries: [],
   prefs: defaultPrefs(),
   domicile: { state: 'SP', city: 'São Paulo' },
 });
@@ -21,6 +25,8 @@ export function parseStoredState(raw: string): Partial<AppState> {
   }
   if (value.politicians.some((p: unknown) => !record(p) || typeof p.id !== 'string' || typeof p.name !== 'string') ||
       value.alerts.some((a: unknown) => !record(a) || typeof a.id !== 'string' || typeof a.text !== 'string') ||
+      (value.saved != null && (!Array.isArray(value.saved) || value.saved.some((r: unknown) => !record(r) || typeof r.id !== 'string' || typeof r.title !== 'string'))) ||
+      (value.queries != null && !Array.isArray(value.queries)) ||
       Object.values(value.prefs).some((pref) => typeof pref !== 'boolean') ||
       typeof value.domicile.state !== 'string' || typeof value.domicile.city !== 'string') {
     throw new Error('Estado local inválido');
@@ -34,6 +40,8 @@ export type Action =
   | { type: 'remove'; id: string }
   | { type: 'restore'; politician: Politician; index: number }
   | { type: 'addAlerts'; alerts: Alert[] }
+  | { type: 'toggleSaved'; item: SavedItem }
+  | { type: 'removeSaved'; id: string }
   | { type: 'setPref'; key: keyof Prefs; value: boolean }
   | { type: 'setDomicile'; state: string; city: string }
   | { type: 'replaceAll'; state: AppState }
@@ -53,6 +61,8 @@ export function reduce(state: AppState, action: Action): AppState {
         ...action.state,
         politicians: Array.isArray(action.state.politicians) ? action.state.politicians : [],
         alerts: Array.isArray(action.state.alerts) ? action.state.alerts : [],
+        saved: Array.isArray(action.state.saved) ? action.state.saved : [],
+        queries: Array.isArray(action.state.queries) ? action.state.queries : [],
         // preferências gravadas antes de existir uma delas: a ausente conta como ligada
         prefs: { ...defaultPrefs(), ...(action.state.prefs ?? {}) },
       };
@@ -74,6 +84,12 @@ export function reduce(state: AppState, action: Action): AppState {
       const fresh = action.alerts.filter((a) => !known.has(a.id));
       return fresh.length ? { ...state, alerts: [...fresh, ...state.alerts].slice(0, 200) } : state;
     }
+    case 'toggleSaved':
+      return state.saved.some((r) => r.id === action.item.id)
+        ? { ...state, saved: state.saved.filter((r) => r.id !== action.item.id) }
+        : { ...state, saved: [action.item, ...state.saved].slice(0, SAVED_LIMIT) };
+    case 'removeSaved':
+      return { ...state, saved: state.saved.filter((r) => r.id !== action.id) };
     case 'setPref':
       return { ...state, prefs: { ...state.prefs, [action.key]: action.value } };
     case 'setDomicile':

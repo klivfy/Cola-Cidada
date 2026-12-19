@@ -1,4 +1,4 @@
-import { test, expect, seed, go, POLITICIANS } from './fixtures.mjs';
+import { test, expect, seed, go, chooseSection } from './fixtures.mjs';
 
 const alerts = [
   { id: 'a1', ts: '2026-11-03', kind: 'votacao', politicianId: 'camara-160561', text: 'Deputado Teste votou SIM no projeto de saneamento.', read: true, url: 'https://www.camara.leg.br/x' },
@@ -108,5 +108,57 @@ test.describe('Minha região', () => {
     await go(page, 'minha-regiao');
     await expect(page.locator('#reg-body-governadores [role=alert]')).toContainText('Não foi possível carregar');
     await expect(page.locator('#reg-body-governadores').getByRole('button', { name: 'Tentar de novo' })).toBeVisible();
+  });
+});
+
+test.describe('Consultas salvas no Painel e no Comparador; guardar na ficha', () => {
+  test('Painel: salvar cargo, estado e busca e reaplicar depois', async ({ page }) => {
+    await seed(page, { politicians: [] });
+    await go(page, 'painel');
+    await chooseSection(page, 'governadores');
+    await page.locator('#painel-uf').selectOption('SP');
+    await expect(page.locator('#painel-count')).toHaveText('1 resultado');
+    await page.locator('#sv summary').click();
+    await page.getByLabel('Nome da consulta').fill('Governo de SP');
+    await page.getByRole('button', { name: 'Salvar filtros atuais' }).click();
+    await expect(page.locator('#sv-status')).toContainText('Consulta "Governo de SP" salva');
+    await chooseSection(page, 'senado');
+    await page.locator('#painel-uf').selectOption('MG');
+    await page.getByRole('button', { name: 'Aplicar' }).click();
+    await expect(page.locator('#painel-tabs button[aria-selected=true]:visible')).toHaveText('Governadores');
+    await expect(page.locator('#painel-uf')).toHaveValue('SP');
+    await expect(page.locator('#painel-count')).toHaveText('1 resultado');
+    // não aparece na Central de Alertas, que só lista as suas
+    await go(page, 'alertas');
+    await expect(page.locator('#queries-saved-box')).toBeHidden();
+  });
+
+  test('Comparador: salvar casa, tema e busca e reaplicar', async ({ page }) => {
+    await seed(page);
+    await go(page, 'comparador');
+    await page.locator('#house-tabs [data-house="senado"]').click();
+    await page.locator('#search-filter').fill('saneamento');
+    await page.locator('#sv summary').click();
+    await page.getByLabel('Nome da consulta').fill('Senado e saneamento');
+    await page.getByRole('button', { name: 'Salvar filtros atuais' }).click();
+    await page.locator('#house-tabs [data-house="camara"]').click();
+    await page.locator('#search-filter').fill('');
+    await page.getByRole('button', { name: 'Aplicar' }).click();
+    await expect(page.locator('#search-filter')).toHaveValue('saneamento');
+    await expect(page.locator('#house-tabs [data-house="senado"]')).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('ficha de deputado: guardar um projeto de lei', async ({ page }) => {
+    await page.route(/dadosabertos\.camara\.leg\.br\/api\/v2\/proposicoes\?/, (r) =>
+      r.fulfill({ json: { dados: [{ id: 99, siglaTipo: 'PL', numero: 12, ano: 2026, ementa: 'Dispõe sobre o saneamento básico.', dataApresentacao: '2026-05-04' }] } })
+    );
+    await seed(page);
+    await go(page, 'meus-politicos');
+    await page.locator('[data-details]').first().click();
+    await page.locator('#pol-tabs [data-tab=projetos]').click();
+    const button = page.getByRole('button', { name: /^Guardar para ler depois: PL 12\/2026/ });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('monitor-cidadao:v1')).saved.map((r) => r.id))).toEqual(['proposicao:99']);
   });
 });

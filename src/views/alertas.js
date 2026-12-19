@@ -72,7 +72,8 @@ function personOptions(politicians) {
   return `<option value="">Todas as pessoas</option>${politicians.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}`;
 }
 
-function renderQueries(root, queries) {
+function renderQueries(root, allQueries) {
+  const queries = allQueries.filter((q) => !q.filters.scope); // as com escopo pertencem ao Painel e ao Comparador
   const select = $('#saved-queries', root);
   const previous = select.value;
   select.innerHTML = queries.map((q) => `<option value="${esc(q.id)}">${esc(q.name)}</option>`).join('');
@@ -285,7 +286,7 @@ export function render(root) {
     }
   };
   $('#query-apply', root).onclick = () => {
-    const q = store.get().queries.find((x) => x.id === $('#saved-queries', root).value);
+    const q = store.get().queries.find((x) => x.id === $('#saved-queries', root).value && !x.filters.scope);
     if (!q) return;
     filters = { ...EMPTY_FILTERS, ...q.filters };
     fillFilters(root);
