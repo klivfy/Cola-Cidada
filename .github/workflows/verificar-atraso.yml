@@ -1,0 +1,37 @@
+name: Verificar atraso dos dados
+
+# Avisa a manutenção (issue) quando um resumo gerado fica velho demais: a atualização automática pode ter parado.
+on:
+  schedule:
+    - cron: '23 7 * * 1' # segundas, 07:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  atraso:
+    name: Idade dos arquivos de dados
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: check
+        continue-on-error: true
+        run: node scripts/validate-data.mjs --max-age-days=45 | tee /tmp/atraso.txt
+      - name: Abrir issue se houver atraso (uma só aberta por vez)
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Dados públicos desatualizados"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh issue create --title "$title" --body "$(printf 'Algum resumo gerado passou de 45 dias sem atualização. Veja o fluxo Atualizar dados públicos.\n\n%s' "$(cat /tmp/atraso.txt)")"
+          fi
+      - if: steps.check.outcome == 'failure'
+        run: exit 1

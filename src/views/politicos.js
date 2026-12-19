@@ -79,6 +79,11 @@ export function politicianCard(p, { heading = 3 } = {}) {
           ${ROLES[p.roleKey]?.label || 'Parlamentar'}${isMagistrate(p) ? '' : ` • ${esc(p.uf || 'UF não informada')}`}
           ${p.refreshedAt ? ` · ficha de ${esc(fmtDate(p.refreshedAt))}` : ''}
         </span>
+        ${
+          p.mudancas?.length
+            ? `<p class="xs muted u-mt-2">${esc(p.mudancas[0].campo)} atualizado em ${esc(fmtDate(p.mudancas[0].em))}: ${esc(p.mudancas[0].de)} → ${esc(p.mudancas[0].para)}</p>`
+            : ''
+        }
         <div class="row u-gap-6 u-mt-8">
           ${partyChip(p, sourceChipClass)}
           <span class="chip ${sourceChipClass} xs">${sourceLabel}</span>

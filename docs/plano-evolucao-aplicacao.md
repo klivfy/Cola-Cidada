@@ -10,6 +10,8 @@ Atualização de 18/12/2026 (M05–M07): a publicação ganhou `version.json` co
 
 Atualização de 18/12/2026 (M08, M09, M14): o relatório local (dossiê) deixou de omitir em silêncio as consultas que falharam e passou a listá-las como indisponíveis, dentro do conteúdo coberto pelo hash. O app Expo ganhou prazo de 15 s por consulta (Câmara/Senado e Siconfi) e respeito a `Retry-After` em 429, como na web. O rótulo "Sem registro de voto" já cobre web e Expo; os demais fluxos de erro versus vazio da web já tinham teste.
 
+Atualização de 19/12/2026 (M12, M13): `scripts/validate-data.mjs` valida os resumos gerados contra a versão anterior e o fluxo de atualização descarta arquivo incompleto, abre issue e dispara o CI no PR gerado; `verificar-atraso.yml` avisa quando um arquivo passa de 45 dias; as fichas acompanhadas registram mudanças de nome, partido, UF e situação com data. Detalhes em [atualizacao-dados.md](atualizacao-dados.md). Falta a reconciliação da transição de mandatos de 2027.
+
 ## 1. Diagnóstico do projeto
 
 A aplicação tem duas interfaces: PWA em JavaScript/CSS, sem bundler, e Expo SDK 57 com React Native/TypeScript. Ambas consultam fontes públicas e mantêm a lista de acompanhamento no aparelho. Já existem Painel Público, perfis, acompanhamento, votações da Câmara e Senado, comparação entre deputados, alertas, contas públicas, contratos do PNCP, emendas, créditos de imagens e temas claro/escuro. Na web também existem backup JSON, relatório para impressão/PDF, cards de compartilhamento e ferramentas de análise textual.
