@@ -150,6 +150,11 @@ export const store = {
   },
   purge() {
     localStorage.removeItem(KEY);
+    try {
+      localStorage.removeItem('monitor-cidadao:visit'); // marco de "última visita" também é dado pessoal
+    } catch {
+      // sem acesso ao armazenamento: o estado principal já foi removido acima
+    }
     state = defaults();
     listeners.forEach((fn) => fn(state));
   },

@@ -93,7 +93,7 @@ export function render(root) {
 
       <section class="stack u-gap-10">
         <h2 class="h2">Exclusão de dados</h2>
-        <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas e as preferências deste aparelho.</p>
+        <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas, as preferências e o marco da última visita deste aparelho. Os arquivos públicos do app guardados para uso offline não contêm dados pessoais e permanecem.</p>
         <button type="button" class="btn danger u-align-self-flex-start" id="purge" aria-describedby="purge-warning">
           <span class="mi" aria-hidden="true">delete_forever</span>Apagar dados locais
         </button>
@@ -197,7 +197,7 @@ export function render(root) {
 
   $('#purge', root).onclick = () => {
     const ok = confirm(
-      'Atenção (LGPD): Esta ação apagará permanentemente a lista de quem você acompanha, alertas e preferências salvas em cache neste dispositivo. Deseja prosseguir?'
+      'Atenção (LGPD): Esta ação apagará permanentemente a lista de quem você acompanha, alertas, preferências e o marco da última visita salvos neste dispositivo. Deseja prosseguir?'
     );
     if (!ok) return;
     attempt++;
