@@ -34,6 +34,6 @@ export function creditsHtml(courts = {}) {
     <ul class="xs muted stack u-gap-4">${files(PARTIDOS)}</ul>
     <h3 class="sm u-fw-700">Bandeiras dos estados (Wikimedia Commons, domínio público)</h3>
     <ul class="xs muted stack u-gap-4">${files(BANDEIRAS)}</ul>
-    <p class="xs muted">Ministros do STF não têm vínculo partidário: no lugar do partido, o app mostra o estado onde nasceram (dado do Wikidata, conferido pela data de nascimento).
+    <p class="xs muted">Magistrados e conselheiros do Judiciário federal não têm vínculo partidário: no lugar do partido, o app mostra o estado onde nasceram quando conhecido (dado do Wikidata, conferido pela data de nascimento).
     Nomes, logos e bandeiras de partidos podem ser marcas registradas dos respectivos partidos; aparecem aqui apenas para identificá-los.</p>`;
 }

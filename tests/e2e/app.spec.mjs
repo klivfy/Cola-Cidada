@@ -772,14 +772,17 @@ test.describe('fluxos', () => {
     await expect(page.locator('.pol-card', { hasText: 'Danilo Balas' }).locator('img.flag[src="/partidos/PL.png"]')).toBeVisible();
   });
 
-  test('créditos das imagens: fotos do STF com autor e licença, e as bandeiras de 32 partidos e 27 estados', async ({ page }) => {
+  test('créditos das imagens: fotos dos tribunais com autor e licença, e as bandeiras de 32 partidos e 27 estados', async ({ page }) => {
     await seed(page, { politicians: [] });
     await go(page, 'painel');
     await page.locator('#creditos-btn').focus(); // pelo teclado: as barras fixas do celular cobrem o botão no clique
     await page.keyboard.press('Enter');
     await expect(page.locator('#creditos')).toContainText('Fotos dos ministros do STF (Wikimedia Commons)');
+    await expect(page.locator('#creditos')).toContainText('Fotos dos ministros do STJ (Wikimedia Commons)');
+    await expect(page.locator('#creditos')).toContainText('Fotos dos conselheiros do CNJ (Wikimedia Commons)');
     await expect(page.locator('#creditos')).toContainText('Marcelo Camargo/Agência Brasil · CC BY 3.0 br');
-    await expect(page.locator('#creditos li')).toHaveCount(10 + 32 + 27);
+    // 55 fotos creditadas dos tribunais + 32 partidos + 27 estados
+    await expect(page.locator('#creditos li')).toHaveCount(55 + 32 + 27);
     await expect(page.locator('#creditos')).toContainText('não têm vínculo partidário');
   });
 
