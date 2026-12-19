@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 
 import { initialState, recoverStoredState, reduce, type Action } from './state';
 import type { Alert, AppState, Politician, Prefs } from './types';
+import { nextVisit, VISIT_KEY } from './visit';
 
 // Os dados ficam só no aparelho (LGPD), com a mesma chave e formato do PWA.
 export const STORAGE_KEY = 'monitor-cidadao:v1';
@@ -12,6 +13,8 @@ interface Store {
   /** false até os dados salvos serem lidos; evita piscar a tela vazia */
   ready: boolean;
   storageError: 'read' | 'write' | null;
+  /** início da visita anterior (null na primeira visita ou sem leitura do marco) */
+  previousVisit: string | null;
   retryStorage: () => Promise<boolean>;
   add: (p: Politician) => boolean;
   /** remove e devolve uma função que desfaz, na mesma posição */
@@ -28,6 +31,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reduce, undefined, initialState);
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState<'read' | 'write' | null>(null);
+  const [previousVisit, setPreviousVisit] = useState<string | null>(null);
   const stateRef = useRef(state);
   const readFailed = useRef(true);
   const pendingActions = useRef<Action[]>([]);
@@ -44,6 +48,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let alive = true;
+    // marco da visita: separado dos dados e do backup; falha aqui só desliga o resumo
+    AsyncStorage.getItem(VISIT_KEY)
+      .then((raw) => {
+        let saved = null;
+        try {
+          saved = raw ? JSON.parse(raw) : null;
+        } catch {
+          // marco ilegível: trata como primeira visita
+        }
+        const visit = nextVisit(saved);
+        if (alive) setPreviousVisit(visit.previous);
+        return AsyncStorage.setItem(VISIT_KEY, JSON.stringify(visit));
+      })
+      .catch(() => {});
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
         if (!alive) return;
@@ -118,7 +136,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const addAlerts = useCallback((alerts: Alert[]) => {
     const known = new Set(stateRef.current.alerts.map((a) => a.id));
     const count = alerts.filter((a) => !known.has(a.id)).length;
-    if (count) applyAction({ type: 'addAlerts', alerts });
+    const seenAt = new Date().toISOString();
+    if (count) applyAction({ type: 'addAlerts', alerts: alerts.map((a) => ({ ...a, seenAt: a.seenAt ?? seenAt })) });
     return count;
   }, [applyAction]);
 
@@ -128,6 +147,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     await writeQueue.current.catch(() => {});
     try {
       await AsyncStorage.removeItem(STORAGE_KEY);
+      await AsyncStorage.removeItem(VISIT_KEY).catch(() => {});
+      setPreviousVisit(null);
       readFailed.current = false;
       pendingActions.current = [];
       dispatch({ type: 'purge' });
@@ -139,7 +160,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ state, ready, storageError, retryStorage, add, remove, addAlerts, setPref, purge }), [state, ready, storageError, retryStorage, add, remove, addAlerts, setPref, purge]);
+  const value = useMemo(() => ({ state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, setPref, purge }), [state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, setPref, purge]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

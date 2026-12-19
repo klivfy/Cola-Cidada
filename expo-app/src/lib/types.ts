@@ -59,6 +59,8 @@ export interface Alert {
   politicianId?: string;
   text: string;
   url?: string;
+  /** quando este aparelho encontrou o alerta (ISO); base do resumo "desde sua última visita" */
+  seenAt?: string;
 }
 
 export interface Prefs {

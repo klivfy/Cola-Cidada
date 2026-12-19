@@ -18,6 +18,8 @@ Atualização de 19/12/2026 (M27, parcial): o service worker só guarda arquivos
 
 Atualização de 19/12/2026 (M11, parcial): `src/provenance.js` resume a amostra de reembolsos CEAP da Câmara sem esconder lacunas. A soma aparece como parcial, com período, quantidade, valores ausentes fora da soma, fonte com link e horário da consulta; valor ausente deixa de aparecer como R$ 0. A ficha mostra o ano do registro de candidatura no patrimônio declarado e, no PIB por habitante, os anos de PIB e população usados. Verificado em `tests/unit/provenance.test.mjs` e em teste de navegador. Pendente: o mesmo tratamento nos indicadores do Comparador e nos totais do Expo.
 
+Atualização de 19/12/2026 (N01, paridade no Expo): a Central de Alertas do app nativo mostra "Desde sua última visita", com o mesmo critério da web (`expo-app/src/lib/visit.ts`): marco guardado só no aparelho, fora do estado salvo, sessão de 30 minutos, alertas sem duplicatas agrupados por tipo e pessoa. Os alertas novos passam a registrar `seenAt`. "Apagar dados" remove o marco. Pendente: o tratamento de procedência do M11 nos totais do Expo e a inclusão de votações do feed que ainda não viraram alerta.
+
 ## 1. Diagnóstico do projeto
 
 A aplicação tem duas interfaces: PWA em JavaScript/CSS, sem bundler, e Expo SDK 57 com React Native/TypeScript. Ambas consultam fontes públicas e mantêm a lista de acompanhamento no aparelho. Já existem Painel Público, perfis, acompanhamento, votações da Câmara e Senado, comparação entre deputados, alertas, contas públicas, contratos do PNCP, emendas, créditos de imagens e temas claro/escuro. Na web também existem backup JSON, relatório para impressão/PDF, cards de compartilhamento e ferramentas de análise textual.

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -12,6 +12,7 @@ import { collectAlerts, EXPENSE_THRESHOLD, prefOn } from '@/lib/alerts';
 import { disableNotifications, enableNotifications, notificationsSupported } from '@/lib/notifications';
 import { useStore } from '@/lib/store';
 import type { Alert, AlertKind, Prefs } from '@/lib/types';
+import { KIND_LABELS, summarizeSince } from '@/lib/visit';
 
 const KINDS: Record<AlertKind, { label: string; link?: string }> = {
   plenario: { label: 'Plenário' },
@@ -50,7 +51,8 @@ export default function AlertasScreen() {
   const router = useRouter();
   const theme = useTheme();
   const snackbar = useSnackbar();
-  const { state, addAlerts, setPref } = useStore();
+  const { state, addAlerts, setPref, previousVisit } = useStore();
+  const since = useMemo(() => summarizeSince(state.alerts, previousVisit, state.politicians), [state.alerts, state.politicians, previousVisit]);
   const [checking, setChecking] = useState(false);
   const [filter, setFilter] = useState<'all' | AlertKind>('all');
   const card = [styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }];
@@ -92,6 +94,32 @@ export default function AlertasScreen() {
   return (
     <Screen title="Central de Alertas" subtitle="Novas votações do Congresso e, se você acompanha alguém, os votos, gastos e projetos dessas pessoas. A consulta acontece quando você toca em “Verificar agora”.">
       <Button label={checking ? 'Consultando o Congresso…' : 'Verificar agora'} disabled={checking} onPress={check} />
+
+      {since ? (
+        <View style={card} accessibilityLabel="Desde sua última visita">
+          <ThemedText type="smallBold" accessibilityRole="header">
+            Desde sua última visita ({fmtDate(since.since)})
+          </ThemedText>
+          {since.total ? (
+            <>
+              <ThemedText type="small">
+                {since.total} {since.total === 1 ? 'alerta encontrado' : 'alertas encontrados'}:{' '}
+                {(Object.keys(since.byKind) as AlertKind[]).map((k) => `${since.byKind[k]} ${KIND_LABELS[k]}`).join(', ')}.
+              </ThemedText>
+              {since.byPerson.length ? (
+                <ThemedText type="small" themeColor="textSecondary">
+                  Por pessoa: {since.byPerson.map((x) => `${x.name} (${x.count})`).join(', ')}.
+                </ThemedText>
+              ) : null}
+            </>
+          ) : (
+            <ThemedText type="small" themeColor="textSecondary">Nenhum alerta novo foi encontrado neste aparelho desde então.</ThemedText>
+          )}
+          <ThemedText type="small" themeColor="textSecondary">
+            Só entram alertas já verificados aqui; o app não consulta o Congresso sozinho. Toque em “Verificar agora” para buscar novidades.
+          </ThemedText>
+        </View>
+      ) : null}
 
       <View style={styles.chips} accessibilityLabel="Filtrar alertas">
         <Chip label={`Todos (${state.alerts.length})`} on={filter === 'all'} onPress={() => setFilter('all')} />
