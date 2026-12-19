@@ -1,6 +1,6 @@
 {
  "fonte": "Wikipédia (Lista de ministros do Superior Tribunal de Justiça), conferida com o portal do STJ",
- "consultadoEm": "2026-12-18",
+ "consultadoEm": "2026-12-19",
  "vaga": "Três das 33 cadeiras estão vagas (2026): Marco Buzzi (disponibilidade), Antonio Saldanha Palheiro (aposentadoria) e Og Fernandes (aposentadoria).",
  "ministros": [
   {
@@ -16,9 +16,11 @@
    "posse": "2011-06-13",
    "indicadoPor": "Dilma Rousseff",
    "origem": "OAB-DF",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "MG"
+   "photo": "/fotos/stj/sebastiao-reis-junior.jpg",
+   "fotoCredito": {
+    "autor": "Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sebasti%C3%A3o_Alves_dos_Reis_J%C3%BAnior.jpg"
    }
   },
   {
@@ -34,9 +36,11 @@
    "posse": "2013-02-06",
    "indicadoPor": "Dilma Rousseff",
    "origem": "MP-PR",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "PR"
+   "photo": "/fotos/stj/sergio-kukina.jpg",
+   "fotoCredito": {
+    "autor": "José Alberto / Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:S%C3%A9rgio_Kukina.jpg"
    }
   },
   {
@@ -52,10 +56,6 @@
    "posse": "2006-06-14",
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "TJ-AL",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "AL"
-   },
    "photo": "/fotos/stj/humberto-martins.jpg",
    "fotoCredito": {
     "autor": "Sergio Amaral",
@@ -77,7 +77,7 @@
    "indicadoPor": "Dilma Rousseff",
    "origem": "MP-DFT",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Juiz de Fora",
     "uf": "MG"
    },
    "photo": "/fotos/stj/rogerio-schietti-cruz.jpg",
@@ -101,7 +101,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "OAB-SP",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "São Paulo",
     "uf": "SP"
    },
    "photo": "/fotos/stj/maria-thereza-de-assis-moura.jpg",
@@ -125,7 +125,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "MP-AM",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Manaus",
     "uf": "AM"
    },
    "photo": "/fotos/stj/mauro-campbell-marques.jpg",
@@ -149,7 +149,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "MP-AL",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Rio de Janeiro",
     "uf": "RJ"
    },
    "photo": "/fotos/stj/marluce-caldas.jpg",
@@ -173,7 +173,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "TJ-CE",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Fortaleza",
     "uf": "CE"
    },
    "photo": "/fotos/stj/raul-araujo.jpg",
@@ -197,7 +197,7 @@
    "indicadoPor": "Dilma Rousseff",
    "origem": "TJ-RJ",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Rio de Janeiro",
     "uf": "RJ"
    },
    "photo": "/fotos/stj/marco-aurelio-bellizze.jpg",
@@ -221,7 +221,7 @@
    "indicadoPor": "Dilma Rousseff",
    "origem": "TRF-1",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "São Luís",
     "uf": "MA"
    },
    "photo": "/fotos/stj/reynaldo-soares-da-fonseca.jpg",
@@ -245,7 +245,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "TRF-2",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Rio de Janeiro",
     "uf": "RJ"
    },
    "photo": "/fotos/stj/benedito-goncalves.jpg",
@@ -269,7 +269,7 @@
    "indicadoPor": "Dilma Rousseff",
    "origem": "TRF-4",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Curitiba",
     "uf": "PR"
    },
    "photo": "/fotos/stj/joel-ilan-paciornik.jpg",
@@ -293,7 +293,7 @@
    "indicadoPor": "Dilma Rousseff",
    "origem": "OAB-SP",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "São Paulo",
     "uf": "SP"
    },
    "photo": "/fotos/stj/antonio-carlos-ferreira.jpg",
@@ -317,14 +317,8 @@
    "indicadoPor": "Jair Bolsonaro",
    "origem": "TRF-2",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Rio de Janeiro",
     "uf": "RJ"
-   },
-   "photo": "/fotos/stj/messod-azulay.jpg",
-   "fotoCredito": {
-    "autor": "Roque de Sá/Agência Senado",
-    "licenca": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Novos_ministros_do_STJ_2022_no_Senado_(cropped_2).jpg"
    }
   },
   {
@@ -341,7 +335,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "TRF-1",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Rio de Janeiro",
     "uf": "RJ"
    },
    "photo": "/fotos/stj/isabel-gallotti.jpg",
@@ -365,7 +359,7 @@
    "indicadoPor": "Fernando Henrique Cardoso",
    "origem": "TRF-5",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Recife",
     "uf": "PE"
    },
    "photo": "/fotos/stj/francisco-falcao.jpg",
@@ -389,7 +383,7 @@
    "indicadoPor": "Dilma Rousseff",
    "origem": "TRF-5",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Recife",
     "uf": "PE"
    },
    "photo": "/fotos/stj/gurgel-de-faria.jpg",
@@ -413,7 +407,7 @@
    "indicadoPor": "Fernando Henrique Cardoso",
    "origem": "OAB-DF",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Três Corações",
     "uf": "MG"
    },
    "photo": "/fotos/stj/joao-otavio-de-noronha.jpg",
@@ -436,9 +430,11 @@
    "posse": "2011-06-13",
    "indicadoPor": "Dilma Rousseff",
    "origem": "OAB-DF",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "SP"
+   "photo": "/fotos/stj/villas-boas-cueva.jpg",
+   "fotoCredito": {
+    "autor": "Jose Alberto / Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ricardo_Villas_B%C3%B4as_Cueva.jpg"
    }
   },
   {
@@ -455,7 +451,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "TJ-CE",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Juazeiro do Norte",
     "uf": "CE"
    },
    "photo": "/fotos/stj/teodoro-silva-santos.jpg",
@@ -479,14 +475,8 @@
    "indicadoPor": "Jair Bolsonaro",
    "origem": "TRF-3",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "São Paulo",
     "uf": "SP"
-   },
-   "photo": "/fotos/stj/paulo-sergio-domingues.jpg",
-   "fotoCredito": {
-    "autor": "Roque de Sá/Agência Senado",
-    "licenca": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Novos_ministros_do_STJ_2022_no_Senado_(cropped_1).jpg"
    }
   },
   {
@@ -502,10 +492,6 @@
    "posse": "2015-09-30",
    "indicadoPor": "Dilma Rousseff",
    "origem": "TRF-5",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "RN"
-   },
    "photo": "/fotos/stj/ribeiro-dantas.jpg",
    "fotoCredito": {
     "autor": "Superior Tribunal de Justiça STJ do Brasil",
@@ -527,7 +513,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "TRF-1",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Teresina",
     "uf": "PI"
    },
    "photo": "/fotos/stj/carlos-pires-brandao.jpg",
@@ -551,14 +537,8 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "OAB-DF",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Brasília",
     "uf": "DF"
-   },
-   "photo": "/fotos/stj/daniela-teixeira.jpg",
-   "fotoCredito": {
-    "autor": "Roque de Sá/Agência Senado",
-    "licenca": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:CCJ_Sabatina_Indicacoes_STJ_06.jpg"
    }
   },
   {
@@ -575,7 +555,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "MP-SP",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Catolé do Rocha",
     "uf": "PB"
    },
    "photo": "/fotos/stj/herman-benjamin.jpg",
@@ -599,14 +579,8 @@
    "indicadoPor": "Dilma Rousseff",
    "origem": "TRF-3",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "São Paulo",
     "uf": "SP"
-   },
-   "photo": "/fotos/stj/regina-helena-costa.jpg",
-   "fotoCredito": {
-    "autor": "STJNoticias",
-    "licenca": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:2023-06-20_Lan%C3%A7amento_do_livro_%E2%80%9CC%C3%B3digo_Tribut%C3%A1rio_Nacional_Comentado_-_Em_sua_Moldura_Constitucional%E2%80%9D_104.jpg"
    }
   },
   {
@@ -622,9 +596,11 @@
    "posse": "2023-11-22",
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "TJ-MG",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "MG"
+   "photo": "/fotos/stj/afranio-vilela.jpg",
+   "fotoCredito": {
+    "autor": "Roque de Sá/Agência Senado",
+    "licenca": "Attribution",
+    "url": "https://commons.wikimedia.org/wiki/File:Afr%C3%A2nio_Vilela.jpg"
    }
   },
   {
@@ -641,7 +617,7 @@
    "indicadoPor": "Fernando Henrique Cardoso",
    "origem": "TJ-DFT",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Soledade",
     "uf": "RS"
    },
    "photo": "/fotos/stj/nancy-andrighi.jpg",
@@ -665,7 +641,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "TJ-RJ",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Salvador",
     "uf": "BA"
    },
    "photo": "/fotos/stj/luis-felipe-salomao.jpg",
@@ -688,10 +664,13 @@
    "posse": "2013-08-28",
    "indicadoPor": "Dilma Rousseff",
    "origem": "TJ-SP",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "SP"
+   "photo": "/fotos/stj/moura-ribeiro.jpg",
+   "fotoCredito": {
+    "autor": "Superior Tribunal de Justiça STJ from Brasil",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ministro_Paulo_Dias_de_Moura_Ribeiro_(15159044628).jpg"
    }
   }
- ]
+ ],
+ "fonteNaturalidade": "Wikidata (CC0); fotos do Wikimedia Commons quando a licença é livre (créditos em cada pessoa)"
 }
