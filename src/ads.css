@@ -18,3 +18,5 @@
 .ad-frame { display: block; width: 100%; min-height: 12.5rem; border: 0; background: transparent; }
 .ad-frame-body { margin: 0; background: transparent; }
 .ad-slot[hidden] { display: none; }
+/* Com consentimento, o bloco só aparece depois que o Google preenche (ver watchFrame em ads.js). */
+.ad-slot:has(.ad-body):not([data-ad-state='filled']) { position: absolute; visibility: hidden; pointer-events: none; box-sizing: border-box; width: min(44rem, calc(100% - 2rem)); min-height: 0; margin: 0; }

@@ -1,7 +1,7 @@
 import { test, expect, seed } from './fixtures.mjs';
 
 // brand.js é trocado em voo para simular um site com AdSense configurado; o Google é sempre simulado.
-async function withAds(page) {
+async function withAds(page, status = null) {
   const googleRequests = [];
   await page.route('http://localhost:4173/src/brand.js', async (route) => {
     const res = await route.fetch();
@@ -12,7 +12,7 @@ async function withAds(page) {
   });
   await page.route(/^https:\/\/pagead2\.googlesyndication\.com\//, async (route) => {
     googleRequests.push(route.request().url());
-    await route.fulfill({ contentType: 'text/javascript', body: 'window.__adsLoaded = true;' });
+    await route.fulfill({ contentType: 'text/javascript', body: status ? `window.adsbygoogle = window.adsbygoogle || []; window.adsbygoogle.push = () => document.querySelector('ins.adsbygoogle').setAttribute('data-ad-status', '${status}');` : 'window.__adsLoaded = true;' });
   });
   return googleRequests;
 }
@@ -45,6 +45,19 @@ test.describe('anúncios', () => {
     expect(await frame.locator('body').evaluate(() => window.adsbygoogle.requestNonPersonalizedAds)).toBe(1);
     expect(await page.evaluate(() => window.adsbygoogle)).toBeUndefined();
   });
+
+  for (const [status, visible] of [['unfilled', false], ['filled', true]]) {
+    test(`bloco ${status} ${visible ? 'aparece' : 'some sem deixar caixa vazia'}`, async ({ page }) => {
+      await withAds(page, status);
+      await seed(page);
+      await page.goto('/#/painel');
+      await page.getByRole('button', { name: 'Permitir anúncios' }).click();
+      const slot = page.locator('aside.ad-slot');
+      if (visible) await expect(slot).toHaveAttribute('data-ad-state', 'filled');
+      await expect(slot).toBeVisible({ visible });
+      if (!visible) await expect(slot).toBeHidden();
+    });
+  }
 
   test('Perfil permite mudar a escolha; apagar dados locais a limpa', async ({ page }) => {
     await withAds(page);

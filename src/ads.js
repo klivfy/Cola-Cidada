@@ -1,5 +1,5 @@
 // Publicidade (Google AdSense), só com consentimento explícito. Sem ID configurado em brand.js, nada aqui roda.
-// O script do Google vive em /anuncio.html, dentro de um iframe com sandbox: o anúncio não lê o localStorage do app.
+// O script do Google vive em /anuncio, dentro de um iframe com sandbox: o anúncio não lê o localStorage do app.
 import { ADSENSE_CLIENT, ADSENSE_SLOTS } from './brand.js';
 
 export const CONSENT_KEY = 'monitor-cidadao:ads-consent';
@@ -45,6 +45,29 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+const READY_TIMEOUT_MS = 10000;
+
+// O iframe avisa (postMessage, sem dados) se o Google preencheu o bloco. Sem aviso a tempo, ou "unfilled"
+// (site ainda não aprovado, sem anúncio disponível, bloqueador), o bloco inteiro some: nada de caixa vazia.
+function watchFrame(box, frame) {
+  let done = false;
+  const finish = (filled) => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    window.removeEventListener('message', onMessage);
+    if (filled) box.dataset.adState = 'filled';
+    else box.hidden = true;
+  };
+  const onMessage = (e) => {
+    if (e.source !== frame.contentWindow) return;
+    if (e.data === 'monitor-cidadao:ad-filled') finish(true);
+    else if (e.data === 'monitor-cidadao:ad-unfilled') finish(false);
+  };
+  const timer = setTimeout(() => finish(false), READY_TIMEOUT_MS);
+  window.addEventListener('message', onMessage);
+}
+
 function paint(root) {
   root.replaceChildren();
   const consent = getConsent();
@@ -58,13 +81,14 @@ function paint(root) {
     const frame = el('iframe', {
       className: 'ad-frame',
       title: 'Anúncio',
-      src: '/anuncio.html',
+      src: '/anuncio',
       referrerPolicy: 'no-referrer',
     });
     // Origem opaca: o documento do anúncio não alcança o armazenamento do app.
     frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
     body.append(frame);
     box.append(body);
+    watchFrame(box, frame);
     return;
   }
   const allow = el('button', { type: 'button', className: 'btn outlined' }, 'Permitir anúncios');
