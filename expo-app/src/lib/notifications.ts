@@ -4,6 +4,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as BackgroundTask from 'expo-background-task';
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 
@@ -46,7 +47,7 @@ export async function enableNotifications(): Promise<EnableResult> {
   const granted = current.granted || (await Notifications.requestPermissionsAsync()).granted;
   if (!granted) return 'denied';
   if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CHANNEL, { name: 'Alertas do Congresso', importance: Notifications.AndroidImportance.DEFAULT });
+    await Notifications.setNotificationChannelAsync(CHANNEL, { name: 'Alertas do Congresso', importance: AndroidImportance.DEFAULT });
   }
   await runCheck(deps, { silent: true }).catch(() => 0);
   await BackgroundTask.registerTaskAsync(TASK_NAME, { minimumInterval: 60 });

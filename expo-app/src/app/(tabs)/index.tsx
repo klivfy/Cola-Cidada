@@ -345,7 +345,7 @@ export default function PainelScreen() {
         Ocupantes atuais conferidos em {formatDate(CHECKED_AT)}. Renúncias e afastamentos mudam esses cargos: confira também o site oficial.
         {section === 'prefeitos' ? ` Nas cidades que não são capitais, os ocupantes foram conferidos em notícias de ${formatDate(POLOS_CHECKED_AT)} (veja a nota de cada perfil) e podem ter mudado depois.` : ''}
       </ThemedText>
-    ) : null;
+    ) : undefined;
 
   return (
     <ThemedView style={styles.fill}>
@@ -371,7 +371,7 @@ export default function PainelScreen() {
                 <ThemedText type="small">Não foi possível carregar agora. Verifique a conexão.</ThemedText>
                 <Button label="Tentar de novo" variant="secondary" onPress={list.reload} />
               </View>
-            ) : null
+            ) : undefined
           }
           renderItem={({ item }) => (
             <Row p={item} followed={followedIds.has(item.id)} onPress={() => router.push({ pathname: '/politico/[id]', params: { id: item.id } })} />
