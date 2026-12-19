@@ -8,12 +8,16 @@ const defaults = () => ({
   politicians: [], // {id, source:'camara'|'manual', camaraId?, name, party, uf, role, photo?, mandateEnd}
   prefs: { plenario: true, rollcall: true, expenses: true, bills: true },
   alerts: [], // {id, ts, politicianId, text}
+  saved: [], // registros guardados para ler depois: {id, kind, title, url, source, savedAt}
+  queries: [], // consultas salvas da Central de Alertas: {id, name, filters:{kind, text, person, from, to}}
   // Vazio até o cidadão escolher — nunca inventar SP por omissão.
   domicile: { state: '', city: '' },
   onboardingDone: false,
   auditCount: 0,
 });
 
+export const SAVED_LIMIT = 200;
+export const QUERIES_LIMIT = 20;
 const listeners = new Set();
 const isRecord = (value) => value && typeof value === 'object' && !Array.isArray(value);
 
@@ -34,10 +38,17 @@ function normalize(value, legacy = false) {
   }
   if (alerts.some((a) => !isRecord(a) || typeof a.id !== 'string' || typeof a.text !== 'string' ||
       (a.read != null && typeof a.read !== 'boolean') || (a.url != null && !safeUrl(a.url)))) throw new Error('Alerta inválido');
+  const saved = value.saved ?? [];
+  if (!Array.isArray(saved) || saved.length > SAVED_LIMIT || saved.some((r) => !isRecord(r) || typeof r.id !== 'string' ||
+      typeof r.title !== 'string' || typeof r.kind !== 'string' || (r.url != null && !safeUrl(r.url)) ||
+      (r.source != null && typeof r.source !== 'string') || (r.savedAt != null && typeof r.savedAt !== 'string'))) throw new Error('Registro guardado inválido');
+  const queries = value.queries ?? [];
+  if (!Array.isArray(queries) || queries.length > QUERIES_LIMIT || queries.some((q) => !isRecord(q) || typeof q.id !== 'string' ||
+      typeof q.name !== 'string' || !isRecord(q.filters) || Object.values(q.filters).some((v) => typeof v !== 'string'))) throw new Error('Consulta salva inválida');
   if (value.prefs != null && (!isRecord(value.prefs) || Object.values(value.prefs).some((v) => typeof v !== 'boolean'))) throw new Error('Preferências inválidas');
   if (value.domicile != null && (!isRecord(value.domicile) || typeof value.domicile.state !== 'string' || typeof value.domicile.city !== 'string')) throw new Error('Domicílio inválido');
   if (value.theme != null && !['system', 'light', 'dark'].includes(value.theme)) throw new Error('Tema inválido');
-  return { ...defaults(), ...value, politicians, alerts, prefs: { ...defaults().prefs, ...value.prefs } };
+  return { ...defaults(), ...value, politicians, alerts, saved, queries, prefs: { ...defaults().prefs, ...value.prefs } };
 }
 
 function parseBackup(jsonString) {
@@ -123,6 +134,35 @@ export const store = {
     if (!state.alerts.some((a) => a.read !== true)) return;
     this.set({ alerts: state.alerts.map((a) => ({ ...a, read: true })) });
   },
+  isSaved: (id) => state.saved.some((r) => r.id === id),
+  // Guarda ou remove um registro; devolve true quando ficou guardado.
+  toggleSaved(item) {
+    if (state.saved.some((r) => r.id === item.id)) {
+      this.set({ saved: state.saved.filter((r) => r.id !== item.id) });
+      return false;
+    }
+    const url = (item.url && safeUrl(item.url)) || null;
+    const record = { id: String(item.id), kind: String(item.kind), title: String(item.title).slice(0, 300), url, source: item.source ? String(item.source) : null, savedAt: new Date().toISOString() };
+    this.set({ saved: [record, ...state.saved].slice(0, SAVED_LIMIT) });
+    return true;
+  },
+  removeSaved(id) { this.set({ saved: state.saved.filter((r) => r.id !== id) }); },
+  // Consulta salva com o mesmo nome (sem diferenciar caixa) na mesma tela é atualizada, não duplicada.
+  saveQuery(name, filters) {
+    const label = String(name || '').trim().slice(0, 60);
+    if (!label) return null;
+    const clean = Object.fromEntries(Object.entries(filters).map(([k, v]) => [k, String(v ?? '')]));
+    const existing = state.queries.find((q) => q.name.toLowerCase() === label.toLowerCase() && (q.filters.scope || '') === (clean.scope || ''));
+    if (existing) {
+      this.set({ queries: state.queries.map((q) => (q === existing ? { ...q, filters: clean } : q)) });
+      return existing.id;
+    }
+    if (state.queries.length >= QUERIES_LIMIT) return null;
+    const id = `q-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    this.set({ queries: [...state.queries, { id, name: label, filters: clean }] });
+    return id;
+  },
+  removeQuery(id) { this.set({ queries: state.queries.filter((q) => q.id !== id) }); },
   exportJson: () => JSON.stringify({ schemaVersion: BACKUP_VERSION, ...state }, null, 2),
   previewImport(jsonString) {
     try {
@@ -131,6 +171,8 @@ export const store = {
         version: next.schemaVersion || 'anterior',
         politicians: next.politicians.length,
         alerts: next.alerts.length,
+        saved: next.saved.length,
+        queries: next.queries.length,
         domicile: next.domicile?.state
           ? `${next.domicile.city || '—'} - ${next.domicile.state}`
           : 'não definido',
@@ -150,7 +192,14 @@ export const store = {
   },
   purge() {
     localStorage.removeItem(KEY);
+    try {
+      localStorage.removeItem('monitor-cidadao:visit'); // marco de "última visita" também é dado pessoal
+      localStorage.removeItem('monitor-cidadao:ads-consent'); // escolha sobre anúncios volta a "não perguntado"
+    } catch {
+      // sem acesso ao armazenamento: o estado principal já foi removido acima
+    }
     state = defaults();
     listeners.forEach((fn) => fn(state));
+    window.dispatchEvent(new CustomEvent('monitor-cidadao:ads-consent', { detail: null }));
   },
 };

@@ -1,0 +1,676 @@
+{
+ "fonte": "Wikipédia (Lista de ministros do Superior Tribunal de Justiça), conferida com o portal do STJ",
+ "consultadoEm": "2026-12-19",
+ "vaga": "Três das 33 cadeiras estão vagas (2026): Marco Buzzi (disponibilidade), Antonio Saldanha Palheiro (aposentadoria) e Og Fernandes (aposentadoria).",
+ "ministros": [
+  {
+   "id": "stj-sebastiao-reis-junior",
+   "name": "Min. Sebastião Reis Júnior",
+   "fullName": "Sebastião Reis Júnior",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2011-06-13",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "OAB-DF",
+   "photo": "/fotos/stj/sebastiao-reis-junior.jpg",
+   "fotoCredito": {
+    "autor": "Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sebasti%C3%A3o_Alves_dos_Reis_J%C3%BAnior.jpg"
+   }
+  },
+  {
+   "id": "stj-sergio-kukina",
+   "name": "Min. Sérgio Kukina",
+   "fullName": "Sérgio Kukina",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2013-02-06",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "MP-PR",
+   "photo": "/fotos/stj/sergio-kukina.jpg",
+   "fotoCredito": {
+    "autor": "José Alberto / Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:S%C3%A9rgio_Kukina.jpg"
+   }
+  },
+  {
+   "id": "stj-humberto-martins",
+   "name": "Min. Humberto Martins",
+   "fullName": "Humberto Martins",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2006-06-14",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "TJ-AL",
+   "photo": "/fotos/stj/humberto-martins.jpg",
+   "fotoCredito": {
+    "autor": "Sergio Amaral",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Humberto_Martins.jpg"
+   }
+  },
+  {
+   "id": "stj-rogerio-schietti-cruz",
+   "name": "Min. Rogerio Schietti Cruz",
+   "fullName": "Rogerio Schietti Cruz",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2013-08-28",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "MP-DFT",
+   "naturalidade": {
+    "cidade": "Juiz de Fora",
+    "uf": "MG"
+   },
+   "photo": "/fotos/stj/rogerio-schietti-cruz.jpg",
+   "fotoCredito": {
+    "autor": "STJNoticias",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2023-11-30_Rogerio_Schietti_Cruz_(cropped)01.JPG"
+   }
+  },
+  {
+   "id": "stj-maria-thereza-de-assis-moura",
+   "name": "Min. Maria Thereza de Assis Moura",
+   "fullName": "Maria Thereza de Assis Moura",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2006-08-09",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "OAB-SP",
+   "naturalidade": {
+    "cidade": "São Paulo",
+    "uf": "SP"
+   },
+   "photo": "/fotos/stj/maria-thereza-de-assis-moura.jpg",
+   "fotoCredito": {
+    "autor": "STJNoticias",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2024-09-17_Coopera%C3%A7%C3%A3o_Brasil_%C3%81frica_%E2%80%93_Presente_e_Perspectivas,_17_(Maria_Thereza_de_Assis_Moura).jpg"
+   }
+  },
+  {
+   "id": "stj-mauro-campbell-marques",
+   "name": "Min. Mauro Campbell Marques",
+   "fullName": "Mauro Campbell Marques",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2008-06-17",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "MP-AM",
+   "naturalidade": {
+    "cidade": "Manaus",
+    "uf": "AM"
+   },
+   "photo": "/fotos/stj/mauro-campbell-marques.jpg",
+   "fotoCredito": {
+    "autor": "STJNoticias",
+    "licenca": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2025-12-04_Lan%C3%A7amento_do_livro_%22Vis%C3%A3o_Jur%C3%ADdica_P%C3%B3s-1988%22,_176_(Mauro_Campbell_Marques).jpg"
+   }
+  },
+  {
+   "id": "stj-marluce-caldas",
+   "name": "Min. Marluce Caldas",
+   "fullName": "Marluce Caldas",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2025-09-04",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "MP-AL",
+   "naturalidade": {
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
+   },
+   "photo": "/fotos/stj/marluce-caldas.jpg",
+   "fotoCredito": {
+    "autor": "Ricardo Stuckert",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Marluce_Caldas_nomea%C3%A7%C3%A3o.jpg"
+   }
+  },
+  {
+   "id": "stj-raul-araujo",
+   "name": "Min. Raul Araújo",
+   "fullName": "Raul Araújo",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2010-05-12",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "TJ-CE",
+   "naturalidade": {
+    "cidade": "Fortaleza",
+    "uf": "CE"
+   },
+   "photo": "/fotos/stj/raul-araujo.jpg",
+   "fotoCredito": {
+    "autor": "Tribunal Superior de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Raul_Ara%C3%BAjo.jpg"
+   }
+  },
+  {
+   "id": "stj-marco-aurelio-bellizze",
+   "name": "Min. Marco Aurélio Bellizze",
+   "fullName": "Marco Aurélio Bellizze",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2011-09-05",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "TJ-RJ",
+   "naturalidade": {
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
+   },
+   "photo": "/fotos/stj/marco-aurelio-bellizze.jpg",
+   "fotoCredito": {
+    "autor": "O Tribunal da Democracia",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:2026-04-28_Marco_Aur%C3%A9lio_Bellizze_toma_posse_como_ministro_substituto_do_TSE_-_079_(cropped).jpg"
+   }
+  },
+  {
+   "id": "stj-reynaldo-soares-da-fonseca",
+   "name": "Min. Reynaldo Soares da Fonseca",
+   "fullName": "Reynaldo Soares da Fonseca",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2015-05-26",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "TRF-1",
+   "naturalidade": {
+    "cidade": "São Luís",
+    "uf": "MA"
+   },
+   "photo": "/fotos/stj/reynaldo-soares-da-fonseca.jpg",
+   "fotoCredito": {
+    "autor": "José Alberto / Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Reynaldo_Soares_da_Fonseca.jpg"
+   }
+  },
+  {
+   "id": "stj-benedito-goncalves",
+   "name": "Min. Benedito Gonçalves",
+   "fullName": "Benedito Gonçalves",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2008-09-17",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "TRF-2",
+   "naturalidade": {
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
+   },
+   "photo": "/fotos/stj/benedito-goncalves.jpg",
+   "fotoCredito": {
+    "autor": "Comissão Nacional da Verdade",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Benedito_Gon%C3%A7alves.png"
+   }
+  },
+  {
+   "id": "stj-joel-ilan-paciornik",
+   "name": "Min. Joel Ilan Paciornik",
+   "fullName": "Joel Ilan Paciornik",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2016-04-06",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "TRF-4",
+   "naturalidade": {
+    "cidade": "Curitiba",
+    "uf": "PR"
+   },
+   "photo": "/fotos/stj/joel-ilan-paciornik.jpg",
+   "fotoCredito": {
+    "autor": "Sergio Amaral / Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Joel_Ilan_Paciornik.png"
+   }
+  },
+  {
+   "id": "stj-antonio-carlos-ferreira",
+   "name": "Min. Antonio Carlos Ferreira",
+   "fullName": "Antonio Carlos Ferreira",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2011-06-13",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "OAB-SP",
+   "naturalidade": {
+    "cidade": "São Paulo",
+    "uf": "SP"
+   },
+   "photo": "/fotos/stj/antonio-carlos-ferreira.jpg",
+   "fotoCredito": {
+    "autor": "O Tribunal da Democracia",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:2025-12-18,_Posse_do_Ministro_Antonio_Carlos_Ferreira_no_cargo_de_corregedor-geral_da_Justi%C3%A7a_-_041.jpg"
+   }
+  },
+  {
+   "id": "stj-messod-azulay",
+   "name": "Min. Messod Azulay",
+   "fullName": "Messod Azulay",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2022-12-06",
+   "indicadoPor": "Jair Bolsonaro",
+   "origem": "TRF-2",
+   "naturalidade": {
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
+   }
+  },
+  {
+   "id": "stj-isabel-gallotti",
+   "name": "Min. Isabel Gallotti",
+   "fullName": "Isabel Gallotti",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2010-08-10",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "TRF-1",
+   "naturalidade": {
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
+   },
+   "photo": "/fotos/stj/isabel-gallotti.jpg",
+   "fotoCredito": {
+    "autor": "O Tribunal da Democracia",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:2024-09-26_Posse_da_Ministra_Isabel_Gallotti_como_Corregedora-Geral_da_Justi%C3%A7a_Eleitoral,_125_(cropped).jpg"
+   }
+  },
+  {
+   "id": "stj-francisco-falcao",
+   "name": "Min. Francisco Falcão",
+   "fullName": "Francisco Falcão",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "1999-06-30",
+   "indicadoPor": "Fernando Henrique Cardoso",
+   "origem": "TRF-5",
+   "naturalidade": {
+    "cidade": "Recife",
+    "uf": "PE"
+   },
+   "photo": "/fotos/stj/francisco-falcao.jpg",
+   "fotoCredito": {
+    "autor": "Wilson Dias/ABr",
+    "licenca": "CC BY 3.0 br",
+    "url": "https://commons.wikimedia.org/wiki/File:Francisco_Falcao-edit.jpg"
+   }
+  },
+  {
+   "id": "stj-gurgel-de-faria",
+   "name": "Min. Gurgel de Faria",
+   "fullName": "Gurgel de Faria",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2014-09-09",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "TRF-5",
+   "naturalidade": {
+    "cidade": "Recife",
+    "uf": "PE"
+   },
+   "photo": "/fotos/stj/gurgel-de-faria.jpg",
+   "fotoCredito": {
+    "autor": "Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Luiz_Alberto_Gurgel_de_Faria.jpg"
+   }
+  },
+  {
+   "id": "stj-joao-otavio-de-noronha",
+   "name": "Min. João Otávio de Noronha",
+   "fullName": "João Otávio de Noronha",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2002-12-03",
+   "indicadoPor": "Fernando Henrique Cardoso",
+   "origem": "OAB-DF",
+   "naturalidade": {
+    "cidade": "Três Corações",
+    "uf": "MG"
+   },
+   "photo": "/fotos/stj/joao-otavio-de-noronha.jpg",
+   "fotoCredito": {
+    "autor": "Jose Alberto.",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Ot%C3%A1vio_de_Noronha.jpg"
+   }
+  },
+  {
+   "id": "stj-villas-boas-cueva",
+   "name": "Min. Villas Bôas Cueva",
+   "fullName": "Villas Bôas Cueva",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2011-06-13",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "OAB-DF",
+   "photo": "/fotos/stj/villas-boas-cueva.jpg",
+   "fotoCredito": {
+    "autor": "Jose Alberto / Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ricardo_Villas_B%C3%B4as_Cueva.jpg"
+   }
+  },
+  {
+   "id": "stj-teodoro-silva-santos",
+   "name": "Min. Teodoro Silva Santos",
+   "fullName": "Teodoro Silva Santos",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2023-11-22",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "TJ-CE",
+   "naturalidade": {
+    "cidade": "Juazeiro do Norte",
+    "uf": "CE"
+   },
+   "photo": "/fotos/stj/teodoro-silva-santos.jpg",
+   "fotoCredito": {
+    "autor": "STJNoticias",
+    "licenca": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2025-12-09,_Lan%C3%A7amento_do_livro_%22Direito_Contempor%C3%A2neo_%C3%A0_Luz_da_Jurisprud%C3%AAncia_do_Superior_Tribunal_de_Justi%C3%A7a%22,_008_(Teodoro_Silva_Santos).jpg"
+   }
+  },
+  {
+   "id": "stj-paulo-sergio-domingues",
+   "name": "Min. Paulo Sérgio Domingues",
+   "fullName": "Paulo Sérgio Domingues",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2022-12-06",
+   "indicadoPor": "Jair Bolsonaro",
+   "origem": "TRF-3",
+   "naturalidade": {
+    "cidade": "São Paulo",
+    "uf": "SP"
+   }
+  },
+  {
+   "id": "stj-ribeiro-dantas",
+   "name": "Min. Ribeiro Dantas",
+   "fullName": "Ribeiro Dantas",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2015-09-30",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "TRF-5",
+   "photo": "/fotos/stj/ribeiro-dantas.jpg",
+   "fotoCredito": {
+    "autor": "Superior Tribunal de Justiça STJ do Brasil",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ministro_Ribeiro_Dantas_(23304769446).jpg"
+   }
+  },
+  {
+   "id": "stj-carlos-pires-brandao",
+   "name": "Min. Carlos Pires Brandão",
+   "fullName": "Carlos Pires Brandão",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2025-09-04",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "TRF-1",
+   "naturalidade": {
+    "cidade": "Teresina",
+    "uf": "PI"
+   },
+   "photo": "/fotos/stj/carlos-pires-brandao.jpg",
+   "fotoCredito": {
+    "autor": "Ricardo Stuckert",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Carlos_Pires_Brand%C3%A3o_nomea%C3%A7%C3%A3o.jpg"
+   }
+  },
+  {
+   "id": "stj-daniela-teixeira",
+   "name": "Min. Daniela Teixeira",
+   "fullName": "Daniela Teixeira",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2023-11-22",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "OAB-DF",
+   "naturalidade": {
+    "cidade": "Brasília",
+    "uf": "DF"
+   }
+  },
+  {
+   "id": "stj-herman-benjamin",
+   "name": "Min. Herman Benjamin",
+   "fullName": "Herman Benjamin",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2006-09-06",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "MP-SP",
+   "naturalidade": {
+    "cidade": "Catolé do Rocha",
+    "uf": "PB"
+   },
+   "photo": "/fotos/stj/herman-benjamin.jpg",
+   "fotoCredito": {
+    "autor": "Defensoria Pública da União - DPU",
+    "licenca": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:2024-08-22_DPGF_Leonardo_Magalhaes_na_posse_do_novo_Presidente_do_STJ,_Ministro_Herman_Benjamin_e_o_do_novo_Vice-Presidente,_Ministro_Lu%C3%ADs_Felipe_Salom%C3%A3o,_43_(Herman_Benjamin).jpg"
+   }
+  },
+  {
+   "id": "stj-regina-helena-costa",
+   "name": "Min. Regina Helena Costa",
+   "fullName": "Regina Helena Costa",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2013-08-28",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "TRF-3",
+   "naturalidade": {
+    "cidade": "São Paulo",
+    "uf": "SP"
+   }
+  },
+  {
+   "id": "stj-afranio-vilela",
+   "name": "Min. Afrânio Vilela",
+   "fullName": "Afrânio Vilela",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2023-11-22",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "TJ-MG",
+   "photo": "/fotos/stj/afranio-vilela.jpg",
+   "fotoCredito": {
+    "autor": "Roque de Sá/Agência Senado",
+    "licenca": "Attribution",
+    "url": "https://commons.wikimedia.org/wiki/File:Afr%C3%A2nio_Vilela.jpg"
+   }
+  },
+  {
+   "id": "stj-nancy-andrighi",
+   "name": "Min. Nancy Andrighi",
+   "fullName": "Nancy Andrighi",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "1999-10-27",
+   "indicadoPor": "Fernando Henrique Cardoso",
+   "origem": "TJ-DFT",
+   "naturalidade": {
+    "cidade": "Soledade",
+    "uf": "RS"
+   },
+   "photo": "/fotos/stj/nancy-andrighi.jpg",
+   "fotoCredito": {
+    "autor": "José Cruz/ABr",
+    "licenca": "CC BY 3.0 br",
+    "url": "https://commons.wikimedia.org/wiki/File:Nancy_andrighi.jpg"
+   }
+  },
+  {
+   "id": "stj-luis-felipe-salomao",
+   "name": "Min. Luis Felipe Salomão",
+   "fullName": "Luis Felipe Salomão",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2008-06-17",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "TJ-RJ",
+   "naturalidade": {
+    "cidade": "Salvador",
+    "uf": "BA"
+   },
+   "photo": "/fotos/stj/luis-felipe-salomao.jpg",
+   "fotoCredito": {
+    "autor": "Defensoria Pública da União - DPU",
+    "licenca": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:2024-08-22_DPGF_Leonardo_Magalhaes_na_posse_do_novo_Presidente_do_STJ,_Ministro_Herman_Benjamin_e_o_do_novo_Vice-Presidente,_Ministro_Lu%C3%ADs_Felipe_Salom%C3%A3o,_50_(cropped).jpg"
+   }
+  },
+  {
+   "id": "stj-moura-ribeiro",
+   "name": "Min. Moura Ribeiro",
+   "fullName": "Moura Ribeiro",
+   "party": "—",
+   "role": "Ministro do STJ",
+   "roleKey": "ministro-stj",
+   "house": "Superior Tribunal de Justiça",
+   "source": "stj",
+   "state": "BR",
+   "posse": "2013-08-28",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "TJ-SP",
+   "photo": "/fotos/stj/moura-ribeiro.jpg",
+   "fotoCredito": {
+    "autor": "Superior Tribunal de Justiça STJ from Brasil",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ministro_Paulo_Dias_de_Moura_Ribeiro_(15159044628).jpg"
+   }
+  }
+ ],
+ "fonteNaturalidade": "Wikidata (CC0); fotos do Wikimedia Commons quando a licença é livre (créditos em cada pessoa)"
+}

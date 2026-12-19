@@ -13,7 +13,7 @@ import { Spacing } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import { useTheme } from '@/hooks/use-theme';
 import { budgetSummary, federalBodies, money, personnelSpending, recentContracts, SICONFI_URL, stateBodies, type Body, type Contract } from '@/lib/contas';
-import { CHECKED_AT, POLOS_CHECKED_AT, loadSection, matches, placeOf, SECTIONS, STF_VACANCY, UNITS, type SectionKey } from '@/lib/directory';
+import { CHECKED_AT, POLOS_CHECKED_AT, courtVacancy, loadSection, matches, placeOf, SECTIONS, UNITS, type SectionKey } from '@/lib/directory';
 import { formatDate, ROLES } from '@/lib/mandate';
 import { partyOrBirth } from '@/lib/simbolos';
 import { useStore } from '@/lib/store';
@@ -105,8 +105,13 @@ function ContractsPanel({ cnpj }: { cnpj: string }) {
   return (
     <View style={styles.bodyRows}>
       <ThemedText type="small">
-        <ThemedText type="smallBold">{d.total.toLocaleString('pt-BR')}</ThemedText> contratos publicados nos últimos {d.days} dias{d.partial ? ' (somados os 500 mais recentes)' : ''}. Soma dos valores informados: <ThemedText type="smallBold">{money(d.sum)}</ThemedText> (empenhos e contratos, sem descontar repetições).
+        <ThemedText type="smallBold">{d.total.toLocaleString('pt-BR')}</ThemedText> contratos publicados nos últimos {d.days} dias{d.partial ? ` (somados só os ${d.sampled.toLocaleString('pt-BR')} mais recentes${d.sampleFrom ? `, de ${formatDate(d.sampleFrom)} a ${formatDate(d.sampleTo as string)}` : ''})` : ''}. Soma dos valores informados: <ThemedText type="smallBold">{money(d.sum)}</ThemedText>{d.partial ? `, soma parcial que não é o total dos ${d.total.toLocaleString('pt-BR')}` : ''}. Empenhos, contratos e aditivos entram juntos, então não é despesa nova{d.withoutValue ? `; ${d.withoutValue} sem valor informado ficam fora da soma` : ''}.
       </ThemedText>
+      {d.byKind.length > 1 ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          Por tipo de instrumento: {d.byKind.map((k) => `${k.kind} (${k.count.toLocaleString('pt-BR')}, ${money(k.sum)})`).join('; ')}.
+        </ThemedText>
+      ) : null}
       <ThemedText type="smallBold" accessibilityRole="header">Maiores contratos</ThemedText>
       {d.biggest.map((c) => (
         <ContractRow key={`b${c.id}`} c={c} />
@@ -129,7 +134,12 @@ function BodyCard({ body }: { body: Body }) {
   const [showContracts, setShowContracts] = useState(false);
   const [tick, setTick] = useState(0);
   const res = useAsync(
-    async () => (open ? (body.budget ? await budgetSummary(body.ente) : await personnelSpending(body.ente, body.poder!, body.match!)) : undefined),
+    async () =>
+      open
+        ? body.budget
+          ? await budgetSummary(body.ente)
+          : await personnelSpending(body.ente, body.poder!, body.match!, { complete: !!body.heavy })
+        : undefined,
     [open, body.key, tick]
   );
   const data = res.data as any;
@@ -305,10 +315,11 @@ export default function PainelScreen() {
     </View>
   );
 
+  const vacancy = ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'].includes(section) ? courtVacancy(section) : '';
   const footer =
-    section === 'stf' && STF_VACANCY ? (
+    vacancy ? (
       <ThemedText type="small" themeColor="textSecondary">
-        {STF_VACANCY}
+        {vacancy}
       </ThemedText>
     ) : section === 'orgaos' ? (
       <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL(SICONFI_URL)} accessibilityRole="link">

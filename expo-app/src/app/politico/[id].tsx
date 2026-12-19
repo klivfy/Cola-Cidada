@@ -17,32 +17,37 @@ import { senatorCeaps } from '@/lib/ceaps';
 import { money } from '@/lib/contas';
 import { authorEmendas, cityEmendas, EMENDAS_DESDE, type AuthorEmendas } from '@/lib/emendas';
 import { CITY_YEARS, cityFacts, findSeen, placeOf } from '@/lib/directory';
+import { courtByKey, isMagistrate } from '@/lib/judiciario';
 import { birthplace, photoCredit } from '@/lib/simbolos';
 import { useStore } from '@/lib/store';
 import type { Politician } from '@/lib/types';
 
-const officialPage = (p: Politician) =>
-  p.camaraId
-    ? `https://www.camara.leg.br/deputados/${p.camaraId}`
-    : p.senadoId
-      ? `https://www25.senado.leg.br/web/senadores/senador/-/perfil/${p.senadoId}`
-      : p.roleKey === 'ministro-stf'
-        ? 'https://portal.stf.jus.br/'
-        : undefined;
+const officialPage = (p: Politician) => {
+  if (p.camaraId) return `https://www.camara.leg.br/deputados/${p.camaraId}`;
+  if (p.senadoId) return `https://www25.senado.leg.br/web/senadores/senador/-/perfil/${p.senadoId}`;
+  const court = courtByKey(p.source) || courtByKey(String(p.roleKey || '').replace(/^ministro-/, ''));
+  return court?.portal;
+};
 
 const brl = (v: number) => `R$ ${v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 
-// Ficha do cargo para quem não é parlamentar federal: Executivo, STF e o que o TSE registrou.
+// Ficha do cargo para quem não é parlamentar federal: Executivo, tribunais superiores e o que o TSE registrou.
 function officeRows(p: Politician): [string, string | undefined][] {
-  if (p.roleKey === 'ministro-stf')
+  if (isMagistrate(p)) {
+    const court =
+      courtByKey(p.source) ||
+      courtByKey(String(p.roleKey || '').replace(/^ministro-/, '').replace(/^conselheiro-/, ''));
     return [
-      ['Cargo', p.cargo || 'Ministro(a)'],
+      ['Órgão', p.house || court?.house],
+      ['Cargo', p.cargo || (p.roleKey === 'conselheiro-cnj' ? 'Conselheiro(a)' : 'Ministro(a)')],
       ['Nome completo', p.fullName],
       ['Natural de', birthplace(p)?.texto],
-      ['No STF desde', formatDate(p.posse)],
+      ['Origem da vaga', p.origem],
+      [court ? `No ${court.label} desde` : 'No cargo desde', formatDate(p.posse)],
       ['Indicado(a) por', p.indicadoPor],
       ['Aposentadoria compulsória (75 anos)', p.aposentadoriaCompulsoria ? String(p.aposentadoriaCompulsoria) : undefined],
     ];
+  }
   const viceLabel = p.roleKey === 'prefeito' ? 'Vice-prefeito(a)' : p.roleKey === 'governador' ? 'Vice-governador(a)' : 'Vice-presidente';
   return [
     ['Órgão', p.house],
@@ -282,7 +287,9 @@ export default function PoliticoScreen() {
       {!camaraId && !p.senadoId ? (
         <View style={card}>
           <ThemedText type="smallBold" accessibilityRole="header">
-            {p.roleKey === 'ministro-stf' ? 'No Supremo' : 'No cargo'}
+            {isMagistrate(p)
+              ? courtByKey(p.source)?.tabLabel || 'No tribunal'
+              : 'No cargo'}
           </ThemedText>
           {officeRows(p).map(([label, value]) => (
             <Row key={label} label={label} value={value} />
@@ -293,8 +300,9 @@ export default function PoliticoScreen() {
             </ThemedText>
           ) : null}
           <ThemedText type="small" themeColor="textSecondary">
-            {p.roleKey === 'ministro-stf'
-              ? 'Ministros do STF não são eleitos: são indicados pelo Presidente e aprovados pelo Senado.'
+            {isMagistrate(p)
+              ? courtByKey(p.source)?.indicatedNote ||
+                'Magistrados dos tribunais superiores não são eleitos pelo voto popular.'
               : 'Ocupante atual conferido com registros públicos; a ficha eleitoral do TSE é de quem venceu a eleição.'}
           </ThemedText>
         </View>

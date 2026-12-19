@@ -70,7 +70,28 @@ test('com mais de 500 contratos lê só as 10 últimas páginas e avisa que é p
   assert.equal(urls.length, 11, 'a primeira página e as 10 últimas (a primeira não é lida de novo se estiver entre elas)');
   globalThis.fetch = respond([]);
   const none = await recentContracts('22222222000122', { now: new Date('2026-10-15T12:00:00Z') });
-  assert.deepEqual({ ...none, consultedAt: undefined }, { days: 30, consultedAt: undefined, total: 0, partial: false, sum: 0, biggest: [], items: [] });
+  assert.deepEqual({ ...none, consultedAt: undefined }, { days: 30, consultedAt: undefined, total: 0, sampled: 0, sampleFrom: null, sampleTo: null, duplicates: 0, withoutValue: 0, byKind: [], partial: false, sum: 0, biggest: [], items: [] });
+});
+
+test('registro repetido entre páginas conta uma vez e a amostra informa tamanho, período e tipos', async () => {
+  const empenho = (n, date, value) => raw(n, date, { valorGlobal: value, tipoContrato: { nome: 'Empenho' } });
+  globalThis.fetch = respond([
+    [raw(1, '2026-09-20'), raw(2, '2026-09-21')],
+    [raw(2, '2026-09-21'), empenho(3, '2026-09-30', 500), empenho(4, '2026-10-02', null)],
+  ]);
+  const r = await recentContracts('66666666000166', { now: new Date('2026-10-15T12:00:00Z') });
+  assert.equal(r.total, 5, 'o universo informado pelo PNCP');
+  assert.equal(r.sampled, 4, 'o repetido não entra duas vezes');
+  assert.equal(r.duplicates, 1);
+  assert.equal(r.partial, true);
+  assert.equal(r.sum, 1000 + 2000 + 500);
+  assert.equal(r.withoutValue, 1);
+  assert.equal(r.sampleFrom, '2026-09-20');
+  assert.equal(r.sampleTo, '2026-10-02');
+  assert.deepEqual(r.byKind, [
+    { kind: 'Contrato', count: 2, sum: 3000 },
+    { kind: 'Empenho', count: 2, sum: 500 },
+  ]);
 });
 
 test('falha do PNCP tenta de novo uma vez e depois avisa', async () => {

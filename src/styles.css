@@ -110,7 +110,6 @@
 
   --secondary: var(--md-sys-color-secondary);
   /* Acento de superfície — não usar como cor de texto (AA); texto = on-* / muted */
-  --secondary-c: #4a8f78;
   --on-secondary: var(--md-sys-color-on-secondary);
   --secondary-container: var(--md-sys-color-secondary-container);
   --on-secondary-container: var(--md-sys-color-on-secondary-container);
@@ -118,7 +117,6 @@
   --on-secondary-soft: var(--md-sys-color-on-secondary-container);
 
   --tertiary: var(--md-sys-color-tertiary);
-  --tertiary-c: #c48a1a;
   --on-tertiary: var(--md-sys-color-on-tertiary);
   --tertiary-container: var(--md-sys-color-tertiary-container);
   --on-tertiary-container: var(--md-sys-color-on-tertiary-container);
@@ -262,7 +260,6 @@
   --on-primary-soft: var(--md-sys-color-on-primary-container);
 
   --secondary: var(--md-sys-color-secondary);
-  --secondary-c: #9fd0bc;
   --on-secondary: var(--md-sys-color-on-secondary);
   --secondary-container: var(--md-sys-color-secondary-container);
   --on-secondary-container: var(--md-sys-color-on-secondary-container);
@@ -270,7 +267,6 @@
   --on-secondary-soft: var(--md-sys-color-on-secondary-container);
 
   --tertiary: var(--md-sys-color-tertiary);
-  --tertiary-c: #ffdf9a;
   --on-tertiary: var(--md-sys-color-on-tertiary);
   --tertiary-container: var(--md-sys-color-tertiary-container);
   --on-tertiary-container: var(--md-sys-color-on-tertiary-container);
@@ -434,7 +430,7 @@ a {
   font-family: var(--md-sys-typescale-font);
   font-size: 1rem;
   line-height: 1.5rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
 }
 
 .body-medium {
@@ -461,14 +457,14 @@ a {
   font-family: var(--md-sys-typescale-font);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.01em;
 }
 
 .label-small, .xs {
   font-family: var(--md-sys-typescale-font);
-  font-size: 0.75rem;
-  line-height: 1rem;
-  letter-spacing: 0.5px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0.01em;
 }
 
 /* Material Symbols Outlined */
@@ -865,6 +861,19 @@ dl dd > b {
   }
 }
 
+/* Remover da lista: contorno e ícone em vermelho, sem competir com a ação principal */
+.btn.outlined.danger-outline {
+  color: var(--md-sys-color-error);
+  border-color: var(--md-sys-color-error);
+  background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.outlined.danger-outline:hover {
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+  }
+}
+
 /* Danger Button M3 */
 .btn.danger {
   background: var(--md-sys-color-error-container);
@@ -965,6 +974,20 @@ dl dd > b {
   box-shadow: none;
 }
 
+/* Destaque por fundo tonal (no lugar da borda lateral colorida): informativo, alerta e estado. */
+.card.callout {
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--line));
+}
+.card.callout.alert {
+  background: color-mix(in srgb, var(--error) 8%, var(--card));
+  border-color: color-mix(in srgb, var(--error) 32%, var(--line));
+}
+.card.callout.warn {
+  background: color-mix(in srgb, var(--tertiary) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--tertiary) 36%, var(--line));
+}
+
 @media (hover: hover) and (pointer: fine) {
   a.card.soft:hover {
     background: var(--md-sys-color-surface-container-high);
@@ -1028,7 +1051,7 @@ dl dd > b {
   font-family: var(--md-sys-typescale-font);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.01em;
   background: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-on-surface-variant);
   border: none;
@@ -1148,7 +1171,7 @@ a.chip {
   min-width: 0;
   min-height: 2.75rem;
   border-radius: var(--md-sys-shape-corner-small);
-  background: var(--md-sys-color-surface-container-highest);
+  background: var(--md-sys-color-surface-container-lowest);
   color: var(--md-sys-color-on-surface);
   border: 1px solid var(--md-sys-color-outline);
   outline: 0;
@@ -1163,7 +1186,8 @@ a.chip {
   opacity: 1; /* o padrão do Firefox deixa o texto mais claro e abaixo do contraste mínimo */
 }
 
-.input:focus {
+.input:focus,
+.input[type="date"]:focus-within { /* o ícone do calendário é foco interno do campo de data: sem isso, ele ficaria sem indicador */
   border-color: var(--md-sys-color-primary);
   background: var(--md-sys-color-surface);
   box-shadow: 0 0 0 3px var(--md-sys-color-primary-container);
@@ -1923,42 +1947,46 @@ button.chip:active, a.chip:active,
 
 /* Mobile: masthead sólido da placa (vence o material translúcido acima) */
 @media (max-width: 900px) {
+  .top-header { --hdr-bg: var(--md-sys-color-primary); --hdr-fg: var(--md-sys-color-on-primary); }
+  /* tema escuro: barra no tom profundo (primary-container), não um bloco claro grande sobre o fundo escuro */
+  [data-theme='dark'] .top-header { --hdr-bg: var(--md-sys-color-primary-container); --hdr-fg: var(--md-sys-color-on-primary-container); }
+
   .top-header,
   .top-header.scrolled {
-    background: var(--md-sys-color-primary);
+    background: var(--hdr-bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-bottom-color: transparent;
     box-shadow: none;
-    color: var(--md-sys-color-on-primary);
+    color: var(--hdr-fg);
   }
 
   .header-brand a,
   .header-brand .brand-title {
-    color: var(--md-sys-color-on-primary);
+    color: var(--hdr-fg);
   }
 
   .header-brand .brand-subtitle {
-    color: color-mix(in srgb, var(--md-sys-color-on-primary) 88%, var(--md-sys-color-primary));
+    color: color-mix(in srgb, var(--hdr-fg) 88%, var(--hdr-bg));
   }
 
   .header-actions .btn.ghost,
   .header-actions .btn.icon {
-    color: var(--md-sys-color-on-primary);
+    color: var(--hdr-fg);
   }
 
   .header-user-btn {
-    background: color-mix(in srgb, var(--md-sys-color-on-primary) 14%, transparent);
-    color: var(--md-sys-color-on-primary);
+    background: color-mix(in srgb, var(--hdr-fg) 14%, transparent);
+    color: var(--hdr-fg);
   }
 
   .header-user-btn .user-avatar {
-    background: color-mix(in srgb, var(--md-sys-color-on-primary) 22%, transparent);
-    color: var(--md-sys-color-on-primary);
+    background: color-mix(in srgb, var(--hdr-fg) 22%, transparent);
+    color: var(--hdr-fg);
   }
 
   .header-user-btn .muted {
-    color: color-mix(in srgb, var(--md-sys-color-on-primary) 85%, var(--md-sys-color-primary));
+    color: color-mix(in srgb, var(--hdr-fg) 85%, var(--hdr-bg));
   }
 }
 
@@ -2672,15 +2700,18 @@ a.card:active {
 }
 #painel-power {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.35rem;
   margin-bottom: 0.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
+#painel-power::-webkit-scrollbar { display: none; }
+#painel-power .chip { flex: none; }
 #painel-power[hidden] {
   display: none;
-}
-#painel-power button {
-  min-height: 40px;
 }
 #painel-tabs {
   display: flex;
@@ -2704,10 +2735,36 @@ a.card:active {
   margin-block: 0.25rem 0.5rem;
 }
 .comparador-themes-wrap > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
   cursor: pointer;
   color: var(--muted);
   font-weight: 600;
-  list-style-position: outside;
+  list-style: none;
+}
+.comparador-themes-wrap > summary::-webkit-details-marker { display: none; }
+.comparador-themes-wrap > summary::after {
+  /* chevron desenhado em CSS: a fonte de ícones é um subconjunto e não traz expand_more */
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.comparador-themes-wrap[open] > summary::after { transform: rotate(-135deg); }
+.saved-views > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
 }
 .comparador-themes-wrap[hidden] {
   display: none;
@@ -2913,7 +2970,8 @@ a.card:active {
 }
 
 /* link no meio de um parágrafo precisa de mais que cor para se distinguir (WCAG 1.4.1) */
-#view p a:not(.btn) {
+#view p a:not(.btn),
+.modal p a:not(.btn) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -2921,12 +2979,20 @@ a.card:active {
 /* ===== Comparador: filtros, bancada e votos de todos ===== */
 .comparador-filters #house-tabs {
   margin-top: 0.25rem;
+  align-self: flex-start; /* filtro secundário: só o tamanho do conteúdo, abaixo da barra principal de largura cheia */
 }
 .comparador-filters #house-tabs[hidden] {
   display: none;
 }
 .comparador-top h1 {
   margin-bottom: 0;
+}
+.comparador-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 .comparador-filters .tabs {
   flex-wrap: wrap;
@@ -3100,3 +3166,12 @@ a.card:active {
 img.avatar {
   object-position: 50% 15%;
 }
+
+/* Política de Cookies: tabelas de texto (a .party-table alinha números à direita) */
+.cookie-table-wrap { max-height: none; }
+.cookie-table { min-width: 36rem; }
+.cookie-table th,
+.cookie-table td { text-align: left; vertical-align: top; line-height: 1.4; }
+.cookie-table thead th { position: static; }
+.cookie-policy code { overflow-wrap: anywhere; }
+.cookie-policy a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }

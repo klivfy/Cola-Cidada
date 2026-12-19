@@ -1,0 +1,86 @@
+import { test, expect, seed } from './fixtures.mjs';
+
+// brand.js é trocado em voo para simular um site com AdSense configurado; o Google é sempre simulado.
+async function withAds(page) {
+  const googleRequests = [];
+  await page.route('http://localhost:4173/src/brand.js', async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text())
+      .replace(/ADSENSE_CLIENT = '[^']*'/, "ADSENSE_CLIENT = 'ca-pub-1234567890123456'")
+      .replace(/rodape: '[^']*'/, "rodape: '1234567890'");
+    await route.fulfill({ response: res, body });
+  });
+  await page.route(/^https:\/\/pagead2\.googlesyndication\.com\//, async (route) => {
+    googleRequests.push(route.request().url());
+    await route.fulfill({ contentType: 'text/javascript', body: 'window.__adsLoaded = true;' });
+  });
+  return googleRequests;
+}
+
+test.describe('anúncios', () => {
+  test('sem escolha não chama o Google; "Permitir" carrega o script; "Agora não" some e persiste', async ({ page }) => {
+    const google = await withAds(page);
+    await seed(page);
+    await page.goto('/#/painel');
+    const slot = page.locator('aside.ad-slot');
+    await expect(slot).toBeVisible();
+    await expect(slot).toHaveAccessibleName('Publicidade');
+    expect(google).toEqual([]);
+
+    await page.getByRole('button', { name: 'Agora não' }).click();
+    await expect(slot).toHaveCount(0);
+    await page.reload();
+    await page.waitForSelector('#view > *');
+    await expect(slot).toHaveCount(0);
+    expect(google).toEqual([]);
+
+    await page.evaluate(() => localStorage.removeItem('monitor-cidadao:ads-consent'));
+    await page.reload();
+    await page.getByRole('button', { name: 'Permitir anúncios' }).click();
+    await expect.poll(() => google.length).toBe(1);
+    expect(google[0]).toContain('client=ca-pub-1234567890123456');
+    expect(await page.evaluate(() => window.adsbygoogle.requestNonPersonalizedAds)).toBe(1);
+  });
+
+  test('Perfil permite mudar a escolha; apagar dados locais a limpa', async ({ page }) => {
+    await withAds(page);
+    await seed(page);
+    await page.goto('/#/perfil');
+    await page.reload();
+    await expect(page.locator('#ads-status')).toHaveText('Você ainda não escolheu.');
+    await page.locator('#ads-toggle').click();
+    await expect(page.locator('#ads-status')).toHaveText('Anúncios permitidos.');
+    expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:ads-consent'))).toBe('granted');
+    page.once('dialog', (d) => d.accept());
+    await page.locator('#purge').click();
+    expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:ads-consent'))).toBeNull();
+  });
+
+  test('sem ID de bloco nada aparece e o script de anúncios nem é pedido', async ({ page }) => {
+    const asked = [];
+    page.on('request', (r) => asked.push(r.url()));
+    await page.route('http://localhost:4173/src/brand.js', async (route) => {
+      const res = await route.fetch();
+      await route.fulfill({ response: res, body: (await res.text()).replace(/rodape: '[^']*'/, "rodape: ''") });
+    });
+    await seed(page);
+    await page.goto('/#/perfil');
+    await page.reload();
+    await page.waitForSelector('#view > *');
+    await expect(page.locator('aside.ad-slot, #ads-section')).toHaveCount(0);
+    expect(asked.filter((u) => /\/src\/ads\.(js|css)|googlesyndication/.test(u))).toEqual([]);
+  });
+});
+
+test('bloco de consentimento passa no axe nos dois temas', async ({ page }) => {
+  const AxeBuilder = (await import('@axe-core/playwright')).default;
+  await withAds(page);
+  for (const theme of ['light', 'dark']) {
+    await seed(page, { theme });
+    await page.goto('/#/painel');
+    await page.reload();
+    await expect(page.locator('aside.ad-slot')).toBeVisible();
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
+    expect(r.violations.map((v) => v.id)).toEqual([]);
+  }
+});

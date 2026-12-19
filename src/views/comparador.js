@@ -1,11 +1,12 @@
 import { store } from '../store.js';
 import { isLiveAborted, normName, recentProvisionalMeasures } from '../api.js';
 import { loadComparison, loadSenatePublic, partyBreakdown, voteDisplay } from '../votes.js';
-import { avatar, esc, fmtDate, tablist, $, skeleton } from '../ui.js';
+import { announce, avatar, esc, fmtDate, tablist, $, skeleton } from '../ui.js';
 import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
 import { safeUrl } from '../urls.js';
 import { pageTitle } from '../brand.js';
+import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 
 // Refresh de roster no boot não remonta o Comparador (evita segunda tempestade de API).
 export function onStore() {}
@@ -196,7 +197,10 @@ export async function render(root) {
 
   root.innerHTML = `
     <header class="top comparador-top">
-      <h1>${JOBS.votacoes.title}</h1>
+      <div class="comparador-top-row">
+        <h1>${JOBS.votacoes.title}</h1>
+        <button class="btn ghost sm" id="btn-glossary"><span class="mi" aria-hidden="true">menu_book</span>Glossário</button>
+      </div>
       <p class="sm muted" id="comparador-blurb">${JOBS.votacoes.blurb}</p>
     </header>
     <div class="comparador-filters stack u-gap-8 u-mb-16">
@@ -214,7 +218,6 @@ export async function render(root) {
           <label class="label" for="search-filter">Buscar votações</label>
           <input class="input" id="search-filter" placeholder="Palavra-chave ou tema">
         </div>
-        <button class="btn ghost sm" id="btn-glossary"><span class="mi" aria-hidden="true">menu_book</span>Glossário</button>
       </div>
       <details class="comparador-themes-wrap" id="theme-chips-wrap">
         <summary class="sm">Filtrar por tema (opcional)</summary>
@@ -229,6 +232,8 @@ export async function render(root) {
         </fieldset>
       </details>
     </div>
+
+    ${savedViewsHtml()}
 
     ${followedList(politicians)}
 
@@ -478,6 +483,18 @@ export async function render(root) {
     };
   });
 
+  bindSavedViews(root, 'comparador', {
+    read: () => ({ house, theme: activeTheme, q: filterInput.value }),
+    apply: (f) => {
+      if (job !== 'votacoes') $('#job-tabs [data-job="votacoes"]', root)?.click();
+      if (f.house && f.house !== house) $(`#house-tabs [data-house="${f.house}"]`, root)?.click();
+      filterInput.value = f.q || '';
+      const chip = $(`#theme-chips [data-filter="${f.theme || 'all'}"]`, root);
+      if (chip) chip.click();
+      applyFilters();
+    },
+  });
+
   // Lista completa de votos: montada só quando a pessoa abre (centenas de nomes por votação)
   const rowsByHouse = { camara: [], senado: [] };
   function showVoteDetails(e) {
@@ -509,6 +526,7 @@ export async function render(root) {
           rows.map((v, i) => camaraVotingCard(v, deputies, i)).join('')
         : '<div class="card empty"><p class="muted">Sem votações nominais recentes na Câmara.</p></div>';
       if (partial) camaraList.insertAdjacentHTML('afterbegin', '<p class="sm muted" role="status">Algumas votações da Câmara não carregaram. A lista e a comparação estão incompletas.</p>');
+      announce(root, rows.length ? `${rows.length} votações da Câmara carregadas.` : 'Sem votações nominais recentes na Câmara.');
       applyFilters();
       fillConfrontoForm(rows);
     })
@@ -516,6 +534,7 @@ export async function render(root) {
       if (isLiveAborted() || err?.aborted) return;
       camaraList.innerHTML =
         '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar a Câmara dos Deputados.</p></div>';
+      announce(root, 'Falha ao consultar a Câmara dos Deputados.');
       $('#confronto-form', confrontoPane).innerHTML = '<p class="muted">Sem as votações da Câmara não há o que comparar agora.</p>';
     });
 
@@ -563,11 +582,13 @@ export async function render(root) {
       ? `<p class="xs muted">Votações recentes · ${votePeriod(rows)} · Fonte: Senado Federal</p>` +
         rows.map((v, i) => senadoVotingCard(v, senators, i)).join('')
       : '<div class="card empty"><p class="muted">Sem votações nominais recentes no Senado.</p></div>';
+    announce(root, rows.length ? `${rows.length} votações do Senado carregadas.` : 'Sem votações nominais recentes no Senado.');
     applyFilters();
   } catch (err) {
     if (!isLiveAborted() && !err?.aborted) {
       senadoList.innerHTML =
         '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar o Senado Federal.</p></div>';
+      announce(root, 'Falha ao consultar o Senado Federal.');
     }
   }
   await camaraRows.catch(() => {});

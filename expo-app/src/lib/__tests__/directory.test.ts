@@ -5,7 +5,7 @@ const base = { source: 'x', party: 'PT', uf: 'MG', roleKey: 'prefeito', city: 'B
 
 describe('Painel público', () => {
   it('cobre do Presidente aos vereadores das capitais', () => {
-    expect(SECTIONS.map((s) => s.key)).toEqual(['presidencia', 'stf', 'senado', 'camara', 'governadores', 'assembleias', 'prefeitos', 'vereadores', 'orgaos']);
+    expect(SECTIONS.map((s) => s.key)).toEqual(['presidencia', 'stf', 'stj', 'tst', 'tse', 'stm', 'cnj', 'senado', 'camara', 'governadores', 'assembleias', 'prefeitos', 'vereadores', 'orgaos']);
   });
 
   it('busca sem acento por nome, partido, cidade e estado', () => {
@@ -45,6 +45,16 @@ describe('Painel público', () => {
     expect(sc.every((v) => v.roleKey === 'vereador' && v.uf === 'SC')).toBe(true);
     const stf = await loadSection('stf');
     expect(stf.every((m) => m.roleKey === 'ministro-stf' && m.mandate === null)).toBe(true);
+    const stj = await loadSection('stj');
+    expect(stj.length).toBeGreaterThanOrEqual(30);
+    expect(stj.every((m) => m.roleKey === 'ministro-stj' && m.mandate === null)).toBe(true);
+    const tse = await loadSection('tse');
+    expect(tse.length).toBeGreaterThanOrEqual(7);
+    expect(tse.filter((m) => m.cargo !== 'Substituto')).toHaveLength(7);
+    expect(tse.every((m) => m.roleKey === 'ministro-tse' && Array.isArray(m.mandate))).toBe(true);
+    const cnj = await loadSection('cnj');
+    expect(cnj).toHaveLength(15);
+    expect(cnj.every((m) => m.roleKey === 'conselheiro-cnj' && Array.isArray(m.mandate))).toBe(true);
   });
 });
 

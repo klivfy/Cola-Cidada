@@ -1,6 +1,7 @@
 // Cliente de APIs Oficiais de Dados Abertos (Câmara dos Deputados e Senado Federal)
 import { FEDERATION_UNITS } from './data/federation.js';
 import { currentLegislature } from './legislature.js';
+import { courtByKey } from './judiciario.js';
 export { FEDERATION_UNITS };
 
 const CAMARA_BASE = 'https://dadosabertos.camara.leg.br/api/v2';
@@ -478,21 +479,32 @@ export async function searchCapitalCouncilors(uf, query = '') {
   ).slice(0, 16);
 }
 
-/* ================= EXECUTIVO E STF (arquivos estáticos) ================= */
+/* ================= EXECUTIVO E TRIBUNAIS SUPERIORES (arquivos estáticos) ================= */
 
 const staticCache = new Map();
+const staticPending = new Map();
 async function staticJson(path) {
   if (staticCache.has(path)) return staticCache.get(path);
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`Falha ao carregar ${path}`);
-  const data = await res.json();
-  staticCache.set(path, data);
-  return data;
+  if (staticPending.has(path)) return staticPending.get(path);
+  const work = (async () => {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(`Falha ao carregar ${path}`);
+    const data = await res.json();
+    staticCache.set(path, data);
+    return data;
+  })().finally(() => staticPending.delete(path));
+  staticPending.set(path, work);
+  return work;
 }
 
 // Presidente, governadores e prefeitos das capitais (TSE, com os ocupantes atuais por cima: scripts/build-executive-data.mjs).
 export const loadExecutive = () => staticJson('/src/data/executivo.json');
-export const loadStf = () => staticJson('/src/data/stf.json');
+export const loadStf = () => loadCourt('stf');
+export function loadCourt(key) {
+  const court = courtByKey(key);
+  if (!court) throw new Error(`Tribunal desconhecido: ${key}`);
+  return staticJson(court.dataPath);
+}
 
 /* ================= CIDADES-POLO (as duas maiores economias de cada estado, fora a capital) ================= */
 

@@ -1,14 +1,20 @@
 // Contas públicas pelo Siconfi (Tesouro Nacional): o que cada ente arrecadou e gastou (RREO) e quanto cada órgão
 // gasta com pessoal (RGF). Mesmos dados que estados, municípios e União entregam por lei (LRF), sem chave de acesso.
 import { FEDERATION_UNITS } from './api.js';
+import { COURT_SECTIONS } from './judiciario.js';
 
 const SICONFI = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 const cache = new Map();
+/** Período RGF completo (ente+poder+ano+quadrimestre): um download serve STF/STJ/TST/… */
+const rgfPeriodCache = new Map();
+const rgfPeriodPending = new Map();
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const SICONFI_TIMEOUT_MS = 15_000;
 
 export function clearAccountsCache() {
   cache.clear();
+  rgfPeriodCache.clear();
+  rgfPeriodPending.clear();
   contractCache.clear();
 }
 
@@ -84,10 +90,71 @@ export async function budgetSummary(ente) {
   return null;
 }
 
+function summarizePersonnel(found, year, period, consultedAt) {
+  const total = found.find((i) => i.cod_conta === 'DespesaComPessoalBruta' && String(i.coluna).startsWith('TOTAL'));
+  const net = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && String(i.coluna).startsWith('TOTAL'));
+  const rcl = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && String(i.coluna).startsWith('% sobre a RCL'));
+  return {
+    year,
+    period,
+    periodLabel: `12 meses até o ${period}º quadrimestre de ${year}`,
+    consultedAt,
+    institution: found[0].instituicao,
+    gross: total?.valor ?? null,
+    net: net?.valor ?? null,
+    rclPct: rcl?.valor ?? null,
+  };
+}
+
+/** Baixa (ou reusa) o RGF inteiro de um período: tribunais da União compartilham o mesmo relatório (poder J). */
+async function loadRgfPeriod(ente, poder, year, period) {
+  const key = `${ente.kind}:${ente.ibge}|${poder}|${year}|${period}`;
+  const hit = rgfPeriodCache.get(key);
+  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit;
+  if (rgfPeriodPending.has(key)) return rgfPeriodPending.get(key);
+
+  const work = (async () => {
+    const all = [];
+    let consultedAt;
+    for (let offset = 0; offset < 20000; offset += 5000) {
+      const page = await getItems('rgf', {
+        an_exercicio: year,
+        in_periodicidade: 'Q',
+        nr_periodo: period,
+        co_tipo_demonstrativo: 'RGF',
+        no_anexo: 'RGF-Anexo 01',
+        co_esfera: esferaOf(ente),
+        co_poder: poder,
+        id_ente: ente.ibge,
+        ...(offset ? { offset } : {}),
+      });
+      const items = page.items || [];
+      consultedAt = page.consultedAt;
+      all.push(...items);
+      if (!page.hasMore) break;
+    }
+    const packed = { items: all, consultedAt, at: Date.now() };
+    rgfPeriodCache.set(key, packed);
+    return packed;
+  })().finally(() => rgfPeriodPending.delete(key));
+
+  rgfPeriodPending.set(key, work);
+  return work;
+}
+
 // Despesa com pessoal por órgão (RGF, anexo 1), nos 12 meses até o quadrimestre. `match` escolhe o órgão
 // dentro do Poder (ex.: a Assembleia, e não o Tribunal de Contas que entra no mesmo relatório do Legislativo).
-export async function personnelSpending(ente, poder, match) {
+// `opts.complete`: baixa o período inteiro e cacheia (STF/STJ/… no mesmo poder reusam sem novo download).
+export async function personnelSpending(ente, poder, match, opts = {}) {
+  const complete = opts.complete === true;
   for (const [year, period] of recentPeriods(3, 4)) {
+    if (complete) {
+      const { items, consultedAt } = await loadRgfPeriod(ente, poder, year, period);
+      const found = items.filter((i) => match.test(i.instituicao));
+      if (!found.length) continue;
+      return summarizePersonnel(found, year, period, consultedAt);
+    }
+
     const found = [];
     let consultedAt;
     for (let offset = 0; offset < 20000; offset += 5000) {
@@ -109,19 +176,7 @@ export async function personnelSpending(ente, poder, match) {
       if (!page.hasMore || (found.length && !items.slice(-1).some((i) => match.test(i.instituicao)))) break;
     }
     if (!found.length) continue;
-    const total = found.find((i) => i.cod_conta === 'DespesaComPessoalBruta' && i.coluna.startsWith('TOTAL'));
-    const net = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && i.coluna.startsWith('TOTAL'));
-    const rcl = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && i.coluna.startsWith('% sobre a RCL'));
-    return {
-      year,
-      period,
-      periodLabel: `12 meses até o ${period}º quadrimestre de ${year}`,
-      consultedAt,
-      institution: found[0].instituicao,
-      gross: total?.valor ?? null,
-      net: net?.valor ?? null,
-      rclPct: rcl?.valor ?? null,
-    };
+    return summarizePersonnel(found, year, period, consultedAt);
   }
   return null;
 }
@@ -132,6 +187,17 @@ export const UNIAO = { kind: 'uniao', ibge: 1 };
 
 // Cada órgão sabe de onde vêm as contas dele e onde fica o portal oficial de transparência.
 export function federalBodies() {
+  const courts = COURT_SECTIONS.map((c) => ({
+    key: c.key,
+    name: c.house,
+    icon: 'gavel',
+    ente: UNIAO,
+    poder: 'J',
+    match: c.match,
+    heavy: true,
+    portal: c.transparency,
+    portalLabel: c.transparencyLabel,
+  }));
   return [
     {
       key: 'presidencia', name: 'Presidência da República (Governo Federal)', icon: 'account_balance',
@@ -148,11 +214,7 @@ export function federalBodies() {
       ente: UNIAO, poder: 'L', match: /^Senado Federal/i,
       portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado',
     },
-    {
-      key: 'stf', name: 'Supremo Tribunal Federal', icon: 'gavel',
-      ente: UNIAO, poder: 'J', match: /^Supremo Tribunal Federal/i, heavy: true,
-      portal: 'https://portal.stf.jus.br/transparencia/', portalLabel: 'Transparência do STF',
-    },
+    ...courts,
   ];
 }
 
@@ -265,12 +327,38 @@ export async function recentContracts(cnpj, { days = 30, keep = 5, size = 50, no
       for (const g of got) rows.push(...(g.data || []));
     }
   }
-  const all = rows.map(toContract);
+  // A leitura por páginas pode repetir um registro se a base mudar entre as consultas: conta cada contrato uma vez.
+  const seen = new Set();
+  const all = [];
+  for (const row of rows) {
+    const c = toContract(row);
+    if (c.id && seen.has(c.id)) continue;
+    if (c.id) seen.add(c.id);
+    all.push(c);
+  }
+  const duplicates = rows.length - all.length;
   const sum = all.reduce((acc, c) => acc + (c.value || 0), 0);
+  // Contratos, empenhos e termos aditivos são instrumentos diferentes: a soma por tipo evita ler tudo como gasto novo.
+  const kinds = new Map();
+  for (const c of all) {
+    const k = c.kind || 'Tipo não informado';
+    const cur = kinds.get(k) || { kind: k, count: 0, sum: 0 };
+    cur.count++;
+    cur.sum += c.value || 0;
+    kinds.set(k, cur);
+  }
+  const dates = all.map((c) => c.date).filter(Boolean).sort();
   const out = {
     days,
     consultedAt: new Date().toISOString(),
     total,
+    /** quantos registros entraram na soma; o universo é `total` */
+    sampled: all.length,
+    sampleFrom: dates[0] || null,
+    sampleTo: dates.at(-1) || null,
+    duplicates,
+    withoutValue: all.filter((c) => c.value == null).length,
+    byKind: [...kinds.values()].sort((a, b) => b.sum - a.sum),
     partial: all.length < total,
     sum,
     biggest: [...all].filter((c) => c.value != null).sort((a, b) => b.value - a.value).slice(0, keep),

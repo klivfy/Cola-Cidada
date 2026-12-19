@@ -89,8 +89,10 @@ export async function createCardImage({ politician, title, highlight, badge, bad
       ? 'Senador da República'
       : politician.roleKey === 'dep-estadual'
       ? 'Deputado Estadual'
-      : politician.roleKey === 'ministro-stf'
-      ? 'Ministro do STF'
+      : politician.roleKey === 'conselheiro-cnj'
+      ? 'Conselheiro do CNJ'
+      : String(politician.roleKey || '').startsWith('ministro-')
+      ? `Ministro do ${String(politician.roleKey).replace('ministro-', '').toUpperCase()}`
       : 'Parlamentar';
   ctx.fillText([roleLabel, partyOrBirth(politician)].filter(Boolean).join(' · '), textStartX, 340);
 

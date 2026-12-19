@@ -10,7 +10,7 @@ beforeEach(() => {
 
 describe('contas', () => {
   it('Presidência, Câmara, Senado e STF; e por estado o governo, a assembleia, a prefeitura e a câmara da capital', () => {
-    expect(federalBodies().map((b) => b.key)).toEqual(['presidencia', 'camara', 'senado', 'stf']);
+    expect(federalBodies().map((b) => b.key)).toEqual(['presidencia', 'camara', 'senado', 'stf', 'stj', 'tst', 'tse', 'stm', 'cnj']);
     for (const u of UNITS) {
       const keys = stateBodies(u.uf).map((b) => b.key.split('-')[0]);
       // a capital vem primeiro; depois a prefeitura e a câmara de cada uma das duas cidades-polo
@@ -84,11 +84,23 @@ describe('contas', () => {
       return ok({ data: pages[page - 1], totalRegistros: 5, totalPaginas: 2 });
     });
     const r = await recentContracts('46523171000104', { keep: 2, now: new Date('2026-10-15T12:00:00Z') });
-    expect(r).toMatchObject({ total: 5, partial: false, sum: 22000 });
+    expect(r).toMatchObject({ total: 5, partial: false, sum: 22000, sampled: 5, duplicates: 0, withoutValue: 0 });
     expect(r.biggest.map((c) => c.value)).toEqual([9000, 5000]);
     expect(r.biggest[0].emenda).toBe(true);
     expect(r.items.map((c) => c.date)).toEqual(['2026-10-02', '2026-10-01']);
     expect(new URL(urls[0]).searchParams.get('cnpjOrgao')).toBe('46523171000104');
     expect(toContract(raw(3, '2026-01-01')).url).toBe('https://pncp.gov.br/app/contratos/1/2026/3');
+  });
+
+  it('contratos do PNCP: registro repetido conta uma vez e a amostra informa tamanho, período e tipos', async () => {
+    const raw = (n: number, date: string, kind = 'Contrato', value: number | null = n * 1000) => ({ numeroControlePNCP: `d${n}`, dataPublicacaoPncp: `${date}T10:00:00`, objetoContrato: `Obra ${n}`, nomeRazaoSocialFornecedor: `E${n}`, valorGlobal: value, tipoContrato: { nome: kind }, orgaoEntidade: { cnpj: '2' }, anoContrato: 2026, sequencialContrato: n, emendaParlamentar: null });
+    const pages = [[raw(1, '2026-09-20'), raw(2, '2026-09-21')], [raw(2, '2026-09-21'), raw(3, '2026-09-30', 'Empenho', 500), raw(4, '2026-10-02', 'Empenho', null)]];
+    fetchMock.mockImplementation(async (url: string) => {
+      const page = Number(new URL(url).searchParams.get('pagina'));
+      return ok({ data: pages[page - 1], totalRegistros: 5, totalPaginas: 2 });
+    });
+    const r = await recentContracts('99999999000199', { now: new Date('2026-10-15T12:00:00Z') });
+    expect(r).toMatchObject({ total: 5, sampled: 4, duplicates: 1, partial: true, sum: 3500, withoutValue: 1, sampleFrom: '2026-09-20', sampleTo: '2026-10-02' });
+    expect(r.byKind).toEqual([{ kind: 'Contrato', count: 2, sum: 3000 }, { kind: 'Empenho', count: 2, sum: 500 }]);
   });
 });

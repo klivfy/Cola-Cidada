@@ -3,6 +3,7 @@
 import { PARTY_IMAGES, PHOTOS, STATE_IMAGES } from '@/data/imagens';
 import symbols from '@/data/simbolos.json';
 
+import { isMagistrate as magistrateOf } from './judiciario';
 import type { Politician } from './types';
 
 interface Symbol {
@@ -19,8 +20,8 @@ const BANDEIRAS = symbols.BANDEIRAS as Record<string, Symbol>;
 // "PC do B" e "PCdoB", "UNIÃO" e "Uniao" dão a mesma chave
 export const partyKey = (sigla = '') => String(sigla).normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
 
-/** Magistrado (STF; vale para qualquer órgão do Judiciário que entre no app): não tem vínculo ativo com partido. */
-export const isMagistrate = (p?: Pick<Politician, 'roleKey' | 'source'> | null) => p?.roleKey === 'ministro-stf' || p?.source === 'stf';
+/** Magistrado (tribunais superiores): não tem vínculo ativo com partido. */
+export const isMagistrate = (p?: Pick<Politician, 'roleKey' | 'source'> | null) => magistrateOf(p);
 
 const NO_PARTY = new Set(['', '—', '-', 'SPARTIDO', 'SEMPARTIDO']);
 /** Sigla do partido, ou '' para quem não tem (sem partido, magistrado). */

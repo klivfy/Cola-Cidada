@@ -664,11 +664,12 @@ test.describe('fluxos', () => {
     await go(page, 'painel');
     await chooseSection(page, 'orgaos');
     await page.locator('#painel-uf').selectOption('SP');
-    await expect(page.locator('#painel-count')).toContainText('12 órgãos');
-    await expect(page.locator('.painel-name').nth(8)).toHaveText('Prefeitura de Osasco');
-    await expect(page.locator('.painel-card').nth(8)).toContainText('2ª maior economia do estado');
+    // 9 federais (Presidência, Câmara, Senado, STF/STJ/TST/TSE/STM, CNJ) + gov/AL/pref/câmara capital + 2 polos × 2
+    await expect(page.locator('#painel-count')).toContainText('17 órgãos');
+    await expect(page.locator('.painel-name').nth(13)).toHaveText('Prefeitura de Osasco');
+    await expect(page.locator('.painel-card').nth(13)).toContainText('2ª maior economia do estado');
     await page.locator('#painel-uf').selectOption('DF');
-    await expect(page.locator('#painel-count')).toHaveText('6 órgãos: federais, de Distrito Federal');
+    await expect(page.locator('#painel-count')).toHaveText('11 órgãos: federais, de Distrito Federal');
   });
 
   test('perfil do senador mostra o resumo da cota (CEAPS) gerado do dado aberto, com a data do resumo', async ({ page }) => {
@@ -787,14 +788,17 @@ test.describe('fluxos', () => {
     await expect(page.locator('.pol-card', { hasText: 'Danilo Balas' }).locator('img.flag[src="/partidos/PL.png"]')).toBeVisible();
   });
 
-  test('créditos das imagens: fotos do STF com autor e licença, e as bandeiras de 32 partidos e 27 estados', async ({ page }) => {
+  test('créditos das imagens: fotos dos tribunais com autor e licença, e as bandeiras de 32 partidos e 27 estados', async ({ page }) => {
     await seed(page, { politicians: [] });
     await go(page, 'painel');
     await page.locator('#creditos-btn').focus(); // pelo teclado: as barras fixas do celular cobrem o botão no clique
     await page.keyboard.press('Enter');
     await expect(page.locator('#creditos')).toContainText('Fotos dos ministros do STF (Wikimedia Commons)');
+    await expect(page.locator('#creditos')).toContainText('Fotos dos ministros do STJ (Wikimedia Commons)');
+    await expect(page.locator('#creditos')).toContainText('Fotos dos conselheiros do CNJ (Wikimedia Commons)');
     await expect(page.locator('#creditos')).toContainText('Marcelo Camargo/Agência Brasil · CC BY 3.0 br');
-    await expect(page.locator('#creditos li')).toHaveCount(10 + 32 + 27);
+    // fotos creditadas dos tribunais (STF+STJ+TST+STM+TSE+CNJ) + 32 partidos + 27 estados
+    await expect(page.locator('#creditos li')).toHaveCount(59 + 32 + 27);
     await expect(page.locator('#creditos')).toContainText('não têm vínculo partidário');
   });
 

@@ -8,9 +8,10 @@ import {
   loadExecutive,
   loadPoloMayors,
   poloCouncilors,
-  loadStf,
+  loadCourt,
   FEDERATION_UNITS,
 } from './api.js';
+import { COURT_SECTIONS } from './judiciario.js';
 import { defaultMandate } from './ui.js';
 
 export const SECTION_GROUPS = [
@@ -28,7 +29,13 @@ export const SECTIONS = [
   { key: 'camara', label: 'Câmara', group: 'legislativo', icon: 'how_to_vote', hint: 'Deputados federais em exercício', filter: 'uf' },
   { key: 'assembleias', label: 'Assembleias', group: 'legislativo', icon: 'apartment', hint: 'Deputados estaduais e distritais', filter: 'uf', requiresUf: true },
   { key: 'vereadores', label: 'Vereadores', group: 'legislativo', icon: 'diversity_3', hint: 'Vereadores das capitais e das duas maiores cidades de cada estado (por PIB)', filter: 'uf', requiresUf: true },
-  { key: 'stf', label: 'STF', group: 'judiciario', icon: 'gavel', hint: 'Ministros do Supremo Tribunal Federal' },
+  ...COURT_SECTIONS.map((c) => ({
+    key: c.key,
+    label: c.label,
+    group: 'judiciario',
+    icon: 'gavel',
+    hint: c.hint,
+  })),
   { key: 'orgaos', label: 'Contas', group: 'contas', icon: 'receipt_long', hint: 'Transparência e contas de cada órgão' },
 ];
 
@@ -38,15 +45,27 @@ function fromExecutive(e) {
   return { ...e, uf: e.state, mandate: e.mandate };
 }
 
+function fromCourt(m, courtKey) {
+  const court = COURT_SECTIONS.find((c) => c.key === courtKey);
+  // TSE traz mandato de biênio; tribunais vitalícios ficam sem fim de mandato
+  const mandate = Array.isArray(m.mandate) ? m.mandate : null;
+  return { ...m, uf: 'BR', mandate, roleKey: m.roleKey || court?.roleKey };
+}
+
 export async function loadSection(key, uf = '') {
   switch (key) {
     case 'presidencia': {
       const { presidente } = await loadExecutive();
       return presidente.map(fromExecutive);
     }
-    case 'stf': {
-      const { ministros } = await loadStf();
-      return ministros.map((m) => ({ ...m, uf: 'BR', mandate: null }));
+    case 'stf':
+    case 'stj':
+    case 'tst':
+    case 'tse':
+    case 'stm':
+    case 'cnj': {
+      const { ministros } = await loadCourt(key);
+      return ministros.map((m) => fromCourt(m, key));
     }
     case 'senado': {
       const list = await allSenators();
@@ -115,7 +134,9 @@ export async function loadSection(key, uf = '') {
 // Texto curto que descreve onde a pessoa atua, para a linha de apoio do cartão.
 export function placeOf(p) {
   if (p.roleKey === 'presidente') return 'Brasil';
-  if (p.roleKey === 'ministro-stf') return p.cargo || 'Supremo Tribunal Federal';
+  if (String(p.roleKey || '').startsWith('ministro-') || p.roleKey === 'conselheiro-cnj') {
+    return p.cargo || p.house || 'Judiciário';
+  }
   if (p.roleKey === 'prefeito' || p.roleKey === 'vereador') return `${p.city || ''} · ${p.uf}`.replace(/^ · /, '');
   return ufName(p.uf);
 }
@@ -130,5 +151,5 @@ export function matchesVice(p, query) {
 export function matches(p, query) {
   const q = fold(query).trim();
   if (!q) return true;
-  return [p.name, p.fullName, p.party, p.uf, p.city, ufName(p.uf)].some((v) => fold(v).includes(q)) || matchesVice(p, q);
+  return [p.name, p.fullName, p.party, p.uf, p.city, ufName(p.uf), p.house, p.origem].some((v) => fold(v).includes(q)) || matchesVice(p, query);
 }

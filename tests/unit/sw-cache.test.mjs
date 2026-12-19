@@ -1,0 +1,103 @@
+// Ciclo de vida do cache offline (M27): só o próprio site entra, com limite, e a versão antiga é descartada.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+function loadSw() {
+  const listeners = {};
+  const stores = new Map();
+  const cacheOf = (name) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const m = stores.get(name);
+    return {
+      addAll: async (urls) => urls.forEach((u) => m.set(new URL(u, 'https://x.test').href, 'shell')),
+      put: async (req, res) => { m.set(typeof req === 'string' ? req : req.url, res); },
+      match: async (req) => {
+        const k = typeof req === 'string' ? req : req.url;
+        return m.has(k) ? m.get(k) : undefined;
+      },
+      keys: async () => [...m.keys()].map((url) => ({ url })),
+      delete: async (r) => m.delete(r.url),
+    };
+  };
+  const fetchCalls = [];
+  const sandbox = {
+    URL,
+    Set,
+    Promise,
+    self: { location: { origin: 'https://x.test' }, addEventListener: (t, fn) => { listeners[t] = fn; }, skipWaiting() {}, clients: { claim() {} } },
+    caches: {
+      open: async (n) => cacheOf(n),
+      match: async (r) => { for (const m of stores.values()) { const k = typeof r === 'string' ? r : r.url; if (m.has(k)) return m.get(k); } },
+      keys: async () => [...stores.keys()],
+      delete: async (n) => stores.delete(n),
+    },
+    fetch: async (r) => { fetchCalls.push(r.url); return { ok: true, clone() { return this; } }; },
+  };
+  vm.runInNewContext(readFileSync(new URL('../../sw.js', import.meta.url), 'utf8'), sandbox);
+  const request = (url, method = 'GET') => ({ url, method, mode: 'cors' });
+  const fire = async (req) => {
+    let p;
+    listeners.fetch({ request: req, respondWith: (x) => { p = x; } });
+    await p;
+    await new Promise((r) => setTimeout(r, 20));
+  };
+  return { stores, fire, request, fetchCalls, listeners };
+}
+
+function cacheName() {
+  const m = readFileSync(new URL('../../sw.js', import.meta.url), 'utf8').match(/CACHE_NAME = '([^']+)'/);
+  return m[1];
+}
+
+function photosCacheName() {
+  const m = readFileSync(new URL('../../sw.js', import.meta.url), 'utf8').match(/PHOTOS_CACHE = '([^']+)'/);
+  return m[1];
+}
+
+test('outras origens e pedidos que não são GET não entram no cache', async () => {
+  const sw = loadSw();
+  await sw.fire(sw.request('https://apidatalake.tesouro.gov.br/x'));
+  await sw.fire(sw.request('https://pncp.gov.br/y'));
+  await sw.fire(sw.request('https://x.test/api', 'POST'));
+  assert.equal(sw.stores.size, 0);
+  assert.equal(sw.fetchCalls.length, 3);
+});
+
+test('arquivos do próprio site entram, mas o cache extra respeita o limite e mantém o shell', async () => {
+  const sw = loadSw();
+  await sw.listeners.install({ waitUntil: (p) => p });
+  await new Promise((r) => setTimeout(r, 10));
+  const shell = sw.stores.get(cacheName());
+  const shellSize = shell.size;
+  assert.ok(shellSize > 20, 'app shell instalado');
+  for (let i = 0; i < 150; i += 1) await sw.fire(sw.request(`https://x.test/src/data/extra-${i}.json`));
+  assert.equal(shell.size, shellSize + 120);
+  assert.ok(!shell.has('https://x.test/src/data/extra-0.json'), 'o mais antigo saiu');
+  assert.ok(shell.has('https://x.test/src/data/extra-149.json'), 'o mais novo ficou');
+});
+
+test('fotos e bandeiras usam cache próprio e não expulsam o shell', async () => {
+  const sw = loadSw();
+  await sw.listeners.install({ waitUntil: (p) => p });
+  await new Promise((r) => setTimeout(r, 10));
+  const shell = sw.stores.get(cacheName());
+  const shellSize = shell.size;
+  for (let i = 0; i < 450; i += 1) await sw.fire(sw.request(`https://x.test/fotos/tse/extra-${i}.jpg`));
+  assert.equal(shell.size, shellSize, 'shell intacto após carregar fotos');
+  const photos = sw.stores.get(photosCacheName());
+  assert.ok(photos, 'cache de fotos aberto');
+  assert.equal(photos.size, 400);
+  assert.ok(!photos.has('https://x.test/fotos/tse/extra-0.jpg'), 'foto antiga saiu do cache de mídia');
+  assert.ok(photos.has('https://x.test/fotos/tse/extra-449.jpg'), 'foto nova ficou');
+});
+
+test('ao ativar, versões antigas do cache são apagadas', async () => {
+  const sw = loadSw();
+  sw.stores.set('monitor-cidadao-v1', new Map());
+  let done;
+  sw.listeners.activate({ waitUntil: (p) => { done = p; } });
+  await done;
+  assert.ok(![...sw.stores.keys()].includes('monitor-cidadao-v1'));
+});

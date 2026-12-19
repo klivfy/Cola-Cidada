@@ -6,12 +6,32 @@ import cidades from '@/data/cidades.json';
 import { CAPITALS, POLOS, STATES } from '@/data';
 import poloMayors from '@/data/prefeitos-cidades.json';
 import stf from '@/data/stf.json';
+import stj from '@/data/stj.json';
+import tst from '@/data/tst.json';
+import tse from '@/data/tse.json';
+import stm from '@/data/stm.json';
+import cnj from '@/data/cnj.json';
 
 import { allDeputies, allSenators } from './api';
+import { COURT_SECTIONS, courtByKey } from './judiciario';
 import { defaultMandate } from './mandate';
 import type { Politician } from './types';
 
-export type SectionKey = 'presidencia' | 'stf' | 'senado' | 'camara' | 'governadores' | 'assembleias' | 'prefeitos' | 'vereadores' | 'orgaos';
+export type SectionKey =
+  | 'presidencia'
+  | 'stf'
+  | 'stj'
+  | 'tst'
+  | 'tse'
+  | 'stm'
+  | 'cnj'
+  | 'senado'
+  | 'camara'
+  | 'governadores'
+  | 'assembleias'
+  | 'prefeitos'
+  | 'vereadores'
+  | 'orgaos';
 
 export interface Section {
   key: SectionKey;
@@ -25,7 +45,7 @@ export interface Section {
 
 export const SECTIONS: Section[] = [
   { key: 'presidencia', label: 'Presidência', hint: 'Presidente da República' },
-  { key: 'stf', label: 'STF', hint: 'Ministros do Supremo Tribunal Federal' },
+  ...COURT_SECTIONS.map((c) => ({ key: c.key as SectionKey, label: c.label, hint: c.hint })),
   { key: 'senado', label: 'Senado', hint: 'Senadores em exercício', byUf: true },
   { key: 'camara', label: 'Câmara', hint: 'Deputados federais em exercício', byUf: true },
   { key: 'governadores', label: 'Governadores', hint: 'Governadores dos 26 estados e do DF', byUf: true },
@@ -63,7 +83,19 @@ export const CITY_YEARS = { pib: CITY_DATA.pibAno, populacao: CITY_DATA.populaca
 export const cityFacts = (uf: string, name?: string) => CITIES.find((c) => c.uf === uf && c.nome === name);
 
 export const CHECKED_AT = (executivo as { consultadoEm?: string }).consultadoEm ?? '';
-export const STF_VACANCY = (stf as { vaga?: string }).vaga ?? '';
+
+const COURT_DATA: Record<string, { vaga?: string; ministros: any[] }> = {
+  stf: stf as any,
+  stj: stj as any,
+  tst: tst as any,
+  tse: tse as any,
+  stm: stm as any,
+  cnj: cnj as any,
+};
+
+export const courtVacancy = (key: string) => COURT_DATA[key]?.vaga ?? '';
+/** @deprecated use courtVacancy('stf') */
+export const STF_VACANCY = courtVacancy('stf');
 
 /**
  * Quem já apareceu no Painel nesta sessão, por id: o perfil abre por id (rota /politico/[id]) e encontra aqui
@@ -78,6 +110,12 @@ function remember(list: Politician[]) {
 
 const fromExecutive = (e: any): Politician => ({ ...e, uf: e.state, mandate: e.mandate ?? null });
 
+const fromCourt = (m: any): Politician => ({
+  ...m,
+  uf: 'BR',
+  mandate: Array.isArray(m.mandate) ? m.mandate : null,
+});
+
 export async function loadSection(key: SectionKey, uf = ''): Promise<Politician[]> {
   const exe = executivo as any;
   switch (key) {
@@ -88,7 +126,12 @@ export async function loadSection(key: SectionKey, uf = ''): Promise<Politician[
     case 'prefeitos':
       return remember([...exe.prefeitos, ...(poloMayors as any[])].map(fromExecutive));
     case 'stf':
-      return remember((stf as any).ministros.map((m: any) => ({ ...m, uf: 'BR', mandate: null })));
+    case 'stj':
+    case 'tst':
+    case 'tse':
+    case 'stm':
+    case 'cnj':
+      return remember((COURT_DATA[key]?.ministros || []).map(fromCourt));
     case 'senado':
       return remember(
         (await allSenators()).map((s) => ({
@@ -139,7 +182,9 @@ export async function loadSection(key: SectionKey, uf = ''): Promise<Politician[
 /** Onde a pessoa atua, para a linha de apoio do cartão. */
 export function placeOf(p: Politician): string {
   if (p.roleKey === 'presidente') return 'Brasil';
-  if (p.roleKey === 'ministro-stf') return p.cargo || 'Supremo Tribunal Federal';
+  if (String(p.roleKey || '').startsWith('ministro-') || p.roleKey === 'conselheiro-cnj') {
+    return p.cargo || p.house || courtByKey(p.source)?.house || 'Judiciário';
+  }
   if (p.roleKey === 'prefeito' || p.roleKey === 'vereador') return [p.city, p.uf].filter(Boolean).join(' · ');
   return ufName(p.uf);
 }
@@ -150,5 +195,5 @@ const fold = (s?: string) => String(s ?? '').normalize('NFD').replace(/\p{Diacri
 export function matches(p: Politician, query: string): boolean {
   const q = fold(query).trim();
   if (!q) return true;
-  return [p.name, p.fullName, p.party, p.uf, p.city, ufName(p.uf)].some((v) => fold(v).includes(q));
+  return [p.name, p.fullName, p.party, p.uf, p.city, ufName(p.uf), p.house, p.origem].some((v) => fold(v).includes(q));
 }

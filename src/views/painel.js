@@ -1,11 +1,12 @@
 // Painel público: todos os cargos abertos para consulta, sem cadastro. Acompanhar alguém é opcional
 // e só acontece dentro do perfil, depois de a pessoa ver os dados.
 import { store } from '../store.js';
-import { FEDERATION_UNITS, loadStf, loadExecutive, loadCidades, loadCnpjs } from '../api.js';
+import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
 import { creditsHtml } from '../creditos.js';
+import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
 
 // Ficha/dossiê/share/plenário ficam fora do caminho crítico do Painel.
@@ -120,12 +121,27 @@ function bodyCard(b, i) {
 const fmtDay = (d) => (d ? d.split('-').reverse().join('/') : '');
 const queriedAt = (iso) => iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'horário indisponível';
 
+// Contratos exibidos, por id, para o botão "Guardar" montar o registro sem repetir dados no HTML.
+const shownContracts = new Map();
+const contractRecord = (c) => ({
+  id: `contrato:${c.id}`,
+  kind: 'contrato',
+  title: `${c.value == null ? 'Valor não informado' : brl(c.value)} · ${c.supplier || 'fornecedor não informado'}: ${c.object.slice(0, 200)}`,
+  url: c.url,
+  source: 'PNCP',
+});
+
 function contractItem(c) {
+  if (c.id) shownContracts.set(c.id, c);
+  const saved = c.id && store.isSaved(`contrato:${c.id}`);
   return `<li class="stack u-gap-2 sm u-bg-s2 u-p-8-12 u-br-r-sm">
     <div class="row between"><b>${c.value == null ? 'valor não informado' : brl(c.value)}</b><span class="xs muted">${fmtDay(c.date)}</span></div>
     <span>${esc(c.object.slice(0, 220))}${c.object.length > 220 ? '…' : ''}</span>
     <span class="xs muted">${esc(c.supplier)}${c.kind ? ` · ${esc(c.kind)}` : ''}${c.emenda ? ' · <b>emenda parlamentar</b>' : ''}</span>
-    ${safeUrl(c.url) ? `<a class="xs" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">Ver no PNCP<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
+    <span class="row">
+      ${safeUrl(c.url) ? `<a class="xs" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">Ver no PNCP<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
+      ${c.id ? `<button type="button" class="btn ghost sm" data-contract-save="${esc(c.id)}" aria-pressed="${Boolean(saved)}" aria-label="Guardar contrato para ler depois: ${esc(c.object.slice(0, 60))}">${saved ? 'Guardado' : 'Guardar'}</button>` : ''}
+    </span>
   </li>`;
 }
 
@@ -133,9 +149,14 @@ function contractsHtml(b, data) {
   if (!data.total) return `<p class="sm muted">Nenhum contrato publicado no PNCP nos últimos ${data.days} dias por esta prefeitura. Fonte: PNCP, consultado em ${esc(queriedAt(data.consultedAt))}.</p>`;
   return `
     <dl class="painel-figures">
-      <div><dt>Contratos publicados (${data.days} dias)</dt><dd><b>${data.total.toLocaleString('pt-BR')}</b>${data.partial ? '<span class="xs muted">somados os 500 mais recentes</span>' : ''}</dd></div>
-      <div><dt>Soma dos valores informados</dt><dd><b>${money(data.sum)}</b><span class="xs muted">${data.partial ? 'Apenas os contratos mais recentes consultados; ' : ''}empenhos e contratos, sem descontar repetições</span></dd></div>
+      <div><dt>Contratos publicados (${data.days} dias)</dt><dd><b>${data.total.toLocaleString('pt-BR')}</b>${data.partial ? `<span class="xs muted">somados só os ${data.sampled.toLocaleString('pt-BR')} mais recentes${data.sampleFrom ? `, de ${esc(fmtDay(data.sampleFrom))} a ${esc(fmtDay(data.sampleTo))}` : ''}</span>` : ''}</dd></div>
+      <div><dt>Soma dos valores informados</dt><dd><b>${money(data.sum)}</b><span class="xs muted">${data.partial ? `Soma parcial, não é o total dos ${data.total.toLocaleString('pt-BR')}; ` : ''}empenhos, contratos e aditivos entram juntos, então não é despesa nova${data.withoutValue ? `; ${data.withoutValue} sem valor informado ficam fora da soma` : ''}</span></dd></div>
     </dl>
+    ${
+      data.byKind.length > 1
+        ? `<p class="xs muted">Por tipo de instrumento: ${data.byKind.map((k) => `${esc(k.kind)} (${k.count.toLocaleString('pt-BR')}, ${esc(money(k.sum))})`).join('; ')}.</p>`
+        : ''
+    }
     <h3 class="sm u-fw-700">Maiores contratos</h3>
     <ul class="stack u-gap-8">${data.biggest.map(contractItem).join('')}</ul>
     <h3 class="sm u-fw-700">Mais recentes</h3>
@@ -172,7 +193,7 @@ export async function render(root) {
   root.innerHTML = `
     <div class="top directory-intro"><h1>Painel público</h1></div>
     <div class="section-picker">
-      <div class="painel-power-filters row u-gap-6" id="painel-power" role="group" aria-label="Filtrar por poder">
+      <div class="painel-power-filters row u-gap-6" id="painel-power" data-edge-fade role="group" aria-label="Filtrar por poder">
         <button type="button" class="chip${initialPower === 'all' ? ' green' : ''}" data-power="all" aria-pressed="${initialPower === 'all'}">Todos</button>
         ${SECTION_GROUPS.map((g) => `<button type="button" class="chip${g.key === initialPower ? ' green' : ''}" data-power="${g.key}" aria-pressed="${g.key === initialPower}">${esc(g.label)}</button>`).join('')}
       </div>
@@ -190,6 +211,8 @@ export async function render(root) {
       </div>
     </div>
 
+    ${savedViewsHtml()}
+
     <section id="painel-panel" class="stack u-gap-14"></section>
 
     <section class="creditos" id="creditos">
@@ -204,7 +227,14 @@ export async function render(root) {
     box.hidden = open;
     if (open || box.dataset.loaded) return;
     box.dataset.loaded = '1';
-    box.innerHTML = creditsHtml(await loadStf().catch(() => null));
+    const keys = ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'];
+    const courts = {};
+    await Promise.all(
+      keys.map(async (key) => {
+        courts[key] = await loadCourt(key).catch(() => null);
+      })
+    );
+    box.innerHTML = creditsHtml(courts);
   });
 
   // As abas são montadas uma vez: trocar de aba só refaz o painel, e o foco fica na aba (setas continuam funcionando).
@@ -293,6 +323,23 @@ export async function render(root) {
     });
   });
   applyPowerFilter();
+  bindSavedViews(root, 'painel', {
+    read: () => ({ section: view.section, uf: view.uf, city: view.city, q: view.q }),
+    apply: (f) => {
+      const target = SECTIONS.find((x) => x.key === f.section);
+      if (!target) return;
+      if (target.key !== view.section) {
+        // o poder do cargo precisa estar na barra para a aba aparecer marcada
+        root.querySelector(`#painel-power [data-power="${target.group}"]`)?.click();
+      }
+      if (target.key !== view.section) tabs.querySelector(`[data-section="${target.key}"]`)?.click();
+      if (target.filter === 'uf' || target.key === 'orgaos' || target.requiresUf) view.uf = f.uf || '';
+      view.city = target.key === 'vereadores' ? f.city || '' : '';
+      view.q = target.key === 'orgaos' ? '' : f.q || '';
+      view.shown = PAGE;
+      renderPanel(panel);
+    },
+  });
   await renderPanel(panel);
   return () => observer.disconnect();
 }
@@ -306,6 +353,10 @@ async function renderPanel(panel) {
   const example = {
     presidencia: 'Nome do titular ou vice',
     stf: 'Nome do ministro',
+    stj: 'Nome do ministro',
+    tst: 'Nome do ministro',
+    tse: 'Nome do ministro',
+    stm: 'Nome do ministro',
     governadores: 'Nome, vice, partido ou UF',
     prefeitos: 'Nome, vice, partido ou cidade',
     vereadores: 'Nome, partido ou cidade',
@@ -423,10 +474,10 @@ async function renderPanel(panel) {
   let source;
   try {
     list = await loadSection(section.key, view.uf);
-    if (section.key === 'stf') {
-      const stf = await loadStf();
-      stfNote = stf.vaga || '';
-      source = `${stf.fonte} · ${fmtDay(stf.consultadoEm) || 'Data não informada'}`;
+    if (['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'].includes(section.key)) {
+      const court = await loadCourt(section.key);
+      stfNote = court.vaga || '';
+      source = `${court.fonte} · ${fmtDay(court.consultadoEm) || 'Data não informada'}`;
     } else if (['governadores', 'prefeitos'].includes(section.key)) {
       const { consultadoEm, fonteOcupantes } = await loadExecutive();
       source = `${fonteOcupantes} · ${fmtDay(consultadoEm) || 'Data não informada'}. A ocupação pode mudar após a conferência.`;
@@ -531,6 +582,19 @@ async function renderBodies(results, count, ufSel) {
     };
   });
 
+  results.onclick = (event) => { // propriedade, não addEventListener: renderBodies roda de novo sobre o mesmo nó
+    const btn = event.target.closest('[data-contract-save]');
+    const c = btn && shownContracts.get(btn.dataset.contractSave);
+    if (!c) return;
+    try {
+      const nowSaved = store.toggleSaved(contractRecord(c));
+      btn.setAttribute('aria-pressed', String(nowSaved));
+      btn.textContent = nowSaved ? 'Guardado' : 'Guardar';
+    } catch {
+      // O aviso global de armazenamento já explica a falha.
+    }
+  };
+
   results.querySelectorAll('[data-accounts]').forEach((btn) => {
     btn.onclick = async () => {
       const b = bodies[Number(btn.dataset.accounts)];
@@ -542,7 +606,9 @@ async function renderBodies(results, count, ufSel) {
       const load = async (retrying) => {
         box.innerHTML = skeleton('Consultando o Tesouro Nacional…', 1);
         try {
-          const data = b.budget ? await budgetSummary(b.ente) : await personnelSpending(b.ente, b.poder, b.match);
+          const data = b.budget
+            ? await budgetSummary(b.ente)
+            : await personnelSpending(b.ente, b.poder, b.match, { complete: !!b.heavy });
           box.innerHTML = accountsHtml(b, data) + '<button class="btn outlined sm" data-refresh>Atualizar contas</button>';
           box.dataset.loaded = '1';
           box.querySelector('[data-refresh]').onclick = () => {

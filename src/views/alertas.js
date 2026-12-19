@@ -1,10 +1,11 @@
-import { store } from '../store.js';
+import { store, QUERIES_LIMIT } from '../store.js';
 import { safeUrl } from '../urls.js';
 import { collectAlerts, prefOn, unreadCount, EXPENSE_THRESHOLD } from '../alerts.js';
 import { clearLiveCache } from '../api.js';
 import { esc, fmtDate, toast, $ } from '../ui.js';
 import { APP_NAME } from '../brand.js';
 
+export const SAVED_KINDS = { alerta: 'Alerta', contrato: 'Contrato', projeto: 'Projeto', votacao: 'Votação', pessoa: 'Pessoa' };
 const KINDS = {
   plenario: { label: 'Plenário' },
   votacao: { label: 'Votos' },
@@ -13,15 +14,20 @@ const KINDS = {
 };
 // Alertas sem tipo de versões anteriores eram votos de quem a pessoa acompanha.
 const kindOf = (a) => (Object.hasOwn(KINDS, a.kind) ? a.kind : 'votacao');
-let activeFilter = 'all';
+const EMPTY_FILTERS = { kind: 'all', text: '', person: '', from: '', to: '' };
+let filters = { ...EMPTY_FILTERS };
+const fold = (v) => String(v || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const dayOf = (ts) => (/^\d{4}-\d{2}-\d{2}/.test(String(ts)) ? String(ts).slice(0, 10) : '');
+const hasFilters = () => Object.entries(filters).some(([k, v]) => v !== EMPTY_FILTERS[k]);
+export const ALERT_RETENTION = 200;
 
-function alertItem(a) {
+function alertItem(a, saved = false) {
   const kind = kindOf(a);
   const { label, link } = KINDS[kind];
   const url = safeUrl(a.url);
   const action = a.read === true ? 'Marcar como não lido' : 'Marcar como lido';
   return `
-    <article class="stack settings-section alert-item" data-kind="${kind}" data-alert-id="${esc(a.id)}">
+    <article class="stack settings-section alert-item" data-kind="${kind}" data-alert-id="${esc(a.id)}" data-person="${esc(a.politicianId || '')}" data-day="${esc(dayOf(a.ts))}" data-search="${esc(fold(a.text))}">
       <div class="row between sm">
         <b>${label}</b>
         <span class="muted">${fmtDate(a.ts) || 'Data não informada'}</span>
@@ -29,6 +35,7 @@ function alertItem(a) {
       <p>${esc(a.text)}</p>
       <div class="row">
         <button type="button" class="btn ghost sm" data-alert-read="${esc(a.id)}" aria-label="${action}: ${esc(a.text.slice(0, 80))}">${action}</button>
+        <button type="button" class="btn ghost sm" data-alert-save="${esc(a.id)}" aria-pressed="${saved}" aria-label="Guardar para ler depois: ${esc(a.text.slice(0, 80))}">${saved ? 'Guardado' : 'Guardar'}</button>
         ${link && url ? `<a class="btn outlined sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${link}<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-14" aria-hidden="true">open_in_new</span></a>` : ''}
       </div>
     </article>`;
@@ -36,25 +43,75 @@ function alertItem(a) {
 
 function applyFilter(root) {
   const items = root.querySelectorAll('.alert-item');
+  const text = fold(filters.text).trim();
   let shown = 0;
   for (const item of items) {
-    item.hidden = activeFilter !== 'all' && item.dataset.kind !== activeFilter;
-    if (!item.hidden) shown++;
+    const day = item.dataset.day;
+    const visible = (filters.kind === 'all' || item.dataset.kind === filters.kind) &&
+      (!filters.person || item.dataset.person === filters.person) &&
+      (!text || item.dataset.search.includes(text)) &&
+      (!filters.from || (day && day >= filters.from)) &&
+      (!filters.to || (day && day <= filters.to));
+    item.hidden = !visible;
+    if (visible) shown++;
   }
   $('#alerts-empty-filter', root).hidden = !items.length || shown > 0;
   const count = shown === 1 ? '1 alerta' : `${shown} alertas`;
-  $('#alerts-count', root).textContent = activeFilter === 'all' ? count : `${count} de ${items.length}`;
+  $('#alerts-count', root).textContent = hasFilters() ? `${count} de ${items.length}` : count;
+}
+
+function fillFilters(root) {
+  $('#alert-filters', root).value = filters.kind;
+  $('#alert-text', root).value = filters.text;
+  $('#alert-person', root).value = filters.person;
+  $('#alert-from', root).value = filters.from;
+  $('#alert-to', root).value = filters.to;
+}
+
+function personOptions(politicians) {
+  return `<option value="">Todas as pessoas</option>${politicians.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}`;
+}
+
+function renderQueries(root, allQueries) {
+  const queries = allQueries.filter((q) => !q.filters.scope); // as com escopo pertencem ao Painel e ao Comparador
+  const select = $('#saved-queries', root);
+  const previous = select.value;
+  select.innerHTML = queries.map((q) => `<option value="${esc(q.id)}">${esc(q.name)}</option>`).join('');
+  if (queries.some((q) => q.id === previous)) select.value = previous;
+  $('#queries-saved-box', root).hidden = !queries.length;
+}
+
+function renderSaved(root, saved) {
+  $('#saved-count', root).textContent = saved.length ? `${saved.length} ${saved.length === 1 ? 'registro' : 'registros'}` : '';
+  $('#saved-empty', root).hidden = saved.length > 0;
+  $('#saved-list', root).innerHTML = saved.map((r) => {
+    const url = safeUrl(r.url);
+    return `<li class="stack u-gap-8 settings-section" data-saved-id="${esc(r.id)}">
+      <div class="row between sm"><b>${esc(SAVED_KINDS[r.kind] || 'Registro')}</b><span class="muted">Guardado em ${fmtDate(r.savedAt) || '—'}</span></div>
+      <p>${esc(r.title)}</p>
+      ${r.source ? `<p class="sm muted">Fonte: ${esc(r.source)}</p>` : ''}
+      <div class="row">
+        ${url ? `<a class="btn outlined sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Abrir fonte<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-14" aria-hidden="true">open_in_new</span></a>` : ''}
+        <button type="button" class="btn ghost sm" data-saved-remove="${esc(r.id)}" aria-label="Remover dos guardados: ${esc(r.title.slice(0, 80))}">Remover</button>
+      </div>
+    </li>`;
+  }).join('');
 }
 
 // Não remontar o formulário, o filtro nem o botão da consulta a cada gravação.
 const displayedAlerts = new WeakMap();
-export function onStore(root, { prefs, alerts }) {
+const displayedExtras = new WeakMap();
+export function onStore(root, { prefs, alerts, saved = [], queries = [] }) {
   const stream = $('#alerts-stream', root);
   if (!stream) return;
   root.querySelectorAll('[data-pref]').forEach((input) => {
     input.checked = prefOn(prefs, input.dataset.pref);
   });
-  if (alerts === displayedAlerts.get(stream)) return;
+  const extras = displayedExtras.get(stream) || {};
+  if (saved !== extras.saved) renderSaved(root, saved);
+  if (queries !== extras.queries) renderQueries(root, queries);
+  displayedExtras.set(stream, { saved, queries });
+  if (alerts === displayedAlerts.get(stream) && saved === extras.saved) return;
   displayedAlerts.set(stream, alerts);
   const focused = document.activeElement;
   const item = focused.closest('.alert-item');
@@ -63,11 +120,12 @@ export function onStore(root, { prefs, alerts }) {
   $('#alerts-summary', root).hidden = !alerts.length;
   $('#alerts-empty', root).hidden = alerts.length > 0;
   $('#mark-all-read', root).parentElement.hidden = !unread;
-  stream.innerHTML = alerts.map(alertItem).join('');
+  const savedIds = new Set(saved.map((r) => r.id));
+  stream.innerHTML = alerts.map((a) => alertItem(a, savedIds.has(`alerta:${a.id}`))).join('');
   applyFilter(root);
   if (item) {
     const next = [...stream.children].find((el) => el.dataset.alertId === item.dataset.alertId && !el.hidden);
-    (next?.querySelector(focused.localName) || $('#alert-filters', root)).focus();
+    (next?.querySelector(focused.hasAttribute('data-alert-save') ? '[data-alert-save]' : focused.localName) || $('#alert-filters', root)).focus();
   } else if (!unread && focused.id === 'mark-all-read') {
     $('#check', root).focus();
   }
@@ -96,13 +154,56 @@ export function render(root) {
       <section class="stack" aria-label="Registros">
         <p class="sm muted">Fontes: Câmara dos Deputados e Senado Federal.</p>
         <p id="check-status" role="status" hidden></p>
-        <div>
-          <label class="label" for="alert-filters">Tipo de alerta</label>
-          <select class="input u-maxw-320" id="alert-filters">
-            <option value="all">Todos</option>
-            ${Object.entries(KINDS).map(([key, { label }]) => `<option value="${key}">${label}</option>`).join('')}
-          </select>
-        </div>
+        <form class="stack settings-section" id="alert-search" role="search" aria-label="Buscar no histórico de alertas">
+          <div class="grid g2">
+            <div>
+              <label class="label" for="alert-text">Buscar no texto</label>
+              <input class="input" type="search" id="alert-text" autocomplete="off">
+            </div>
+            <div>
+              <label class="label" for="alert-filters">Tipo de alerta</label>
+              <select class="input" id="alert-filters">
+                <option value="all">Todos</option>
+                ${Object.entries(KINDS).map(([key, { label }]) => `<option value="${key}">${label}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="label" for="alert-person">Pessoa</label>
+              <select class="input" id="alert-person">${personOptions(store.get().politicians)}</select>
+            </div>
+            <div class="row u-ai-end">
+              <div>
+                <label class="label" for="alert-from">De</label>
+                <input class="input" type="date" id="alert-from">
+              </div>
+              <div>
+                <label class="label" for="alert-to">Até</label>
+                <input class="input" type="date" id="alert-to">
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn ghost sm" id="alert-clear">Limpar filtros</button>
+          </div>
+          <p class="sm muted">O histórico guarda os ${ALERT_RETENTION} alertas mais recentes neste aparelho, lidos ou não. Os mais antigos saem quando chegam novos. Alertas lidos continuam na busca.</p>
+          <div class="stack u-gap-8">
+            <h2 class="h3" id="queries-title">Consultas salvas</h2>
+            <div id="queries-saved-box" hidden>
+              <div class="row">
+                <label class="sr-only" for="saved-queries">Consulta salva</label>
+                <select class="input u-maxw-320" id="saved-queries"></select>
+                <button type="button" class="btn outlined sm" id="query-apply">Aplicar</button>
+                <button type="button" class="btn ghost sm" id="query-delete">Excluir</button>
+              </div>
+            </div>
+            <div class="row">
+              <label class="sr-only" for="query-name">Nome da consulta</label>
+              <input class="input u-maxw-320" type="text" id="query-name" maxlength="60" placeholder="Nome da consulta" autocomplete="off">
+              <button type="button" class="btn outlined sm" id="query-save">Salvar filtros atuais</button>
+            </div>
+            <p class="sm muted" id="query-status" role="status"></p>
+          </div>
+        </form>
         <div id="alerts-summary">
           <div class="row between">
             <p class="sm muted" role="status"><span id="alerts-count"></span> · <span id="alerts-unread"></span></p>
@@ -114,7 +215,13 @@ export function render(root) {
         <div class="stack" id="alerts-stream"></div>
       </section>
 
-      <aside class="stack" aria-labelledby="preferences-title">
+      <aside class="stack" aria-label="Guardados e preferências">
+        <section class="stack" aria-labelledby="saved-title">
+          <h2 class="h2" id="saved-title" tabindex="-1">Guardados para ler depois</h2>
+          <p class="sm muted" id="saved-count" role="status"></p>
+          <p id="saved-empty" class="muted">Nada guardado ainda. Use "Guardar" em um alerta ou contrato. Os registros ficam só neste aparelho e entram no backup.</p>
+          <ul class="stack u-list-none u-p-0" id="saved-list"></ul>
+        </section>
         <h2 class="h2" id="preferences-title">Preferências</h2>
         <div class="stack settings-section">
           ${toggles.map(([key, title, description]) => `
@@ -139,13 +246,76 @@ export function render(root) {
       </aside>
     </div>`;
 
-  const filter = $('#alert-filters', root);
-  filter.value = activeFilter;
-  filter.onchange = () => {
-    activeFilter = filter.value;
+  fillFilters(root);
+  const readFilters = () => {
+    filters = {
+      kind: $('#alert-filters', root).value,
+      text: $('#alert-text', root).value,
+      person: $('#alert-person', root).value,
+      from: $('#alert-from', root).value,
+      to: $('#alert-to', root).value,
+    };
+    applyFilter(root);
+  };
+  $('#alert-search', root).addEventListener('input', readFilters);
+  $('#alert-search', root).addEventListener('change', readFilters);
+  $('#alert-search', root).addEventListener('submit', (event) => event.preventDefault());
+  $('#alert-clear', root).onclick = () => {
+    filters = { ...EMPTY_FILTERS };
+    fillFilters(root);
     applyFilter(root);
   };
   onStore(root, store.get());
+  fillFilters(root);
+
+  const queryStatus = $('#query-status', root);
+  $('#query-save', root).onclick = () => {
+    const nameInput = $('#query-name', root);
+    if (!nameInput.value.trim()) {
+      queryStatus.textContent = 'Dê um nome à consulta para salvar.';
+      nameInput.focus();
+      return;
+    }
+    readFilters();
+    try {
+      const id = store.saveQuery(nameInput.value, filters);
+      queryStatus.textContent = id ? `Consulta "${nameInput.value.trim()}" salva.` : `Limite de ${QUERIES_LIMIT} consultas salvas. Exclua uma para criar outra.`;
+      if (id) nameInput.value = '';
+    } catch {
+      queryStatus.textContent = 'Não foi possível salvar a consulta. Confira o espaço disponível.';
+    }
+  };
+  $('#query-apply', root).onclick = () => {
+    const q = store.get().queries.find((x) => x.id === $('#saved-queries', root).value && !x.filters.scope);
+    if (!q) return;
+    filters = { ...EMPTY_FILTERS, ...q.filters };
+    fillFilters(root);
+    applyFilter(root);
+    $('#query-name', root).value = q.name; // salvar de novo com o mesmo nome edita a consulta
+    queryStatus.textContent = `Consulta "${q.name}" aplicada.`;
+  };
+  $('#query-delete', root).onclick = () => {
+    const id = $('#saved-queries', root).value;
+    const q = store.get().queries.find((x) => x.id === id);
+    if (!q) return;
+    try {
+      store.removeQuery(id);
+      queryStatus.textContent = `Consulta "${q.name}" excluída.`;
+      $('#query-name', root).focus();
+    } catch {
+      // O aviso global de armazenamento já explica a falha.
+    }
+  };
+  $('#saved-list', root).onclick = (event) => {
+    const button = event.target.closest('[data-saved-remove]');
+    if (!button) return;
+    try {
+      store.removeSaved(button.dataset.savedRemove);
+      $('#saved-title', root).focus?.();
+    } catch {
+      // O aviso global de armazenamento já explica a falha.
+    }
+  };
 
   const error = $('#preference-error', root);
   root.querySelectorAll('[data-pref]').forEach((input) => {
@@ -200,6 +370,17 @@ export function render(root) {
     }
   };
   $('#alerts-stream', root).onclick = (event) => {
+    const saveButton = event.target.closest('[data-alert-save]');
+    if (saveButton) {
+      const alert = store.get().alerts.find((a) => a.id === saveButton.dataset.alertSave);
+      if (!alert) return;
+      try {
+        store.toggleSaved({ id: `alerta:${alert.id}`, kind: 'alerta', title: alert.text, url: alert.url, source: KINDS[kindOf(alert)].label });
+      } catch {
+        // O aviso global de armazenamento já explica a falha.
+      }
+      return;
+    }
     const button = event.target.closest('[data-alert-read]');
     if (!button) return;
     const id = button.dataset.alertRead;

@@ -2,7 +2,7 @@
 
 Transparência sobre quem ocupa cada cargo público, aberta para qualquer pessoa. Desenvolvido pela **Klivfy Tecnologia**.
 
-Aplicação web com um **Painel Público** de Presidente e vice, ministros do STF, senadores, deputados federais, governadores,
+Aplicação web com um **Painel Público** de Presidente e vice, ministros dos tribunais superiores (STF, STJ, TST, TSE e STM), senadores, deputados federais, governadores,
 deputados estaduais e distritais, prefeitos e vereadores das 26 capitais e das duas maiores cidades de cada estado, mais as **contas** da Presidência, da Câmara, do Senado,
 do STF, dos 27 governos e assembleias e das prefeituras e câmaras dessas cidades. Nada é escolhido antes: a pessoa consulta
 qualquer perfil e, só depois de vê-lo, pode **acompanhar** quem quiser (votações, gastos e alertas).
@@ -199,11 +199,13 @@ node scripts/build-regional-data.mjs <cand2026> <cand2024> <bem2026> <bem2024>
   também). `scripts/build-fotos.mjs` lê dos zips de fotos do TSE (dados abertos, por estado e eleição), por HTTP Range e sem baixar os zips (chegam a
   2 GB), só as fotos de quem está nos dados, reduz cada uma (96×134, ~3 KB) e grava em `fotos/tse/{ano}/{sq}.jpg`, com `photo` em cada pessoa;
   rode depois dos scripts que geram os dados do TSE. `scripts/build-stf.mjs` completa `stf.json` com a naturalidade (Wikidata, conferida pela data de
-  nascimento) e a foto de cada ministro (Wikimedia Commons, com autor e licença em `fotoCredito`). `scripts/build-simbolos.mjs` baixa as bandeiras dos
-  partidos e dos estados do Commons (só arquivos livres; qual arquivo vale para cada um está em `scripts/simbolos-fontes.json`) e gera
+  nascimento) e a foto de cada ministro (Wikimedia Commons, com autor e licença em `fotoCredito`). `scripts/build-magistrados.mjs` faz o mesmo para
+  STJ/TST/STM/TSE/CNJ (descoberta de QID + P18; fontes opcionais em `scripts/magistrados-fontes.json`; só aceita arquivo do Commons cujo nome combine
+  com a pessoa e licença livre). Retrato 96×134 via ImageMagick (`convert`) ou Pillow (`scripts/lib/portrait.py`). `scripts/build-simbolos.mjs` baixa as
+  bandeiras dos partidos e dos estados do Commons (só arquivos livres; qual arquivo vale para cada um está em `scripts/simbolos-fontes.json`) e gera
   `src/data/simbolos.js`. Nos cartões e nas fichas, quem tem partido mostra a bandeira e a sigla; **magistrados não têm vínculo partidário: no lugar do
-  partido aparece o estado onde nasceram**, com a bandeira dele. Os créditos ficam em "Créditos das imagens", no fim do Painel. Precisa do ImageMagick
-  (`convert`). Fotos de quem assumiu no lugar de um eleito ficam com as iniciais (a ficha do TSE é de outra pessoa).
+  partido aparece o estado onde nasceram**, com a bandeira dele. Os créditos ficam em "Créditos das imagens", no fim do Painel. Fotos de quem assumiu no
+  lugar de um eleito ficam com as iniciais (a ficha do TSE é de outra pessoa).
 - **Emendas parlamentares:** `scripts/build-emendas.mjs` lê o download aberto do Portal da Transparência (CGU, ~32 MB, sem chave) e grava
   `src/data/emendas.json` (~600 KB): desde 2023, por parlamentar (emendas individuais: empenhado e pago por ano, emendas Pix, municípios e favorecidos
   que mais receberam) e por cidade monitorada (total e autores que mais enviaram). O perfil de deputado e de senador ganha a aba "Emendas" e o bloco
@@ -211,9 +213,11 @@ node scripts/build-regional-data.mjs <cand2026> <cand2024> <bem2026> <bem2024>
   Para atualizar: `node scripts/build-emendas.mjs [pasta-do-zip-extraído]` (sem argumento, baixa e extrai com `unzip`).
 - **Frentes parlamentares e comissões:** o perfil do deputado federal lista as frentes da legislatura atual (API da Câmara) e o do senador
   mostra as comissões em que atua hoje (API do Senado), ambas consultadas ao vivo.
-- **STF:** `src/data/stf.json` (composição, posse, quem indicou e ano da aposentadoria compulsória). Ministros não têm mandato nem ficha eleitoral.
+- **STF e tribunais superiores:** `src/data/stf.json`, `stj.json`, `tst.json`, `tse.json`, `stm.json` e `cnj.json` (composição, posse,
+  indicação; STM traz aposentadoria compulsória quando conhecida). Ministros vitalícios não têm mandato nem ficha eleitoral; no TSE e no CNJ o
+  mandato é de biênio (titulares e substitutos no TSE; conselheiros no CNJ). Metadados comuns em `src/judiciario.js`.
 - **Contas (aba Contas do Painel):** consultadas ao vivo no Siconfi (`apidatalake.tesouro.gov.br`), sem chave. Governo Federal, estados e
-  capitais e cidades-polo mostram receita arrecadada e despesa empenhada, liquidada e paga no período mais recente entregue; Câmara, Senado, STF,
-  assembleias e câmaras municipais mostram o gasto com pessoal em 12 meses e o peso na receita corrente líquida. Os códigos IBGE ficam em
-  `src/data/entes.json`. Dois cuidados com o Siconfi: o espaço da URL vai como `%20` (com `+` a resposta vem sem CORS), e cada
+  capitais e cidades-polo mostram receita arrecadada e despesa empenhada, liquidada e paga no período mais recente entregue; Câmara, Senado,
+  STF, STJ, TST, TSE, STM, CNJ, assembleias e câmaras municipais mostram o gasto com pessoal em 12 meses e o peso na receita corrente líquida.
+  Os códigos IBGE ficam em `src/data/entes.json`. Dois cuidados com o Siconfi: o espaço da URL vai como `%20` (com `+` a resposta vem sem CORS), e cada
   consulta leva `&origem=<host do app>`, porque a CDN deles guarda o cabeçalho CORS de quem pediu a URL primeiro e o repete para todos.

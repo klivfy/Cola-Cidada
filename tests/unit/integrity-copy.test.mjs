@@ -14,8 +14,10 @@ test('dossiê não inventa UF SP nem usa copy de auditoria oficial', () => {
   assert.equal(src.includes('AUDITORIA CÍVICA'), false);
   assert.equal(src.includes('CONSULTA CÍVICA LOCAL'), true);
   assert.equal(src.includes('não é documento oficial do órgão público'), true);
-  assert.equal(src.includes('não é o total do mandato'), true);
-  assert.equal(src.includes('SHA-256 do HTML deste relatório'), true);
+  assert.equal(src.includes('Não é o total do mandato'), true);
+  // o código cobre o JSON canônico exibido, não o HTML (M19)
+  assert.equal(src.includes('SHA-256 do conteúdo verificável'), true);
+  assert.equal(src.includes('SHA-256 do HTML deste relatório'), false);
 });
 
 test('ficha não inventa telefone de gabinete nem dossiê oficial', () => {

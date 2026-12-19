@@ -1,7 +1,7 @@
 import { store } from '../store.js';
 import { toast, esc, $ } from '../ui.js';
 import { FEDERATION_UNITS } from '../api.js';
-import { APP_NAME } from '../brand.js';
+import { ADSENSE_CLIENT, ADSENSE_SLOTS, APP_NAME, PRIVACY_EMAIL } from '../brand.js';
 
 // Atualizações de fichas não devem apagar um município ainda em edição.
 export function onStore(root, { politicians, alerts }) {
@@ -33,7 +33,10 @@ export function render(root) {
             <input class="input" id="dom-city" pattern=".*\\S.*" title="Informe o município" enterkeyhint="done" placeholder="Opcional até escolher a UF">
           </div>
         </div>
-        <button type="submit" class="btn outlined u-align-self-flex-start" id="btn-save-domicile">Salvar domicílio</button>
+        <div class="row">
+          <button type="submit" class="btn outlined u-align-self-flex-start" id="btn-save-domicile">Salvar domicílio</button>
+          <a class="btn ghost" href="#/minha-regiao">Ver minha região</a>
+        </div>
       </form>
 
       <section class="stack settings-section">
@@ -54,7 +57,15 @@ export function render(root) {
         <p id="local-summary"></p>
         <p class="muted">Acompanhar alguém não indica em quem você votou.</p>
         <a class="btn outlined u-align-self-flex-start" href="#/meus-politicos">Quem acompanho</a>
+        <p class="muted">O site não grava cookies próprios e não mede seus acessos. <a href="#/cookies">Leia a Política de Cookies</a> · Encarregado de dados: <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>.</p>
       </section>
+
+      ${ADSENSE_CLIENT && ADSENSE_SLOTS.rodape ? `<section class="stack settings-section" id="ads-section">
+        <h2 class="h2">Anúncios</h2>
+        <p class="muted">O app pode mostrar anúncios não personalizados do Google. Ao permitir, o Google carrega scripts e pode usar cookies neste aparelho; nada do que você acompanha é enviado. Apagar os dados locais não remove cookies do Google: use as configurações do navegador. Detalhes na <a href="#/cookies">Política de Cookies</a>.</p>
+        <p id="ads-status" role="status"></p>
+        <button type="button" class="btn outlined u-align-self-flex-start" id="ads-toggle"></button>
+      </section>` : ''}
 
       <section class="stack settings-section">
         <h2 class="h2">Backup & Portabilidade (Art. 18 LGPD)</h2>
@@ -93,7 +104,7 @@ export function render(root) {
 
       <section class="stack u-gap-10">
         <h2 class="h2">Exclusão de dados</h2>
-        <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas e as preferências deste aparelho.</p>
+        <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas, as preferências e o marco da última visita deste aparelho. Os arquivos públicos do app guardados para uso offline não contêm dados pessoais e permanecem.</p>
         <button type="button" class="btn danger u-align-self-flex-start" id="purge" aria-describedby="purge-warning">
           <span class="mi" aria-hidden="true">delete_forever</span>Apagar dados locais
         </button>
@@ -128,6 +139,8 @@ export function render(root) {
   const savedTheme = store.get().theme;
   themeSelect.value = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'system';
   themeSelect.onchange = () => store.set({ theme: themeSelect.value });
+
+  if (ADSENSE_CLIENT && ADSENSE_SLOTS.rodape) setupAds(root);
 
   syncProfile();
   state.addEventListener('change', () => {
@@ -185,7 +198,7 @@ export function render(root) {
     if (text === null) return finishRestore('Não foi possível ler o arquivo de backup. Tente novamente.');
     const preview = store.previewImport(text);
     if (!preview) return finishRestore('Arquivo de backup inválido. Escolha um JSON exportado pelo aplicativo.');
-    const valid = window.confirm(`Backup versão ${preview.version}\n${preview.politicians} pessoa(s) acompanhada(s)\n${preview.alerts} alerta(s)\nDomicílio: ${preview.domicile}\nTema: ${preview.theme}\n\nRestaurar? Isto substituirá a lista, os alertas, o domicílio e todas as preferências atuais deste aparelho.`);
+    const valid = window.confirm(`Backup versão ${preview.version}\n${preview.politicians} pessoa(s) acompanhada(s)\n${preview.alerts} alerta(s)\n${preview.saved} registro(s) guardado(s)\n${preview.queries} consulta(s) salva(s)\nDomicílio: ${preview.domicile}\nTema: ${preview.theme}\n\nRestaurar? Isto substituirá a lista, os alertas, os registros guardados, as consultas salvas, o domicílio e todas as preferências atuais deste aparelho.`);
     if (!valid) return finishRestore();
     if (!store.importJson(text)) {
       return finishRestore('Não foi possível restaurar o backup. Confira o arquivo e o espaço disponível no aparelho.');
@@ -197,7 +210,7 @@ export function render(root) {
 
   $('#purge', root).onclick = () => {
     const ok = confirm(
-      'Atenção (LGPD): Esta ação apagará permanentemente a lista de quem você acompanha, alertas e preferências salvas em cache neste dispositivo. Deseja prosseguir?'
+      'Atenção (LGPD): Esta ação apagará permanentemente a lista de quem você acompanha, alertas, preferências e o marco da última visita salvos neste dispositivo. Deseja prosseguir?'
     );
     if (!ok) return;
     attempt++;
@@ -211,4 +224,25 @@ export function render(root) {
       toast('Não foi possível apagar os dados locais.', 'error');
     }
   };
+}
+
+async function setupAds(root) {
+  const { adsConfigured, getConsent, setConsent } = await import('../ads.js');
+  const section = $('#ads-section', root);
+  if (!adsConfigured()) { section.hidden = true; return; }
+  const status = $('#ads-status', root);
+  const toggle = $('#ads-toggle', root);
+  const paint = () => {
+    const granted = getConsent() === 'granted';
+    status.textContent = granted ? 'Anúncios permitidos.' : getConsent() === 'denied' ? 'Anúncios desligados.' : 'Você ainda não escolheu.';
+    toggle.textContent = granted ? 'Desligar anúncios' : 'Permitir anúncios';
+  };
+  toggle.onclick = () => {
+    const turningOff = getConsent() === 'granted';
+    setConsent(turningOff ? 'denied' : 'granted');
+    paint();
+    // O script do Google já carregado só sai da página ao recarregar.
+    if (turningOff) toast('Anúncios desligados. Recarregue a página para parar de vez o script do Google.');
+  };
+  paint();
 }

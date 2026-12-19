@@ -4,9 +4,14 @@ import cnpjs from '@/data/cnpjs.json';
 import entes from '@/data/entes.json';
 
 import { CITIES, UNITS } from './directory';
+import { COURT_SECTIONS } from './judiciario';
 
 const SICONFI = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 const cache = new Map<string, any>();
+/** Período RGF completo (ente+poder+ano+quadrimestre): um download serve STF/STJ/TST/… */
+const rgfPeriodCache = new Map<string, { items: any[]; at: number }>();
+const rgfPeriodPending = new Map<string, Promise<{ items: any[] }>>();
+const CACHE_TTL_MS = 5 * 60 * 1000;
 
 const SICONFI_TIMEOUT_MS = 15_000;
 
@@ -93,9 +98,61 @@ export interface PersonnelSpending {
   rclPct: number | null;
 }
 
-/** Despesa com pessoal por órgão (RGF, anexo 1), nos 12 meses até o quadrimestre; `match` escolhe o órgão dentro do Poder. */
-export async function personnelSpending(ente: Ente, poder: string, match: RegExp): Promise<PersonnelSpending | null> {
+function summarizePersonnel(found: any[], year: number, period: number): PersonnelSpending {
+  const total = found.find((i) => i.cod_conta === 'DespesaComPessoalBruta' && String(i.coluna).startsWith('TOTAL'));
+  const rcl = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && String(i.coluna).startsWith('% sobre a RCL'));
+  return {
+    periodLabel: `12 meses até o ${period}º quadrimestre de ${year}`,
+    institution: found[0].instituicao,
+    gross: total?.valor ?? null,
+    rclPct: rcl?.valor ?? null,
+  };
+}
+
+/** Baixa (ou reusa) o RGF inteiro de um período: tribunais da União compartilham o mesmo relatório (poder J). */
+async function loadRgfPeriod(ente: Ente, poder: string, year: number, period: number) {
+  const key = `${ente.kind}:${ente.ibge}|${poder}|${year}|${period}`;
+  const hit = rgfPeriodCache.get(key);
+  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit;
+  if (rgfPeriodPending.has(key)) return rgfPeriodPending.get(key)!;
+
+  const work = (async () => {
+    const all: any[] = [];
+    for (let offset = 0; offset < 20000; offset += 5000) {
+      const page = await getItems('rgf', {
+        an_exercicio: year, in_periodicidade: 'Q', nr_periodo: period, co_tipo_demonstrativo: 'RGF', no_anexo: 'RGF-Anexo 01',
+        co_esfera: esfera(ente), co_poder: poder, id_ente: ente.ibge, ...(offset ? { offset } : {}),
+      });
+      const items = page.items ?? [];
+      all.push(...items);
+      if (!page.hasMore) break;
+    }
+    const packed = { items: all, at: Date.now() };
+    rgfPeriodCache.set(key, packed);
+    return packed;
+  })().finally(() => rgfPeriodPending.delete(key));
+
+  rgfPeriodPending.set(key, work);
+  return work;
+}
+
+/** Despesa com pessoal por órgão (RGF, anexo 1), nos 12 meses até o quadrimestre; `match` escolhe o órgão dentro do Poder.
+ *  `opts.complete`: baixa o período inteiro e cacheia (STF/STJ/… no mesmo poder reusam sem novo download). */
+export async function personnelSpending(
+  ente: Ente,
+  poder: string,
+  match: RegExp,
+  opts: { complete?: boolean } = {},
+): Promise<PersonnelSpending | null> {
+  const complete = opts.complete === true;
   for (const [year, period] of recentPeriods(3, 4)) {
+    if (complete) {
+      const { items } = await loadRgfPeriod(ente, poder, year, period);
+      const found = items.filter((i) => match.test(i.instituicao));
+      if (!found.length) continue;
+      return summarizePersonnel(found, year, period);
+    }
+
     const found: any[] = [];
     for (let offset = 0; offset < 20000; offset += 5000) {
       const page = await getItems('rgf', {
@@ -108,9 +165,7 @@ export async function personnelSpending(ente: Ente, poder: string, match: RegExp
       if (!page.hasMore || (found.length && !match.test(items[items.length - 1]?.instituicao ?? ''))) break;
     }
     if (!found.length) continue;
-    const total = found.find((i) => i.cod_conta === 'DespesaComPessoalBruta' && String(i.coluna).startsWith('TOTAL'));
-    const rcl = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && String(i.coluna).startsWith('% sobre a RCL'));
-    return { periodLabel: `12 meses até o ${period}º quadrimestre de ${year}`, institution: found[0].instituicao, gross: total?.valor ?? null, rclPct: rcl?.valor ?? null };
+    return summarizePersonnel(found, year, period);
   }
   return null;
 }
@@ -142,7 +197,16 @@ export const federalBodies = (): Body[] => [
   { key: 'presidencia', name: 'Presidência da República (Governo Federal)', ente: UNIAO, budget: true, portal: 'https://portaldatransparencia.gov.br/', portalLabel: 'Portal da Transparência' },
   { key: 'camara', name: 'Câmara dos Deputados', ente: UNIAO, poder: 'L', match: /^Câmara dos Deputados/i, portal: 'https://www2.camara.leg.br/transparencia', portalLabel: 'Transparência da Câmara' },
   { key: 'senado', name: 'Senado Federal', ente: UNIAO, poder: 'L', match: /^Senado Federal/i, portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado' },
-  { key: 'stf', name: 'Supremo Tribunal Federal', ente: UNIAO, poder: 'J', match: /^Supremo Tribunal Federal/i, heavy: true, portal: 'https://portal.stf.jus.br/transparencia/', portalLabel: 'Transparência do STF' },
+  ...COURT_SECTIONS.map((c) => ({
+    key: c.key,
+    name: c.house,
+    ente: UNIAO,
+    poder: 'J',
+    match: c.match,
+    heavy: true,
+    portal: c.transparency,
+    portalLabel: c.transparencyLabel,
+  })),
 ];
 
 export function stateBodies(uf: string): Body[] {
@@ -196,6 +260,13 @@ export interface Contract {
 export interface Contracts {
   days: number;
   total: number;
+  /** registros que entraram na soma (o universo é `total`) */
+  sampled: number;
+  sampleFrom: string | null;
+  sampleTo: string | null;
+  duplicates: number;
+  withoutValue: number;
+  byKind: { kind: string; count: number; sum: number }[];
   partial: boolean;
   sum: number;
   biggest: Contract[];
@@ -257,10 +328,33 @@ export async function recentContracts(cnpj: string, opts: { days?: number; keep?
       for (const g of got) rows.push(...(g.data || []));
     }
   }
-  const all = rows.map(toContract);
+  // Registro repetido entre páginas conta uma vez; tipos de instrumento ficam separados para não virar "gasto novo".
+  const seen = new Set<string>();
+  const all: Contract[] = [];
+  for (const row of rows) {
+    const c = toContract(row);
+    if (c.id && seen.has(c.id)) continue;
+    if (c.id) seen.add(c.id);
+    all.push(c);
+  }
+  const kinds = new Map<string, { kind: string; count: number; sum: number }>();
+  for (const c of all) {
+    const k = c.kind || 'Tipo não informado';
+    const cur = kinds.get(k) ?? { kind: k, count: 0, sum: 0 };
+    cur.count++;
+    cur.sum += c.value || 0;
+    kinds.set(k, cur);
+  }
+  const dates = all.map((c) => c.date).filter(Boolean).sort();
   const out: Contracts = {
     days,
     total,
+    sampled: all.length,
+    sampleFrom: dates[0] ?? null,
+    sampleTo: dates.length ? dates[dates.length - 1] : null,
+    duplicates: rows.length - all.length,
+    withoutValue: all.filter((c) => c.value == null).length,
+    byKind: [...kinds.values()].sort((a, b) => b.sum - a.sum),
     partial: all.length < total,
     sum: all.reduce((acc, c) => acc + (c.value || 0), 0),
     biggest: all.filter((c) => c.value != null).sort((a, b) => (b.value as number) - (a.value as number)).slice(0, keep),

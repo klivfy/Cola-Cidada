@@ -1,4 +1,9 @@
-const CACHE_NAME = 'monitor-cidadao-v55';
+const CACHE_NAME = 'monitor-cidadao-v64';
+// Fotos/bandeiras em cache separado: não competem com o shell nem com JSON no limite de runtime.
+const PHOTOS_CACHE = 'monitor-cidadao-fotos-v63';
+// Além do app shell, guarda no máximo este número de arquivos do próprio site (o resto é descartado, o mais antigo primeiro).
+const MAX_RUNTIME_ENTRIES = 120;
+const MAX_PHOTO_ENTRIES = 400;
 // Shell mínimo para a rota padrão (Painel). Demais views/JSON pesados entram sob demanda.
 const APP_SHELL = [
   '/',
@@ -20,12 +25,15 @@ const APP_SHELL = [
   '/src/motion.js',
   '/src/api.js',
   '/src/legislature.js',
+  '/src/judiciario.js',
   '/src/data/federation.js',
   '/src/data/simbolos.js',
   '/src/simbolos.js',
   '/src/creditos.js',
   '/src/refresh.js',
   '/src/visit.js',
+  '/src/provenance.js',
+  '/src/saved-views.js',
   '/src/data/executivo.json',
   '/src/data/stf.json',
   '/src/data/entes.json',
@@ -35,8 +43,11 @@ const APP_SHELL = [
   '/src/directory.js',
   '/src/contas.js',
   '/src/alerts.js',
+  '/src/votes.js',
   '/src/views/painel.js',
 ];
+
+const isMediaAsset = (pathname) => /^\/(fotos|partidos|bandeiras)\//.test(pathname);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -50,9 +61,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-      );
+      const keep = new Set([CACHE_NAME, PHOTOS_CACHE]);
+      return Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
     })
   );
   self.clients.claim();
@@ -72,6 +82,33 @@ self.addEventListener('fetch', (e) => {
   const isIndexNavigation = e.request.mode === 'navigate' && url.origin === self.location.origin && url.pathname === '/index.html';
   const cacheKey = isIndexNavigation ? '/' : e.request;
 
+  // Só o próprio site entra no cache: dados de outras origens (Tesouro, PNCP, Commons) vêm sempre da rede, para nunca
+  // aparecerem offline como se fossem consulta recente. Pedidos que não são GET também passam direto.
+  if (e.request.method !== 'GET' || url.origin !== self.location.origin) {
+    e.respondWith(fetch(e.request));
+    return;
+  }
+
+  // Fotos e bandeiras: cache próprio, para não expulsar o shell/JSON do runtime.
+  if (isMediaAsset(url.pathname)) {
+    e.respondWith(
+      caches.open(PHOTOS_CACHE).then(async (cache) => {
+        const cached = await cache.match(e.request);
+        const network = fetch(e.request)
+          .then(async (networkRes) => {
+            if (networkRes.ok) {
+              await cache.put(e.request, networkRes.clone());
+              await trimPhotoCache(cache);
+            }
+            return networkRes;
+          })
+          .catch(() => cached);
+        return cached || network;
+      })
+    );
+    return;
+  }
+
   // App Shell estático: Stale-While-Revalidate
   e.respondWith(
     caches.match(cacheKey).then((cached) => {
@@ -79,7 +116,10 @@ self.addEventListener('fetch', (e) => {
         .then((networkRes) => {
           if (networkRes.ok) {
             const clone = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+            caches.open(CACHE_NAME).then(async (cache) => {
+              await cache.put(e.request, clone);
+              await trimRuntime(cache);
+            });
           }
           return networkRes;
         })
@@ -88,3 +128,17 @@ self.addEventListener('fetch', (e) => {
     })
   );
 });
+
+/** Mantém o cache limitado: o app shell fica; arquivos extras mais antigos saem quando passam do limite. */
+async function trimRuntime(cache) {
+  const shell = new Set(APP_SHELL);
+  const extras = (await cache.keys()).filter((r) => !shell.has(new URL(r.url).pathname));
+  const excess = extras.length - MAX_RUNTIME_ENTRIES;
+  if (excess > 0) await Promise.all(extras.slice(0, excess).map((r) => cache.delete(r)));
+}
+
+async function trimPhotoCache(cache) {
+  const keys = await cache.keys();
+  const excess = keys.length - MAX_PHOTO_ENTRIES;
+  if (excess > 0) await Promise.all(keys.slice(0, excess).map((r) => cache.delete(r)));
+}

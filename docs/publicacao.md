@@ -38,3 +38,5 @@ node scripts/verify-public.mjs https://monitor-cidadao.com.br <commit>
 ```
 
 Alternativa: reverter o commit em `main` e deixar o fluxo publicar de novo. Usuários com a PWA instalada recebem a versão anterior quando o service worker (`sw.js`, sem cache) for atualizado.
+
+Anúncios (AdSense): desligados por padrão; ativação e limites em `docs/anuncios.md`.
