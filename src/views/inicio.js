@@ -105,7 +105,7 @@ export async function render(root) {
       <section class="stack u-gap-12" aria-labelledby="agenda-title">
         <div>
           <h2 id="agenda-title" class="h2">Agenda da Câmara</h2>
-          <p class="sm muted">Próximos eventos oficiais (anexo).</p>
+          <p class="sm muted">Próximos eventos oficiais.</p>
         </div>
         <div class="stack u-gap-10" id="agenda-list">
           ${skeleton('Carregando agenda oficial…', 1)}

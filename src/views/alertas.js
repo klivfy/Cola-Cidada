@@ -241,7 +241,7 @@ export function render(root) {
         </div>
         ${'Notification' in window ? `
           <div class="stack u-gap-8">
-            <h3 class="h3">Notificações no dispositivo</h3>
+            <h3 class="h3">Notificações neste aparelho</h3>
             <p class="sm muted" id="notification-status" role="status"></p>
             <div><button type="button" class="btn outlined sm" id="btn-enable-notify">Ativar notificações</button></div>
           </div>` : ''}
