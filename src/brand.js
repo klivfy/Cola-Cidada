@@ -8,6 +8,7 @@ export const COMPANY_NAME = 'Klivfy Tecnologia';
 export const COMPANY_BLURB =
   'Software cívico para consulta a dados abertos de mandatos — Câmara, Senado, TSE e Tesouro — com acompanhamento opcional só no aparelho.';
 export const COMPANY_EMAIL = 'contato@klivfy.com.br';
+export const PRIVACY_EMAIL = 'privacidade@klivfy.com';
 export const SITE_ORIGIN = 'https://monitor-cidadao.com.br';
 export const FILE_SLUG = 'monitor-cidadao';
 

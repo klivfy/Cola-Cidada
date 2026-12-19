@@ -1,7 +1,7 @@
 import { store } from '../store.js';
 import { toast, esc, $ } from '../ui.js';
 import { FEDERATION_UNITS } from '../api.js';
-import { ADSENSE_CLIENT, ADSENSE_SLOTS, APP_NAME } from '../brand.js';
+import { ADSENSE_CLIENT, ADSENSE_SLOTS, APP_NAME, PRIVACY_EMAIL } from '../brand.js';
 
 // Atualizações de fichas não devem apagar um município ainda em edição.
 export function onStore(root, { politicians, alerts }) {
@@ -57,11 +57,12 @@ export function render(root) {
         <p id="local-summary"></p>
         <p class="muted">Acompanhar alguém não indica em quem você votou.</p>
         <a class="btn outlined u-align-self-flex-start" href="#/meus-politicos">Quem acompanho</a>
+        <p class="muted">O site não grava cookies próprios e não mede seus acessos. <a href="#/cookies">Leia a Política de Cookies</a> · Encarregado de dados: <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>.</p>
       </section>
 
       ${ADSENSE_CLIENT && ADSENSE_SLOTS.rodape ? `<section class="stack settings-section" id="ads-section">
         <h2 class="h2">Anúncios</h2>
-        <p class="muted">O app pode mostrar anúncios não personalizados do Google. Ao permitir, o Google carrega scripts e pode usar cookies neste aparelho; nada do que você acompanha é enviado. Apagar os dados locais não remove cookies do Google: use as configurações do navegador.</p>
+        <p class="muted">O app pode mostrar anúncios não personalizados do Google. Ao permitir, o Google carrega scripts e pode usar cookies neste aparelho; nada do que você acompanha é enviado. Apagar os dados locais não remove cookies do Google: use as configurações do navegador. Detalhes na <a href="#/cookies">Política de Cookies</a>.</p>
         <p id="ads-status" role="status"></p>
         <button type="button" class="btn outlined u-align-self-flex-start" id="ads-toggle"></button>
       </section>` : ''}
