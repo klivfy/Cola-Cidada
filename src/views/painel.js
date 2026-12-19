@@ -8,6 +8,7 @@ import { announce, esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } fr
 import { creditsHtml } from '../creditos.js';
 import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
+import { COURT_SECTIONS } from '../judiciario.js';
 
 // Ficha/dossiê/share/plenário ficam fora do caminho crítico do Painel.
 const openPoliticianDetails = async (p) => {
@@ -16,6 +17,18 @@ const openPoliticianDetails = async (p) => {
 };
 
 const PAGE = 24;
+
+// Todos os tribunais e conselhos viram uma única aba "Judiciário"; o órgão se escolhe dentro dela.
+// As chaves antigas (stf, stj, ...) continuam valendo em vistas salvas e links.
+const COURT_KEYS = COURT_SECTIONS.map((c) => c.key);
+const JUDICIARIO_TAB = 'judiciario';
+const tabOf = (key) => (COURT_KEYS.includes(key) ? JUDICIARIO_TAB : key);
+const TAB_SECTIONS = SECTIONS.filter((s) => !COURT_KEYS.includes(s.key)).flatMap((s) =>
+  s.group === 'contas'
+    ? [{ key: JUDICIARIO_TAB, label: 'Judiciário', group: 'judiciario', hint: 'Tribunais superiores e conselhos do Judiciário federal: escolha o órgão dentro da aba' }, s]
+    : [s]
+);
+let lastCourt = COURT_KEYS[0];
 
 // O que a pessoa escolheu continua valendo ao sair e voltar para o Painel.
 const view = {
@@ -198,13 +211,13 @@ export async function render(root) {
         ${SECTION_GROUPS.map((g) => `<button type="button" class="chip${g.key === initialPower ? ' green' : ''}" data-power="${g.key}" aria-pressed="${g.key === initialPower}">${esc(g.label)}</button>`).join('')}
       </div>
       <div class="tabs painel-tabs" id="painel-tabs" aria-label="Cargos e órgãos">
-        ${SECTIONS.map((s) => `<button class="${s.key === view.section ? 'on' : ''}" data-section="${s.key}" data-group="${s.group}" title="${esc(s.hint || s.label)}">${esc(s.label)}</button>`).join('')}
+        ${TAB_SECTIONS.map((s) => `<button class="${s.key === tabOf(view.section) ? 'on' : ''}" data-section="${s.key}" data-group="${s.group}" title="${esc(s.hint || s.label)}">${esc(s.label)}</button>`).join('')}
       </div>
       <div class="section-select" hidden>
         <label class="label" for="painel-section">Cargo ou órgão</label>
         <select class="input" id="painel-section" aria-controls="painel-panel">
           ${SECTION_GROUPS.map((g) => {
-            const items = SECTIONS.filter((s) => s.group === g.key);
+            const items = TAB_SECTIONS.filter((s) => s.group === g.key);
             return `<optgroup label="${esc(g.label)}">${items.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}</optgroup>`;
           }).join('')}
         </select>
@@ -243,7 +256,7 @@ export async function render(root) {
   const panel = $('#painel-panel', root);
   const powerBar = $('#painel-power', root);
   let powerFilter = initialPower;
-  picker.value = view.section;
+  picker.value = tabOf(view.section);
   tablist(tabs, () => panel);
 
   // A faixa de abas continua mensurável quando oculta. Filtros por poder ficam sempre
@@ -272,7 +285,7 @@ export async function render(root) {
       b.hidden = !(powerFilter === 'all' || b.dataset.group === powerFilter);
     });
     picker.querySelectorAll('option').forEach((o) => {
-      const section = SECTIONS.find((s) => s.key === o.value);
+      const section = TAB_SECTIONS.find((s) => s.key === o.value);
       o.hidden = !(powerFilter === 'all' || section?.group === powerFilter);
       o.disabled = o.hidden;
     });
@@ -280,7 +293,7 @@ export async function render(root) {
       g.hidden = ![...g.querySelectorAll('option')].some((o) => !o.hidden);
     });
     const visibleTabs = [...tabs.querySelectorAll('button[data-section]:not([hidden])')];
-    if (!visibleTabs.some((b) => b.dataset.section === view.section) && visibleTabs[0]) {
+    if (!visibleTabs.some((b) => b.dataset.section === tabOf(view.section)) && visibleTabs[0]) {
       visibleTabs[0].click();
     } else if (picker.options.length && picker.selectedOptions[0]?.hidden) {
       const next = [...picker.options].find((o) => !o.hidden);
@@ -312,8 +325,8 @@ export async function render(root) {
     b.addEventListener('click', () => {
       picker.value = b.dataset.section;
       adapt();
-      if (b.dataset.section === view.section) return;
-      view.section = b.dataset.section;
+      if (b.dataset.section === tabOf(view.section)) return;
+      view.section = b.dataset.section === JUDICIARIO_TAB ? lastCourt : b.dataset.section;
       view.q = '';
       view.city = '';
       view.shown = PAGE;
@@ -328,11 +341,12 @@ export async function render(root) {
     apply: (f) => {
       const target = SECTIONS.find((x) => x.key === f.section);
       if (!target) return;
-      if (target.key !== view.section) {
+      if (tabOf(target.key) !== tabOf(view.section)) {
         // o poder do cargo precisa estar na barra para a aba aparecer marcada
         root.querySelector(`#painel-power [data-power="${target.group}"]`)?.click();
+        tabs.querySelector(`[data-section="${tabOf(target.key)}"]`)?.click();
       }
-      if (target.key !== view.section) tabs.querySelector(`[data-section="${target.key}"]`)?.click();
+      view.section = target.key;
       if (target.filter === 'uf' || target.key === 'orgaos' || target.requiresUf) view.uf = f.uf || '';
       view.city = target.key === 'vereadores' ? f.city || '' : '';
       view.q = target.key === 'orgaos' ? '' : f.q || '';
@@ -349,6 +363,7 @@ let panelToken = 0;
 async function renderPanel(panel) {
   const token = ++panelToken;
   const section = SECTIONS.find((s) => s.key === view.section) || SECTIONS[0];
+  if (COURT_KEYS.includes(section.key)) lastCourt = section.key;
   if ((section.requiresUf || section.key === 'orgaos') && !view.uf) view.uf = homeUf();
   const example = {
     presidencia: 'Nome do titular ou vice',
@@ -364,6 +379,14 @@ async function renderPanel(panel) {
 
   panel.innerHTML = `
       <div class="painel-filters">
+        ${
+          COURT_KEYS.includes(section.key)
+            ? `<div class="painel-field">
+          <label class="label" for="painel-court">Órgão do Judiciário</label>
+          <select class="input" id="painel-court">${COURT_SECTIONS.map((c) => `<option value="${c.key}"${c.key === section.key ? ' selected' : ''}>${esc(c.label)} · ${esc(c.house)}</option>`).join('')}</select>
+        </div>`
+            : ''
+        }
         ${
           section.key === 'orgaos'
             ? ''
@@ -395,6 +418,13 @@ async function renderPanel(panel) {
       </div>
       <div id="painel-results">${skeleton('Carregando dados…', section.key === 'presidencia' ? 1 : 3)}</div>
   `;
+
+  $('#painel-court', panel)?.addEventListener('change', (e) => {
+    view.section = e.target.value;
+    view.q = '';
+    view.shown = PAGE;
+    renderPanel(panel).then(() => $('#painel-court', panel)?.focus());
+  });
 
   const results = $('#painel-results', panel);
   const count = $('#painel-count', panel);

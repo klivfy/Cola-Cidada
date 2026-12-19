@@ -68,9 +68,15 @@ export async function chooseSection(page, section) {
   if (power) {
     await page.locator(`#painel-power [data-power="${power}"]`).click();
   }
-  if (await picker.isVisible()) await picker.selectOption(section);
-  else await page.locator(`#painel-tabs [data-section="${section}"]`).click();
-  await expect(picker).toHaveValue(section);
+  // Tribunais e conselhos ficam numa aba só ("judiciario"); o órgão é escolhido dentro dela.
+  const tab = SECTION_POWER[section] === 'judiciario' ? 'judiciario' : section;
+  if (await picker.isVisible()) await picker.selectOption(tab);
+  else await page.locator(`#painel-tabs [data-section="${tab}"]`).click();
+  await expect(picker).toHaveValue(tab);
+  if (tab !== section) {
+    await page.locator('#painel-court').selectOption(section);
+    await expect(page.locator('#painel-court')).toHaveValue(section);
+  }
 }
 
 export { expect };
