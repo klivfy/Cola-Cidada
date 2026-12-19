@@ -575,6 +575,28 @@ test.describe('fluxos', () => {
     }
   });
 
+  test('painel: Judiciário é uma aba só, com seletor de órgão dentro dela', async ({ page }) => {
+    await seed(page);
+    await go(page, 'painel');
+    await page.locator('#painel-power [data-power="all"]').click();
+    for (const k of ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj']) {
+      await expect(page.locator(`#painel-tabs [data-section="${k}"]`)).toHaveCount(0);
+    }
+    await chooseSection(page, 'stj');
+    const court = page.locator('#painel-court');
+    await expect(court).toBeVisible();
+    await expect(court).toHaveValue('stj');
+    await expect(page.locator('#painel-q')).toHaveAttribute('placeholder', 'Nome do ministro');
+    await court.selectOption('cnj');
+    await expect(court).toBeFocused();
+    await expect(page.locator('#painel-q')).toBeVisible();
+    await expect(page.locator('#painel-count')).toContainText(/resultado/);
+    const tabs = page.locator('#painel-tabs');
+    if (!(await tabs.evaluate((t) => t.classList.contains('compact')))) {
+      await expect(tabs.locator('[data-section="judiciario"]')).toHaveAttribute('aria-selected', 'true');
+    }
+  });
+
   test('painel: assembleia abre no estado do domicílio; acompanhar só dentro do perfil e grava o mandato da UF', async ({ page }) => {
     await seed(page, { politicians: [], domicile: { state: 'MG', city: 'Belo Horizonte' } });
     await go(page, 'painel');
