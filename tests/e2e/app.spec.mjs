@@ -449,7 +449,7 @@ test.describe('fluxos', () => {
     await page.locator('.toast-action').click();
     await expect(page.locator('.pol-card')).toHaveCount(3);
     const ids = await page.evaluate(() => JSON.parse(localStorage.getItem('monitor-cidadao:v1')).politicians.map((p) => p.id));
-    expect(ids[0]).toBe('camara-160561');
+    expect(ids[0]).toBe('camara-900001');
   });
 
   test('aviso: arrastar para o lado dispensa; arrasto curto volta e o aviso fica', async ({ page }) => {

@@ -1,6 +1,6 @@
-const CACHE_NAME = 'monitor-cidadao-v65';
+const CACHE_NAME = 'monitor-cidadao-v66';
 // Fotos/bandeiras em cache separado: não competem com o shell nem com JSON no limite de runtime.
-const PHOTOS_CACHE = 'monitor-cidadao-fotos-v65';
+const PHOTOS_CACHE = 'monitor-cidadao-fotos-v66';
 // Além do app shell, guarda no máximo este número de arquivos do próprio site (o resto é descartado, o mais antigo primeiro).
 const MAX_RUNTIME_ENTRIES = 120;
 const MAX_PHOTO_ENTRIES = 400;
@@ -45,6 +45,14 @@ const APP_SHELL = [
 ];
 
 const isMediaAsset = (pathname) => /^\/(fotos|partidos|bandeiras)\//.test(pathname);
+// Shell versionado pelo CACHE_NAME: na visita seguinte sai do cache, sem nova ida à rede.
+// JSON em /src/data/ continua stale-while-revalidate, para a atualização de dados aparecer sem esperar o SW.
+const isShellAsset = (pathname) =>
+  pathname === '/' ||
+  pathname === '/manifest.webmanifest' ||
+  pathname === '/icon.svg' ||
+  pathname.startsWith('/fonts/') ||
+  (pathname.startsWith('/src/') && !pathname.startsWith('/src/data/'));
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -106,7 +114,20 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // App Shell estático: Stale-While-Revalidate
+  if (isShellAsset(url.pathname) || isIndexNavigation) {
+    e.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(cacheKey);
+        if (cached) return cached;
+        const networkRes = await fetch(e.request);
+        if (networkRes.ok) await cache.put(cacheKey === '/' ? '/' : e.request, networkRes.clone());
+        return networkRes;
+      })
+    );
+    return;
+  }
+
+  // JSON e demais arquivos do site: Stale-While-Revalidate
   e.respondWith(
     caches.match(cacheKey).then((cached) => {
       const fetchPromise = fetch(e.request)

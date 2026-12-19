@@ -253,6 +253,16 @@ let deputiesCacheAt = 0;
 // Todos os deputados em exercício: a API entrega até 100 por página (≈ 6 páginas), então a lista é montada uma vez.
 export async function allDeputies() {
   if (deputiesCache && Date.now() - deputiesCacheAt < CACHE_TTL_MS) return deputiesCache;
+  try {
+    const data = await staticJson('/src/data/deputados.json');
+    if (Array.isArray(data?.deputados) && data.deputados.length >= 500) {
+      deputiesCache = data.deputados;
+      deputiesCacheAt = Date.now();
+      return deputiesCache;
+    }
+  } catch {
+    // arquivo ausente ou inválido: a consulta à API continua sendo a reserva
+  }
   const list = [];
   const pages = await camaraPages(
     (page) => `${CAMARA_BASE}/deputados?itens=100&pagina=${page}&ordem=ASC&ordenarPor=nome`,
@@ -280,6 +290,16 @@ let senatorsCacheAt = 0;
 
 export async function allSenators() {
   if (senatorsCache && Date.now() - senatorsCacheAt < CACHE_TTL_MS) return senatorsCache;
+  try {
+    const packed = await staticJson('/src/data/senadores.json');
+    if (Array.isArray(packed?.senadores) && packed.senadores.length >= 70) {
+      senatorsCache = packed.senadores;
+      senatorsCacheAt = Date.now();
+      return senatorsCache;
+    }
+  } catch {
+    // arquivo ausente ou inválido: a consulta à API continua sendo a reserva
+  }
   const data = await getJson(`${SENADO_BASE}/senador/lista/atual.json`);
   const list = data?.ListaParlamentarEmExercicio?.Parlamentares?.Parlamentar || [];
   senatorsCache = list.map((item) => {
