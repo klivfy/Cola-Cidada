@@ -7,7 +7,7 @@ async function withAds(page) {
     const res = await route.fetch();
     const body = (await res.text())
       .replace(/ADSENSE_CLIENT = '[^']*'/, "ADSENSE_CLIENT = 'ca-pub-1234567890123456'")
-      .replace("rodape: ''", "rodape: '1234567890'");
+      .replace(/rodape: '[^']*'/, "rodape: '1234567890'");
     await route.fulfill({ response: res, body });
   });
   await page.route(/^https:\/\/pagead2\.googlesyndication\.com\//, async (route) => {
@@ -59,6 +59,10 @@ test.describe('anúncios', () => {
   test('sem ID de bloco nada aparece e o script de anúncios nem é pedido', async ({ page }) => {
     const asked = [];
     page.on('request', (r) => asked.push(r.url()));
+    await page.route('http://localhost:4173/src/brand.js', async (route) => {
+      const res = await route.fetch();
+      await route.fulfill({ response: res, body: (await res.text()).replace(/rodape: '[^']*'/, "rodape: ''") });
+    });
     await seed(page);
     await page.goto('/#/perfil');
     await page.reload();

@@ -56,6 +56,13 @@ export function render(root) {
         <a class="btn outlined u-align-self-flex-start" href="#/meus-politicos">Quem acompanho</a>
       </section>
 
+      ${ADSENSE_CLIENT && ADSENSE_SLOTS.rodape ? `<section class="stack settings-section" id="ads-section">
+        <h2 class="h2">Anúncios</h2>
+        <p class="muted">O app pode mostrar anúncios não personalizados do Google. Ao permitir, o Google carrega scripts e pode usar cookies neste aparelho; nada do que você acompanha é enviado. Apagar os dados locais não remove cookies do Google: use as configurações do navegador.</p>
+        <p id="ads-status" role="status"></p>
+        <button type="button" class="btn outlined u-align-self-flex-start" id="ads-toggle"></button>
+      </section>` : ''}
+
       <section class="stack settings-section">
         <h2 class="h2">Backup & Portabilidade (Art. 18 LGPD)</h2>
         <p class="muted" id="backup-limit">Para restaurar, escolha um arquivo JSON de até 5 MB.</p>
@@ -70,13 +77,6 @@ export function render(root) {
         </div>
         <p id="backup-error" class="u-c-error" role="alert" hidden></p>
       </section>
-
-      ${ADSENSE_CLIENT && ADSENSE_SLOTS.rodape ? `<section class="stack settings-section" id="ads-section">
-        <h2 class="h2">Anúncios</h2>
-        <p class="muted">O app pode mostrar anúncios não personalizados do Google. Ao permitir, o Google carrega scripts e pode usar cookies neste aparelho; nada do que você acompanha é enviado. Apagar os dados locais não remove cookies do Google: use as configurações do navegador.</p>
-        <p id="ads-status" role="status"></p>
-        <button type="button" class="btn outlined u-align-self-flex-start" id="ads-toggle"></button>
-      </section>` : ''}
 
       <section class="stack settings-section">
         <h2 class="h2">Privacidade & LGPD</h2>

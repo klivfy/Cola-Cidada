@@ -1,6 +1,6 @@
 # Anúncios (Google AdSense)
 
-O bloco fica **desligado** enquanto `ADSENSE_SLOTS.rodape` (em `src/brand.js`) não tiver um ID de bloco válido: não há interface e não há pedido ao Google. O ID do editor (`ca-pub-8952189998878016`) já está em `src/brand.js`, em `ads.txt` e na meta `google-adsense-account` do `index.html`, que verifica o site no AdSense sem carregar script.
+Configurado: editor `ca-pub-8952189998878016`, bloco `5886664067` (`src/brand.js`). Para desligar, esvazie `ADSENSE_SLOTS.rodape`: sem ID de bloco válido não há interface nem pedido ao Google. O ID do editor (`ca-pub-8952189998878016`) já está em `src/brand.js`, em `ads.txt` e na meta `google-adsense-account` do `index.html`, que verifica o site no AdSense sem carregar script.
 
 ## Como o app protege o leitor
 

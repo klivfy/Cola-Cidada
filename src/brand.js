@@ -17,7 +17,7 @@ export const FILE_SLUG = 'monitor-cidadao';
  * publique `ads.txt` com a mesma conta. Passo a passo em docs/anuncios.md.
  */
 export const ADSENSE_CLIENT = 'ca-pub-8952189998878016';
-export const ADSENSE_SLOTS = { rodape: '' };
+export const ADSENSE_SLOTS = { rodape: '5886664067' };
 
 export function pageTitle(section) {
   return section ? `${section} · ${APP_NAME}` : APP_NAME;
