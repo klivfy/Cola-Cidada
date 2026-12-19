@@ -16,6 +16,8 @@ Atualização de 19/12/2026 (N01, primeira entrega na web): o Resumo mostra "Des
 
 Atualização de 19/12/2026 (M27, parcial): o service worker só guarda arquivos do próprio site, limita o cache extra a 120 arquivos (o shell fica) e passa direto para a rede as outras origens (Tesouro, PNCP, Commons) e pedidos que não são GET; "Apagar dados locais" remove também o marco da última visita e o texto explica que o cache offline só tem arquivos públicos. Verificado em `tests/unit/sw-cache.test.mjs`. Pendente: orçamento por tipo de arquivo e política de expiração por versão de dados.
 
+Atualização de 19/12/2026 (M11, parcial): `src/provenance.js` resume a amostra de reembolsos CEAP da Câmara sem esconder lacunas. A soma aparece como parcial, com período, quantidade, valores ausentes fora da soma, fonte com link e horário da consulta; valor ausente deixa de aparecer como R$ 0. A ficha mostra o ano do registro de candidatura no patrimônio declarado e, no PIB por habitante, os anos de PIB e população usados. Verificado em `tests/unit/provenance.test.mjs` e em teste de navegador. Pendente: o mesmo tratamento nos indicadores do Comparador e nos totais do Expo.
+
 ## 1. Diagnóstico do projeto
 
 A aplicação tem duas interfaces: PWA em JavaScript/CSS, sem bundler, e Expo SDK 57 com React Native/TypeScript. Ambas consultam fontes públicas e mantêm a lista de acompanhamento no aparelho. Já existem Painel Público, perfis, acompanhamento, votações da Câmara e Senado, comparação entre deputados, alertas, contas públicas, contratos do PNCP, emendas, créditos de imagens e temas claro/escuro. Na web também existem backup JSON, relatório para impressão/PDF, cards de compartilhamento e ferramentas de análise textual.

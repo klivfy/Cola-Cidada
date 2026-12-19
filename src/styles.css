@@ -2913,7 +2913,8 @@ a.card:active {
 }
 
 /* link no meio de um parágrafo precisa de mais que cor para se distinguir (WCAG 1.4.1) */
-#view p a:not(.btn) {
+#view p a:not(.btn),
+.modal p a:not(.btn) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }

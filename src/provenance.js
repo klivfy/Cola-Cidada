@@ -1,0 +1,61 @@
+// Procedência dos números (M11): fonte, período, momento da consulta, tamanho da amostra e limitações
+// ficam ao lado do valor, para que soma parcial não seja lida como total e valor ausente não vire zero.
+
+const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s);
+
+/**
+ * Resume uma amostra de reembolsos da cota parlamentar (CEAP) sem esconder lacunas:
+ * valores ausentes ou inválidos não entram na soma e são contados à parte.
+ */
+export function summarizeExpenses(expenses = [], { requested } = {}) {
+  let total = 0;
+  let missing = 0;
+  const categories = {};
+  const days = [];
+  for (const x of expenses) {
+    const v = typeof x?.value === 'number' && Number.isFinite(x.value) ? x.value : null;
+    if (v == null) missing++;
+    else {
+      total += v;
+      const type = x.type || 'Tipo não informado';
+      categories[type] = (categories[type] || 0) + v;
+    }
+    if (isDay(x?.date)) days.push(x.date.slice(0, 10));
+  }
+  days.sort();
+  const count = expenses.length;
+  return {
+    total,
+    count,
+    counted: count - missing,
+    missing,
+    from: days[0] || null,
+    to: days[days.length - 1] || null,
+    undated: count - days.length,
+    // Se a consulta trouxe o máximo pedido, há registros mais antigos fora da soma.
+    partial: requested != null ? count >= requested : true,
+    categories: Object.entries(categories).sort((a, b) => b[1] - a[1]),
+  };
+}
+
+const fmtDay = (d) => (d ? new Date(`${d.slice(0, 10)}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : '');
+export const fmtQueried = (iso) =>
+  iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'horário indisponível';
+
+/** Período legível de um resumo, ou aviso explícito quando as datas faltam. */
+export function periodLabel({ from, to }) {
+  if (!from && !to) return 'período não informado pela fonte';
+  if (from === to) return `em ${fmtDay(from)}`;
+  return `de ${fmtDay(from)} a ${fmtDay(to)}`;
+}
+
+/** Frase de amostra: "Soma parcial dos 80 reembolsos mais recentes, de 01/02/2027 a 10/03/2027". */
+export function expenseSampleText(s) {
+  const n = s.count;
+  const noun = n === 1 ? 'reembolso' : 'reembolsos';
+  const head = s.partial ? `Soma parcial dos ${n} ${noun} mais recentes` : `Soma de todos os ${n} ${noun} da legislatura atual`;
+  const parts = [`${head}, ${periodLabel(s)}`];
+  if (s.missing) parts.push(`${s.missing} sem valor informado (fora da soma)`);
+  if (s.undated) parts.push(`${s.undated} sem data`);
+  return `${parts.join('; ')}.`;
+}
