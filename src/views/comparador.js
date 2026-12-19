@@ -209,9 +209,10 @@ export async function render(root) {
         <button data-job="confronto">Confrontar</button>
         <button data-job="medidas">Medidas</button>
       </div>
-      <div class="tabs painel-tabs" id="house-tabs" aria-label="Casa legislativa">
-        <button class="on" data-house="camara">Câmara</button>
-        <button data-house="senado">Senado</button>
+      <!-- A casa é filtro da lista de votações (chips), não uma segunda barra de abas sob a das tarefas. -->
+      <div class="row u-gap-6" id="house-tabs" role="group" aria-label="Casa legislativa">
+        <button type="button" class="chip green" data-house="camara" aria-pressed="true">Câmara</button>
+        <button type="button" class="chip" data-house="senado" aria-pressed="false">Senado</button>
       </div>
       <div class="row between" id="comparador-tools">
         <div class="comparador-search u-flex-1">
@@ -420,7 +421,11 @@ export async function render(root) {
   }
 
   function paintHouse() {
-    houseTabs.forEach((b) => b.classList.toggle('on', b.dataset.house === house));
+    houseTabs.forEach((b) => {
+      const on = b.dataset.house === house;
+      b.classList.toggle('green', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
     camaraPane.classList.toggle('hidden', house !== 'camara');
     senadoPane.classList.toggle('hidden', house !== 'senado');
   }
@@ -440,7 +445,6 @@ export async function render(root) {
     };
   });
   tablist($('#job-tabs', root), (b) => $(`#${b.dataset.job}-pane`, root));
-  tablist($('#house-tabs', root), (b) => $(`#${b.dataset.house}-pane`, root));
   paintJob();
 
   // Filtros combinados
