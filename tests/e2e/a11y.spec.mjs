@@ -204,25 +204,25 @@ test.describe('leitor de tela e teclado', () => {
     }
   });
 
-  test('nenhum texto abaixo de 12px (telas e ficha do político)', async ({ page }) => {
+  test('nenhum texto abaixo de 13px (telas e ficha do político)', async ({ page }) => {
     await seed(page);
     const small = () => page.evaluate(() => {
       const out = [];
       document.querySelectorAll('body *').forEach((e) => {
         if (e.closest('.mi, .avatar, script, style') || e.closest('[aria-hidden=true]')) return; // ícones e iniciais decorativas
         const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-        if (own && parseFloat(getComputedStyle(e).fontSize) < 12) out.push(`${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 24)}"`);
+        if (own && parseFloat(getComputedStyle(e).fontSize) < 13) out.push(`${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 24)}"`);
       });
       return out;
     });
     for (const r of ROUTES) {
       await go(page, r);
-      expect(await small(), `${r} tem texto abaixo de 12px`).toEqual([]);
+      expect(await small(), `${r} tem texto abaixo de 13px`).toEqual([]);
     }
     await go(page, 'meus-politicos');
     await page.locator('[data-details]').first().click();
     await page.waitForSelector('.modal');
-    expect(await small(), 'ficha do político tem texto abaixo de 12px').toEqual([]);
+    expect(await small(), 'ficha do político tem texto abaixo de 13px').toEqual([]);
   });
 
   test('teclado virtual: a folha acompanha a área visível e o viewport pede redimensionar', async ({ page, isMobile, context }) => {

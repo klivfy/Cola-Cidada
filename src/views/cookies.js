@@ -74,7 +74,7 @@ export function render(root) {
       <section class="stack settings-section" aria-labelledby="ck-5">
         <h2 class="h2" id="ck-5">5. Cookies e conexões de terceiros</h2>
         <ul class="stack u-gap-8">
-          <li><b>Google AdSense (Google LLC):</b> carregado <b>somente depois de "Permitir anúncios"</b>. O Google recebe seu endereço IP e dados do navegador e da página, e pode gravar cookies. O app pede anúncios não personalizados e não envia o que você acompanha ou consulta. <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Política de anúncios do Google</a>.</li>
+          <li><b>Google AdSense (Google LLC):</b> carregado <b>somente depois de "Permitir anúncios"</b>, numa página isolada dentro do bloco de publicidade. O Google recebe seu endereço IP e dados do navegador e da página, e pode gravar cookies. O app pede anúncios não personalizados e não envia o que você acompanha ou consulta. <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Política de anúncios do Google</a>.</li>
           <li><b>Cloudflare (hospedagem e entrega):</b> recebe seu IP para entregar as páginas e proteger contra abuso. Na última verificação (19/12/2026), as respostas do site não definiam cookies.</li>
           <li><b>Fontes públicas oficiais:</b> para exibir votações, gastos e contratos, o seu navegador consulta direto Câmara dos Deputados, Senado Federal, Tesouro Nacional (Siconfi), PNCP, TSE e Portal da Transparência, e carrega fotos de camara.leg.br e senado.leg.br. Esses órgãos recebem seu IP, como em qualquer acesso aos sites deles. <b>O ${APP_NAME} não envia a eles quem você acompanha</b> e não usa cookies nessas consultas.</li>
         </ul>

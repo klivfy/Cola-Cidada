@@ -1,7 +1,8 @@
 name: Medir desempenho (Lighthouse)
 
-# Mede a produção em celular e desktop. Não bloqueia nada: gera o relatório como artefato e o resumo na execução.
+# PR: mede o app local. Agenda e disparo manual: medem a URL pedida (padrão: produção).
 on:
+  pull_request:
   schedule:
     - cron: '41 7 * * 1' # segundas, 07:41 UTC
   workflow_dispatch:
@@ -23,14 +24,23 @@ jobs:
       fail-fast: false
       matrix:
         perfil: [celular, desktop]
-    env:
-      ALVO: ${{ inputs.url || 'https://monitor-cidadao.com.br/' }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
+      - name: Subir o app local no PR
+        if: github.event_name == 'pull_request'
+        run: |
+          npm ci
+          node server.js &
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            curl -sf http://127.0.0.1:5173/ >/dev/null && break
+            sleep 1
+          done
       - name: Medir (mediana de 3 execuções)
+        env:
+          ALVO: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:5173/' || inputs.url || 'https://monitor-cidadao.com.br/' }}
         run: |
           mkdir -p lh
           preset=""
@@ -40,7 +50,7 @@ jobs:
               --chrome-flags="--headless=new --no-sandbox" --output=json --output-path="lh/run$i.json" --quiet
           done
           node scripts/lighthouse-resumo.mjs lh ${{ matrix.perfil }} | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lighthouse-${{ matrix.perfil }}
           path: lh/

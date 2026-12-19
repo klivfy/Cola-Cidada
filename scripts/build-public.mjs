@@ -6,6 +6,7 @@ import { APP_DESCRIPTION, APP_NAME, COMPANY_NAME, SITE_ORIGIN } from '../src/bra
 const output = 'dist';
 const rootFiles = [
   'index.html',
+  'anuncio.html',
   'sw.js',
   'manifest.webmanifest',
   'icon.svg',

@@ -8,6 +8,7 @@ import { useSnackbar } from '@/components/ui/snackbar';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { exportBackup, previewBackup } from '@/lib/backup';
+import { decryptBackup, encryptBackup, isEncryptedBackup } from '@/lib/backup-crypto';
 import { credits, type Credit } from '@/lib/creditos';
 import { UNITS } from '@/lib/directory';
 import { useStore } from '@/lib/store';
@@ -74,7 +75,27 @@ export default function PerfilScreen() {
   const [city, setCity] = useState(state.domicile.city);
   const [restoring, setRestoring] = useState(false);
   const [pasted, setPasted] = useState('');
-  const preview = pasted.trim() ? previewBackup(pasted) : null;
+  const [backupPass, setBackupPass] = useState('');
+  const [opened, setOpened] = useState('');
+  const preview = opened.trim() ? previewBackup(opened) : null;
+  const openCopy = (text: string, password: string) => {
+    const raw = text.trim();
+    if (!raw) {
+      setOpened('');
+      return;
+    }
+    if (!isEncryptedBackup(raw)) {
+      setOpened(raw);
+      return;
+    }
+    if (!password) {
+      setOpened('');
+      return;
+    }
+    decryptBackup(raw, password)
+      .then(setOpened)
+      .catch(() => setOpened(''));
+  };
   const [confirming, setConfirming] = useState(false);
   const card = [styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }];
 
@@ -134,13 +155,34 @@ export default function PerfilScreen() {
           Cópia de segurança
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          Gera um texto com os políticos que você acompanha, os alertas e as preferências, no mesmo formato da versão web. Guarde onde quiser; nada é enviado a servidor.
+          Gera um texto com os políticos que você acompanha, os alertas e as preferências, no mesmo formato da versão web. Uma senha de 8 caracteres ou mais cifra a cópia. Guarde onde quiser; nada é enviado a servidor.
         </ThemedText>
+        <TextInput
+          accessibilityLabel="Senha da cópia de segurança"
+          placeholder="Senha (opcional, mínimo 8 caracteres)"
+          placeholderTextColor={theme.textSecondary}
+          value={backupPass}
+          onChangeText={(value) => {
+            setBackupPass(value);
+            if (restoring) openCopy(pasted, value);
+          }}
+          secureTextEntry
+          style={[styles.input, { color: theme.text, borderColor: theme.border }]}
+        />
         <Button
           label="Compartilhar cópia"
           variant="secondary"
           onPress={() => {
-            Share.share({ message: exportBackup(state), title: 'Cópia de segurança do Monitor Cidadão' }).catch(() => snackbar.show('Não foi possível compartilhar a cópia.'));
+            const plain = exportBackup(state);
+            const send = (message: string) =>
+              Share.share({ message, title: 'Cópia de segurança do Monitor Cidadão' }).catch(() => snackbar.show('Não foi possível compartilhar a cópia.'));
+            if (!backupPass) {
+              send(plain);
+              return;
+            }
+            encryptBackup(plain, backupPass)
+              .then(send)
+              .catch((err: Error) => snackbar.show(err.message || 'Não foi possível cifrar a cópia.'));
           }}
         />
         {restoring ? (
@@ -150,7 +192,10 @@ export default function PerfilScreen() {
               placeholder="Cole aqui o texto da cópia"
               placeholderTextColor={theme.textSecondary}
               value={pasted}
-              onChangeText={setPasted}
+              onChangeText={(value) => {
+                setPasted(value);
+                openCopy(value, backupPass);
+              }}
               multiline
               style={[styles.input, styles.paste, { color: theme.text, borderColor: theme.border }]}
             />
@@ -160,21 +205,22 @@ export default function PerfilScreen() {
                   Esta cópia tem {preview.politicians} acompanhados, {preview.alerts} alertas, {preview.saved} registros guardados, {preview.queries} consultas salvas e domicílio {preview.domicile}. Restaurar substitui os dados atuais deste aparelho.
                 </ThemedText>
               ) : (
-                <ThemedText type="small" accessibilityRole="alert">Esse texto não é uma cópia válida. Nada foi alterado.</ThemedText>
+                <ThemedText type="small" accessibilityRole="alert">{isEncryptedBackup(pasted) ? 'Cópia cifrada: informe a senha correta.' : 'Esse texto não é uma cópia válida. Nada foi alterado.'}</ThemedText>
               )
             ) : null}
             <View style={styles.row}>
-              <Button label="Cancelar" variant="secondary" onPress={() => { setRestoring(false); setPasted(''); }} />
+              <Button label="Cancelar" variant="secondary" onPress={() => { setRestoring(false); setPasted(''); setOpened(''); }} />
               <Button
                 label="Restaurar e substituir"
                 variant="danger"
                 disabled={!preview}
                 onPress={() => {
-                  const r = restore(pasted);
+                  const r = restore(opened);
                   if (r.ok) {
                     setRestoring(false);
                     setPasted('');
-                    setCity(previewBackupCity(pasted));
+                    setOpened('');
+                    setCity(previewBackupCity(opened));
                     snackbar.show('Cópia restaurada.');
                   } else snackbar.show(r.error);
                 }}

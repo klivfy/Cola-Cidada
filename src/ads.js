@@ -1,11 +1,10 @@
 // Publicidade (Google AdSense), só com consentimento explícito. Sem ID configurado em brand.js, nada aqui roda.
-// O script do Google só é inserido depois do "Permitir"; antes e depois de "Agora não" não há pedido a Google.
+// O script do Google vive em /anuncio.html, dentro de um iframe com sandbox: o anúncio não lê o localStorage do app.
 import { ADSENSE_CLIENT, ADSENSE_SLOTS } from './brand.js';
 
 export const CONSENT_KEY = 'monitor-cidadao:ads-consent';
 const CLIENT_RE = /^ca-pub-\d{16}$/;
 const SLOT_RE = /^\d{6,20}$/;
-const SCRIPT_ORIGIN = 'https://pagead2.googlesyndication.com';
 
 export function adsConfigured(client = ADSENSE_CLIENT, slots = ADSENSE_SLOTS) {
   return CLIENT_RE.test(client) && SLOT_RE.test(slots?.rodape || '');
@@ -29,25 +28,6 @@ export function setConsent(value) {
     // sem armazenamento: a escolha vale só nesta página
   }
   window.dispatchEvent(new CustomEvent('monitor-cidadao:ads-consent', { detail: value }));
-}
-
-let scriptPromise;
-/** Insere adsbygoogle.js uma única vez. Anúncios sempre não personalizados. */
-export function loadAdsense(client = ADSENSE_CLIENT) {
-  if (!CLIENT_RE.test(client)) return Promise.reject(new Error('ID AdSense inválido'));
-  if (scriptPromise) return scriptPromise;
-  window.adsbygoogle = window.adsbygoogle || [];
-  window.adsbygoogle.requestNonPersonalizedAds = 1;
-  scriptPromise = new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.async = true;
-    s.crossOrigin = 'anonymous';
-    s.src = `${SCRIPT_ORIGIN}/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`;
-    s.onload = resolve;
-    s.onerror = () => { scriptPromise = undefined; s.remove(); reject(new Error('AdSense indisponível')); };
-    document.head.append(s);
-  });
-  return scriptPromise;
 }
 
 function loadStyles() {
@@ -75,16 +55,16 @@ function paint(root) {
   box.append(el('p', { className: 'ad-label' }, 'Publicidade'));
   if (consent === 'granted') {
     const body = el('div', { className: 'ad-body' });
-    const ins = el('ins', { className: 'adsbygoogle' });
-    ins.dataset.adClient = ADSENSE_CLIENT;
-    ins.dataset.adSlot = ADSENSE_SLOTS.rodape;
-    ins.dataset.adFormat = 'auto';
-    ins.dataset.fullWidthResponsive = 'false';
-    body.append(ins);
+    const frame = el('iframe', {
+      className: 'ad-frame',
+      title: 'Anúncio',
+      src: '/anuncio.html',
+      referrerPolicy: 'no-referrer',
+    });
+    // Origem opaca: o documento do anúncio não alcança o armazenamento do app.
+    frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+    body.append(frame);
     box.append(body);
-    loadAdsense().then(() => {
-      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { box.hidden = true; }
-    }).catch(() => { box.hidden = true; });
     return;
   }
   const allow = el('button', { type: 'button', className: 'btn outlined' }, 'Permitir anúncios');

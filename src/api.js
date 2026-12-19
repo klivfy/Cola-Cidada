@@ -193,16 +193,32 @@ export async function votingOrientations(votingId) {
   return dados || [];
 }
 
+async function camaraPages(makeUrl, maxPages) {
+  const first = await getJson(makeUrl(1));
+  const pages = [first.dados || []];
+  if (pages[0].length < 100) return pages;
+  for (let start = 2; start <= maxPages; start += 2) {
+    const batch = [];
+    for (let page = start; page < start + 2 && page <= maxPages; page++) batch.push(getJson(makeUrl(page)));
+    const results = await Promise.all(batch);
+    for (const result of results) pages.push(result.dados || []);
+    if (results.some((result) => (result.dados || []).length < 100)) break;
+  }
+  return pages;
+}
+
 // Votações nominais do Plenário (a descrição traz o placar "Sim: N; Não: N"), mais recentes primeiro.
 export async function recentNominalVotings(limit = 20) {
   const since = new Date(Date.now() - 180 * 86400000).toISOString().slice(0, 10);
   const out = [];
-  // Páginas em sequência: encerra assim que houver votações suficientes e evita rajadas de requisições.
-  for (let page = 1; page <= 6 && out.length < limit; page++) {
-    const url = `${CAMARA_BASE}/votacoes?ordem=DESC&ordenarPor=dataHoraRegistro&itens=100&pagina=${page}&idOrgao=180&dataInicio=${since}`;
-    const dados = (await getJson(url)).dados || [];
+  const pages = await camaraPages(
+    (page) => `${CAMARA_BASE}/votacoes?ordem=DESC&ordenarPor=dataHoraRegistro&itens=100&pagina=${page}&idOrgao=180&dataInicio=${since}`,
+    6
+  );
+  for (const dados of pages) {
     if (!dados.length) break;
     out.push(...dados.filter((v) => v.aprovacao !== null && /Sim:\s*\d+/.test(v.descricao || '')));
+    if (out.length >= limit) break;
   }
   return out.slice(0, limit);
 }
@@ -238,10 +254,13 @@ let deputiesCacheAt = 0;
 export async function allDeputies() {
   if (deputiesCache && Date.now() - deputiesCacheAt < CACHE_TTL_MS) return deputiesCache;
   const list = [];
-  for (let page = 1; page <= 10; page++) {
-    const { dados } = await getJson(`${CAMARA_BASE}/deputados?itens=100&pagina=${page}&ordem=ASC&ordenarPor=nome`);
-    list.push(...(dados || []));
-    if (!dados || dados.length < 100) break;
+  const pages = await camaraPages(
+    (page) => `${CAMARA_BASE}/deputados?itens=100&pagina=${page}&ordem=ASC&ordenarPor=nome`,
+    10
+  );
+  for (const dados of pages) {
+    list.push(...dados);
+    if (dados.length < 100) break;
   }
   deputiesCache = list.map((d) => ({
     camaraId: d.id,

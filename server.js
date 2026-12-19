@@ -23,7 +23,10 @@ createServer(async (req, res) => {
   if (!file.startsWith(root) || file.includes('node_modules')) { res.writeHead(403).end(); return; }
   try {
     const data = await readFile(file);
-    res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(data);
+    const headers = { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' };
+    // O iframe do anúncio roda em origem opaca (sandbox sem allow-same-origin): módulos precisam de CORS.
+    if (path === '/src/anuncio.js' || path === '/src/brand.js') headers['Access-Control-Allow-Origin'] = '*';
+    res.writeHead(200, headers).end(data);
   } catch {
     res.writeHead(404).end('Not found');
   }

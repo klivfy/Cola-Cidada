@@ -1,7 +1,20 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://ep2.adtrafficquality.google; style-src 'self'; font-src 'self'; img-src 'self' data: https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://www.gstatic.com https://www.camara.leg.br https://www.senado.leg.br https://legis.senado.leg.br; connect-src 'self' https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://dadosabertos.camara.leg.br https://legis.senado.leg.br https://apidatalake.tesouro.gov.br https://pncp.gov.br; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://www.camara.leg.br https://www.senado.leg.br https://legis.senado.leg.br; connect-src 'self' https://dadosabertos.camara.leg.br https://legis.senado.leg.br https://apidatalake.tesouro.gov.br https://pncp.gov.br; frame-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# O anúncio vive nesta página, em iframe com sandbox. A CSP do app não inclui o Google:
+# um script de anúncio não lê o localStorage da lista de acompanhamento.
+/anuncio.html
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  ! Cross-Origin-Opener-Policy
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://ep2.adtrafficquality.google; style-src 'self'; font-src 'self'; img-src 'self' data: https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://www.gstatic.com; connect-src https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://*.google.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
 /ads.txt
   Content-Type: text/plain; charset=utf-8
@@ -24,3 +37,10 @@
 /version.json
   Content-Type: application/json
   Cache-Control: no-cache, no-store, must-revalidate
+
+# O iframe do anúncio tem origem opaca; estes módulos precisam ser legíveis de lá.
+/src/anuncio.js
+  Access-Control-Allow-Origin: *
+
+/src/brand.js
+  Access-Control-Allow-Origin: *

@@ -1,6 +1,6 @@
 import { store } from '../store.js';
 import { loadComparison, loadSenateComparison, voteDisplay } from '../votes.js';
-import { esc, fmtDate, $, skeleton } from '../ui.js';
+import { announce, esc, fmtDate, $, skeleton } from '../ui.js';
 import { politicianCard, bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
 import { upcomingAgenda, clearLiveCache, isLiveAborted } from '../api.js';
@@ -195,6 +195,7 @@ export async function render(root) {
         ? `<div class="card empty" role="status"><p>Não foi possível consultar ${esc(unavailable.join(' e '))} agora.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>`
         : '<div class="card empty"><p class="muted">Sem votações nominais recentes registradas.</p></div>';
       feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
+      announce(root, unavailable.length ? `Não foi possível consultar ${unavailable.join(' e ')}.` : 'Sem votações nominais recentes.');
       return;
     }
 
@@ -227,6 +228,7 @@ export async function render(root) {
         .join('');
 
     feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
+    announce(root, items.length ? `${items.length} votações carregadas.` : 'Sem votações nominais recentes.');
     feed.querySelectorAll('.btn-feed-analyze').forEach((b) => {
       b.onclick = () => {
         const item = items[parseInt(b.dataset.index, 10)];
@@ -244,6 +246,7 @@ export async function render(root) {
     if (isLiveAborted() || err?.aborted) return;
     feed.innerHTML =
       '<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span><p>Falha temporária ao carregar as votações do Congresso.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>';
+    announce(root, 'Não foi possível carregar as votações do Congresso.');
     feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
   }
 }

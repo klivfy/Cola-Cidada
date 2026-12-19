@@ -316,7 +316,7 @@ async function render({ moveFocus = false } = {}) {
 }
 
 // Registro do Service Worker (Offline & PWA)
-if ('serviceWorker' in navigator) {
+if (window.parent === window && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/sw.js')
