@@ -170,6 +170,17 @@ test('deploy Cloudflare não publica dependências nem código de desenvolviment
   assert.equal(config.preview_urls, true);
 });
 
+test('publicação espera o CI da main, inclusive o navegador', () => {
+  const deploy = read('.github/workflows/deploy.yml');
+  assert.match(deploy, /workflow_run:/);
+  assert.match(deploy, /workflows: \[CI\]/);
+  assert.match(deploy, /workflow_run\.conclusion == 'success'/);
+  assert.match(deploy, /workflow_run\.head_sha/);
+  assert.doesNotMatch(deploy, /^on:\n(?:.*\n)*?  push:/m);
+  assert.match(deploy, /github\.event_name == 'workflow_dispatch'/);
+  assert.match(deploy, /npm run test:e2e/);
+});
+
 test('dados gerados têm cache curto com revalidação em segundo plano', () => {
   assert.match(read('_headers'), /\/src\/data\/\*\.json\n {2}Cache-Control: public, max-age=3600, stale-while-revalidate=86400/);
 });

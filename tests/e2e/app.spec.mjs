@@ -125,8 +125,18 @@ test.describe('telas', () => {
 
   test('CSP do _headers não bloqueia nada do app', async ({ page }) => {
     await page.route('http://localhost:4173/**', async (route) => {
-      const res = await route.fetch();
-      await route.fulfill({ response: res, headers: { ...res.headers(), 'content-security-policy': CSP } });
+      try {
+        const res = await route.fetch();
+        // Lê o corpo antes de devolver: a resposta do fetch some se a navegação seguinte a descartar.
+        const body = await res.body();
+        await route.fulfill({
+          status: res.status(),
+          headers: { ...res.headers(), 'content-security-policy': CSP },
+          body,
+        });
+      } catch (err) {
+        if (!page.isClosed()) throw err;
+      }
     });
     const violations = [];
     await page.exposeFunction('__csp', (v) => violations.push(v));
@@ -137,6 +147,7 @@ test.describe('telas', () => {
     await page.locator('[data-details]').first().click();
     await page.waitForSelector('#pol-tabs');
     expect(violations).toEqual([]);
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
   });
 });
 
