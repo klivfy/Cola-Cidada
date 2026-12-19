@@ -90,4 +90,4 @@ Podemos atualizar esta política quando o app mudar (por exemplo, ao adotar outr
 
 **Encarregado de dados (DPO) e canal de privacidade: privacidade@klivfy.com.** Você pode pedir informações, acesso, correção, eliminação ou revogação de consentimento (art. 18 da LGPD). Se não for atendido, pode reclamar à **ANPD** (https://www.gov.br/anpd).
 
-Controlador: Klivfy Tecnologia, responsável pelo Monitor Cidadão.
+Controlador: Klivfy Tecnologia e Consultoria em TI LTDA, CNPJ 68.027.889/0001-34, Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150. Responsável pelo Monitor Cidadão.

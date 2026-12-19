@@ -11,6 +11,10 @@ import {
   COMPANY_EMAIL,
   COMPANY_NAME,
   pageTitle,
+  COMPANY_LEGAL_NAME,
+  COMPANY_CNPJ,
+  COMPANY_ADDRESS,
+  COMPANY_PHONES,
 } from './brand.js';
 // Painel é a rota padrão: fica no caminho crítico. As demais telas entram sob demanda.
 import * as painel from './views/painel.js';
@@ -188,6 +192,11 @@ function shell() {
               </span>
             </div>
           </div>
+          <address class="footer-company">
+            <span><b>${COMPANY_LEGAL_NAME}</b> · CNPJ ${COMPANY_CNPJ}</span>
+            <span>${COMPANY_ADDRESS}</span>
+            <span class="footer-phones">${COMPANY_PHONES.map((p) => `<a class="footer-email" href="tel:${p.tel}">${p.label}</a>`).join('')}</span>
+          </address>
         </div>
       </footer>
 
