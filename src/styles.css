@@ -466,8 +466,8 @@ a {
 
 .label-small, .xs {
   font-family: var(--md-sys-typescale-font);
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
   letter-spacing: 0.01em;
 }
 
