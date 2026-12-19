@@ -211,9 +211,9 @@ node scripts/build-regional-data.mjs <cand2026> <cand2024> <bem2026> <bem2024>
   Para atualizar: `node scripts/build-emendas.mjs [pasta-do-zip-extraído]` (sem argumento, baixa e extrai com `unzip`).
 - **Frentes parlamentares e comissões:** o perfil do deputado federal lista as frentes da legislatura atual (API da Câmara) e o do senador
   mostra as comissões em que atua hoje (API do Senado), ambas consultadas ao vivo.
-- **STF e tribunais superiores:** `src/data/stf.json`, `stj.json`, `tst.json`, `tse.json` e `stm.json` (composição, posse, indicação; STM traz
-  aposentadoria compulsória). Ministros vitalícios não têm mandato nem ficha eleitoral; no TSE o mandato é de biênio. O CNJ entra só nas Contas
-  (gasto com pessoal), sem lista de conselheiros nesta entrega. Metadados comuns em `src/judiciario.js`.
+- **STF e tribunais superiores:** `src/data/stf.json`, `stj.json`, `tst.json`, `tse.json`, `stm.json` e `cnj.json` (composição, posse,
+  indicação; STM traz aposentadoria compulsória quando conhecida). Ministros vitalícios não têm mandato nem ficha eleitoral; no TSE e no CNJ o
+  mandato é de biênio (titulares e substitutos no TSE; conselheiros no CNJ). Metadados comuns em `src/judiciario.js`.
 - **Contas (aba Contas do Painel):** consultadas ao vivo no Siconfi (`apidatalake.tesouro.gov.br`), sem chave. Governo Federal, estados e
   capitais e cidades-polo mostram receita arrecadada e despesa empenhada, liquidada e paga no período mais recente entregue; Câmara, Senado,
   STF, STJ, TST, TSE, STM, CNJ, assembleias e câmaras municipais mostram o gasto com pessoal em 12 meses e o peso na receita corrente líquida.

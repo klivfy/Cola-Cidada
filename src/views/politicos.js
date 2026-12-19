@@ -144,12 +144,14 @@ const longDate = (iso) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString(
 
 // Ficha do cargo para quem não é parlamentar federal: Executivo e magistrados dos tribunais superiores.
 function officeHtml(p, magistrate) {
-  const court = courtByKey(p.source) || courtByKey(String(p.roleKey || '').replace(/^ministro-/, ''));
+  const court =
+    courtByKey(p.source) ||
+    courtByKey(String(p.roleKey || '').replace(/^ministro-/, '').replace(/^conselheiro-/, ''));
   const sinceLabel = court ? `No ${court.label} desde` : 'No cargo desde';
   const rows = magistrate
     ? [
         ['Órgão', p.house || court?.house],
-        ['Cargo', p.cargo || 'Ministro(a)'],
+        ['Cargo', p.cargo || (p.roleKey === 'conselheiro-cnj' ? 'Conselheiro(a)' : 'Ministro(a)')],
         ['Nome completo', p.fullName],
         ['Natural de', birthplace(p)?.texto || ''],
         ['Origem da vaga', p.origem || ''],
@@ -334,7 +336,9 @@ function bindFollow(el, p) {
 export async function openPoliticianDetails(p) {
   const isExec = EXEC_ROLES.has(p.roleKey);
   const magistrate = isMagistrate(p);
-  const court = courtByKey(p.source) || courtByKey(String(p.roleKey || '').replace(/^ministro-/, ''));
+  const court =
+    courtByKey(p.source) ||
+    courtByKey(String(p.roleKey || '').replace(/^ministro-/, '').replace(/^conselheiro-/, ''));
   const isDeputy = p.source === 'camara' || p.roleKey === 'dep-federal';
   const isSenator = p.source === 'senado' || p.roleKey === 'senador';
   const isCouncilor =

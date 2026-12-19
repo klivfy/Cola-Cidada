@@ -46,6 +46,7 @@ test('painel cobre Presidência, Congresso, governos, assembleias, prefeituras, 
     'tst',
     'tse',
     'stm',
+    'cnj',
     'orgaos',
   ]);
   assert.ok(SECTIONS.every((s) => SECTION_GROUPS.some((g) => g.key === s.group)));

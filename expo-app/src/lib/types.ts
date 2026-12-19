@@ -5,6 +5,7 @@ export type RoleKey =
   | 'ministro-tst'
   | 'ministro-tse'
   | 'ministro-stm'
+  | 'conselheiro-cnj'
   | 'governador'
   | 'prefeito'
   | 'senador'
@@ -28,7 +29,7 @@ export interface TseRecord {
  */
 export interface Politician {
   id: string; // 'camara-160561' | 'senado-5012' | 'exe-gov-sp' | 'stf-…' | 'stj-…' | 'sp-…' | 'cm-sp-…'
-  source: 'camara' | 'senado' | 'executivo' | 'stf' | 'stj' | 'tst' | 'tse' | 'stm' | string;
+  source: 'camara' | 'senado' | 'executivo' | 'stf' | 'stj' | 'tst' | 'tse' | 'stm' | 'cnj' | string;
   camaraId?: number;
   senadoId?: number;
   name: string;

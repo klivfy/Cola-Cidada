@@ -19,6 +19,12 @@
    "naturalidade": {
     "cidade": "",
     "uf": "SP"
+   },
+   "photo": "/fotos/tst/ives-gandra-martins-filho.jpg",
+   "fotoCredito": {
+    "autor": "Marcelo Camargo/ABr",
+    "licenca": "CC BY 3.0 br",
+    "url": "https://commons.wikimedia.org/wiki/File:Ives_Gandra_Camara_TST_70_Anos_02.jpg"
    }
   },
   {
@@ -74,6 +80,12 @@
    "naturalidade": {
     "cidade": "",
     "uf": "MG"
+   },
+   "photo": "/fotos/tst/vieira-de-mello-filho.jpg",
+   "fotoCredito": {
+    "autor": "Senado Federal",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Plen%C3%A1rio_do_Senado_-_54820218794.jpg"
    }
   },
   {
@@ -147,6 +159,12 @@
    "naturalidade": {
     "cidade": "",
     "uf": "CE"
+   },
+   "photo": "/fotos/tst/katia-magalhaes-arruda.jpg",
+   "fotoCredito": {
+    "autor": "Senado Federal",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Plen%C3%A1rio_do_Senado_(34452830573).jpg"
    }
   },
   {
@@ -183,6 +201,12 @@
    "naturalidade": {
     "cidade": "",
     "uf": "MG"
+   },
+   "photo": "/fotos/tst/jose-roberto-freire-pimenta.jpg",
+   "fotoCredito": {
+    "autor": "Wilson Dias/ABr",
+    "licenca": "CC BY 3.0 br",
+    "url": "https://commons.wikimedia.org/wiki/File:Ministros_TST.jpg"
    }
   },
   {
@@ -201,6 +225,12 @@
    "naturalidade": {
     "cidade": "",
     "uf": "GO"
+   },
+   "photo": "/fotos/tst/delaide-miranda-arantes.jpg",
+   "fotoCredito": {
+    "autor": "Agência Senado",
+    "licenca": "Attribution",
+    "url": "https://commons.wikimedia.org/wiki/File:MinistraDelaideAlves.jpg"
    }
   },
   {

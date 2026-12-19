@@ -1,7 +1,7 @@
 // Contas públicas pelo Siconfi (Tesouro Nacional): o que cada ente arrecadou e gastou (RREO) e quanto cada órgão
 // gasta com pessoal (RGF). Mesmos dados que estados, municípios e União entregam por lei (LRF), sem chave de acesso.
 import { FEDERATION_UNITS } from './api.js';
-import { CNJ_BODY, COURT_SECTIONS } from './judiciario.js';
+import { COURT_SECTIONS } from './judiciario.js';
 
 const SICONFI = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 const cache = new Map();
@@ -161,11 +161,6 @@ export function federalBodies() {
       portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado',
     },
     ...courts,
-    {
-      key: CNJ_BODY.key, name: CNJ_BODY.name, icon: 'gavel',
-      ente: UNIAO, poder: 'J', match: CNJ_BODY.match, heavy: true,
-      portal: CNJ_BODY.portal, portalLabel: CNJ_BODY.portalLabel,
-    },
   ];
 }
 

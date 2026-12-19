@@ -51,6 +51,7 @@ const SECTION_POWER = {
   tst: 'judiciario',
   tse: 'judiciario',
   stm: 'judiciario',
+  cnj: 'judiciario',
   orgaos: 'contas',
 };
 

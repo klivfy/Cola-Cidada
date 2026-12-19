@@ -34,10 +34,12 @@ const brl = (v: number) => `R$ ${v.toFixed(2).replace('.', ',').replace(/\B(?=(\
 // Ficha do cargo para quem não é parlamentar federal: Executivo, tribunais superiores e o que o TSE registrou.
 function officeRows(p: Politician): [string, string | undefined][] {
   if (isMagistrate(p)) {
-    const court = courtByKey(p.source) || courtByKey(String(p.roleKey || '').replace(/^ministro-/, ''));
+    const court =
+      courtByKey(p.source) ||
+      courtByKey(String(p.roleKey || '').replace(/^ministro-/, '').replace(/^conselheiro-/, ''));
     return [
       ['Órgão', p.house || court?.house],
-      ['Cargo', p.cargo || 'Ministro(a)'],
+      ['Cargo', p.cargo || (p.roleKey === 'conselheiro-cnj' ? 'Conselheiro(a)' : 'Ministro(a)')],
       ['Nome completo', p.fullName],
       ['Natural de', birthplace(p)?.texto],
       ['Origem da vaga', p.origem],

@@ -17,7 +17,7 @@ describe('defaultMandate', () => {
   it('todo cargo tem rótulo; magistrados não têm mandato padrão (TSE traz biênio no JSON)', () => {
     for (const k of Object.keys(ROLES) as (keyof typeof ROLES)[]) {
       expect(ROLES[k].label).toBeTruthy();
-      if (String(k).startsWith('ministro-')) expect(defaultMandate(k)).toBeUndefined();
+      if (String(k).startsWith('ministro-') || k === 'conselheiro-cnj') expect(defaultMandate(k)).toBeUndefined();
       else expect(defaultMandate(k)).toBeDefined();
     }
   });

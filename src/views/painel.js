@@ -204,7 +204,14 @@ export async function render(root) {
     box.hidden = open;
     if (open || box.dataset.loaded) return;
     box.dataset.loaded = '1';
-    box.innerHTML = creditsHtml(await loadStf().catch(() => null));
+    const keys = ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'];
+    const courts = {};
+    await Promise.all(
+      keys.map(async (key) => {
+        courts[key] = await loadCourt(key).catch(() => null);
+      })
+    );
+    box.innerHTML = creditsHtml(courts);
   });
 
   // As abas são montadas uma vez: trocar de aba só refaz o painel, e o foco fica na aba (setas continuam funcionando).

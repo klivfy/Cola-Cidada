@@ -77,8 +77,10 @@ describe('bandeiras, estado de nascimento do STF e fotos', () => {
 
   it('créditos das imagens: as 10 fotos do STF, os 32 partidos e os 27 estados, cada um com autor, licença e página', () => {
     const c = credits();
-    expect([c.ministros.length, c.partidos.length, c.estados.length]).toEqual([10, 32, 27]);
-    for (const item of [...c.ministros, ...c.partidos, ...c.estados]) {
+    expect([c.stf.length, c.partidos.length, c.estados.length]).toEqual([10, 32, 27]);
+    expect(c.ministros.length).toBe(10);
+    expect(c.stj.length + c.tst.length + c.tse.length + c.stm.length + c.cnj.length).toBeGreaterThan(0);
+    for (const item of [...c.stf, ...c.partidos, ...c.estados]) {
       expect(item.texto).toMatch(/ · /);
       expect(item.url).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
     }

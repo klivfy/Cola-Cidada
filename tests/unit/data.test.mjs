@@ -86,7 +86,9 @@ test('tribunais superiores: composição STJ/TST/STM/TSE com ids únicos e posse
   assert.equal(stj.ministros.length, 30);
   assert.equal(tst.ministros.length, 27);
   assert.equal(stm.ministros.length, 15);
-  assert.equal(tse.ministros.length, 7);
+  assert.ok(tse.ministros.length >= 7);
+  assert.equal(tse.ministros.filter((m) => m.cargo !== 'Substituto').length, 7);
+  assert.ok(tse.ministros.some((m) => m.cargo === 'Substituto'));
   for (const [file, data, role] of [
     ['stj.json', stj, 'ministro-stj'],
     ['tst.json', tst, 'ministro-tst'],
@@ -106,6 +108,17 @@ test('tribunais superiores: composição STJ/TST/STM/TSE com ids únicos e posse
       }
     }
   }
+  const cnj = load('cnj.json');
+  assert.equal(cnj.ministros.length, 15);
+  assert.match(cnj.consultadoEm, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(cnj.fonte);
+  assert.equal(new Set(cnj.ministros.map((m) => m.id)).size, 15);
+  for (const m of cnj.ministros) {
+    assert.equal(m.roleKey, 'conselheiro-cnj', m.id);
+    assert.match(m.posse, /^\d{4}-\d{2}-\d{2}$/, m.id);
+    assert.ok(Array.isArray(m.mandate) && m.mandate.length === 2, m.id);
+  }
+  assert.equal(cnj.ministros.filter((m) => m.cargo === 'Presidente').length, 1);
 });
 
 test('entes do Siconfi: um código para cada estado e para cada capital', () => {

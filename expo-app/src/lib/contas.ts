@@ -4,7 +4,7 @@ import cnpjs from '@/data/cnpjs.json';
 import entes from '@/data/entes.json';
 
 import { CITIES, UNITS } from './directory';
-import { CNJ_BODY, COURT_SECTIONS } from './judiciario';
+import { COURT_SECTIONS } from './judiciario';
 
 const SICONFI = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 const cache = new Map<string, any>();
@@ -153,16 +153,6 @@ export const federalBodies = (): Body[] => [
     portal: c.transparency,
     portalLabel: c.transparencyLabel,
   })),
-  {
-    key: CNJ_BODY.key,
-    name: CNJ_BODY.name,
-    ente: UNIAO,
-    poder: 'J',
-    match: CNJ_BODY.match,
-    heavy: true,
-    portal: CNJ_BODY.portal,
-    portalLabel: CNJ_BODY.portalLabel,
-  },
 ];
 
 export function stateBodies(uf: string): Body[] {

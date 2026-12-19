@@ -1,6 +1,6 @@
 // Tribunais superiores cobertos no Painel e nas Contas. Espelho de src/judiciario.js do PWA.
 
-export const COURT_SOURCES = ['stf', 'stj', 'tst', 'tse', 'stm'] as const;
+export const COURT_SOURCES = ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'] as const;
 export type CourtSource = (typeof COURT_SOURCES)[number];
 
 export interface CourtSection {
@@ -8,7 +8,7 @@ export interface CourtSection {
   label: string;
   hint: string;
   house: string;
-  roleKey: `ministro-${CourtSource}`;
+  roleKey: `ministro-${Exclude<CourtSource, 'cnj'>}` | 'conselheiro-cnj';
   dataFile: string;
   portal: string;
   portalLabel: string;
@@ -72,7 +72,7 @@ export const COURT_SECTIONS: CourtSection[] = [
   {
     key: 'tse',
     label: 'TSE',
-    hint: 'Ministros titulares do Tribunal Superior Eleitoral',
+    hint: 'Ministros titulares e substitutos do Tribunal Superior Eleitoral',
     house: 'Tribunal Superior Eleitoral',
     roleKey: 'ministro-tse',
     dataFile: 'tse.json',
@@ -101,8 +101,25 @@ export const COURT_SECTIONS: CourtSection[] = [
     tabLabel: 'No STM',
     indicatedNote: 'Ministros do STM não são eleitos: são indicados pelo Presidente e aprovados pelo Senado.',
   },
+  {
+    key: 'cnj',
+    label: 'CNJ',
+    hint: 'Conselheiros do Conselho Nacional de Justiça',
+    house: 'Conselho Nacional de Justiça',
+    roleKey: 'conselheiro-cnj',
+    dataFile: 'cnj.json',
+    portal: 'https://www.cnj.jus.br/',
+    portalLabel: 'Portal do CNJ',
+    transparency: 'https://www.cnj.jus.br/transparencia-cnj/',
+    transparencyLabel: 'Transparência do CNJ',
+    match: /^Conselho Nacional de Justiça/i,
+    vitalicio: false,
+    tabLabel: 'No CNJ',
+    indicatedNote: 'Conselheiros do CNJ têm mandato de biênio (até duas vezes). Parte também integra outro tribunal.',
+  },
 ];
 
+/** @deprecated use courtByKey('cnj') */
 export const CNJ_BODY = {
   key: 'cnj',
   name: 'Conselho Nacional de Justiça',
@@ -118,7 +135,7 @@ export const isCourtSource = (source?: string): source is CourtSource =>
 
 export function isMagistrate(p?: { roleKey?: string; source?: string } | null) {
   if (!p) return false;
-  if (typeof p.roleKey === 'string' && p.roleKey.startsWith('ministro-')) return true;
+  if (typeof p.roleKey === 'string' && (p.roleKey.startsWith('ministro-') || p.roleKey === 'conselheiro-cnj')) return true;
   return isCourtSource(p.source);
 }
 
@@ -130,8 +147,11 @@ export function isVitalicioMagistrate(p?: { roleKey?: string; source?: string } 
 
 export const magistrateRoles = () =>
   Object.fromEntries(
-    COURT_SECTIONS.map((c) => [
-      c.roleKey,
-      { label: c.key === 'tse' ? 'Ministro(a) do TSE' : `Ministro(a) do ${c.label}`, term: c.vitalicio ? 0 : 2 },
-    ])
+    COURT_SECTIONS.map((c) => {
+      let label: string;
+      if (c.key === 'cnj') label = 'Conselheiro(a) do CNJ';
+      else if (c.key === 'tse') label = 'Ministro(a) do TSE';
+      else label = `Ministro(a) do ${c.label}`;
+      return [c.roleKey, { label, term: c.vitalicio ? 0 : 2 }];
+    })
   ) as Record<string, { label: string; term: number }>;

@@ -10,6 +10,7 @@ import stj from '@/data/stj.json';
 import tst from '@/data/tst.json';
 import tse from '@/data/tse.json';
 import stm from '@/data/stm.json';
+import cnj from '@/data/cnj.json';
 
 import { allDeputies, allSenators } from './api';
 import { COURT_SECTIONS, courtByKey } from './judiciario';
@@ -23,6 +24,7 @@ export type SectionKey =
   | 'tst'
   | 'tse'
   | 'stm'
+  | 'cnj'
   | 'senado'
   | 'camara'
   | 'governadores'
@@ -88,6 +90,7 @@ const COURT_DATA: Record<string, { vaga?: string; ministros: any[] }> = {
   tst: tst as any,
   tse: tse as any,
   stm: stm as any,
+  cnj: cnj as any,
 };
 
 export const courtVacancy = (key: string) => COURT_DATA[key]?.vaga ?? '';
@@ -127,6 +130,7 @@ export async function loadSection(key: SectionKey, uf = ''): Promise<Politician[
     case 'tst':
     case 'tse':
     case 'stm':
+    case 'cnj':
       return remember((COURT_DATA[key]?.ministros || []).map(fromCourt));
     case 'senado':
       return remember(
@@ -178,7 +182,9 @@ export async function loadSection(key: SectionKey, uf = ''): Promise<Politician[
 /** Onde a pessoa atua, para a linha de apoio do cartão. */
 export function placeOf(p: Politician): string {
   if (p.roleKey === 'presidente') return 'Brasil';
-  if (String(p.roleKey || '').startsWith('ministro-')) return p.cargo || p.house || courtByKey(p.source)?.house || 'Judiciário';
+  if (String(p.roleKey || '').startsWith('ministro-') || p.roleKey === 'conselheiro-cnj') {
+    return p.cargo || p.house || courtByKey(p.source)?.house || 'Judiciário';
+  }
   if (p.roleKey === 'prefeito' || p.roleKey === 'vereador') return [p.city, p.uf].filter(Boolean).join(' · ');
   return ufName(p.uf);
 }

@@ -1,9 +1,9 @@
 // Tribunais superiores e órgãos do Judiciário federal que o Painel e as Contas cobrem.
-// STF continua em stf.json; os demais em {sigla}.json. CNJ entra só nas Contas (não é composição de ministros).
+// STF continua em stf.json; os demais em {sigla}.json (CNJ: conselheiros, mandato de biênio).
 
-export const COURT_SOURCES = ['stf', 'stj', 'tst', 'tse', 'stm'];
+export const COURT_SOURCES = ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'];
 
-/** Composições com lista de ministros no Painel (CNJ fica de fora: conselheiros, não o mesmo molde). */
+/** Composições com lista de pessoas no Painel (ministros ou conselheiros do CNJ). */
 export const COURT_SECTIONS = [
   {
     key: 'stf',
@@ -56,7 +56,7 @@ export const COURT_SECTIONS = [
   {
     key: 'tse',
     label: 'TSE',
-    hint: 'Ministros titulares do Tribunal Superior Eleitoral',
+    hint: 'Ministros titulares e substitutos do Tribunal Superior Eleitoral',
     house: 'Tribunal Superior Eleitoral',
     roleKey: 'ministro-tse',
     dataPath: '/src/data/tse.json',
@@ -85,9 +85,25 @@ export const COURT_SECTIONS = [
     tabLabel: 'No STM',
     indicatedNote: 'Ministros do STM não são eleitos: são indicados pelo Presidente e aprovados pelo Senado.',
   },
+  {
+    key: 'cnj',
+    label: 'CNJ',
+    hint: 'Conselheiros do Conselho Nacional de Justiça',
+    house: 'Conselho Nacional de Justiça',
+    roleKey: 'conselheiro-cnj',
+    dataPath: '/src/data/cnj.json',
+    portal: 'https://www.cnj.jus.br/',
+    portalLabel: 'Portal do CNJ',
+    transparency: 'https://www.cnj.jus.br/transparencia-cnj/',
+    transparencyLabel: 'Transparência do CNJ',
+    match: /^Conselho Nacional de Justiça/i,
+    vitalicio: false,
+    tabLabel: 'No CNJ',
+    indicatedNote: 'Conselheiros do CNJ têm mandato de biênio (até duas vezes). Parte também integra outro tribunal.',
+  },
 ];
 
-/** Órgão de controle: gasto com pessoal nas Contas; sem lista de pessoas nesta entrega. */
+/** @deprecated use courtByKey('cnj') — mantido para Contas que ainda importam CNJ_BODY. */
 export const CNJ_BODY = {
   key: 'cnj',
   name: 'Conselho Nacional de Justiça',
@@ -100,10 +116,10 @@ export const courtByKey = (key) => COURT_SECTIONS.find((c) => c.key === key);
 
 export const isCourtSource = (source) => COURT_SOURCES.includes(source);
 
-/** Magistrado: sem vínculo partidário ativo (STF e demais tribunais superiores do Painel). */
+/** Magistrado / conselheiro do Judiciário federal no Painel: sem vínculo partidário ativo. */
 export function isMagistrate(p) {
   if (!p) return false;
-  if (typeof p.roleKey === 'string' && p.roleKey.startsWith('ministro-')) return true;
+  if (typeof p.roleKey === 'string' && (p.roleKey.startsWith('ministro-') || p.roleKey === 'conselheiro-cnj')) return true;
   return isCourtSource(p.source);
 }
 
@@ -117,8 +133,11 @@ export const magistrateRoleKeys = () => COURT_SECTIONS.map((c) => c.roleKey);
 
 export const magistrateRoles = () =>
   Object.fromEntries(
-    COURT_SECTIONS.map((c) => [
-      c.roleKey,
-      { label: c.key === 'tse' ? 'Ministro(a) do TSE' : `Ministro(a) do ${c.label}`, term: c.vitalicio ? 0 : 2 },
-    ])
+    COURT_SECTIONS.map((c) => {
+      let label;
+      if (c.key === 'cnj') label = 'Conselheiro(a) do CNJ';
+      else if (c.key === 'tse') label = 'Ministro(a) do TSE';
+      else label = `Ministro(a) do ${c.label}`;
+      return [c.roleKey, { label, term: c.vitalicio ? 0 : 2 }];
+    })
   );

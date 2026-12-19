@@ -35,7 +35,7 @@ function writeGenerated(name, content) {
 
 try {
   mkdirSync(to, { recursive: true });
-  for (const f of ['executivo.json', 'stf.json', 'stj.json', 'tst.json', 'tse.json', 'stm.json', 'entes.json', 'cidades.json', 'prefeitos-cidades.json', 'ceaps.json', 'poderes.json', 'emendas.json', 'cnpjs.json']) cpSync(join(from, f), join(to, f));
+  for (const f of ['executivo.json', 'stf.json', 'stj.json', 'tst.json', 'tse.json', 'stm.json', 'cnj.json', 'entes.json', 'cidades.json', 'prefeitos-cidades.json', 'ceaps.json', 'poderes.json', 'emendas.json', 'cnpjs.json']) cpSync(join(from, f), join(to, f));
   cpSync(join(from, 'states'), join(to, 'states'), { recursive: true });
   cpSync(join(from, 'capitais'), join(to, 'capitais'), { recursive: true });
   cpSync(join(from, 'cidades'), join(to, 'cidades'), { recursive: true });
@@ -62,10 +62,26 @@ try {
   cpSync(join(repo, 'partidos'), join(assets, 'simbolos', 'partidos'), { recursive: true });
   cpSync(join(repo, 'bandeiras'), join(assets, 'simbolos', 'bandeiras'), { recursive: true });
   const list = (dir) => (existsSync(join(assets, dir)) ? readdirSync(join(assets, dir)).sort() : []);
+  const entries = (dir) =>
+    existsSync(join(assets, dir))
+      ? readdirSync(join(assets, dir), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
+      : [];
   const req = (rel) => `() => require('../../assets/${rel}')`;
   const photos = [];
-  for (const f of list('fotos/stf')) photos.push(`fotos/stf/${f}`);
-  for (const y of list('fotos/tse')) for (const f of list(`fotos/tse/${y}`)) photos.push(`fotos/tse/${y}/${f}`);
+  for (const court of ['stf', 'stj', 'tst', 'stm', 'cnj']) {
+    for (const f of list(`fotos/${court}`).filter((name) => /\.(jpe?g|png|webp)$/i.test(name))) {
+      photos.push(`fotos/${court}/${f}`);
+    }
+  }
+  // TSE: fotos de candidatos em subpastas por ano + fotos de magistrados na raiz
+  for (const ent of entries('fotos/tse')) {
+    if (ent.isFile() && /\.(jpe?g|png|webp)$/i.test(ent.name)) photos.push(`fotos/tse/${ent.name}`);
+    else if (ent.isDirectory()) {
+      for (const f of list(`fotos/tse/${ent.name}`).filter((name) => /\.(jpe?g|png|webp)$/i.test(name))) {
+        photos.push(`fotos/tse/${ent.name}/${f}`);
+      }
+    }
+  }
   const byFile = (dir) => list(dir).map((f) => `  ${JSON.stringify(f.replace(/\.png$/, ''))}: ${req(`${dir}/${f}`)},`).join('\n');
   writeGenerated(
     'imagens.ts',

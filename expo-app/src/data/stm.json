@@ -18,7 +18,13 @@
    "cargo": "Presidente",
    "origem": "OAB",
    "aposentadoriaCompulsoria": 2035,
-   "nascimento": "1960-01-29"
+   "nascimento": "1960-01-29",
+   "photo": "/fotos/stm/maria-elizabeth-rocha.jpg",
+   "fotoCredito": {
+    "autor": "José Cruz/ABr",
+    "licenca": "CC BY 3.0 br",
+    "url": "https://commons.wikimedia.org/wiki/File:Posse_Maria_Elizabeth_Teixeira_Rocha_cropped.jpg"
+   }
   },
   {
    "id": "stm-artur-vidigal-de-oliveira",
@@ -67,7 +73,13 @@
    "cargo": "Vice-presidente",
    "origem": "Aeronáutica",
    "aposentadoriaCompulsoria": 2028,
-   "nascimento": "1953-04-25"
+   "nascimento": "1953-04-25",
+   "photo": "/fotos/stm/francisco-joseli-parente-camelo.jpg",
+   "fotoCredito": {
+    "autor": "Senado Federal",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:CCJ_-_Comiss%C3%A3o_de_Constitui%C3%A7%C3%A3o,_Justi%C3%A7a_e_Cidadania_(16456521324).jpg"
+   }
   },
   {
    "id": "stm-pericles-aurelio-lima-de-queiroz",

@@ -35,12 +35,17 @@ function CreditsCard({ style }: { style: object[] }) {
         Créditos das imagens
       </ThemedText>
       <ThemedText type="small" themeColor="textSecondary">
-        Fotos dos governadores, prefeitos, deputados estaduais e vereadores: Tribunal Superior Eleitoral (dados abertos de 2022 e 2024). Fotos dos deputados federais e senadores: Câmara dos Deputados e Senado Federal. Ministros do STF não têm vínculo partidário: no lugar do partido, o app mostra o estado onde nasceram (Wikidata, conferido pela data de nascimento).
+        Fotos dos governadores, prefeitos, deputados estaduais e vereadores: Tribunal Superior Eleitoral (dados abertos de 2022 e 2024). Fotos dos deputados federais e senadores: Câmara dos Deputados e Senado Federal. Magistrados e conselheiros do Judiciário federal não têm vínculo partidário: no lugar do partido, o app mostra o estado onde nasceram quando conhecido (Wikidata).
       </ThemedText>
-      <Button label={open ? 'Ocultar a lista' : 'Ver fotos do STF e bandeiras'} variant="secondary" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} />
+      <Button label={open ? 'Ocultar a lista' : 'Ver fotos e bandeiras'} variant="secondary" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} />
       {c ? (
         <>
-          <CreditList title="Fotos dos ministros do STF (Wikimedia Commons)" items={c.ministros} />
+          <CreditList title="Fotos dos ministros do STF (Wikimedia Commons)" items={c.stf} />
+          <CreditList title="Fotos dos ministros do STJ (Wikimedia Commons)" items={c.stj} />
+          <CreditList title="Fotos dos ministros do TST (Wikimedia Commons)" items={c.tst} />
+          <CreditList title="Fotos dos ministros do TSE (Wikimedia Commons)" items={c.tse} />
+          <CreditList title="Fotos dos ministros do STM (Wikimedia Commons)" items={c.stm} />
+          <CreditList title="Fotos dos conselheiros do CNJ (Wikimedia Commons)" items={c.cnj} />
           <CreditList title="Bandeiras dos partidos (Wikimedia Commons, domínio público)" items={c.partidos} />
           <CreditList title="Bandeiras dos estados (Wikimedia Commons, domínio público)" items={c.estados} />
           <ThemedText type="small" themeColor="textSecondary">

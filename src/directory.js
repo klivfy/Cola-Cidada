@@ -62,7 +62,8 @@ export async function loadSection(key, uf = '') {
     case 'stj':
     case 'tst':
     case 'tse':
-    case 'stm': {
+    case 'stm':
+    case 'cnj': {
       const { ministros } = await loadCourt(key);
       return ministros.map((m) => fromCourt(m, key));
     }
@@ -133,7 +134,9 @@ export async function loadSection(key, uf = '') {
 // Texto curto que descreve onde a pessoa atua, para a linha de apoio do cartão.
 export function placeOf(p) {
   if (p.roleKey === 'presidente') return 'Brasil';
-  if (String(p.roleKey || '').startsWith('ministro-')) return p.cargo || p.house || 'Judiciário';
+  if (String(p.roleKey || '').startsWith('ministro-') || p.roleKey === 'conselheiro-cnj') {
+    return p.cargo || p.house || 'Judiciário';
+  }
   if (p.roleKey === 'prefeito' || p.roleKey === 'vereador') return `${p.city || ''} · ${p.uf}`.replace(/^ · /, '');
   return ufName(p.uf);
 }
