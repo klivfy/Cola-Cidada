@@ -1,7 +1,7 @@
 import { store } from '../store.js';
 import { toast, esc, $ } from '../ui.js';
 import { FEDERATION_UNITS } from '../api.js';
-import { ADSENSE_CLIENT, APP_NAME } from '../brand.js';
+import { ADSENSE_CLIENT, ADSENSE_SLOTS, APP_NAME } from '../brand.js';
 
 // Atualizações de fichas não devem apagar um município ainda em edição.
 export function onStore(root, { politicians, alerts }) {
@@ -71,7 +71,7 @@ export function render(root) {
         <p id="backup-error" class="u-c-error" role="alert" hidden></p>
       </section>
 
-      ${ADSENSE_CLIENT ? `<section class="stack settings-section" id="ads-section">
+      ${ADSENSE_CLIENT && ADSENSE_SLOTS.rodape ? `<section class="stack settings-section" id="ads-section">
         <h2 class="h2">Anúncios</h2>
         <p class="muted">O app pode mostrar anúncios não personalizados do Google. Ao permitir, o Google carrega scripts e pode usar cookies neste aparelho; nada do que você acompanha é enviado. Apagar os dados locais não remove cookies do Google: use as configurações do navegador.</p>
         <p id="ads-status" role="status"></p>
@@ -136,7 +136,7 @@ export function render(root) {
   themeSelect.value = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'system';
   themeSelect.onchange = () => store.set({ theme: themeSelect.value });
 
-  if (ADSENSE_CLIENT) setupAds(root);
+  if (ADSENSE_CLIENT && ADSENSE_SLOTS.rodape) setupAds(root);
 
   syncProfile();
   state.addEventListener('change', () => {

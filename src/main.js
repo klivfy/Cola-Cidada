@@ -4,6 +4,7 @@ import { prefersReducedMotion } from './motion.js';
 import { initDynamicStyles } from './dynamic.js';
 import {
   ADSENSE_CLIENT,
+  ADSENSE_SLOTS,
   APP_BLURB,
   APP_NAME,
   APP_TAGLINE,
@@ -329,7 +330,7 @@ shell();
 initDynamicStyles();
 applyTheme();
 // Anúncios: nada é baixado sem AdSense configurado; depois do primeiro render, para não competir com o conteúdo.
-if (ADSENSE_CLIENT) {
+if (ADSENSE_CLIENT && ADSENSE_SLOTS.rodape) {
   const start = () => import('./ads.js').then((m) => m.mountAds($('#ad-root'))).catch(() => {});
   if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 4000 });
   else setTimeout(start, 1500);

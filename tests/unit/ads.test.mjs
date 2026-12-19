@@ -68,7 +68,8 @@ test('ads.txt existe e, com ID configurado, tem a linha DIRECT da conta', () => 
   if (ADSENSE_CLIENT) {
     const pub = ADSENSE_CLIENT.replace('ca-pub-', 'pub-');
     assert.match(txt, new RegExp(`^google\\.com, ${pub}, DIRECT, f08c47fec0942fa0$`, 'm'));
-    assert.match(String(ADSENSE_SLOTS.rodape), /^\d{6,20}$/);
+    assert.match(read('index.html'), new RegExp(`<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">`));
+    assert.match(String(ADSENSE_SLOTS.rodape), /^(\d{6,20})?$/);
   } else {
     assert.doesNotMatch(txt, /^google\.com/m, 'ads.txt tem linha de vendedor, mas o AdSense está desligado');
   }

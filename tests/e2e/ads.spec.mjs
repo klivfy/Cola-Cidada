@@ -6,7 +6,7 @@ async function withAds(page) {
   await page.route('http://localhost:4173/src/brand.js', async (route) => {
     const res = await route.fetch();
     const body = (await res.text())
-      .replace("ADSENSE_CLIENT = ''", "ADSENSE_CLIENT = 'ca-pub-1234567890123456'")
+      .replace(/ADSENSE_CLIENT = '[^']*'/, "ADSENSE_CLIENT = 'ca-pub-1234567890123456'")
       .replace("rodape: ''", "rodape: '1234567890'");
     await route.fulfill({ response: res, body });
   });
@@ -56,7 +56,7 @@ test.describe('anúncios', () => {
     expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:ads-consent'))).toBeNull();
   });
 
-  test('sem ID configurado nada aparece e o script de anúncios nem é pedido', async ({ page }) => {
+  test('sem ID de bloco nada aparece e o script de anúncios nem é pedido', async ({ page }) => {
     const asked = [];
     page.on('request', (r) => asked.push(r.url()));
     await seed(page);

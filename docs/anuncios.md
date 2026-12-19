@@ -1,6 +1,6 @@
 # Anúncios (Google AdSense)
 
-Recurso **desligado por padrão**. Com `ADSENSE_CLIENT` vazio em `src/brand.js`, não há interface, não se baixa `ads.js` nem `ads.css` e não há pedido ao Google.
+O bloco fica **desligado** enquanto `ADSENSE_SLOTS.rodape` (em `src/brand.js`) não tiver um ID de bloco válido: não há interface e não há pedido ao Google. O ID do editor (`ca-pub-8952189998878016`) já está em `src/brand.js`, em `ads.txt` e na meta `google-adsense-account` do `index.html`, que verifica o site no AdSense sem carregar script.
 
 ## Como o app protege o leitor
 
