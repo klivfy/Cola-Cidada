@@ -105,8 +105,13 @@ function ContractsPanel({ cnpj }: { cnpj: string }) {
   return (
     <View style={styles.bodyRows}>
       <ThemedText type="small">
-        <ThemedText type="smallBold">{d.total.toLocaleString('pt-BR')}</ThemedText> contratos publicados nos últimos {d.days} dias{d.partial ? ' (somados os 500 mais recentes)' : ''}. Soma dos valores informados: <ThemedText type="smallBold">{money(d.sum)}</ThemedText> (empenhos e contratos, sem descontar repetições).
+        <ThemedText type="smallBold">{d.total.toLocaleString('pt-BR')}</ThemedText> contratos publicados nos últimos {d.days} dias{d.partial ? ` (somados só os ${d.sampled.toLocaleString('pt-BR')} mais recentes${d.sampleFrom ? `, de ${formatDate(d.sampleFrom)} a ${formatDate(d.sampleTo as string)}` : ''})` : ''}. Soma dos valores informados: <ThemedText type="smallBold">{money(d.sum)}</ThemedText>{d.partial ? `, soma parcial que não é o total dos ${d.total.toLocaleString('pt-BR')}` : ''}. Empenhos, contratos e aditivos entram juntos, então não é despesa nova{d.withoutValue ? `; ${d.withoutValue} sem valor informado ficam fora da soma` : ''}.
       </ThemedText>
+      {d.byKind.length > 1 ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          Por tipo de instrumento: {d.byKind.map((k) => `${k.kind} (${k.count.toLocaleString('pt-BR')}, ${money(k.sum)})`).join('; ')}.
+        </ThemedText>
+      ) : null}
       <ThemedText type="smallBold" accessibilityRole="header">Maiores contratos</ThemedText>
       {d.biggest.map((c) => (
         <ContractRow key={`b${c.id}`} c={c} />

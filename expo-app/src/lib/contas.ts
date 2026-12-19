@@ -206,6 +206,13 @@ export interface Contract {
 export interface Contracts {
   days: number;
   total: number;
+  /** registros que entraram na soma (o universo é `total`) */
+  sampled: number;
+  sampleFrom: string | null;
+  sampleTo: string | null;
+  duplicates: number;
+  withoutValue: number;
+  byKind: { kind: string; count: number; sum: number }[];
   partial: boolean;
   sum: number;
   biggest: Contract[];
@@ -267,10 +274,33 @@ export async function recentContracts(cnpj: string, opts: { days?: number; keep?
       for (const g of got) rows.push(...(g.data || []));
     }
   }
-  const all = rows.map(toContract);
+  // Registro repetido entre páginas conta uma vez; tipos de instrumento ficam separados para não virar "gasto novo".
+  const seen = new Set<string>();
+  const all: Contract[] = [];
+  for (const row of rows) {
+    const c = toContract(row);
+    if (c.id && seen.has(c.id)) continue;
+    if (c.id) seen.add(c.id);
+    all.push(c);
+  }
+  const kinds = new Map<string, { kind: string; count: number; sum: number }>();
+  for (const c of all) {
+    const k = c.kind || 'Tipo não informado';
+    const cur = kinds.get(k) ?? { kind: k, count: 0, sum: 0 };
+    cur.count++;
+    cur.sum += c.value || 0;
+    kinds.set(k, cur);
+  }
+  const dates = all.map((c) => c.date).filter(Boolean).sort();
   const out: Contracts = {
     days,
     total,
+    sampled: all.length,
+    sampleFrom: dates[0] ?? null,
+    sampleTo: dates.length ? dates[dates.length - 1] : null,
+    duplicates: rows.length - all.length,
+    withoutValue: all.filter((c) => c.value == null).length,
+    byKind: [...kinds.values()].sort((a, b) => b.sum - a.sum),
     partial: all.length < total,
     sum: all.reduce((acc, c) => acc + (c.value || 0), 0),
     biggest: all.filter((c) => c.value != null).sort((a, b) => (b.value as number) - (a.value as number)).slice(0, keep),

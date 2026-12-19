@@ -273,12 +273,38 @@ export async function recentContracts(cnpj, { days = 30, keep = 5, size = 50, no
       for (const g of got) rows.push(...(g.data || []));
     }
   }
-  const all = rows.map(toContract);
+  // A leitura por páginas pode repetir um registro se a base mudar entre as consultas: conta cada contrato uma vez.
+  const seen = new Set();
+  const all = [];
+  for (const row of rows) {
+    const c = toContract(row);
+    if (c.id && seen.has(c.id)) continue;
+    if (c.id) seen.add(c.id);
+    all.push(c);
+  }
+  const duplicates = rows.length - all.length;
   const sum = all.reduce((acc, c) => acc + (c.value || 0), 0);
+  // Contratos, empenhos e termos aditivos são instrumentos diferentes: a soma por tipo evita ler tudo como gasto novo.
+  const kinds = new Map();
+  for (const c of all) {
+    const k = c.kind || 'Tipo não informado';
+    const cur = kinds.get(k) || { kind: k, count: 0, sum: 0 };
+    cur.count++;
+    cur.sum += c.value || 0;
+    kinds.set(k, cur);
+  }
+  const dates = all.map((c) => c.date).filter(Boolean).sort();
   const out = {
     days,
     consultedAt: new Date().toISOString(),
     total,
+    /** quantos registros entraram na soma; o universo é `total` */
+    sampled: all.length,
+    sampleFrom: dates[0] || null,
+    sampleTo: dates.at(-1) || null,
+    duplicates,
+    withoutValue: all.filter((c) => c.value == null).length,
+    byKind: [...kinds.values()].sort((a, b) => b.sum - a.sum),
     partial: all.length < total,
     sum,
     biggest: [...all].filter((c) => c.value != null).sort((a, b) => b.value - a.value).slice(0, keep),
