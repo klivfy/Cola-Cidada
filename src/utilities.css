@@ -250,7 +250,7 @@
 .card.cola-item{padding:.75rem .875rem;background:var(--s1);border:1px solid var(--line);border-left:4px solid var(--s3)}
 .card.cola-item.matched{background:var(--card);border-color:var(--outline-variant);border-left-color:var(--primary)}
 
-.step-dot{width:.5rem;height:.5rem;border-radius:var(--r-full);background:var(--s3);transition:all .25s ease}
+.step-dot{width:.5rem;height:.5rem;border-radius:var(--r-full);background:var(--s3);transition:width .25s ease,background-color .25s ease}
 .step-dot.on{width:1.375rem;background:var(--primary)}
 
 .card.verdict{gap:.5rem;border:1px solid var(--green);background:rgba(16,185,129,.08)}

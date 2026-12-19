@@ -124,7 +124,7 @@ export function politicianCard(p, { heading = 3 } = {}) {
       <button class="btn outlined sm icon" data-share="${p.id}" title="Gerar Card Visual para WhatsApp / Redes" aria-label="Compartilhar card de ${esc(p.name)}">
         <span class="mi u-fs-16" aria-hidden="true">share</span>
       </button>
-      <button class="btn danger sm icon" data-remove="${p.id}" title="Deixar de acompanhar" aria-label="Deixar de acompanhar ${esc(p.name)}">
+      <button class="btn outlined danger-outline sm icon" data-remove="${p.id}" title="Deixar de acompanhar" aria-label="Deixar de acompanhar ${esc(p.name)}">
         <span class="mi u-fs-16" aria-hidden="true">delete</span>
       </button>
       </div>

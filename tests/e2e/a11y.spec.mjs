@@ -159,6 +159,38 @@ test.describe('leitor de tela e teclado', () => {
     expect(misses).toEqual([]);
   });
 
+  test('no toque, botões, abas e resumos têm ao menos 44px nas telas principais', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'área ampliada só em ponteiro grosso');
+    await seed(page);
+    for (const r of ['painel', 'comparador', 'meus-politicos']) {
+      await go(page, r);
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll('button, [role=tab], summary, select, input:not([type=hidden])')]
+          .filter((el) => { const b = el.getBoundingClientRect(); const cs = getComputedStyle(el); return b.width && b.height && cs.visibility !== 'hidden' && !el.closest('[hidden], .sr-only, .skip-link') && !(el.matches('input[type=checkbox], input[type=radio]')); })
+          .filter((el) => { const b = el.getBoundingClientRect(); return b.height < 43.5; })
+          .map((el) => `${el.tagName}.${String(el.className).split(' ')[0]} ${Math.round(el.getBoundingClientRect().height)}px`)
+      );
+      expect(small, `alvos abaixo de 44px em ${r}`).toEqual([]);
+    }
+  });
+
+  test('o resumo "Filtrar por tema" fica inteiro na tela e não depende de marcador do sistema', async ({ page }) => {
+    await seed(page);
+    await go(page, 'comparador');
+    const summary = page.locator('#theme-chips-wrap > summary');
+    const box = await summary.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.height).toBeGreaterThanOrEqual(43.5);
+    expect(await summary.evaluate((el) => getComputedStyle(el).listStyleType)).toBe('none');
+  });
+
+  test('o fim do carregamento das votações é anunciado numa região de status fixa', async ({ page }) => {
+    await seed(page);
+    await go(page, 'comparador');
+    const announcer = page.locator('[data-announcer][role="status"]');
+    await expect(announcer).toHaveText(/Câmara|Senado/);
+  });
+
   test('nenhuma tela pede cadastro: todas levam ao Painel Público', async ({ page }) => {
     await seed(page, { politicians: [] });
     for (const r of ROUTES) {
