@@ -46,3 +46,48 @@ Lighthouse 12, mediana de 3 execuções válidas. Duas execuções iniciais falh
 A fase 6 só entra com ganho medido. Nesta medição o `workers.dev` não mostrou a lentidão generalizada: LCP de celular abaixo de 2 s, TBT baixo e troca de tela abaixo de 400 ms. Empacotar o Painel, fatiar o CSS, cachear votos em IndexedDB ou criar proxy de borda fica parado até uma medição pior, em aparelho e rede reais.
 
 O leitor de tela em aparelho continua pendente. As fases 7 em diante não dependem dessa medição de desempenho.
+
+## Continuação em 19/12/2026, 15:56 (America/Sao_Paulo)
+
+A publicação andou. `/version.json` no `workers.dev` servia `fe39185` (merge do #111). `monitor-cidadao.com.br` continuou em 403 neste ambiente, com o desafio da Cloudflare. A medição abaixo é de novo no `workers.dev`.
+
+### Lista longa e várias pessoas acompanhadas
+
+Chromium, viewport 412×915, rede real. O Painel abriu em Presidência. A sessão filtrou Legislativo, abriu a aba Câmara, esperou a primeira página e pediu “Mostrar mais” até 120 cartões de deputados.
+
+| Medida | Resultado |
+|---|---|
+| Abertura fria até o `h1` | 221 ms |
+| Primeira página da Câmara | 302 ms |
+| Até 120 cartões | 589 ms |
+| Pessoas acompanhadas pela ficha | 6, sem erro |
+| Resumo com essas 6 pessoas | 118 ms |
+| Quem acompanho | 86 ms; os 6 nomes apareceram |
+| 21 trocas de rota depois disso | mediana 80 ms, máximo 93 ms, nenhuma acima de 1 s |
+| Erro de página | nenhum |
+
+Na sessão rápida, 354 pedidos à Câmara ou ao Senado falharam. Uma passagem mais lenta, logo depois, com as mesmas trocas de rota, não registrou falha. As telas abriram nas duas passagens. Esta continuação não classificou cada uma das 354 falhas.
+
+### Lighthouse de novo
+
+Lighthouse 12.8.2, mediana de 3 execuções válidas. Uma execução desktop falhou com `NO_NAVSTART` e foi descartada.
+
+| Métrica | Celular | Desktop |
+|---|---|---|
+| Desempenho | 99 | 100 |
+| Acessibilidade | 100 | 100 |
+| Boas práticas | 100 | 100 |
+| FCP | 1390 ms | 373 ms |
+| LCP | 1938 ms | 436 ms |
+| TBT | 48 ms | 0 ms |
+| CLS | 0,016 | 0,006 |
+| Peso transferido | 219 KiB | 219 KiB |
+| Pedidos | 47 | 47 |
+
+O LCP de celular ficou em 1938 ms, ainda abaixo de 2 s. A fase 6 continua sem entrar.
+
+### Leitor de tela
+
+O roteiro continua exigindo VoiceOver no iPhone e TalkBack no Android, nos temas claro e escuro e com a fonte do sistema no máximo. Este ambiente não tem esses aparelhos, e o computador daqui também não tem NVDA nem VoiceOver. A tabela de `docs/roteiro-leitor-de-tela.md` segue vazia. Uma árvore de acessibilidade no Chromium não substitui o que o leitor falou.
+
+A fase 5 segue aberta só por essa passagem. O estresse com lista longa e o Lighthouse do commit atual não mostraram a lentidão que abriria a fase 6.
