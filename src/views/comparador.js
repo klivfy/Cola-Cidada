@@ -198,7 +198,7 @@ export async function render(root) {
   root.innerHTML = `
     <header class="top comparador-top">
       <div class="comparador-top-row">
-        <h1>${JOBS.votacoes.title}</h1>
+        <h1>Comparador</h1>
         <button class="btn ghost sm" id="btn-glossary"><span class="mi" aria-hidden="true">menu_book</span>Glossário</button>
       </div>
       <p class="sm muted" id="comparador-blurb">${JOBS.votacoes.blurb}</p>
@@ -291,7 +291,6 @@ export async function render(root) {
   const senadoPane = $('#senado-pane', root);
   const confrontoPane = $('#confronto-pane', root);
   const medidasPane = $('#medidas-pane', root);
-  const titleEl = $('h1', root);
   const blurbEl = $('#comparador-blurb', root);
 
   let mpvLoaded = false;
@@ -403,9 +402,9 @@ export async function render(root) {
 
   function paintJob() {
     const meta = JOBS[job] || JOBS.votacoes;
-    titleEl.textContent = meta.title;
     blurbEl.textContent = meta.blurb;
-    document.title = pageTitle(meta.title);
+    // O título da tela acompanha o menu ("Comparador"); a tarefa fica nas abas, no texto de apoio e no título da aba do navegador.
+    document.title = pageTitle(`${meta.title} · Comparador`);
     jobTabs.forEach((b) => b.classList.toggle('on', b.dataset.job === job));
     votacoesPane.classList.toggle('hidden', job !== 'votacoes');
     confrontoPane.classList.toggle('hidden', job !== 'confronto');

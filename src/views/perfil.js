@@ -68,7 +68,7 @@ export function render(root) {
       </section>` : ''}
 
       <section class="stack settings-section">
-        <h2 class="h2">Backup & Portabilidade (Art. 18 LGPD)</h2>
+        <h2 class="h2">Backup e portabilidade (art. 18 da LGPD)</h2>
         <p class="muted" id="backup-limit">Para restaurar, escolha um arquivo JSON de até 5 MB. Uma senha cifra o arquivo: a lista de acompanhados é dado sensível.</p>
         <div>
           <label class="label" for="backup-pass">Senha do backup (opcional na exportação)</label>
@@ -87,11 +87,11 @@ export function render(root) {
       </section>
 
       <section class="stack settings-section">
-        <h2 class="h2">Privacidade & LGPD</h2>
+        <h2 class="h2">Privacidade e LGPD</h2>
         <div class="user-quick-card u-mb-12" aria-hidden="true">
           <span class="mi citizen-shield" aria-hidden="true">shield</span>
           <div class="u-flex-1">
-            <b class="u-fs-11_5 u-d-block">Dados só neste dispositivo</b>
+            <b class="u-fs-11_5 u-d-block">Dados só neste aparelho</b>
             <span class="xs muted">Lista, alertas e preferências não saem do aparelho</span>
           </div>
         </div>
@@ -101,7 +101,7 @@ export function render(root) {
         <h3 class="h3">De onde vêm os dados</h3>
         <div class="stack muted u-gap-8">
           <div>• <b>Dados abertos oficiais:</b> APIs da Câmara dos Deputados e do Senado Federal e arquivos públicos do TSE, disponibilizados com base na LAI (Lei 12.527/11).</div>
-          <div>• <b>Sem servidor próprio:</b> o app consulta essas fontes direto do seu navegador; a lista de quem você acompanha fica só neste dispositivo.</div>
+          <div>• <b>Sem servidor próprio:</b> o app consulta essas fontes direto do seu navegador; a lista de quem você acompanha fica só neste aparelho.</div>
           <div>• <b>Funciona offline:</b> telas e dados já consultados ficam em cache no aparelho.</div>
         </div>
       </section>
@@ -239,7 +239,7 @@ export function render(root) {
 
   $('#purge', root).onclick = () => {
     const ok = confirm(
-      'Atenção (LGPD): Esta ação apagará permanentemente a lista de quem você acompanha, alertas, preferências e o marco da última visita salvos neste dispositivo. Deseja prosseguir?'
+      'Atenção (LGPD): Esta ação apagará permanentemente a lista de quem você acompanha, alertas, preferências e o marco da última visita salvos neste aparelho. Deseja prosseguir?'
     );
     if (!ok) return;
     attempt++;

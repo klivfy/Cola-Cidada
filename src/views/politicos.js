@@ -81,7 +81,7 @@ export function politicianCard(p, { heading = 3 } = {}) {
       </div>
       <div class="pol-head-text">
         <h${heading} class="h2 u-fs-15_5 u-fw-700">${esc(p.name)}</h${heading}>
-        ${p.rosterMissing ? '<span class="chip gold xs">Fora do roster atual</span>' : ''}
+        ${p.rosterMissing ? '<span class="chip gold xs" title="Não aparece na lista de parlamentares em exercício publicada pela Câmara ou pelo Senado">Fora da lista oficial atual</span>' : ''}
         <span class="sm muted u-d-block u-mt-2">
           ${ROLES[p.roleKey]?.label || 'Parlamentar'}${isMagistrate(p) ? '' : ` • ${esc(p.uf || 'UF não informada')}`}
           ${p.refreshedAt ? ` · ficha de ${esc(fmtDate(p.refreshedAt))}` : ''}

@@ -188,7 +188,7 @@ function shell() {
               <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
               <span class="footer-badge-item">
                 <span class="mi u-fs-14 u-c-primary" aria-hidden="true">lock</span>
-                Dados só neste dispositivo
+                Dados só neste aparelho
               </span>
             </div>
           </div>
