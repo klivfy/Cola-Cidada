@@ -7,7 +7,7 @@ Base: `docs/relatorio-visual-desempenho-acessibilidade-2026-12-19.md`. Escopo: P
 - **Um PR por fase**, na ordem abaixo. A fase seguinte começa a partir de `main` depois que o PR anterior for mesclado.
 - Cada PR roda `npm run test:unit` e `npm run test:e2e` (desktop e celular) e só é mesclado com o CI verde.
 - Cada correção visual entra com screenshots antes/depois em 390 px e 1280 px, nos temas claro e escuro, anexados ao PR.
-- Mudou CSS ou JS do shell (`APP_SHELL` em `sw.js`)? Suba `CACHE_NAME` (hoje `monitor-cidadao-v55`, após a fase 1).
+- Mudou CSS ou JS do shell (`APP_SHELL` em `sw.js`)? Suba `CACHE_NAME` (valor atual em `sw.js`).
 - Mudou `_headers`? Rode os testes que usam `contentSecurityPolicy()` (`tests/e2e/fixtures.mjs`).
 - Nenhuma fase muda copy factual, dados ou fluxo de privacidade.
 - Reversão: cada fase é um PR isolado; reverter o commit de merge desfaz a fase sem afetar as outras.
