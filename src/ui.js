@@ -519,6 +519,8 @@ export function tablist(container, panelFor) {
     requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('ready')));
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => place(true)).observe(container);
     document.fonts?.ready.then(() => place(true));
+    // abas mostradas/ocultas (filtro por poder) deslocam as demais sem mudar o contêiner
+    new MutationObserver(() => place(true)).observe(container, { attributes: true, attributeFilter: ['hidden'], subtree: true });
   }
 
   const visible = () => tabs.filter((t) => !t.hidden);
