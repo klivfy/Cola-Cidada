@@ -15,7 +15,7 @@ export const COMPANY_PHONES = [
   { tel: '+551130387214', label: '+55 (11) 3038-7214' },
   { tel: '+551152839382', label: '+55 (11) 5283-9382' },
 ];
-export const COMPANY_EMAIL = 'contato@klivfy.com.br';
+export const COMPANY_EMAIL = 'contato@klivfy.com';
 export const PRIVACY_EMAIL = 'privacidade@klivfy.com';
 export const SITE_ORIGIN = 'https://monitor-cidadao.com.br';
 export const FILE_SLUG = 'monitor-cidadao';
