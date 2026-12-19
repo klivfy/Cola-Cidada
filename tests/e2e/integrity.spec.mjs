@@ -163,3 +163,33 @@ test('gastos CEAP mostram soma parcial, período, consulta e valor ausente sem v
   await expect(pane.locator('a[href^="https://www.camara.leg.br/"]')).toHaveCount(1);
   await expect(pane).toContainText('valor não informado');
 });
+
+test('código do relatório é o SHA-256 do JSON exibido, com fonte e período por seção', async ({ page }) => {
+  const despesas = Array.from({ length: 80 }, (_, i) => ({
+    ano: 2027, mes: 3, tipoDespesa: 'PASSAGEM AÉREA', nomeFornecedor: `Fornecedor ${i}`,
+    dataDocumento: `2027-03-${String((i % 28) + 1).padStart(2, '0')}`, valorLiquido: 10, urlDocumento: null,
+  }));
+  await page.route('https://dadosabertos.camara.leg.br/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ dados: route.request().url().includes('/despesas') ? despesas : [] }) })
+  );
+  await seed(page);
+  await go(page, 'meus-politicos');
+  await page.locator('[data-dossier]').first().click();
+  const report = page.locator('#dossier-content');
+  await expect(report).toContainText('Soma da amostra', { timeout: 30_000 });
+  await expect(report).toContainText('Soma parcial dos 80 reembolsos mais recentes, de 01/03/2027 a 28/03/2027');
+  await expect(report).toContainText('Fonte: Câmara dos Deputados (cota parlamentar), consultado em');
+  await expect(report).toContainText('Não certifica a origem nem a exatidão dos dados');
+  const { shown, json, ok } = await page.evaluate(async () => {
+    const shown = document.querySelector('#dossier-sha').textContent.trim();
+    const json = document.querySelector('#dossier-json').textContent;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(json));
+    const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    return { shown, json, ok: hex === shown };
+  });
+  expect(ok).toBe(true);
+  const data = JSON.parse(json);
+  expect(data.secoes.ceap).toMatchObject({ amostra: 80, somaParcial: true, somaDaAmostra: 800, periodo: { de: '2027-03-01', ate: '2027-03-28' } });
+  expect(data.formato).toBe('monitor-cidadao-consulta/1');
+  expect(data.aviso).toContain('não é documento do órgão público');
+});
