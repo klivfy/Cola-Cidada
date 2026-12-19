@@ -1,15 +1,32 @@
+import { readFileSync } from 'node:fs';
 import { test, expect, seed } from './fixtures.mjs';
+
+const BRAND_SOURCE = readFileSync(new URL('../../src/brand.js', import.meta.url), 'utf8');
+
+// O iframe do anúncio tem origem opaca e ainda pode pedir brand.js quando o teste termina.
+async function fulfillBrand(page, route, body) {
+  try {
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/javascript; charset=utf-8',
+      headers: { 'access-control-allow-origin': '*' },
+      body,
+    });
+  } catch (err) {
+    if (!page.isClosed()) throw err;
+  }
+}
+
+function brandForAds({ slot = '1234567890' } = {}) {
+  return BRAND_SOURCE
+    .replace(/ADSENSE_CLIENT = '[^']*'/, "ADSENSE_CLIENT = 'ca-pub-1234567890123456'")
+    .replace(/rodape: '[^']*'/, `rodape: '${slot}'`);
+}
 
 // brand.js é trocado em voo para simular um site com AdSense configurado; o Google é sempre simulado.
 async function withAds(page, status = null) {
   const googleRequests = [];
-  await page.route('http://localhost:4173/src/brand.js', async (route) => {
-    const res = await route.fetch();
-    const body = (await res.text())
-      .replace(/ADSENSE_CLIENT = '[^']*'/, "ADSENSE_CLIENT = 'ca-pub-1234567890123456'")
-      .replace(/rodape: '[^']*'/, "rodape: '1234567890'");
-    await route.fulfill({ response: res, body });
-  });
+  await page.route('http://localhost:4173/src/brand.js', (route) => fulfillBrand(page, route, brandForAds()));
   await page.route(/^https:\/\/pagead2\.googlesyndication\.com\//, async (route) => {
     googleRequests.push(route.request().url());
     await route.fulfill({ contentType: 'text/javascript', body: status ? `window.adsbygoogle = window.adsbygoogle || []; window.adsbygoogle.push = () => document.querySelector('ins.adsbygoogle').setAttribute('data-ad-status', '${status}');` : 'window.__adsLoaded = true;' });
@@ -17,10 +34,11 @@ async function withAds(page, status = null) {
   return googleRequests;
 }
 
-test.describe('anúncios', () => {
-  // brand.js pode ainda estar em voo quando o teste termina (o iframe do anúncio também o importa)
-  test.afterEach(async ({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
+test.afterEach(async ({ page }) => {
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
 
+test.describe('anúncios', () => {
   test('sem escolha não chama o Google; "Permitir" carrega o script; "Agora não" some e persiste', async ({ page }) => {
     const google = await withAds(page);
     await seed(page);
@@ -95,10 +113,7 @@ test.describe('anúncios', () => {
   test('sem ID de bloco nada aparece e o script de anúncios nem é pedido', async ({ page }) => {
     const asked = [];
     page.on('request', (r) => asked.push(r.url()));
-    await page.route('http://localhost:4173/src/brand.js', async (route) => {
-      const res = await route.fetch();
-      await route.fulfill({ response: res, body: (await res.text()).replace(/rodape: '[^']*'/, "rodape: ''") });
-    });
+    await page.route('http://localhost:4173/src/brand.js', (route) => fulfillBrand(page, route, brandForAds({ slot: '' })));
     await seed(page);
     await page.goto('/#/perfil');
     await page.reload();
