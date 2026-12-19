@@ -3,7 +3,7 @@
 import { store } from '../store.js';
 import { FEDERATION_UNITS, loadCidades } from '../api.js';
 import { loadSection } from '../directory.js';
-import { esc, avatar, partyChip, toast, $ } from '../ui.js';
+import { announce, esc, avatar, partyChip, toast, $ } from '../ui.js';
 
 const fold = (s) => String(s || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
 
@@ -109,6 +109,7 @@ export function render(root) {
         body.querySelector('[data-retry]').onclick = load;
       }
     }));
+    announce(root, 'Listas da região carregadas.');
   }
 
   async function fillCities() {

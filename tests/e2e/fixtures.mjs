@@ -18,7 +18,11 @@ export const ICONS = new Set(readFileSync(new URL('../../fonts/icon-names.txt', 
 export const test = base.extend({
   page: async ({ page }, use) => {
     const errors = [];
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => {
+      // O Playwright bloqueia service worker lendo navigator.serviceWorker; no iframe com sandbox isso vira erro, sem efeito no app.
+      if (/sandboxed and lacks the 'allow-same-origin' flag/.test(e.message)) return;
+      errors.push(e.message);
+    });
     await page.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
     await use(page);
     expect(errors, 'erros de JavaScript na página').toEqual([]);

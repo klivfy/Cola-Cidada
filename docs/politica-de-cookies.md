@@ -58,7 +58,7 @@ Opinião política é dado pessoal sensível. Por isso, **a lista de quem você 
 
 ## 5. Cookies e conexões de terceiros
 
-- **Google AdSense (Google LLC)**: carregado **somente depois de "Permitir anúncios"**. O Google recebe seu endereço IP, dados do navegador e da página, e pode gravar cookies. O app pede anúncios **não personalizados** e não envia o que você acompanha ou consulta. Veja a política do Google: https://policies.google.com/technologies/ads
+- **Google AdSense (Google LLC)**: carregado **somente depois de "Permitir anúncios"**, numa página isolada (`/anuncio.html`) dentro do bloco de publicidade. O Google recebe seu endereço IP, dados do navegador e da página, e pode gravar cookies. O app pede anúncios **não personalizados** e não envia o que você acompanha ou consulta. Veja a política do Google: https://policies.google.com/technologies/ads
 - **Cloudflare (hospedagem e entrega do site)**: recebe seu IP para entregar as páginas e proteger contra abuso. Na última verificação (19/12/2026), as respostas do site não definiam cookies **[confirmar nas configurações da conta Cloudflare]**.
 - **Fontes públicas oficiais**: para exibir votações, gastos e contratos, o seu navegador consulta direto Câmara dos Deputados, Senado Federal, Tesouro Nacional (Siconfi), PNCP, TSE e Portal da Transparência, e carrega fotos de camara.leg.br e senado.leg.br. Esses órgãos recebem seu IP como em qualquer acesso a seus sites. **O Monitor Cidadão não envia a eles quem você acompanha.** Não usamos cookies nessas consultas.
 

@@ -455,7 +455,7 @@ a {
 
 .label-medium {
   font-family: var(--md-sys-typescale-font);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1rem;
   letter-spacing: 0.01em;
 }
@@ -553,7 +553,7 @@ a {
 }
 
 .header-brand .brand-subtitle {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--md-sys-color-on-surface-variant);
   letter-spacing: 0.5px;
 }
@@ -639,7 +639,7 @@ a {
 .side-brand small {
   /* mistura sólida (sem alpha) para manter contraste WCAG no shell claro/escuro */
   color: color-mix(in srgb, var(--md-sys-color-on-primary) 88%, var(--md-sys-color-primary));
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .nav {
@@ -1049,7 +1049,7 @@ dl dd > b {
   padding: 0 0.75rem;
   border-radius: var(--md-sys-shape-corner-small);
   font-family: var(--md-sys-typescale-font);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1rem;
   letter-spacing: 0.01em;
   background: var(--md-sys-color-surface-container-low);
@@ -1137,7 +1137,7 @@ a.chip {
 .avatar.sm {
   width: 38px;
   height: 38px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .avatar.xs {
@@ -1157,7 +1157,7 @@ a.chip {
   color: var(--md-sys-color-on-primary);
   display: grid;
   place-items: center;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   border: 2px solid var(--md-sys-color-surface);
 }
 
@@ -1426,7 +1426,7 @@ a.chip {
 .vote {
   padding: 0.25rem 0.75rem;
   border-radius: var(--md-sys-shape-corner-small);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   background: var(--md-sys-color-surface-container);
@@ -1473,7 +1473,7 @@ a.chip {
 }
 
 .stat > span {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--md-sys-color-on-surface-variant);
   letter-spacing: 0.3px;
 }
@@ -1607,7 +1607,7 @@ a.chip {
   padding: 2.25rem 0 1.75rem;
   border-top: none;
   color: var(--md-sys-color-on-surface-variant);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   background: var(--md-sys-color-surface-container-low);
 }
 
@@ -1632,7 +1632,7 @@ a.chip {
   justify-content: space-between;
   padding-top: 1.125rem;
   border-top: none;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
@@ -1747,7 +1747,7 @@ a[href^='mailto:'] {
     gap: 4px;
     font-family: var(--md-sys-typescale-font);
     /* rótulos da barra inferior crescem pouco: com fonte grande, cinco itens ainda cabem */
-    font-size: clamp(12px, 0.75rem, 13px);
+    font-size: clamp(13px, 0.8125rem, 14px);
     letter-spacing: 0;
     color: var(--md-sys-color-on-surface-variant);
     flex: 1 1 0;
@@ -3035,7 +3035,7 @@ a.card:active {
 .table-caption {
   caption-side: top;
   text-align: left;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.25rem;
   color: var(--md-sys-color-on-surface-variant);
   padding: 0 0 8px;

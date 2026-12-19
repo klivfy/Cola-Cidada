@@ -10,9 +10,11 @@
   min-height: 15rem;
   contain: layout;
 }
-.ad-label { margin: 0 0 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.ad-label { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .ad-ask { margin: 0 0 1rem; font-size: 0.875rem; line-height: 1.5; }
 .ad-actions { gap: 0.5rem; flex-wrap: wrap; }
 .ad-body { min-height: 12.5rem; }
 .ad-body .adsbygoogle { display: block; min-height: 12.5rem; }
+.ad-frame { display: block; width: 100%; min-height: 12.5rem; border: 0; background: transparent; }
+.ad-frame-body { margin: 0; background: transparent; }
 .ad-slot[hidden] { display: none; }

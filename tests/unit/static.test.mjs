@@ -52,6 +52,9 @@ test('service worker guarda o shell do Painel, sem JSON/views pesados', () => {
     'src/data/ceaps.json',
     'src/data/poderes.json',
     'src/data/emendas.json',
+    'src/data/cidades.json',
+    'src/data/prefeitos-cidades.json',
+    'src/data/cnpjs.json',
   ]) {
     assert.equal(sw.includes(`'/${f}'`), false, `${f} não deveria estar no APP_SHELL`);
   }
@@ -146,7 +149,7 @@ test('deploy Cloudflare não publica dependências nem código de desenvolviment
   assert.equal(config.assets.directory, './dist');
   assert.equal(config.build.command, 'npm run build:public');
   execFileSync(process.execPath, ['scripts/build-public.mjs'], { cwd: root });
-  for (const entry of ['index.html', 'sw.js', '_headers', 'src/main.js', 'fonts/public-sans-latin.woff2', 'fonts/archivo-latin.woff2', 'fonts/OFL-Public-Sans.txt', 'fonts/OFL-Archivo.txt']) {
+  for (const entry of ['index.html', 'anuncio.html', 'sw.js', '_headers', 'src/main.js', 'src/anuncio.js', 'fonts/public-sans-latin.woff2', 'fonts/archivo-latin.woff2', 'fonts/OFL-Public-Sans.txt', 'fonts/OFL-Archivo.txt']) {
     assert.ok(existsSync(new URL(`dist/${entry}`, root)), `${entry} ausente do pacote`);
   }
   for (const entry of ['node_modules', 'expo-app', 'tests', 'scripts', 'README.md', 'package.json', 'vercel.json']) {

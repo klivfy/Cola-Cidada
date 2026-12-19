@@ -1,4 +1,5 @@
 import { exportBackup, parseBackup, previewBackup } from '../backup';
+import { decryptBackup, encryptBackup, isEncryptedBackup } from '../backup-crypto';
 import { initialState, reduce } from '../state';
 import type { Politician } from '../types';
 
@@ -44,6 +45,14 @@ describe('backup', () => {
     expect(() => parseBackup('{"politicians":"x"}')).toThrow('Lista de políticos inválida');
     expect(() => parseBackup('{"politicians":[],"alerts":[{"id":"a"}]}')).toThrow('Alerta inválido');
     expect(previewBackup('lixo')).toBeNull();
+  });
+
+  it('cifra e abre a cópia com a mesma senha da web', async () => {
+    const json = exportBackup({ ...initialState(), politicians: [p] });
+    const packed = await encryptBackup(json, 'senha-forte');
+    expect(isEncryptedBackup(packed)).toBe(true);
+    expect(parseBackup(await decryptBackup(packed, 'senha-forte')).politicians).toEqual([p]);
+    await expect(decryptBackup(packed, 'outra-senha')).rejects.toThrow('Senha incorreta');
   });
 
   it('restaurar substitui tudo e trocar de cidade só muda o domicílio', () => {

@@ -69,7 +69,11 @@ export function render(root) {
 
       <section class="stack settings-section">
         <h2 class="h2">Backup & Portabilidade (Art. 18 LGPD)</h2>
-        <p class="muted" id="backup-limit">Para restaurar, escolha um arquivo JSON de até 5 MB.</p>
+        <p class="muted" id="backup-limit">Para restaurar, escolha um arquivo JSON de até 5 MB. Uma senha cifra o arquivo: a lista de acompanhados é dado sensível.</p>
+        <div>
+          <label class="label" for="backup-pass">Senha do backup (opcional na exportação)</label>
+          <input class="input" type="password" id="backup-pass" minlength="8" autocomplete="new-password" aria-describedby="backup-limit">
+        </div>
         <div class="row page-actions">
           <button type="button" class="btn outlined" id="export">
             <span class="mi" aria-hidden="true">download</span>Exportar backup
@@ -160,14 +164,29 @@ export function render(root) {
     }
   };
 
-  $('#export', root).onclick = () => {
+  $('#export', root).onclick = async () => {
+    const password = $('#backup-pass', root).value;
+    let body = store.exportJson();
+    let name = `monitor-cidadao-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    if (password) {
+      try {
+        const { encryptBackup } = await import('../backup-crypto.js');
+        body = await encryptBackup(body, password);
+        name = name.replace(/\.json$/, '.cifrado.json');
+      } catch (err) {
+        toast(err.message || 'Não foi possível cifrar o backup.', 'error');
+        return;
+      }
+    } else if (!confirm('Exportar sem senha? O arquivo mostra quem você acompanha. Cancele e informe uma senha para cifrar.')) {
+      return;
+    }
     const a = document.createElement('a');
-    const url = URL.createObjectURL(new Blob([store.exportJson()], { type: 'application/json' }));
+    const url = URL.createObjectURL(new Blob([body], { type: 'application/json' }));
     a.href = url;
-    a.download = `monitor-cidadao-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    toast('Backup exportado com sucesso.');
+    toast(password ? 'Backup cifrado exportado.' : 'Backup exportado com sucesso.');
   };
 
   const restore = $('#restore', root);
@@ -193,9 +212,19 @@ export function render(root) {
     if (!file) return finishRestore();
     if (file.size > 5_000_000) return finishRestore('O backup excede o limite de 5 MB. Escolha um arquivo menor.');
     restore.setAttribute('aria-busy', 'true');
-    const text = await file.text().catch(() => null);
+    let text = await file.text().catch(() => null);
     if (current !== attempt || !restore.isConnected || location.hash !== '#/perfil') return;
     if (text === null) return finishRestore('Não foi possível ler o arquivo de backup. Tente novamente.');
+    try {
+      const cryptoBackup = await import('../backup-crypto.js');
+      if (cryptoBackup.isEncryptedBackup(text)) {
+        const password = $('#backup-pass', root).value;
+        if (!password) return finishRestore('Este backup está cifrado. Informe a senha e escolha o arquivo de novo.');
+        text = await cryptoBackup.decryptBackup(text, password);
+      }
+    } catch (err) {
+      return finishRestore(err.message || 'Não foi possível abrir o backup cifrado.');
+    }
     const preview = store.previewImport(text);
     if (!preview) return finishRestore('Arquivo de backup inválido. Escolha um JSON exportado pelo aplicativo.');
     const valid = window.confirm(`Backup versão ${preview.version}\n${preview.politicians} pessoa(s) acompanhada(s)\n${preview.alerts} alerta(s)\n${preview.saved} registro(s) guardado(s)\n${preview.queries} consulta(s) salva(s)\nDomicílio: ${preview.domicile}\nTema: ${preview.theme}\n\nRestaurar? Isto substituirá a lista, os alertas, os registros guardados, as consultas salvas, o domicílio e todas as preferências atuais deste aparelho.`);
@@ -241,8 +270,7 @@ async function setupAds(root) {
     const turningOff = getConsent() === 'granted';
     setConsent(turningOff ? 'denied' : 'granted');
     paint();
-    // O script do Google já carregado só sai da página ao recarregar.
-    if (turningOff) toast('Anúncios desligados. Recarregue a página para parar de vez o script do Google.');
+    if (turningOff) toast('Anúncios desligados.');
   };
   paint();
 }

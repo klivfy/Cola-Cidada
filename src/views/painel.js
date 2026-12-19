@@ -4,7 +4,7 @@ import { store } from '../store.js';
 import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
-import { esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
+import { announce, esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
 import { creditsHtml } from '../creditos.js';
 import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
@@ -500,6 +500,7 @@ async function renderPanel(panel) {
       <p class="muted">Não foi possível carregar agora. Verifique a conexão e tente de novo.</p>
       <button class="btn outlined" id="painel-retry">Tentar de novo</button></div>`;
     $('#painel-retry', results).onclick = () => renderPanel(panel);
+    announce(panel, 'Não foi possível carregar a lista agora.');
     return;
   }
   if (!panel.isConnected || token !== panelToken) return;
@@ -519,6 +520,7 @@ async function renderPanel(panel) {
   }
   loaded = true;
   paint();
+  announce(panel, `${list.length} ${list.length === 1 ? 'pessoa carregada' : 'pessoas carregadas'} em ${section.label}.`);
 }
 
 async function renderBodies(results, count, ufSel) {

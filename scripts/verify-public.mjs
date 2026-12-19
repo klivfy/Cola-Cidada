@@ -55,6 +55,10 @@ export async function verifyPublic({
     if (h.get('content-security-policy') !== csp) failures.push('Content-Security-Policy diferente de _headers');
     if ((h.get('x-content-type-options') || '').toLowerCase() !== 'nosniff') failures.push('X-Content-Type-Options não é nosniff');
     if (h.get('referrer-policy') !== 'strict-origin-when-cross-origin') failures.push('Referrer-Policy inesperada');
+    if (!/max-age=31536000/.test(h.get('strict-transport-security') || '')) failures.push('Strict-Transport-Security ausente ou curto');
+    if ((h.get('x-frame-options') || '').toUpperCase() !== 'DENY') failures.push('X-Frame-Options não é DENY');
+    if ((h.get('cross-origin-opener-policy') || '') !== 'same-origin') failures.push('Cross-Origin-Opener-Policy não é same-origin');
+    if (!/camera=\(\)/.test(h.get('permissions-policy') || '')) failures.push('Permissions-Policy sem camera=()');
     if (!/<div id="app"|<script[^>]+src="\/?src\/main\.js"/.test(await response.text())) failures.push('/ não entrega o shell do app');
   } catch (error) {
     failures.push(`/ inacessível: ${error.message}`);

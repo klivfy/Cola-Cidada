@@ -39,7 +39,11 @@ test.describe('anúncios', () => {
     await page.getByRole('button', { name: 'Permitir anúncios' }).click();
     await expect.poll(() => google.length).toBe(1);
     expect(google[0]).toContain('client=ca-pub-1234567890123456');
-    expect(await page.evaluate(() => window.adsbygoogle.requestNonPersonalizedAds)).toBe(1);
+    const frame = page.frameLocator('iframe.ad-frame');
+    await expect(page.locator('iframe.ad-frame')).toHaveAttribute('sandbox', /allow-scripts/);
+    expect(await page.locator('iframe.ad-frame').getAttribute('sandbox')).not.toMatch(/allow-same-origin/);
+    expect(await frame.locator('body').evaluate(() => window.adsbygoogle.requestNonPersonalizedAds)).toBe(1);
+    expect(await page.evaluate(() => window.adsbygoogle)).toBeUndefined();
   });
 
   test('Perfil permite mudar a escolha; apagar dados locais a limpa', async ({ page }) => {
