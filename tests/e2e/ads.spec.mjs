@@ -39,6 +39,9 @@ test.afterEach(async ({ page }) => {
 });
 
 test.describe('anúncios', () => {
+  // brand.js pode ainda estar em voo quando o teste termina (o iframe do anúncio também o importa)
+  test.afterEach(async ({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
+
   test('sem escolha não chama o Google; "Permitir" carrega o script; "Agora não" some e persiste', async ({ page }) => {
     const google = await withAds(page);
     await seed(page);

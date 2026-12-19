@@ -7,7 +7,7 @@
 
 **Última atualização: 19 de dezembro de 2026.**
 
-Esta política explica, em linguagem simples, o que o Monitor Cidadão (https://monitor-cidadao.com.br/) guarda no seu aparelho, para que serve e como você controla. Ela complementa a seção **Privacidade & LGPD** do Perfil do app e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Guia Orientativo de Cookies da ANPD.
+Esta política explica, em linguagem simples, o que o Monitor Cidadão (https://monitor-cidadao.com.br/) guarda no seu aparelho, para que serve e como você controla. Ela complementa a seção **Privacidade e LGPD** do Perfil do app e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Guia Orientativo de Cookies da ANPD.
 
 Resumo:
 

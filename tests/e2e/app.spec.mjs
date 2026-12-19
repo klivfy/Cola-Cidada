@@ -377,7 +377,7 @@ test.describe('navegação entre telas', () => {
     await navLink(page, 'comparador').click(); // adiante na navegação
     // espera a tela nova montar antes de voltar: com a página lenta os dois hashchange se acumulariam e o app,
     // ao tratá-los, já leria o endereço final (inicio → inicio, sem transição)
-    await expect(page.locator('#view h1')).toContainText('Votações');
+    await expect(page.locator('#view h1')).toHaveText('Comparador');
     await page.goBack(); // para trás
     await expect(page.locator('#view h1')).toHaveText('Resumo do acompanhamento');
     const diag = async () => `ambiente: ${JSON.stringify(env)} chamadas: ${JSON.stringify(await page.evaluate(() => window.__vt))} hash: ${await page.evaluate(() => location.hash)}`;
@@ -395,7 +395,7 @@ test.describe('navegação entre telas', () => {
     });
     await navLink(page, 'comparador').click();
     await expect(page).toHaveURL(/#\/comparador$/);
-    await expect(page.locator('#view h1')).toContainText('Votações');
+    await expect(page.locator('#view h1')).toHaveText('Comparador');
     expect(await page.evaluate(() => window.__dirs)).toEqual([]);
   });
 });
@@ -406,14 +406,18 @@ test.describe('abas e carregamento', () => {
     await go(page, 'comparador');
     const tabs = page.locator('#job-tabs > button');
     const ind = page.locator('#job-tabs > .tab-ind');
+    // o indicador é um traço sob o rótulo: centrado na aba, mais estreito que ela e na metade de baixo
     const gap = async (tab) => {
       const [a, b] = await Promise.all([ind.boundingBox(), tab.boundingBox()]);
-      return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.width - b.width), Math.abs(a.height - b.height));
+      const off = Math.abs(a.x + a.width / 2 - (b.x + b.width / 2));
+      const inside = a.width > 0 && a.width <= b.width && a.y > b.y + b.height / 2 && a.y + a.height <= b.y + b.height;
+      return inside ? off : 99;
     };
     await expect(ind).toHaveClass(/ready/);
-    expect(await gap(tabs.nth(0)), 'indicador sobre a aba ativa').toBeLessThanOrEqual(1);
-    // a pílula passa a ser o indicador, não o botão
+    expect(await gap(tabs.nth(0)), 'indicador sob a aba ativa').toBeLessThanOrEqual(1);
+    // um só sinal de seleção: sem pílula no botão nem sublinhado do texto, que o traço já faz
     expect(await tabs.nth(0).evaluate((b) => getComputedStyle(b).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    expect(await tabs.nth(0).evaluate((b) => getComputedStyle(b).textDecorationLine)).toBe('none');
 
     const anim = await page.evaluate(() => {
       const btn = document.querySelectorAll('#job-tabs > button')[1];
@@ -550,7 +554,7 @@ test.describe('fluxos', () => {
     const ind = tabs.locator('.tab-ind');
     await expect.poll(async () => {
       const [a, b] = await Promise.all([ind.boundingBox(), tab.boundingBox()]);
-      return Math.max(Math.abs(a.x - b.x), Math.abs(a.width - b.width));
+      return Math.abs(a.x + a.width / 2 - (b.x + b.width / 2)) + (a.width <= b.width ? 0 : 99);
     }).toBeLessThanOrEqual(1);
   });
 
@@ -944,7 +948,8 @@ test.describe('fluxos', () => {
     await go(page, 'comparador');
     await expect(page).toHaveTitle(/Votações/);
     await page.locator('#job-tabs [data-job=medidas]').click();
-    await expect(page.locator('#view h1')).toHaveText('Medidas e emendas');
+    await expect(page.locator('#view h1')).toHaveText('Comparador');
+    await expect(page.locator('#comparador-blurb')).toContainText('Medidas provisórias');
     await expect(page).toHaveTitle(/Medidas e emendas/);
     await expect(page.locator('#house-tabs')).toBeHidden();
     await expect(page.locator('#medidas-pane .emendas-guide')).toBeVisible();

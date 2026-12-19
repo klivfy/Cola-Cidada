@@ -12,7 +12,7 @@ export function render(root) {
       <section class="stack settings-section" aria-labelledby="ck-1">
         <h2 class="h2" id="ck-1">1. Introdução e data de atualização</h2>
         <p><b>Última atualização: ${COOKIES_UPDATED}.</b></p>
-        <p>Esta política explica, em linguagem simples, o que o ${APP_NAME} (${SITE_ORIGIN.replace('https://', '')}) guarda no seu aparelho, para que serve e como você controla. Ela complementa a seção <b>Privacidade &amp; LGPD</b> do <a href="#/perfil">Perfil</a> e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Guia Orientativo de Cookies da ANPD.</p>
+        <p>Esta política explica, em linguagem simples, o que o ${APP_NAME} (${SITE_ORIGIN.replace('https://', '')}) guarda no seu aparelho, para que serve e como você controla. Ela complementa a seção <b>Privacidade e LGPD</b> do <a href="#/perfil">Perfil</a> e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Guia Orientativo de Cookies da ANPD.</p>
         <ul class="stack u-gap-8">
           <li><b>O site não grava cookies próprios.</b></li>
           <li><b>Não usamos ferramentas de medição de audiência, pixels de rede social, vídeos incorporados nem mapas de terceiros.</b></li>
