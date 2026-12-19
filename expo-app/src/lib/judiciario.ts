@@ -155,3 +155,21 @@ export const magistrateRoles = () =>
       return [c.roleKey, { label, term: c.vitalicio ? 0 : 2 }];
     })
   ) as Record<string, { label: string; term: number }>;
+
+// Painel: todos os tribunais e conselhos viram uma única aba "Judiciário"; o órgão se escolhe dentro dela.
+// As chaves antigas (stf, stj, ...) continuam valendo em consultas salvas e links.
+export const JUDICIARIO_TAB = 'judiciario';
+export const JUDICIARIO_HINT = 'Tribunais superiores e conselhos do Judiciário federal: escolha o órgão dentro da aba';
+
+/** Aba do Painel que contém a seção `key`: qualquer órgão do Judiciário cai em "judiciario". */
+export const tabOf = (key: string): string => (isCourtSource(key) ? JUDICIARIO_TAB : key);
+
+/** Seções do Painel com os órgãos do Judiciário agrupados numa aba só, na posição do primeiro. */
+export function tabSections<T extends { key: string }>(sections: T[]): { key: string; label: string; hint?: string }[] {
+  const out: { key: string; label: string; hint?: string }[] = [];
+  for (const s of sections) {
+    if (!isCourtSource(s.key)) out.push(s as any);
+    else if (!out.some((o) => o.key === JUDICIARIO_TAB)) out.push({ key: JUDICIARIO_TAB, label: 'Judiciário', hint: JUDICIARIO_HINT });
+  }
+  return out;
+}
