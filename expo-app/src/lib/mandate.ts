@@ -1,15 +1,16 @@
+import { isVitalicioMagistrate, magistrateRoles } from './judiciario';
 import type { Politician, RoleKey } from './types';
 
 export const ROLES: Record<RoleKey, { label: string; term: number }> = {
   presidente: { label: 'Presidente', term: 4 },
-  'ministro-stf': { label: 'Ministro(a) do STF', term: 0 },
+  ...(magistrateRoles() as Record<string, { label: string; term: number }>),
   governador: { label: 'Governador(a)', term: 4 },
   prefeito: { label: 'Prefeito(a)', term: 4 },
   senador: { label: 'Senador(a)', term: 8 },
   'dep-federal': { label: 'Deputado(a) Federal', term: 4 },
   'dep-estadual': { label: 'Deputado(a) Estadual', term: 4 },
   vereador: { label: 'Vereador(a)', term: 4 },
-};
+} as Record<RoleKey, { label: string; term: number }>;
 
 /**
  * Mandatos eleitos em 2026: posse em 6/jan/2027 (Presidente e Governadores, EC 111) ou 1/fev/2027
@@ -44,14 +45,14 @@ export interface MandateProgress {
   label: string;
   end?: string;
   ended?: boolean;
-  /** sem mandato com fim (ministros do STF): a barra não se aplica */
+  /** sem mandato com fim (ministros vitalícios): a barra não se aplica */
   open?: boolean;
 }
 
-export function mandateProgress(p: Pick<Politician, 'mandate' | 'roleKey' | 'uf'>, now: Date = new Date()): MandateProgress {
+export function mandateProgress(p: Pick<Politician, 'mandate' | 'roleKey' | 'uf'> & { source?: string }, now: Date = new Date()): MandateProgress {
   const [start, end] = p.mandate ?? defaultMandate(p.roleKey, p.uf) ?? [];
-  // ministros do STF não têm mandato: o cargo é vitalício, até a aposentadoria compulsória aos 75 anos
-  if (!start || !end) return { pct: 0, label: p.roleKey === 'ministro-stf' ? 'Cargo vitalício (até os 75 anos)' : '—', open: true };
+  // Ministros vitalícios não têm mandato com fim; TSE (biênio) traz mandate no JSON.
+  if (!start || !end) return { pct: 0, label: isVitalicioMagistrate(p) ? 'Cargo vitalício (até os 75 anos)' : '—', open: true };
   const s = new Date(start).getTime();
   const e = new Date(end).getTime();
   const pct = Math.max(0, Math.min(100, ((now.getTime() - s) / (e - s)) * 100));

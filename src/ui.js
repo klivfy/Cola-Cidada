@@ -1,6 +1,7 @@
 // Utilitários de UI e domínio.
 import { spring, project, rubberband, velocityFrom, prefersReducedMotion } from './motion.js';
 import { partyName, partyFlag, stateFlag, birthplace, isMagistrate } from './simbolos.js';
+import { isVitalicioMagistrate, magistrateRoles } from './judiciario.js';
 import { safeUrl } from './urls.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
@@ -79,7 +80,7 @@ export function partyChip(p, cls = '') {
 
 export const ROLES = {
   presidente: { label: 'Presidente', term: 4 },
-  'ministro-stf': { label: 'Ministro(a) do STF', term: 0 },
+  ...magistrateRoles(),
   governador: { label: 'Governador(a)', term: 4 },
   prefeito: { label: 'Prefeito(a)', term: 4 },
   senador: { label: 'Senador(a)', term: 8 },
@@ -113,8 +114,8 @@ const LEGACY_STATE_MANDATE = '2023-03-15|2027-03-14';
 export function mandateProgress(p) {
   const stored = p.mandate && p.mandate.join('|') !== LEGACY_STATE_MANDATE ? p.mandate : null;
   const [start, end] = stored || defaultMandate(p.roleKey, p.uf) || [];
-  // Ministros do STF não têm mandato: o cargo é vitalício, até a aposentadoria compulsória aos 75 anos.
-  if (!start) return { pct: 0, label: p.roleKey === 'ministro-stf' ? 'Cargo vitalício (até os 75 anos)' : '—', open: true };
+  // Ministros vitalícios (STF, STJ, TST, STM) não têm mandato com fim; TSE tem biênio.
+  if (!start) return { pct: 0, label: isVitalicioMagistrate(p) ? 'Cargo vitalício (até os 75 anos)' : '—', open: true };
   const s = new Date(start), e = new Date(end), now = new Date();
   const pct = Math.max(0, Math.min(100, ((now - s) / (e - s)) * 100));
   const left = Math.ceil((e - now) / 864e5);

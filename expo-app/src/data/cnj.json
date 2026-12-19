@@ -1,0 +1,316 @@
+{
+ "fonte": "Wikipédia (Conselho Nacional de Justiça · composição atual), conferida com o portal do CNJ",
+ "consultadoEm": "2026-12-18",
+ "vaga": "",
+ "ministros": [
+  {
+   "id": "cnj-edson-fachin",
+   "name": "Cons. Edson Fachin",
+   "fullName": "Luiz Edson Fachin",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2025-09-29",
+   "indicadoPor": "Supremo Tribunal Federal",
+   "origem": "STF",
+   "mandate": [
+    "2025-09-29",
+    "2027-09-28"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal.",
+   "cargo": "Presidente",
+   "photo": "/fotos/stf/edson-fachin.jpg",
+   "fotoCredito": {
+    "autor": "Marcelo Camargo/Agência Brasil",
+    "licenca": "CC BY 3.0 br",
+    "url": "https://commons.wikimedia.org/wiki/File:Luiz_Edson_Fachin-12-05.2015.jpg"
+   },
+   "naturalidade": {
+    "cidade": "Rondinha",
+    "uf": "RS"
+   }
+  },
+  {
+   "id": "cnj-benedito-goncalves",
+   "name": "Cons. Benedito Gonçalves",
+   "fullName": "Benedito Gonçalves",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-08-25",
+   "indicadoPor": "Superior Tribunal de Justiça",
+   "origem": "STJ",
+   "mandate": [
+    "2026-08-25",
+    "2028-08-24"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal.",
+   "cargo": "Corregedor Nacional de Justiça",
+   "photo": "/fotos/cnj/benedito-goncalves.jpg",
+   "fotoCredito": {
+    "autor": "Comissão Nacional da Verdade",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Benedito_Gon%C3%A7alves.png"
+   }
+  },
+  {
+   "id": "cnj-katia-magalhaes-arruda",
+   "name": "Cons. Kátia Magalhães Arruda",
+   "fullName": "Kátia Magalhães Arruda",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-05-18",
+   "indicadoPor": "Tribunal Superior do Trabalho",
+   "origem": "TST",
+   "mandate": [
+    "2026-05-18",
+    "2028-05-17"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal.",
+   "photo": "/fotos/cnj/katia-magalhaes-arruda.jpg",
+   "fotoCredito": {
+    "autor": "Senado Federal",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Plen%C3%A1rio_do_Senado_(34452830573).jpg"
+   }
+  },
+  {
+   "id": "cnj-jaceguara-dantas-da-silva",
+   "name": "Cons. Jaceguara Dantas da Silva",
+   "fullName": "Jaceguara Dantas da Silva",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-02-03",
+   "indicadoPor": "Supremo Tribunal Federal",
+   "origem": "TJ-MS",
+   "mandate": [
+    "2026-02-03",
+    "2028-02-02"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-fabio-francisco-esteves",
+   "name": "Cons. Fábio Francisco Esteves",
+   "fullName": "Fábio Francisco Esteves",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-05-18",
+   "indicadoPor": "Supremo Tribunal Federal",
+   "origem": "TJDFT",
+   "mandate": [
+    "2026-05-18",
+    "2028-05-17"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-andrea-cunha-esmeraldo",
+   "name": "Cons. Andréa Cunha Esmeraldo",
+   "fullName": "Andréa Cunha Esmeraldo",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-05-18",
+   "indicadoPor": "Superior Tribunal de Justiça",
+   "origem": "TRF-2",
+   "mandate": [
+    "2026-05-18",
+    "2028-05-17"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-ilan-presser",
+   "name": "Cons. Ilan Presser",
+   "fullName": "Ilan Presser",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-05-18",
+   "indicadoPor": "Superior Tribunal de Justiça",
+   "origem": "TRF-3",
+   "mandate": [
+    "2026-05-18",
+    "2028-05-17"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-paulo-regis-machado-botelho",
+   "name": "Cons. Paulo Regis Machado Botelho",
+   "fullName": "Paulo Regis Machado Botelho",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-05-18",
+   "indicadoPor": "Tribunal Superior do Trabalho",
+   "origem": "TRT-7",
+   "mandate": [
+    "2026-05-18",
+    "2028-05-17"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-noemia-aparecida-garcia-porto",
+   "name": "Cons. Noemia Aparecida Garcia Porto",
+   "fullName": "Noemia Aparecida Garcia Porto",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-05-18",
+   "indicadoPor": "Tribunal Superior do Trabalho",
+   "origem": "TRT-10",
+   "mandate": [
+    "2026-05-18",
+    "2028-05-17"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-silvio-amorim-junior",
+   "name": "Cons. Silvio Amorim Junior",
+   "fullName": "Silvio Amorim Junior",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2025-11-18",
+   "indicadoPor": "Procurador-Geral da República",
+   "origem": "MPF",
+   "mandate": [
+    "2025-11-18",
+    "2027-11-17"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-carlos-vinicius-alves-ribeiro",
+   "name": "Cons. Carlos Vinícius Alves Ribeiro",
+   "fullName": "Carlos Vinícius Alves Ribeiro",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2026-08-07",
+   "indicadoPor": "Procurador-Geral da República",
+   "origem": "MP-GO",
+   "mandate": [
+    "2026-08-07",
+    "2028-08-06"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-ulisses-rabaneda-dos-santos",
+   "name": "Cons. Ulisses Rabaneda dos Santos",
+   "fullName": "Ulisses Rabaneda dos Santos",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2025-02-11",
+   "indicadoPor": "Conselho Federal da OAB",
+   "origem": "OAB-MT",
+   "mandate": [
+    "2025-02-11",
+    "2027-02-10"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-marcello-terto-e-silva",
+   "name": "Cons. Marcello Terto e Silva",
+   "fullName": "Marcello Terto e Silva",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2025-02-11",
+   "indicadoPor": "Conselho Federal da OAB",
+   "origem": "OAB-GO",
+   "mandate": [
+    "2025-02-11",
+    "2027-02-10"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-daiane-nogueira-de-lira",
+   "name": "Cons. Daiane Nogueira de Lira",
+   "fullName": "Daiane Nogueira de Lira",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2024-02-01",
+   "indicadoPor": "Câmara dos Deputados",
+   "origem": "AGU",
+   "mandate": [
+    "2024-02-01",
+    "2026-01-31"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  },
+  {
+   "id": "cnj-rodrigo-badaro-almeida-de-castro",
+   "name": "Cons. Rodrigo Badaró Almeida de Castro",
+   "fullName": "Rodrigo Badaró Almeida de Castro",
+   "party": "—",
+   "role": "Conselheiro do CNJ",
+   "roleKey": "conselheiro-cnj",
+   "house": "Conselho Nacional de Justiça",
+   "source": "cnj",
+   "state": "BR",
+   "posse": "2025-03-11",
+   "indicadoPor": "Senado Federal",
+   "origem": "OAB-DF",
+   "mandate": [
+    "2025-03-11",
+    "2027-03-10"
+   ],
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+  }
+ ]
+}

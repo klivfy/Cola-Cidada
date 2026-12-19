@@ -4,6 +4,7 @@ import cnpjs from '@/data/cnpjs.json';
 import entes from '@/data/entes.json';
 
 import { CITIES, UNITS } from './directory';
+import { COURT_SECTIONS } from './judiciario';
 
 const SICONFI = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 const cache = new Map<string, any>();
@@ -142,7 +143,16 @@ export const federalBodies = (): Body[] => [
   { key: 'presidencia', name: 'Presidência da República (Governo Federal)', ente: UNIAO, budget: true, portal: 'https://portaldatransparencia.gov.br/', portalLabel: 'Portal da Transparência' },
   { key: 'camara', name: 'Câmara dos Deputados', ente: UNIAO, poder: 'L', match: /^Câmara dos Deputados/i, portal: 'https://www2.camara.leg.br/transparencia', portalLabel: 'Transparência da Câmara' },
   { key: 'senado', name: 'Senado Federal', ente: UNIAO, poder: 'L', match: /^Senado Federal/i, portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado' },
-  { key: 'stf', name: 'Supremo Tribunal Federal', ente: UNIAO, poder: 'J', match: /^Supremo Tribunal Federal/i, heavy: true, portal: 'https://portal.stf.jus.br/transparencia/', portalLabel: 'Transparência do STF' },
+  ...COURT_SECTIONS.map((c) => ({
+    key: c.key,
+    name: c.house,
+    ente: UNIAO,
+    poder: 'J',
+    match: c.match,
+    heavy: true,
+    portal: c.transparency,
+    portalLabel: c.transparencyLabel,
+  })),
 ];
 
 export function stateBodies(uf: string): Body[] {

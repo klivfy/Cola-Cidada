@@ -2,7 +2,7 @@
 
 Transparência sobre quem ocupa cada cargo público, aberta para qualquer pessoa. Desenvolvido pela **Klivfy Tecnologia**.
 
-Aplicação web com um **Painel Público** de Presidente e vice, ministros do STF, senadores, deputados federais, governadores,
+Aplicação web com um **Painel Público** de Presidente e vice, ministros dos tribunais superiores (STF, STJ, TST, TSE e STM), senadores, deputados federais, governadores,
 deputados estaduais e distritais, prefeitos e vereadores das 26 capitais e das duas maiores cidades de cada estado, mais as **contas** da Presidência, da Câmara, do Senado,
 do STF, dos 27 governos e assembleias e das prefeituras e câmaras dessas cidades. Nada é escolhido antes: a pessoa consulta
 qualquer perfil e, só depois de vê-lo, pode **acompanhar** quem quiser (votações, gastos e alertas).
@@ -211,9 +211,11 @@ node scripts/build-regional-data.mjs <cand2026> <cand2024> <bem2026> <bem2024>
   Para atualizar: `node scripts/build-emendas.mjs [pasta-do-zip-extraído]` (sem argumento, baixa e extrai com `unzip`).
 - **Frentes parlamentares e comissões:** o perfil do deputado federal lista as frentes da legislatura atual (API da Câmara) e o do senador
   mostra as comissões em que atua hoje (API do Senado), ambas consultadas ao vivo.
-- **STF:** `src/data/stf.json` (composição, posse, quem indicou e ano da aposentadoria compulsória). Ministros não têm mandato nem ficha eleitoral.
+- **STF e tribunais superiores:** `src/data/stf.json`, `stj.json`, `tst.json`, `tse.json`, `stm.json` e `cnj.json` (composição, posse,
+  indicação; STM traz aposentadoria compulsória quando conhecida). Ministros vitalícios não têm mandato nem ficha eleitoral; no TSE e no CNJ o
+  mandato é de biênio (titulares e substitutos no TSE; conselheiros no CNJ). Metadados comuns em `src/judiciario.js`.
 - **Contas (aba Contas do Painel):** consultadas ao vivo no Siconfi (`apidatalake.tesouro.gov.br`), sem chave. Governo Federal, estados e
-  capitais e cidades-polo mostram receita arrecadada e despesa empenhada, liquidada e paga no período mais recente entregue; Câmara, Senado, STF,
-  assembleias e câmaras municipais mostram o gasto com pessoal em 12 meses e o peso na receita corrente líquida. Os códigos IBGE ficam em
-  `src/data/entes.json`. Dois cuidados com o Siconfi: o espaço da URL vai como `%20` (com `+` a resposta vem sem CORS), e cada
+  capitais e cidades-polo mostram receita arrecadada e despesa empenhada, liquidada e paga no período mais recente entregue; Câmara, Senado,
+  STF, STJ, TST, TSE, STM, CNJ, assembleias e câmaras municipais mostram o gasto com pessoal em 12 meses e o peso na receita corrente líquida.
+  Os códigos IBGE ficam em `src/data/entes.json`. Dois cuidados com o Siconfi: o espaço da URL vai como `%20` (com `+` a resposta vem sem CORS), e cada
   consulta leva `&origem=<host do app>`, porque a CDN deles guarda o cabeçalho CORS de quem pediu a URL primeiro e o repete para todos.

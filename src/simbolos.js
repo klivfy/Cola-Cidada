@@ -2,12 +2,13 @@
 // STF e demais magistrados, que não têm vínculo partidário, o estado onde nasceram no lugar do partido.
 // Os arquivos e as licenças ficam em src/data/simbolos.js (gerado por scripts/build-simbolos.mjs).
 import { PARTIDOS, BANDEIRAS } from './data/simbolos.js';
+import { isMagistrate as magistrateOf } from './judiciario.js';
 
 // "PC do B" e "PCdoB", "UNIÃO" e "Uniao" dão a mesma chave
 export const partyKey = (sigla = '') => String(sigla).normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
 
-/** Magistrado (STF; vale para qualquer órgão do Judiciário que entre no app): não tem vínculo ativo com partido. */
-export const isMagistrate = (p) => p?.roleKey === 'ministro-stf' || p?.source === 'stf';
+/** Magistrado (tribunais superiores): não tem vínculo ativo com partido. */
+export const isMagistrate = magistrateOf;
 
 const NO_PARTY = new Set(['', '—', '-', 'SPARTIDO', 'SEMPARTIDO']);
 /** Sigla do partido, ou '' para quem não tem (sem partido, magistrado). */

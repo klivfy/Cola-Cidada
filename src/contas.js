@@ -1,6 +1,7 @@
 // Contas públicas pelo Siconfi (Tesouro Nacional): o que cada ente arrecadou e gastou (RREO) e quanto cada órgão
 // gasta com pessoal (RGF). Mesmos dados que estados, municípios e União entregam por lei (LRF), sem chave de acesso.
 import { FEDERATION_UNITS } from './api.js';
+import { COURT_SECTIONS } from './judiciario.js';
 
 const SICONFI = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 const cache = new Map();
@@ -132,6 +133,17 @@ export const UNIAO = { kind: 'uniao', ibge: 1 };
 
 // Cada órgão sabe de onde vêm as contas dele e onde fica o portal oficial de transparência.
 export function federalBodies() {
+  const courts = COURT_SECTIONS.map((c) => ({
+    key: c.key,
+    name: c.house,
+    icon: 'gavel',
+    ente: UNIAO,
+    poder: 'J',
+    match: c.match,
+    heavy: true,
+    portal: c.transparency,
+    portalLabel: c.transparencyLabel,
+  }));
   return [
     {
       key: 'presidencia', name: 'Presidência da República (Governo Federal)', icon: 'account_balance',
@@ -148,11 +160,7 @@ export function federalBodies() {
       ente: UNIAO, poder: 'L', match: /^Senado Federal/i,
       portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado',
     },
-    {
-      key: 'stf', name: 'Supremo Tribunal Federal', icon: 'gavel',
-      ente: UNIAO, poder: 'J', match: /^Supremo Tribunal Federal/i, heavy: true,
-      portal: 'https://portal.stf.jus.br/transparencia/', portalLabel: 'Transparência do STF',
-    },
+    ...courts,
   ];
 }
 

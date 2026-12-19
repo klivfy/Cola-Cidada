@@ -1,0 +1,334 @@
+{
+ "fonte": "Wikipédia (Tribunal Superior Eleitoral · composição), atualizada em 26 de outubro de 2026 no verbete",
+ "consultadoEm": "2026-12-18",
+ "vaga": "Uma vaga de ministro substituto jurista está aberta.",
+ "ministros": [
+  {
+   "id": "tse-kassio-nunes-marques",
+   "name": "Min. Kassio Nunes Marques",
+   "fullName": "Kassio Nunes Marques",
+   "party": "—",
+   "role": "Ministro do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2023-05-25",
+   "cargo": "Presidente",
+   "origem": "STF",
+   "mandate": [
+    "2023-05-25",
+    "2027-05-24"
+   ],
+   "nota": "Mandato de biênio no TSE, com recondução (até dois biênios). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/stf/nunes-marques.jpg",
+   "fotoCredito": {
+    "autor": "TSE - Tribunal Superior Eleitoral",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Nunes_Marques,_February_2025_(cropped).jpg"
+   },
+   "naturalidade": {
+    "cidade": "Teresina",
+    "uf": "PI"
+   }
+  },
+  {
+   "id": "tse-andre-mendonca",
+   "name": "Min. André Mendonça",
+   "fullName": "André Mendonça",
+   "party": "—",
+   "role": "Ministro do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2024-06-25",
+   "cargo": "Vice-presidente",
+   "origem": "STF",
+   "mandate": [
+    "2024-06-25",
+    "2026-06-24"
+   ],
+   "nota": "Mandato de biênio no TSE (até dois biênios). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/stf/andre-mendonca.jpg",
+   "fotoCredito": {
+    "autor": "Rosinei Coutinho/STF",
+    "licenca": "Attribution",
+    "url": "https://commons.wikimedia.org/wiki/File:Ministro_Andr%C3%A9_Mendon%C3%A7a_em_outubro_de_2025_(3x4).jpg"
+   },
+   "naturalidade": {
+    "cidade": "Santos",
+    "uf": "SP"
+   }
+  },
+  {
+   "id": "tse-dias-toffoli",
+   "name": "Min. Dias Toffoli",
+   "fullName": "Dias Toffoli",
+   "party": "—",
+   "role": "Ministro do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2026-06-09",
+   "origem": "STF",
+   "mandate": [
+    "2026-06-09",
+    "2028-06-08"
+   ],
+   "nota": "Mandato de biênio no TSE (até dois biênios). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/stf/dias-toffoli.jpg",
+   "fotoCredito": {
+    "autor": "Geraldo Magela/Agência Senado",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Toffoli_aniversario_da_constitui%C3%A7%C3%A3o.jpg"
+   },
+   "naturalidade": {
+    "cidade": "Marília",
+    "uf": "SP"
+   }
+  },
+  {
+   "id": "tse-ricardo-villas-boas-cueva",
+   "name": "Min. Ricardo Villas Bôas Cueva",
+   "fullName": "Ricardo Villas Bôas Cueva",
+   "party": "—",
+   "role": "Ministro do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2025-12-16",
+   "cargo": "Corregedor",
+   "origem": "STJ",
+   "mandate": [
+    "2025-12-16",
+    "2027-12-15"
+   ],
+   "nota": "Mandato de biênio no TSE (até dois biênios). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/tse/ricardo-villas-boas-cueva.jpg",
+   "fotoCredito": {
+    "autor": "Jose Alberto / Superior Tribunal de Justiça",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ricardo_Villas_B%C3%B4as_Cueva.jpg"
+   }
+  },
+  {
+   "id": "tse-sebastiao-reis-junior",
+   "name": "Min. Sebastião Reis Júnior",
+   "fullName": "Sebastião Reis Júnior",
+   "party": "—",
+   "role": "Ministro do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2026-09-29",
+   "origem": "STJ",
+   "mandate": [
+    "2026-09-29",
+    "2028-09-28"
+   ],
+   "nota": "Mandato de biênio no TSE (até dois biênios). Pode ser ministro de outro tribunal em paralelo."
+  },
+  {
+   "id": "tse-floriano-de-azevedo-marques-neto",
+   "name": "Min. Floriano de Azevedo Marques Neto",
+   "fullName": "Floriano de Azevedo Marques Neto",
+   "party": "—",
+   "role": "Ministro do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2023-05-30",
+   "origem": "Jurista",
+   "mandate": [
+    "2023-05-30",
+    "2027-05-29"
+   ],
+   "nota": "Mandato de biênio no TSE, com recondução (até dois biênios). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/tse/floriano-de-azevedo-marques-neto.jpg",
+   "fotoCredito": {
+    "autor": "O Tribunal da Democracia",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Solenidade_pela_posse_dos_Ministros_Estela_Aranha_e_Floriano_Marques_143.jpg"
+   }
+  },
+  {
+   "id": "tse-estela-aranha",
+   "name": "Min. Estela Aranha",
+   "fullName": "Estela Aranha",
+   "party": "—",
+   "role": "Ministro do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2025-08-01",
+   "origem": "Jurista",
+   "mandate": [
+    "2025-08-01",
+    "2027-07-31"
+   ],
+   "nota": "Mandato de biênio no TSE (até dois biênios). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/tse/estela-aranha.jpg",
+   "fotoCredito": {
+    "autor": "O Tribunal da Democracia",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Solenidade_pela_posse_dos_Ministros_Estela_Aranha_e_Floriano_Marques_145.jpg"
+   }
+  },
+  {
+   "id": "tse-gilmar-mendes",
+   "name": "Min. Gilmar Mendes",
+   "fullName": "Gilmar Mendes",
+   "party": "—",
+   "role": "Ministro substituto do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2023-06-13",
+   "origem": "STF",
+   "cargo": "Substituto",
+   "mandate": [
+    "2023-06-13",
+    "2025-06-12"
+   ],
+   "nota": "Ministro substituto do TSE (biênio). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/stf/gilmar-mendes.jpg",
+   "fotoCredito": {
+    "autor": "Fabio Rodrigues Pozzebom/ABr",
+    "licenca": "CC BY 3.0 br",
+    "url": "https://commons.wikimedia.org/wiki/File:Gilmar_Mendes_(cropped).jpg"
+   },
+   "naturalidade": {
+    "cidade": "Diamantino",
+    "uf": "MT"
+   }
+  },
+  {
+   "id": "tse-cristiano-zanin",
+   "name": "Min. Cristiano Zanin",
+   "fullName": "Cristiano Zanin",
+   "party": "—",
+   "role": "Ministro substituto do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2024-08-13",
+   "origem": "STF",
+   "cargo": "Substituto",
+   "mandate": [
+    "2024-08-13",
+    "2026-08-12"
+   ],
+   "nota": "Ministro substituto do TSE (biênio). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/stf/cristiano-zanin.jpg",
+   "fotoCredito": {
+    "autor": "Rosinei Coutinho/STF",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:17.06.2026_-_Cristiano_Zanin_(cropped).jpg"
+   },
+   "naturalidade": {
+    "cidade": "Piracicaba",
+    "uf": "SP"
+   }
+  },
+  {
+   "id": "tse-flavio-dino",
+   "name": "Min. Flávio Dino",
+   "fullName": "Flávio Dino",
+   "party": "—",
+   "role": "Ministro substituto do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2026-06-11",
+   "origem": "STF",
+   "cargo": "Substituto",
+   "mandate": [
+    "2026-06-11",
+    "2028-06-10"
+   ],
+   "nota": "Ministro substituto do TSE (biênio). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/stf/flavio-dino.jpg",
+   "fotoCredito": {
+    "autor": "Gustavo Moreno/STF",
+    "licenca": "Attribution",
+    "url": "https://commons.wikimedia.org/wiki/File:Fl%C3%A1vio_Dino_no_voto_da_A%C3%A7%C3%A3o_Penal_(AP)_2668_(cropped).jpg"
+   },
+   "naturalidade": {
+    "cidade": "São Luís",
+    "uf": "MA"
+   }
+  },
+  {
+   "id": "tse-marco-aurelio-bellizze",
+   "name": "Min. Marco Aurélio Bellizze",
+   "fullName": "Marco Aurélio Bellizze",
+   "party": "—",
+   "role": "Ministro substituto do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2026-04-28",
+   "origem": "STJ",
+   "cargo": "Substituto",
+   "mandate": [
+    "2026-04-28",
+    "2028-04-27"
+   ],
+   "nota": "Ministro substituto do TSE (biênio). Pode ser ministro de outro tribunal em paralelo.",
+   "photo": "/fotos/tse/marco-aurelio-bellizze.jpg",
+   "fotoCredito": {
+    "autor": "O Tribunal da Democracia",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:2026-04-28_Marco_Aur%C3%A9lio_Bellizze_toma_posse_como_ministro_substituto_do_TSE_-_079_(cropped).jpg"
+   }
+  },
+  {
+   "id": "tse-sergio-kukina",
+   "name": "Min. Sérgio Kukina",
+   "fullName": "Sérgio Kukina",
+   "party": "—",
+   "role": "Ministro substituto do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2026-10-08",
+   "origem": "STJ",
+   "cargo": "Substituto",
+   "mandate": [
+    "2026-10-08",
+    "2028-10-07"
+   ],
+   "nota": "Ministro substituto do TSE (biênio). Pode ser ministro de outro tribunal em paralelo."
+  },
+  {
+   "id": "tse-naue-bernardo-pinheiro-de-azevedo",
+   "name": "Min. Nauê Bernardo Pinheiro de Azevedo",
+   "fullName": "Nauê Bernardo Pinheiro de Azevedo",
+   "party": "—",
+   "role": "Ministro substituto do TSE",
+   "roleKey": "ministro-tse",
+   "house": "Tribunal Superior Eleitoral",
+   "source": "tse",
+   "state": "BR",
+   "posse": "2026-03-17",
+   "origem": "Jurista",
+   "cargo": "Substituto",
+   "mandate": [
+    "2026-03-17",
+    "2028-03-16"
+   ],
+   "nota": "Ministro substituto do TSE (biênio). Pode ser ministro de outro tribunal em paralelo."
+  }
+ ]
+}

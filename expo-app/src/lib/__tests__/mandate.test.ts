@@ -14,18 +14,21 @@ describe('defaultMandate', () => {
     expect(defaultMandate('dep-estadual', 'MG')).toEqual(['2027-02-01', '2031-01-31']);
   });
 
-  it('todo cargo tem rótulo; todos, menos ministro do STF, têm mandato', () => {
+  it('todo cargo tem rótulo; magistrados não têm mandato padrão (TSE traz biênio no JSON)', () => {
     for (const k of Object.keys(ROLES) as (keyof typeof ROLES)[]) {
       expect(ROLES[k].label).toBeTruthy();
-      if (k === 'ministro-stf') expect(defaultMandate(k)).toBeUndefined();
+      if (String(k).startsWith('ministro-') || k === 'conselheiro-cnj') expect(defaultMandate(k)).toBeUndefined();
       else expect(defaultMandate(k)).toBeDefined();
     }
   });
 
-  it('ministro do STF não tem barra de mandato: o cargo é vitalício', () => {
-    const m = mandateProgress({ roleKey: 'ministro-stf', uf: 'BR', mandate: null });
+  it('ministro vitalício não tem barra de mandato; TSE usa o biênio informado', () => {
+    const m = mandateProgress({ roleKey: 'ministro-stf', uf: 'BR', mandate: null, source: 'stf' });
     expect(m.open).toBe(true);
     expect(m.label).toMatch(/vitalício/);
+    const tse = mandateProgress({ roleKey: 'ministro-tse', uf: 'BR', mandate: ['2024-06-25', '2026-06-24'], source: 'tse' });
+    expect(tse.open).toBeFalsy();
+    expect(tse.pct).toBeGreaterThanOrEqual(0);
   });
 });
 

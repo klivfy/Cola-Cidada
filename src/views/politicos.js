@@ -16,6 +16,7 @@ import {
 import { ROLES, avatar, partyChip, esc, mandateProgress, modal, fmtDate, VOTE_CLASS, brl, toast, tablist, skeleton } from '../ui.js';
 import { deputyPlenaryStats, senatorPlenaryStats } from '../plenary.js';
 import { birthplace, isMagistrate, partyOrBirth, photoCredit } from '../simbolos.js';
+import { courtByKey } from '../judiciario.js';
 import { plenaryPanelHtml } from './plenaryPanel.js';
 import { openDossierModal } from '../dossier.js';
 import { openShareModal } from '../share.js';
@@ -141,14 +142,20 @@ function creditHtml(p) {
 
 const longDate = (iso) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
-// Ficha do cargo para quem não é parlamentar: Presidente, governadores, prefeitos e ministros do STF.
-function officeHtml(p, isStf) {
-  const rows = isStf
+// Ficha do cargo para quem não é parlamentar federal: Executivo e magistrados dos tribunais superiores.
+function officeHtml(p, magistrate) {
+  const court =
+    courtByKey(p.source) ||
+    courtByKey(String(p.roleKey || '').replace(/^ministro-/, '').replace(/^conselheiro-/, ''));
+  const sinceLabel = court ? `No ${court.label} desde` : 'No cargo desde';
+  const rows = magistrate
     ? [
-        ['Cargo', p.cargo || 'Ministro(a)'],
+        ['Órgão', p.house || court?.house],
+        ['Cargo', p.cargo || (p.roleKey === 'conselheiro-cnj' ? 'Conselheiro(a)' : 'Ministro(a)')],
         ['Nome completo', p.fullName],
         ['Natural de', birthplace(p)?.texto || ''],
-        ['No STF desde', longDate(p.posse)],
+        ['Origem da vaga', p.origem || ''],
+        [sinceLabel, longDate(p.posse)],
         ['Indicado(a) por', p.indicadoPor],
         ['Aposentadoria compulsória (75 anos)', p.aposentadoriaCompulsoria ? String(p.aposentadoriaCompulsoria) : ''],
       ]
@@ -168,13 +175,13 @@ function officeHtml(p, isStf) {
       </dl>
       ${p.nota ? `<p class="sm muted">${esc(p.nota)}</p>` : ''}
       <p class="xs muted">${
-        isStf
-          ? 'Ministros do STF não são eleitos: são indicados pelo Presidente e aprovados pelo Senado.'
+        magistrate
+          ? esc(court?.indicatedNote || 'Magistrados dos tribunais superiores não são eleitos pelo voto popular.')
           : 'Ocupante atual conferido com registros públicos; a ficha eleitoral do TSE é de quem venceu a eleição.'
       }</p>
       ${
-        isStf
-          ? `<a href="https://portal.stf.jus.br/" target="_blank" rel="noopener noreferrer" class="btn outlined sm u-jc-center">Portal do STF<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-15" aria-hidden="true">open_in_new</span></a>`
+        magistrate && court
+          ? `<a href="${esc(court.portal)}" target="_blank" rel="noopener noreferrer" class="btn outlined sm u-jc-center">${esc(court.portalLabel)}<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-15" aria-hidden="true">open_in_new</span></a>`
           : ''
       }
     </div>`;
@@ -328,7 +335,10 @@ function bindFollow(el, p) {
 
 export async function openPoliticianDetails(p) {
   const isExec = EXEC_ROLES.has(p.roleKey);
-  const isStf = p.roleKey === 'ministro-stf';
+  const magistrate = isMagistrate(p);
+  const court =
+    courtByKey(p.source) ||
+    courtByKey(String(p.roleKey || '').replace(/^ministro-/, '').replace(/^conselheiro-/, ''));
   const isDeputy = p.source === 'camara' || p.roleKey === 'dep-federal';
   const isSenator = p.source === 'senado' || p.roleKey === 'senador';
   const isCouncilor =
@@ -403,10 +413,10 @@ export async function openPoliticianDetails(p) {
         <button data-tab="plenario">Presença & Fidelidade</button>
       `
           : `
-        <button class="on" data-tab="local">${isStf ? 'No Supremo' : isExec ? 'No cargo' : isCouncilor ? 'Mandato Municipal' : 'Mandato Estadual'}</button>
+        <button class="on" data-tab="local">${magistrate ? esc(court?.tabLabel || 'No tribunal') : isExec ? 'No cargo' : isCouncilor ? 'Mandato Municipal' : 'Mandato Estadual'}</button>
       `
       }
-      ${isStf ? '' : '<button data-tab="tse">Ficha Eleitoral & TSE</button>'}
+      ${magistrate ? '' : '<button data-tab="tse">Ficha Eleitoral & TSE</button>'}
     </div>
 
     <!-- ABA 1: Gastos CEAP (Deputados) -->
@@ -449,8 +459,8 @@ export async function openPoliticianDetails(p) {
     `
         : `
       <div id="tab-local" class="stack pol-pane u-mt-4">
-        ${isStf || isExec ? officeHtml(p, isStf) : ''}
-        <div class="stack u-gap-12 ${isStf || isExec ? 'hidden' : ''}">
+        ${magistrate || isExec ? officeHtml(p, magistrate) : ''}
+        <div class="stack u-gap-12 ${magistrate || isExec ? 'hidden' : ''}">
         <div class="card soft stack u-gap-10 u-p-14">
           <div class="row between">
             <span class="chip ${isCouncilor ? 'teal' : 'purple'}">${esc(p.house || 'Casa Legislativa')}</span>
