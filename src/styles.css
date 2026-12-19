@@ -1936,42 +1936,46 @@ button.chip:active, a.chip:active,
 
 /* Mobile: masthead sólido da placa (vence o material translúcido acima) */
 @media (max-width: 900px) {
+  .top-header { --hdr-bg: var(--md-sys-color-primary); --hdr-fg: var(--md-sys-color-on-primary); }
+  /* tema escuro: barra no tom profundo (primary-container), não um bloco claro grande sobre o fundo escuro */
+  [data-theme='dark'] .top-header { --hdr-bg: var(--md-sys-color-primary-container); --hdr-fg: var(--md-sys-color-on-primary-container); }
+
   .top-header,
   .top-header.scrolled {
-    background: var(--md-sys-color-primary);
+    background: var(--hdr-bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-bottom-color: transparent;
     box-shadow: none;
-    color: var(--md-sys-color-on-primary);
+    color: var(--hdr-fg);
   }
 
   .header-brand a,
   .header-brand .brand-title {
-    color: var(--md-sys-color-on-primary);
+    color: var(--hdr-fg);
   }
 
   .header-brand .brand-subtitle {
-    color: color-mix(in srgb, var(--md-sys-color-on-primary) 88%, var(--md-sys-color-primary));
+    color: color-mix(in srgb, var(--hdr-fg) 88%, var(--hdr-bg));
   }
 
   .header-actions .btn.ghost,
   .header-actions .btn.icon {
-    color: var(--md-sys-color-on-primary);
+    color: var(--hdr-fg);
   }
 
   .header-user-btn {
-    background: color-mix(in srgb, var(--md-sys-color-on-primary) 14%, transparent);
-    color: var(--md-sys-color-on-primary);
+    background: color-mix(in srgb, var(--hdr-fg) 14%, transparent);
+    color: var(--hdr-fg);
   }
 
   .header-user-btn .user-avatar {
-    background: color-mix(in srgb, var(--md-sys-color-on-primary) 22%, transparent);
-    color: var(--md-sys-color-on-primary);
+    background: color-mix(in srgb, var(--hdr-fg) 22%, transparent);
+    color: var(--hdr-fg);
   }
 
   .header-user-btn .muted {
-    color: color-mix(in srgb, var(--md-sys-color-on-primary) 85%, var(--md-sys-color-primary));
+    color: color-mix(in srgb, var(--hdr-fg) 85%, var(--hdr-bg));
   }
 }
 
@@ -2685,10 +2689,16 @@ a.card:active {
 }
 #painel-power {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.35rem;
   margin-bottom: 0.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
+#painel-power::-webkit-scrollbar { display: none; }
+#painel-power .chip { flex: none; }
 #painel-power[hidden] {
   display: none;
 }
@@ -2950,12 +2960,20 @@ a.card:active {
 /* ===== Comparador: filtros, bancada e votos de todos ===== */
 .comparador-filters #house-tabs {
   margin-top: 0.25rem;
+  align-self: flex-start; /* filtro secundário: só o tamanho do conteúdo, abaixo da barra principal de largura cheia */
 }
 .comparador-filters #house-tabs[hidden] {
   display: none;
 }
 .comparador-top h1 {
   margin-bottom: 0;
+}
+.comparador-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 .comparador-filters .tabs {
   flex-wrap: wrap;

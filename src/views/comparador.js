@@ -196,7 +196,10 @@ export async function render(root) {
 
   root.innerHTML = `
     <header class="top comparador-top">
-      <h1>${JOBS.votacoes.title}</h1>
+      <div class="comparador-top-row">
+        <h1>${JOBS.votacoes.title}</h1>
+        <button class="btn ghost sm" id="btn-glossary"><span class="mi" aria-hidden="true">menu_book</span>Glossário</button>
+      </div>
       <p class="sm muted" id="comparador-blurb">${JOBS.votacoes.blurb}</p>
     </header>
     <div class="comparador-filters stack u-gap-8 u-mb-16">
@@ -214,7 +217,6 @@ export async function render(root) {
           <label class="label" for="search-filter">Buscar votações</label>
           <input class="input" id="search-filter" placeholder="Palavra-chave ou tema">
         </div>
-        <button class="btn ghost sm" id="btn-glossary"><span class="mi" aria-hidden="true">menu_book</span>Glossário</button>
       </div>
       <details class="comparador-themes-wrap" id="theme-chips-wrap">
         <summary class="sm">Filtrar por tema (opcional)</summary>
