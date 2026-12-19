@@ -17,6 +17,6 @@
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",
     "@playwright/test": "1.66.0",
-    "esbuild": "^0.25.12"
+    "esbuild": "^0.28.2"
   }
 }
