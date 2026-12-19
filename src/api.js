@@ -555,7 +555,7 @@ export const loadPoloMayors = () => staticJson('/src/data/prefeitos-cidades.json
 const poloCouncilCache = new Map();
 export async function poloCouncilors(uf) {
   const key = String(uf || '').toLowerCase();
-  if (!key || key === 'df') return [];
+  if (!/^[a-z]{2}$/.test(key) || key === 'df') return [];
   if (poloCouncilCache.has(key)) return poloCouncilCache.get(key);
   const data = await staticJson(`/src/data/cidades/${key}.json`);
   poloCouncilCache.set(key, data);

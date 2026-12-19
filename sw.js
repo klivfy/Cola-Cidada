@@ -1,6 +1,6 @@
-const CACHE_NAME = 'monitor-cidadao-v72';
+const CACHE_NAME = 'monitor-cidadao-v73';
 // Fotos/bandeiras em cache separado: não competem com o shell nem com JSON no limite de runtime.
-const PHOTOS_CACHE = 'monitor-cidadao-fotos-v68';
+const PHOTOS_CACHE = 'monitor-cidadao-fotos-v69';
 // Além do app shell, guarda no máximo este número de arquivos do próprio site (o resto é descartado, o mais antigo primeiro).
 const MAX_RUNTIME_ENTRIES = 120;
 const MAX_PHOTO_ENTRIES = 400;
@@ -43,6 +43,12 @@ const APP_SHELL = [
   '/src/votes.js',
   '/src/views/painel.js',
 ];
+
+// A hospedagem responde 200 com o index.html para qualquer caminho que não existe (modo SPA). Essa página não pode
+// entrar no cache no lugar de uma foto, de um JSON ou de um módulo: ficaria servida offline como se fosse o arquivo.
+const isHtml = (res) => (res.headers.get('content-type') || '').includes('text/html');
+const cacheable = (request, res) => res.ok && (!isHtml(res) || request.mode === 'navigate' || new URL(request.url).pathname === '/');
+const isImage = (res) => res.ok && (res.headers.get('content-type') || '').startsWith('image/');
 
 const isMediaAsset = (pathname) => /^\/(fotos|partidos|bandeiras)\//.test(pathname);
 // Shell versionado pelo CACHE_NAME: na visita seguinte sai do cache, sem nova ida à rede.
@@ -101,7 +107,7 @@ self.addEventListener('fetch', (e) => {
         const cached = await cache.match(e.request);
         const network = fetch(e.request)
           .then(async (networkRes) => {
-            if (networkRes.ok) {
+            if (isImage(networkRes)) {
               await cache.put(e.request, networkRes.clone());
               await trimPhotoCache(cache);
             }
@@ -120,7 +126,7 @@ self.addEventListener('fetch', (e) => {
         const cached = await cache.match(cacheKey);
         if (cached) return cached;
         const networkRes = await fetch(e.request);
-        if (networkRes.ok) await cache.put(cacheKey === '/' ? '/' : e.request, networkRes.clone());
+        if (cacheable(e.request, networkRes)) await cache.put(cacheKey === '/' ? '/' : e.request, networkRes.clone());
         return networkRes;
       })
     );
@@ -132,7 +138,7 @@ self.addEventListener('fetch', (e) => {
     caches.match(cacheKey).then((cached) => {
       const fetchPromise = fetch(e.request)
         .then((networkRes) => {
-          if (networkRes.ok) {
+          if (cacheable(e.request, networkRes)) {
             const clone = networkRes.clone();
             caches.open(CACHE_NAME).then(async (cache) => {
               await cache.put(e.request, clone);

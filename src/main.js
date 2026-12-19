@@ -75,7 +75,8 @@ const routes = {
 const routeKeys = Object.keys(routes);
 const routeOf = () => {
   const k = location.hash.replace('#/', '') || 'painel';
-  return routes[k] ? k : 'painel';
+  // Só rotas próprias: "#/__proto__" ou "#/constructor" achariam o protótipo e travariam a tela em "Carregando…".
+  return Object.hasOwn(routes, k) ? k : 'painel';
 };
 
 const app = $('#app');

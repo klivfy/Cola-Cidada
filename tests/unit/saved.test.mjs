@@ -66,3 +66,23 @@ test('backup antigo, sem guardados nem consultas, continua válido; itens invál
   const badQuery = JSON.stringify({ schemaVersion: 1, politicians: [], queries: [{ id: 'a', name: 'n', filters: { kind: 1 } }] });
   assert.equal(store.previewImport(badQuery), null);
 });
+
+test('backup não acrescenta chaves soltas e recusa marcas com tipo errado', () => {
+  const ok = store.importJson(JSON.stringify({ schemaVersion: 1, politicians: [], onboardingDone: true, auditCount: 3, foo: { bar: 1 } }));
+  assert.equal(ok, true);
+  const saved = JSON.parse(localStorage.getItem('monitor-cidadao:v1'));
+  assert.equal(saved.foo, undefined, 'chave desconhecida não fica guardada');
+  assert.equal(saved.onboardingDone, true);
+  assert.equal(saved.auditCount, 3);
+  assert.equal(store.importJson(JSON.stringify({ politicians: [], onboardingDone: '<svg>' })), false);
+  assert.equal(store.importJson(JSON.stringify({ politicians: [], auditCount: 'x' })), false);
+  assert.equal(store.importJson(JSON.stringify({ politicians: [], auditCount: -1 })), false);
+});
+
+test('códigos da Câmara e do Senado num backup só aceitam dígitos', () => {
+  const pol = (extra) => JSON.stringify({ politicians: [{ id: 'a', name: 'x', ...extra }] });
+  assert.equal(store.importJson(pol({ camaraId: 204554 })), true);
+  assert.equal(store.importJson(pol({ senadoId: '5012' })), true);
+  assert.equal(store.importJson(pol({ senadoId: '../senador/1' })), false);
+  assert.equal(store.importJson(pol({ camaraId: '1?x=<img>' })), false);
+});
