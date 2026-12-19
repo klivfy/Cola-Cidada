@@ -18,6 +18,8 @@ test('app shell abre sem rede depois de ser instalado', async ({ page, context }
   await expect(page.locator('body')).toContainText('Presidência');
   await expect(page.locator('.brand-title')).toHaveText('Monitor Cidadão');
   await expect(page.locator('footer')).toContainText('Klivfy Tecnologia');
+  await expect(page.locator('footer')).toContainText('CNPJ 68.027.889/0001-34');
+  await expect(page.locator('footer a[href="tel:+551130387214"]')).toBeVisible();
 
   await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('h1')).toContainText('Painel público');
