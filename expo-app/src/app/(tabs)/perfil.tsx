@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, Share, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
@@ -7,8 +7,18 @@ import { Screen } from '@/components/ui/screen';
 import { useSnackbar } from '@/components/ui/snackbar';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { exportBackup, previewBackup } from '@/lib/backup';
 import { credits, type Credit } from '@/lib/creditos';
+import { UNITS } from '@/lib/directory';
 import { useStore } from '@/lib/store';
+
+function previewBackupCity(json: string): string {
+  try {
+    return String((JSON.parse(json) as { domicile?: { city?: string } }).domicile?.city ?? '');
+  } catch {
+    return '';
+  }
+}
 
 function CreditList({ title, items }: { title: string; items: Credit[] }) {
   return (
@@ -55,7 +65,11 @@ function CreditsCard({ style }: { style: object[] }) {
 export default function PerfilScreen() {
   const theme = useTheme();
   const snackbar = useSnackbar();
-  const { state, storageError, retryStorage, purge } = useStore();
+  const { state, storageError, retryStorage, purge, setDomicile, restore } = useStore();
+  const [city, setCity] = useState(state.domicile.city);
+  const [restoring, setRestoring] = useState(false);
+  const [pasted, setPasted] = useState('');
+  const preview = pasted.trim() ? previewBackup(pasted) : null;
   const [confirming, setConfirming] = useState(false);
   const card = [styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }];
 
@@ -72,6 +86,99 @@ export default function PerfilScreen() {
         <ThemedText type="small">
           Acompanhando agora: {state.politicians.length} {state.politicians.length === 1 ? 'político' : 'políticos'}.
         </ThemedText>
+      </View>
+
+      <View style={card}>
+        <ThemedText type="smallBold" accessibilityRole="header">
+          Onde você vota
+        </ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">
+          Define o estado e a cidade que o Painel e os gastos por Poder mostram primeiro. Fica só neste aparelho.
+        </ThemedText>
+        <View style={styles.row} accessibilityLabel="Estado">
+          {UNITS.map((u) => {
+            const on = state.domicile.state === u.uf;
+            return (
+              <Pressable
+                key={u.uf}
+                accessibilityRole="button"
+                accessibilityLabel={u.name}
+                accessibilityState={{ selected: on }}
+                onPress={() => setDomicile(u.uf, city.trim())}
+                style={[styles.chip, { backgroundColor: on ? theme.primaryContainer : theme.backgroundElement, borderColor: on ? theme.primary : theme.border }]}>
+                <ThemedText type="small" style={{ color: on ? theme.primary : theme.text, fontWeight: on ? '700' : '400' }}>
+                  {u.uf}
+                </ThemedText>
+              </Pressable>
+            );
+          })}
+        </View>
+        <TextInput
+          accessibilityLabel="Cidade"
+          placeholder="Cidade"
+          placeholderTextColor={theme.textSecondary}
+          value={city}
+          onChangeText={setCity}
+          onEndEditing={() => setDomicile(state.domicile.state, city.trim())}
+          style={[styles.input, { color: theme.text, borderColor: theme.border }]}
+        />
+      </View>
+
+      <View style={card}>
+        <ThemedText type="smallBold" accessibilityRole="header">
+          Cópia de segurança
+        </ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">
+          Gera um texto com os políticos que você acompanha, os alertas e as preferências, no mesmo formato da versão web. Guarde onde quiser; nada é enviado a servidor.
+        </ThemedText>
+        <Button
+          label="Compartilhar cópia"
+          variant="secondary"
+          onPress={() => {
+            Share.share({ message: exportBackup(state), title: 'Cópia de segurança do Monitor Cidadão' }).catch(() => snackbar.show('Não foi possível compartilhar a cópia.'));
+          }}
+        />
+        {restoring ? (
+          <View style={styles.list}>
+            <TextInput
+              accessibilityLabel="Cole aqui o texto da cópia de segurança"
+              placeholder="Cole aqui o texto da cópia"
+              placeholderTextColor={theme.textSecondary}
+              value={pasted}
+              onChangeText={setPasted}
+              multiline
+              style={[styles.input, styles.paste, { color: theme.text, borderColor: theme.border }]}
+            />
+            {pasted.trim() ? (
+              preview ? (
+                <ThemedText type="small" accessibilityLiveRegion="polite">
+                  Esta cópia tem {preview.politicians} acompanhados, {preview.alerts} alertas e domicílio {preview.domicile}. Restaurar substitui os dados atuais deste aparelho.
+                </ThemedText>
+              ) : (
+                <ThemedText type="small" accessibilityRole="alert">Esse texto não é uma cópia válida. Nada foi alterado.</ThemedText>
+              )
+            ) : null}
+            <View style={styles.row}>
+              <Button label="Cancelar" variant="secondary" onPress={() => { setRestoring(false); setPasted(''); }} />
+              <Button
+                label="Restaurar e substituir"
+                variant="danger"
+                disabled={!preview}
+                onPress={() => {
+                  const r = restore(pasted);
+                  if (r.ok) {
+                    setRestoring(false);
+                    setPasted('');
+                    setCity(previewBackupCity(pasted));
+                    snackbar.show('Cópia restaurada.');
+                  } else snackbar.show(r.error);
+                }}
+              />
+            </View>
+          </View>
+        ) : (
+          <Button label="Restaurar de uma cópia" variant="secondary" onPress={() => setRestoring(true)} />
+        )}
       </View>
 
       <CreditsCard style={card} />
@@ -96,7 +203,7 @@ export default function PerfilScreen() {
           Apagar meus dados
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          Remove a lista de políticos e as preferências deste aparelho. Não dá para desfazer.
+          Remove a lista de políticos, os alertas, a cidade escolhida, as preferências e o marco da última visita deste aparelho. Não dá para desfazer.
         </ThemedText>
         {confirming ? (
           <View style={styles.row}>
@@ -124,4 +231,7 @@ const styles = StyleSheet.create({
   card: { borderRadius: 16, borderWidth: 1, padding: Spacing.three, gap: Spacing.two },
   row: { flexDirection: 'row', gap: Spacing.two, flexWrap: 'wrap' },
   list: { gap: Spacing.one },
+  chip: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 1, paddingHorizontal: Spacing.two },
+  input: { borderWidth: 1, borderRadius: 12, minHeight: 44, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, fontSize: 16 },
+  paste: { minHeight: 120, textAlignVertical: 'top' },
 });

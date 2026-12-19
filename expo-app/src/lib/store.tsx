@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 
 import { initialState, recoverStoredState, reduce, type Action } from './state';
 import type { Alert, AppState, Politician, Prefs } from './types';
+import { parseBackup } from './backup';
 import { nextVisit, VISIT_KEY } from './visit';
 
 // Os dados ficam só no aparelho (LGPD), com a mesma chave e formato do PWA.
@@ -22,6 +23,9 @@ interface Store {
   /** guarda os alertas ainda desconhecidos e devolve quantos eram novos */
   addAlerts: (alerts: Alert[]) => number;
   setPref: (key: keyof Prefs, value: boolean) => void;
+  setDomicile: (state: string, city: string) => void;
+  /** valida o backup e substitui os dados atuais; devolve o motivo em caso de recusa */
+  restore: (json: string) => { ok: true } | { ok: false; error: string };
   purge: () => Promise<boolean>;
 }
 
@@ -143,6 +147,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const setPref = useCallback((key: keyof Prefs, value: boolean) => applyAction({ type: 'setPref', key, value }), [applyAction]);
 
+  const setDomicile = useCallback((uf: string, city: string) => applyAction({ type: 'setDomicile', state: uf, city }), [applyAction]);
+
+  const restore = useCallback((json: string) => {
+    try {
+      applyAction({ type: 'replaceAll', state: parseBackup(json) });
+      return { ok: true } as const;
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : 'Backup inválido' } as const;
+    }
+  }, [applyAction]);
+
   const purge = useCallback(async () => {
     await writeQueue.current.catch(() => {});
     try {
@@ -160,7 +175,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, setPref, purge }), [state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, setPref, purge]);
+  const value = useMemo(() => ({ state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, setPref, setDomicile, restore, purge }), [state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, setPref, setDomicile, restore, purge]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

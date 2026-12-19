@@ -35,6 +35,8 @@ export type Action =
   | { type: 'restore'; politician: Politician; index: number }
   | { type: 'addAlerts'; alerts: Alert[] }
   | { type: 'setPref'; key: keyof Prefs; value: boolean }
+  | { type: 'setDomicile'; state: string; city: string }
+  | { type: 'replaceAll'; state: AppState }
   | { type: 'purge' };
 
 /** Reaplica escolhas feitas durante uma falha de leitura sobre o estado recuperado. */
@@ -74,6 +76,10 @@ export function reduce(state: AppState, action: Action): AppState {
     }
     case 'setPref':
       return { ...state, prefs: { ...state.prefs, [action.key]: action.value } };
+    case 'setDomicile':
+      return { ...state, domicile: { state: action.state, city: action.city } };
+    case 'replaceAll':
+      return { ...action.state };
     case 'purge':
       return initialState();
   }
