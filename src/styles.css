@@ -1186,7 +1186,8 @@ a.chip {
   opacity: 1; /* o padrão do Firefox deixa o texto mais claro e abaixo do contraste mínimo */
 }
 
-.input:focus {
+.input:focus,
+.input[type="date"]:focus-within { /* o ícone do calendário é foco interno do campo de data: sem isso, ele ficaria sem indicador */
   border-color: var(--md-sys-color-primary);
   background: var(--md-sys-color-surface);
   box-shadow: 0 0 0 3px var(--md-sys-color-primary-container);

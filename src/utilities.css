@@ -249,3 +249,6 @@
 .card.verdict.faint{background:color-mix(in srgb,var(--green) 6%,transparent)}
 .card.verdict.faint.bad{background:color-mix(in srgb,var(--red) 6%,transparent)}
 @media (prefers-reduced-motion: reduce){.step-dot{transition:none}}
+.u-list-none{list-style:none!important}
+.u-p-0{padding:0!important}
+.u-ai-end{align-items:flex-end!important}

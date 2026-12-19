@@ -10,7 +10,7 @@ export const POLITICIANS = [
   { id: 'mg-1', source: 'al-mg', name: 'Dep. Estadual Teste', party: 'PT', uf: 'MG', roleKey: 'dep-estadual', house: 'Assembleia Legislativa de Minas Gerais (ALMG)', mandate: ['2023-03-15', '2027-03-14'] },
 ];
 
-export const ROUTES = ['painel', 'inicio', 'meus-politicos', 'comparador', 'alertas', 'perfil', 'poderes'];
+export const ROUTES = ['painel', 'inicio', 'meus-politicos', 'comparador', 'alertas', 'perfil', 'poderes', 'minha-regiao'];
 
 export const CSP = contentSecurityPolicy();
 export const ICONS = new Set(readFileSync(new URL('../../fonts/icon-names.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(Boolean));
