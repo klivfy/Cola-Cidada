@@ -13,7 +13,7 @@ import { Spacing } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import { useTheme } from '@/hooks/use-theme';
 import { budgetSummary, federalBodies, money, personnelSpending, recentContracts, SICONFI_URL, stateBodies, type Body, type Contract } from '@/lib/contas';
-import { CHECKED_AT, POLOS_CHECKED_AT, loadSection, matches, placeOf, SECTIONS, STF_VACANCY, UNITS, type SectionKey } from '@/lib/directory';
+import { CHECKED_AT, POLOS_CHECKED_AT, courtVacancy, loadSection, matches, placeOf, SECTIONS, UNITS, type SectionKey } from '@/lib/directory';
 import { formatDate, ROLES } from '@/lib/mandate';
 import { partyOrBirth } from '@/lib/simbolos';
 import { useStore } from '@/lib/store';
@@ -305,10 +305,11 @@ export default function PainelScreen() {
     </View>
   );
 
+  const vacancy = ['stf', 'stj', 'tst', 'tse', 'stm'].includes(section) ? courtVacancy(section) : '';
   const footer =
-    section === 'stf' && STF_VACANCY ? (
+    vacancy ? (
       <ThemedText type="small" themeColor="textSecondary">
-        {STF_VACANCY}
+        {vacancy}
       </ThemedText>
     ) : section === 'orgaos' ? (
       <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL(SICONFI_URL)} accessibilityRole="link">

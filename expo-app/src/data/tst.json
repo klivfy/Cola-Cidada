@@ -1,0 +1,495 @@
+{
+ "fonte": "Wikipédia (Tribunal Superior do Trabalho · composição atual), conferida com o portal do TST",
+ "consultadoEm": "2026-12-18",
+ "vaga": "",
+ "ministros": [
+  {
+   "id": "tst-ives-gandra-martins-filho",
+   "name": "Min. Ives Gandra Martins Filho",
+   "fullName": "Ives Gandra Martins Filho",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "1999-10-14",
+   "indicadoPor": "Fernando Henrique Cardoso",
+   "origem": "MPT",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "SP"
+   }
+  },
+  {
+   "id": "tst-maria-cristina-peduzzi",
+   "name": "Min. Maria Cristina Peduzzi",
+   "fullName": "Maria Cristina Peduzzi",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2001-06-21",
+   "indicadoPor": "Fernando Henrique Cardoso",
+   "origem": "OAB",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "RS"
+   }
+  },
+  {
+   "id": "tst-lelio-bentes-correa",
+   "name": "Min. Lelio Bentes Corrêa",
+   "fullName": "Lelio Bentes Corrêa",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2003-07-29",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "MPT",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "RJ"
+   }
+  },
+  {
+   "id": "tst-vieira-de-mello-filho",
+   "name": "Min. Vieira de Mello Filho",
+   "fullName": "Luiz Philippe Vieira de Mello Filho",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2006-02-21",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "cargo": "Presidente",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "MG"
+   }
+  },
+  {
+   "id": "tst-dora-maria-da-costa",
+   "name": "Min. Dora Maria da Costa",
+   "fullName": "Dora Maria da Costa",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2007-05-17",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "MG"
+   }
+  },
+  {
+   "id": "tst-caputo-bastos",
+   "name": "Min. Caputo Bastos",
+   "fullName": "Guilherme Augusto Caputo Bastos",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2007-10-04",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "cargo": "Vice-presidente",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "MG"
+   }
+  },
+  {
+   "id": "tst-mauricio-godinho-delgado",
+   "name": "Min. Maurício Godinho Delgado",
+   "fullName": "Maurício Godinho Delgado",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2007-11-01",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "MG"
+   }
+  },
+  {
+   "id": "tst-katia-magalhaes-arruda",
+   "name": "Min. Kátia Magalhães Arruda",
+   "fullName": "Kátia Magalhães Arruda",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2008-03-27",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "CE"
+   }
+  },
+  {
+   "id": "tst-augusto-cesar-leite-de-carvalho",
+   "name": "Min. Augusto César Leite de Carvalho",
+   "fullName": "Augusto César Leite de Carvalho",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2009-12-14",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "SE"
+   }
+  },
+  {
+   "id": "tst-jose-roberto-freire-pimenta",
+   "name": "Min. José Roberto Freire Pimenta",
+   "fullName": "José Roberto Freire Pimenta",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2010-09-03",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "MG"
+   }
+  },
+  {
+   "id": "tst-delaide-miranda-arantes",
+   "name": "Min. Delaíde Miranda Arantes",
+   "fullName": "Delaíde Miranda Arantes",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2011-03-01",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "OAB",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "GO"
+   }
+  },
+  {
+   "id": "tst-hugo-carlos-scheuermann",
+   "name": "Min. Hugo Carlos Scheuermann",
+   "fullName": "Hugo Carlos Scheuermann",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2012-07-16",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "RS"
+   }
+  },
+  {
+   "id": "tst-alexandre-de-souza-agra-belmonte",
+   "name": "Min. Alexandre de Souza Agra Belmonte",
+   "fullName": "Alexandre de Souza Agra Belmonte",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2012-07-16",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "RJ"
+   }
+  },
+  {
+   "id": "tst-claudio-mascarenhas-brandao",
+   "name": "Min. Cláudio Mascarenhas Brandão",
+   "fullName": "Cláudio Mascarenhas Brandão",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2013-07-11",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "BA"
+   }
+  },
+  {
+   "id": "tst-douglas-alencar-rodrigues",
+   "name": "Min. Douglas Alencar Rodrigues",
+   "fullName": "Douglas Alencar Rodrigues",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2014-04-22",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "GO"
+   }
+  },
+  {
+   "id": "tst-maria-helena-mallmann",
+   "name": "Min. Maria Helena Mallmann",
+   "fullName": "Maria Helena Mallmann",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2014-12-23",
+   "indicadoPor": "Dilma Rousseff",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "RS"
+   }
+  },
+  {
+   "id": "tst-breno-medeiros",
+   "name": "Min. Breno Medeiros",
+   "fullName": "Breno Medeiros",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2017-11-09",
+   "indicadoPor": "Michel Temer",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "PR"
+   }
+  },
+  {
+   "id": "tst-alexandre-luiz-ramos",
+   "name": "Min. Alexandre Luiz Ramos",
+   "fullName": "Alexandre Luiz Ramos",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2018-04-04",
+   "indicadoPor": "Michel Temer",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "RS"
+   }
+  },
+  {
+   "id": "tst-luiz-jose-dezena-da-silva",
+   "name": "Min. Luiz José Dezena da Silva",
+   "fullName": "Luiz José Dezena da Silva",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2018-12-05",
+   "indicadoPor": "Michel Temer",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "SP"
+   }
+  },
+  {
+   "id": "tst-evandro-pereira-valadao-lopes",
+   "name": "Min. Evandro Pereira Valadão Lopes",
+   "fullName": "Evandro Pereira Valadão Lopes",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2019-07-04",
+   "indicadoPor": "Jair Bolsonaro",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "RJ"
+   }
+  },
+  {
+   "id": "tst-amaury-rodrigues-pinto-junior",
+   "name": "Min. Amaury Rodrigues Pinto Junior",
+   "fullName": "Amaury Rodrigues Pinto Junior",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2021-07-21",
+   "indicadoPor": "Jair Bolsonaro",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "PR"
+   }
+  },
+  {
+   "id": "tst-alberto-bastos-balazeiro",
+   "name": "Min. Alberto Bastos Balazeiro",
+   "fullName": "Alberto Bastos Balazeiro",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2021-07-21",
+   "indicadoPor": "Jair Bolsonaro",
+   "origem": "MPT",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "BA"
+   }
+  },
+  {
+   "id": "tst-morgana-de-almeida-richa",
+   "name": "Min. Morgana de Almeida Richa",
+   "fullName": "Morgana de Almeida Richa",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2021-12-22",
+   "indicadoPor": "Jair Bolsonaro",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "PR"
+   }
+  },
+  {
+   "id": "tst-sergio-pinto-martins",
+   "name": "Min. Sergio Pinto Martins",
+   "fullName": "Sergio Pinto Martins",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2022-05-19",
+   "indicadoPor": "Jair Bolsonaro",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "SP"
+   }
+  },
+  {
+   "id": "tst-liana-chaib",
+   "name": "Min. Liana Chaib",
+   "fullName": "Liana Chaib",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2022-12-16",
+   "indicadoPor": "Jair Bolsonaro",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "PI"
+   }
+  },
+  {
+   "id": "tst-antonio-fabricio-de-matos-goncalves",
+   "name": "Min. Antônio Fabrício de Matos Gonçalves",
+   "fullName": "Antônio Fabrício de Matos Gonçalves",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2024-07-02",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "OAB",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "MG"
+   }
+  },
+  {
+   "id": "tst-margareth-rodrigues-costa",
+   "name": "Min. Margareth Rodrigues Costa",
+   "fullName": "Margareth Rodrigues Costa",
+   "party": "—",
+   "role": "Ministro do TST",
+   "roleKey": "ministro-tst",
+   "house": "Tribunal Superior do Trabalho",
+   "source": "tst",
+   "state": "BR",
+   "posse": "2026-05-07",
+   "indicadoPor": "Luiz Inácio Lula da Silva",
+   "origem": "Carreira",
+   "naturalidade": {
+    "cidade": "",
+    "uf": "BA"
+   }
+  }
+ ]
+}

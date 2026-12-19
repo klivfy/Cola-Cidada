@@ -10,7 +10,7 @@ beforeEach(() => {
 
 describe('contas', () => {
   it('Presidência, Câmara, Senado e STF; e por estado o governo, a assembleia, a prefeitura e a câmara da capital', () => {
-    expect(federalBodies().map((b) => b.key)).toEqual(['presidencia', 'camara', 'senado', 'stf']);
+    expect(federalBodies().map((b) => b.key)).toEqual(['presidencia', 'camara', 'senado', 'stf', 'stj', 'tst', 'tse', 'stm', 'cnj']);
     for (const u of UNITS) {
       const keys = stateBodies(u.uf).map((b) => b.key.split('-')[0]);
       // a capital vem primeiro; depois a prefeitura e a câmara de cada uma das duas cidades-polo

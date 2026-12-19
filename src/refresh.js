@@ -4,13 +4,14 @@ import { store } from './store.js';
 import {
   allDeputies,
   allSenators,
-  loadStf,
+  loadCourt,
   loadExecutive,
   loadPoloMayors,
   allStateDeputies,
   allCapitalCouncilors,
   poloCouncilors,
 } from './api.js';
+import { COURT_SOURCES } from './judiciario.js';
 import { defaultMandate } from './ui.js';
 
 const OFFICIAL_KEYS = [
@@ -33,6 +34,11 @@ const OFFICIAL_KEYS = [
   'pageUrl',
   'city',
   'cargo',
+  'posse',
+  'indicadoPor',
+  'aposentadoriaCompulsoria',
+  'origem',
+  'nota',
 ];
 
 /** Chave estável para ids numéricos da Câmara (number ou string no backup). */
@@ -101,7 +107,7 @@ export async function refreshFollowed() {
 
   const needCamara = list.some((p) => p.source === 'camara' || p.camaraId);
   const needSenado = list.some((p) => p.source === 'senado' || p.senadoId);
-  const needStf = list.some((p) => p.source === 'stf');
+  const courtKeys = COURT_SOURCES.filter((key) => list.some((p) => p.source === key));
   const needExec = list.some((p) => p.source === 'executivo' || String(p.id || '').startsWith('exe-'));
   const assembleiaUfs = [
     ...new Set(
@@ -120,10 +126,18 @@ export async function refreshFollowed() {
     ),
   ];
 
-  const [deputies, senators, stf, executive, polos, assembleias, councils] = await Promise.all([
+  const [deputies, senators, courts, executive, polos, assembleias, councils] = await Promise.all([
     needCamara ? allDeputies().catch(() => null) : Promise.resolve(null),
     needSenado ? allSenators().catch(() => null) : Promise.resolve(null),
-    needStf ? loadStf().catch(() => null) : Promise.resolve(null),
+    Promise.all(
+      courtKeys.map(async (key) => {
+        try {
+          return { key, data: await loadCourt(key) };
+        } catch {
+          return { key, data: null };
+        }
+      })
+    ),
     needExec ? loadExecutive().catch(() => null) : Promise.resolve(null),
     needExec ? loadPoloMayors().catch(() => []) : Promise.resolve([]),
     Promise.all(
@@ -149,7 +163,13 @@ export async function refreshFollowed() {
 
   const byCamara = new Map((deputies || []).map((d) => [camaraKey(d.camaraId), d]));
   const bySenado = new Map((senators || []).map((s) => [senadoKey(s.senadoId), s]));
-  const byStf = new Map((stf?.ministros || []).map((m) => [m.id, m]));
+  const byCourt = new Map();
+  const courtLoaded = new Set();
+  for (const pack of courts) {
+    if (pack.data === null) continue;
+    courtLoaded.add(pack.key);
+    for (const m of pack.data.ministros || []) byCourt.set(m.id, m);
+  }
   const execPeople = executive
     ? [...(executive.presidente || []), ...(executive.governadores || []), ...(executive.prefeitos || []), ...(polos || [])]
     : [];
@@ -195,9 +215,9 @@ export async function refreshFollowed() {
           mandate: s.mandate || defaultMandate('senador'),
         };
       }
-    } else if (p.source === 'stf') {
-      lookedUp = stf !== null;
-      fresh = byStf.get(p.id) || null;
+    } else if (COURT_SOURCES.includes(p.source)) {
+      lookedUp = courtLoaded.has(p.source);
+      fresh = byCourt.get(p.id) || null;
     } else if (p.source === 'executivo' || String(p.id || '').startsWith('exe-')) {
       lookedUp = executive !== null;
       const e = byExec.get(p.id);

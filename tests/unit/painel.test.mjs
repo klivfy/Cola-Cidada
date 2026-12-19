@@ -28,7 +28,7 @@ test('a busca por vice encontra a mesma ficha, sem duplicar o titular', () => {
   assert.equal(matches({ name: 'Clécio Luís', vice: null }, 'undefined'), false);
 });
 
-test('painel cobre Presidência, Congresso, governos, assembleias, prefeituras, câmaras, STF e contas', () => {
+test('painel cobre Presidência, Congresso, governos, assembleias, prefeituras, câmaras, tribunais superiores e contas', () => {
   assert.deepEqual(
     SECTION_GROUPS.map((g) => g.key),
     ['executivo', 'legislativo', 'judiciario', 'contas']
@@ -42,6 +42,10 @@ test('painel cobre Presidência, Congresso, governos, assembleias, prefeituras, 
     'assembleias',
     'vereadores',
     'stf',
+    'stj',
+    'tst',
+    'tse',
+    'stm',
     'orgaos',
   ]);
   assert.ok(SECTIONS.every((s) => SECTION_GROUPS.some((g) => g.key === s.group)));
@@ -52,8 +56,8 @@ test('seção padrão (presidencia) pertence ao Executivo — filtro inicial do 
   assert.equal(home?.group, 'executivo');
 });
 
-test('contas: Presidência, Câmara, Senado e STF, e em cada estado o governo, a assembleia, a prefeitura e a câmara da capital', () => {
-  assert.deepEqual(federalBodies().map((b) => b.key), ['presidencia', 'camara', 'senado', 'stf']);
+test('contas: Presidência, Câmara, Senado, tribunais superiores e CNJ; em cada estado o governo, a assembleia, a prefeitura e a câmara da capital', () => {
+  assert.deepEqual(federalBodies().map((b) => b.key), ['presidencia', 'camara', 'senado', 'stf', 'stj', 'tst', 'tse', 'stm', 'cnj']);
   for (const u of FEDERATION_UNITS) {
     const keys = stateBodies(u.uf, entes).map((b) => b.key.split('-')[0]);
     assert.deepEqual(keys, u.hasCouncil ? ['gov', 'al', 'pref', 'cm'] : ['gov', 'al'], u.uf);

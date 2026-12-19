@@ -47,6 +47,10 @@ const SECTION_POWER = {
   assembleias: 'legislativo',
   vereadores: 'legislativo',
   stf: 'judiciario',
+  stj: 'judiciario',
+  tst: 'judiciario',
+  tse: 'judiciario',
+  stm: 'judiciario',
   orgaos: 'contas',
 };
 

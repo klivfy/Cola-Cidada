@@ -78,6 +78,36 @@ test('STF: ministros com posse, indicação e aposentadoria compulsória; no má
   assert.equal(ministros.filter((m) => m.cargo === 'Presidente do STF').length, 1);
 });
 
+test('tribunais superiores: composição STJ/TST/STM/TSE com ids únicos e posse', () => {
+  const stj = load('stj.json');
+  const tst = load('tst.json');
+  const stm = load('stm.json');
+  const tse = load('tse.json');
+  assert.equal(stj.ministros.length, 30);
+  assert.equal(tst.ministros.length, 27);
+  assert.equal(stm.ministros.length, 15);
+  assert.equal(tse.ministros.length, 7);
+  for (const [file, data, role] of [
+    ['stj.json', stj, 'ministro-stj'],
+    ['tst.json', tst, 'ministro-tst'],
+    ['stm.json', stm, 'ministro-stm'],
+    ['tse.json', tse, 'ministro-tse'],
+  ]) {
+    assert.match(data.consultadoEm, /^\d{4}-\d{2}-\d{2}$/, file);
+    assert.ok(data.fonte, file);
+    assert.equal(new Set(data.ministros.map((m) => m.id)).size, data.ministros.length, file);
+    for (const m of data.ministros) {
+      assert.equal(m.roleKey, role, m.id);
+      assert.match(m.posse, /^\d{4}-\d{2}-\d{2}$/, m.id);
+      if (role === 'ministro-tse') {
+        assert.ok(Array.isArray(m.mandate) && m.mandate.length === 2, m.id);
+      } else {
+        assert.equal(m.mandate, undefined, m.id);
+      }
+    }
+  }
+});
+
 test('entes do Siconfi: um código para cada estado e para cada capital', () => {
   const { uniao, ufs } = load('entes.json');
   assert.equal(uniao, 1);

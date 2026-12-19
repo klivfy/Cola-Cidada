@@ -1,7 +1,7 @@
 // Painel público: todos os cargos abertos para consulta, sem cadastro. Acompanhar alguém é opcional
 // e só acontece dentro do perfil, depois de a pessoa ver os dados.
 import { store } from '../store.js';
-import { FEDERATION_UNITS, loadStf, loadExecutive, loadCidades, loadCnpjs } from '../api.js';
+import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
@@ -306,6 +306,10 @@ async function renderPanel(panel) {
   const example = {
     presidencia: 'Nome do titular ou vice',
     stf: 'Nome do ministro',
+    stj: 'Nome do ministro',
+    tst: 'Nome do ministro',
+    tse: 'Nome do ministro',
+    stm: 'Nome do ministro',
     governadores: 'Nome, vice, partido ou UF',
     prefeitos: 'Nome, vice, partido ou cidade',
     vereadores: 'Nome, partido ou cidade',
@@ -423,10 +427,10 @@ async function renderPanel(panel) {
   let source;
   try {
     list = await loadSection(section.key, view.uf);
-    if (section.key === 'stf') {
-      const stf = await loadStf();
-      stfNote = stf.vaga || '';
-      source = `${stf.fonte} · ${fmtDay(stf.consultadoEm) || 'Data não informada'}`;
+    if (['stf', 'stj', 'tst', 'tse', 'stm'].includes(section.key)) {
+      const court = await loadCourt(section.key);
+      stfNote = court.vaga || '';
+      source = `${court.fonte} · ${fmtDay(court.consultadoEm) || 'Data não informada'}`;
     } else if (['governadores', 'prefeitos'].includes(section.key)) {
       const { consultadoEm, fonteOcupantes } = await loadExecutive();
       source = `${fonteOcupantes} · ${fmtDay(consultadoEm) || 'Data não informada'}. A ocupação pode mudar após a conferência.`;

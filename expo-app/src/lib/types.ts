@@ -1,6 +1,18 @@
-export type RoleKey = 'presidente' | 'ministro-stf' | 'governador' | 'prefeito' | 'senador' | 'dep-federal' | 'dep-estadual' | 'vereador';
+export type RoleKey =
+  | 'presidente'
+  | 'ministro-stf'
+  | 'ministro-stj'
+  | 'ministro-tst'
+  | 'ministro-tse'
+  | 'ministro-stm'
+  | 'governador'
+  | 'prefeito'
+  | 'senador'
+  | 'dep-federal'
+  | 'dep-estadual'
+  | 'vereador';
 
-/** Ficha eleitoral do TSE (só de quem foi eleito; sucessores e ministros do STF não têm). */
+/** Ficha eleitoral do TSE (só de quem foi eleito; sucessores e magistrados não têm). */
 export interface TseRecord {
   year: number;
   sq: string;
@@ -12,11 +24,11 @@ export interface TseRecord {
 
 /**
  * Agente público no formato do PWA: o mesmo objeto aparece no Painel e, se a pessoa quiser, é guardado ao
- * acompanhar. Os campos opcionais existem só para alguns cargos (Executivo, STF, assembleias, câmaras).
+ * acompanhar. Os campos opcionais existem só para alguns cargos (Executivo, tribunais, assembleias, câmaras).
  */
 export interface Politician {
-  id: string; // 'camara-160561' | 'senado-5012' | 'exe-gov-sp' | 'stf-…' | 'sp-…' | 'cm-sp-…'
-  source: 'camara' | 'senado' | 'executivo' | 'stf' | string;
+  id: string; // 'camara-160561' | 'senado-5012' | 'exe-gov-sp' | 'stf-…' | 'stj-…' | 'sp-…' | 'cm-sp-…'
+  source: 'camara' | 'senado' | 'executivo' | 'stf' | 'stj' | 'tst' | 'tse' | 'stm' | string;
   camaraId?: number;
   senadoId?: number;
   name: string;
@@ -38,12 +50,14 @@ export interface Politician {
   desde?: string;
   nota?: string;
   eleitoPeloTse?: { name: string; party: string; year: number };
-  // STF
+  // Tribunais superiores
   cargo?: string | null;
   posse?: string;
   indicadoPor?: string;
   aposentadoriaCompulsoria?: number;
-  /** onde nasceu (ministros do STF, que não têm partido: o app mostra o estado no lugar dele) */
+  /** origem da vaga (ex.: OAB, TRF, carreira, STF/STJ no TSE) */
+  origem?: string;
+  /** onde nasceu (magistrados sem partido: o app mostra o estado no lugar dele) */
   naturalidade?: { cidade: string; uf: string };
   /** autoria e licença da foto, quando a licença pede crédito (fotos do Wikimedia Commons) */
   fotoCredito?: { autor: string; licenca: string; url: string };
