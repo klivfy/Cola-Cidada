@@ -162,3 +162,13 @@ test('deploy Cloudflare não publica dependências nem código de desenvolviment
   assert.equal(config.previews && typeof config.previews, 'object');
   assert.equal(config.preview_urls, true);
 });
+
+test('dados gerados têm cache curto com revalidação em segundo plano', () => {
+  assert.match(read('_headers'), /\/src\/data\/\*\.json\n {2}Cache-Control: public, max-age=3600, stale-while-revalidate=86400/);
+});
+
+test('o build público pré-carrega o grafo estático de módulos', () => {
+  const build = read('scripts/build-public.mjs');
+  assert.match(build, /staticImportGraph\(output, 'src\/main\.js'\)/);
+  assert.match(build, /withModulePreloads/);
+});

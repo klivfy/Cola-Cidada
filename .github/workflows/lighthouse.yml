@@ -1,0 +1,46 @@
+name: Medir desempenho (Lighthouse)
+
+# Mede a produção em celular e desktop. Não bloqueia nada: gera o relatório como artefato e o resumo na execução.
+on:
+  schedule:
+    - cron: '41 7 * * 1' # segundas, 07:41 UTC
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'URL a medir (padrão: produção)'
+        required: false
+        default: 'https://monitor-cidadao.com.br/'
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse ${{ matrix.perfil }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        perfil: [celular, desktop]
+    env:
+      ALVO: ${{ inputs.url || 'https://monitor-cidadao.com.br/' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Medir (mediana de 3 execuções)
+        run: |
+          mkdir -p lh
+          preset=""
+          [ "${{ matrix.perfil }}" = "desktop" ] && preset="--preset=desktop"
+          for i in 1 2 3; do
+            npx --yes lighthouse@12 "$ALVO" $preset --only-categories=performance,accessibility,best-practices \
+              --chrome-flags="--headless=new --no-sandbox" --output=json --output-path="lh/run$i.json" --quiet
+          done
+          node scripts/lighthouse-resumo.mjs lh ${{ matrix.perfil }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.perfil }}
+          path: lh/

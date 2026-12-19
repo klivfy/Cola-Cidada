@@ -1,6 +1,6 @@
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { extname, join, relative } from 'node:path';
+import { extname, join, posix, relative } from 'node:path';
 import { APP_DESCRIPTION, APP_NAME, COMPANY_NAME, SITE_ORIGIN } from '../src/brand.js';
 
 const output = 'dist';
@@ -66,6 +66,29 @@ function applyBrandToHtml(html) {
     .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${description}">`);
 }
 
+/** Módulos alcançáveis por imports estáticos a partir de `entry` (caminhos tipo /src/x.js). */
+async function staticImportGraph(dir, entry) {
+  const seen = new Set();
+  const stack = [entry];
+  const re = /(?:^|[\n;])\s*(?:import|export)\s+(?:[^;'"()]*?\s+from\s*)?['"](\.{1,2}\/[^'"]+)['"]/g;
+  while (stack.length) {
+    const current = stack.pop();
+    if (seen.has(current)) continue;
+    seen.add(current);
+    const source = await readFile(join(dir, current), 'utf8');
+    for (const match of source.matchAll(re)) {
+      stack.push(posix.normalize(posix.join(posix.dirname(current), match[1])));
+    }
+  }
+  return [...seen].sort();
+}
+
+/** Troca os modulepreload manuais pelo grafo estático completo (evita a cascata de requisições). */
+function withModulePreloads(html, modules) {
+  const links = modules.map((path) => `  <link rel="modulepreload" href="/${path}">`).join('\n');
+  return html.replace(/(  <link rel="modulepreload" href="[^"]*">\n)+/, `${links}\n`);
+}
+
 /** Minifica JS/CSS no dist sem mudar caminhos (ESM nativo + SW APP_SHELL). */
 async function minifyPublicAssets(dir) {
   let esbuild;
@@ -122,7 +145,8 @@ for (const file of rootFiles) await addFile(file);
 for (const [path, extensions] of directories) await addDirectory(path, extensions);
 
 const htmlPath = join(output, 'index.html');
-await writeFile(htmlPath, applyBrandToHtml(await readFile(htmlPath, 'utf8')));
+const preloads = await staticImportGraph(output, 'src/main.js');
+await writeFile(htmlPath, withModulePreloads(applyBrandToHtml(await readFile(htmlPath, 'utf8')), preloads));
 
 const manifestPath = join(output, 'manifest.webmanifest');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
