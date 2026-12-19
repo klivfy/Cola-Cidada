@@ -134,7 +134,12 @@ function BodyCard({ body }: { body: Body }) {
   const [showContracts, setShowContracts] = useState(false);
   const [tick, setTick] = useState(0);
   const res = useAsync(
-    async () => (open ? (body.budget ? await budgetSummary(body.ente) : await personnelSpending(body.ente, body.poder!, body.match!)) : undefined),
+    async () =>
+      open
+        ? body.budget
+          ? await budgetSummary(body.ente)
+          : await personnelSpending(body.ente, body.poder!, body.match!, { complete: !!body.heavy })
+        : undefined,
     [open, body.key, tick]
   );
   const data = res.data as any;
@@ -310,7 +315,7 @@ export default function PainelScreen() {
     </View>
   );
 
-  const vacancy = ['stf', 'stj', 'tst', 'tse', 'stm'].includes(section) ? courtVacancy(section) : '';
+  const vacancy = ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'].includes(section) ? courtVacancy(section) : '';
   const footer =
     vacancy ? (
       <ThemedText type="small" themeColor="textSecondary">

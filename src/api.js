@@ -482,13 +482,19 @@ export async function searchCapitalCouncilors(uf, query = '') {
 /* ================= EXECUTIVO E TRIBUNAIS SUPERIORES (arquivos estáticos) ================= */
 
 const staticCache = new Map();
+const staticPending = new Map();
 async function staticJson(path) {
   if (staticCache.has(path)) return staticCache.get(path);
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`Falha ao carregar ${path}`);
-  const data = await res.json();
-  staticCache.set(path, data);
-  return data;
+  if (staticPending.has(path)) return staticPending.get(path);
+  const work = (async () => {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(`Falha ao carregar ${path}`);
+    const data = await res.json();
+    staticCache.set(path, data);
+    return data;
+  })().finally(() => staticPending.delete(path));
+  staticPending.set(path, work);
+  return work;
 }
 
 // Presidente, governadores e prefeitos das capitais (TSE, com os ocupantes atuais por cima: scripts/build-executive-data.mjs).

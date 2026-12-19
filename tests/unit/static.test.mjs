@@ -35,12 +35,15 @@ test('service worker guarda o shell do Painel, sem JSON/views pesados', () => {
   for (const f of [
     'src/main.js',
     'src/api.js',
+    'src/judiciario.js',
+    'src/votes.js',
     'src/views/painel.js',
     'src/data/executivo.json',
     'src/data/stf.json',
   ]) {
     assert.ok(sw.includes(`'/${f}'`), `${f} fora do APP_SHELL`);
   }
+  assert.match(sw, /PHOTOS_CACHE|monitor-cidadao-fotos/, 'fotos devem ter cache separado do shell');
   for (const f of [
     'src/views/comparador.js',
     'src/views/politicos.js',
