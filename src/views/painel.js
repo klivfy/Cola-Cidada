@@ -172,7 +172,7 @@ export async function render(root) {
   root.innerHTML = `
     <div class="top directory-intro"><h1>Painel público</h1></div>
     <div class="section-picker">
-      <div class="painel-power-filters row u-gap-6" id="painel-power" role="group" aria-label="Filtrar por poder">
+      <div class="painel-power-filters row u-gap-6" id="painel-power" data-edge-fade role="group" aria-label="Filtrar por poder">
         <button type="button" class="chip${initialPower === 'all' ? ' green' : ''}" data-power="all" aria-pressed="${initialPower === 'all'}">Todos</button>
         ${SECTION_GROUPS.map((g) => `<button type="button" class="chip${g.key === initialPower ? ' green' : ''}" data-power="${g.key}" aria-pressed="${g.key === initialPower}">${esc(g.label)}</button>`).join('')}
       </div>
