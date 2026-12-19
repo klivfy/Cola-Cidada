@@ -2741,7 +2741,9 @@ a.card:active {
   padding-inline: 0.75rem;
   font-size: 0.875rem;
 }
-#painel-tabs button[hidden] {
+#painel-tabs button[hidden],
+#painel-tabs[hidden],
+#alert-search[hidden] {
   display: none;
 }
 #painel-tabs.compact {
@@ -2752,7 +2754,8 @@ a.card:active {
 .comparador-themes-wrap {
   margin-block: 0.25rem 0.5rem;
 }
-.comparador-themes-wrap > summary {
+.comparador-themes-wrap > summary,
+.saved-views > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2763,8 +2766,10 @@ a.card:active {
   font-weight: 600;
   list-style: none;
 }
-.comparador-themes-wrap > summary::-webkit-details-marker { display: none; }
-.comparador-themes-wrap > summary::after {
+.comparador-themes-wrap > summary::-webkit-details-marker,
+.saved-views > summary::-webkit-details-marker { display: none; }
+.comparador-themes-wrap > summary::after,
+.saved-views > summary::after {
   /* chevron desenhado em CSS: a fonte de ícones é um subconjunto e não traz expand_more */
   content: "";
   width: 0.5rem;
@@ -2775,15 +2780,15 @@ a.card:active {
   transform: rotate(45deg);
   transition: transform 0.2s ease;
 }
-.comparador-themes-wrap[open] > summary::after { transform: rotate(-135deg); }
-.saved-views > summary {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-  color: var(--muted);
-  font-weight: 600;
+.comparador-themes-wrap[open] > summary::after,
+.saved-views[open] > summary::after { transform: rotate(-135deg); }
+/* Fechado, "Consultas salvas" é só a linha do controle (com a seta): sem o respiro de seção que parecia conteúdo faltando. */
+.saved-views {
+  padding-block: 0;
+  gap: 0;
 }
+.saved-views[open] { padding-bottom: 1rem; }
+.saved-views > summary { color: var(--md-sys-color-on-surface); }
 .comparador-themes-wrap[hidden] {
   display: none;
 }

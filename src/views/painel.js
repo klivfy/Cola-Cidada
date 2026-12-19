@@ -261,13 +261,16 @@ export async function render(root) {
 
   // A faixa de abas continua mensurável quando oculta. Filtros por poder ficam sempre
   // visíveis: no modo compacto o <select> herda o mesmo filtro via options ocultas.
+  // Com uma aba só no poder escolhido (Judiciário, Contas), a barra não escolhe nada: some, e o painel vira região.
   const adapt = () => {
-    const compact = tabs.scrollWidth > tabs.clientWidth + 1;
+    const single = tabs.querySelectorAll('button[data-section]:not([hidden])').length < 2;
+    tabs.hidden = single;
+    const compact = !single && tabs.scrollWidth > tabs.clientWidth + 1;
     const transferFocus = compact ? tabs.contains(document.activeElement) : document.activeElement === picker;
     tabs.classList.toggle('compact', compact);
     picker.parentElement.hidden = !compact;
     const selected = tabs.querySelector('[aria-selected="true"]:not([hidden])') || tabs.querySelector('[aria-selected="true"]');
-    if (compact) {
+    if (compact || single) {
       panel.setAttribute('role', 'region');
       panel.removeAttribute('aria-labelledby');
       const label = picker.selectedOptions[0]?.text || selected?.textContent || 'Painel';
@@ -277,7 +280,7 @@ export async function render(root) {
       panel.removeAttribute('aria-label');
       if (selected) panel.setAttribute('aria-labelledby', selected.id);
     }
-    if (transferFocus) (compact ? picker : selected)?.focus({ preventScroll: true });
+    if (transferFocus && !single) (compact ? picker : selected)?.focus({ preventScroll: true });
   };
 
   const applyPowerFilter = () => {

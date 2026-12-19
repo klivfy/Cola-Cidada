@@ -70,8 +70,10 @@ export async function chooseSection(page, section) {
   }
   // Tribunais e conselhos ficam numa aba só ("judiciario"); o órgão é escolhido dentro dela.
   const tab = SECTION_POWER[section] === 'judiciario' ? 'judiciario' : section;
+  // Poder com uma aba só (Judiciário, Contas): a barra some e o clique no poder já escolheu a aba.
+  const tabBtn = page.locator(`#painel-tabs [data-section="${tab}"]`);
   if (await picker.isVisible()) await picker.selectOption(tab);
-  else await page.locator(`#painel-tabs [data-section="${tab}"]`).click();
+  else if (await tabBtn.isVisible()) await tabBtn.click();
   await expect(picker).toHaveValue(tab);
   if (tab !== section) {
     await page.locator('#painel-court').selectOption(section);

@@ -85,7 +85,7 @@ export function render(root) {
         <h2 class="h2" id="ck-6">6. Como gerenciar ou desativar</h2>
         <h3 class="h3">No site</h3>
         <ul class="stack u-gap-8">
-          <li><b>Banner de anúncios:</b> o bloco "Publicidade" oferece <b>Permitir anúncios</b> ou <b>Agora não</b>. As duas opções têm o mesmo peso, e com "Agora não" nada é carregado do Google.</li>
+          <li><b>Banner de anúncios:</b> o bloco "Publicidade" oferece <b>Permitir anúncios</b> ou <b>Agora não</b>. As duas opções têm o mesmo peso, e com "Agora não" nada é carregado do Google. O bloco não aparece no Perfil nem nesta página, que já têm a escolha e a explicação.</li>
           <li><b>Mudar de ideia:</b> em <a href="#/perfil">Perfil</a> › Anúncios, troque a escolha quando quiser.</li>
           <li><b>Apagar o que o app guardou:</b> em Perfil › Apagar dados locais. Remove lista, alertas, preferências, última visita e a escolha sobre anúncios. Para guardar uma cópia antes, use Exportar backup.</li>
           <li><b>Atenção:</b> apagar dados locais <b>não remove cookies que o Google já gravou</b>. Para isso, use o navegador.</li>

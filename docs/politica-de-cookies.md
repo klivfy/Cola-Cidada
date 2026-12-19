@@ -68,7 +68,7 @@ Fontes tipográficas e ícones são servidos pelo próprio site, sem pedido a te
 
 ### No site
 
-- **Banner de anúncios**: ao abrir o app, o bloco "Publicidade" oferece **Permitir anúncios** ou **Agora não**. "Agora não" tem o mesmo peso e **nada é carregado do Google**.
+- **Banner de anúncios**: ao abrir o app, o bloco "Publicidade" oferece **Permitir anúncios** ou **Agora não**. "Agora não" tem o mesmo peso e **nada é carregado do Google**. O bloco não aparece no Perfil nem na própria política, que já têm a escolha e a explicação.
 - **Mudar de ideia**: em **Perfil › Anúncios**, troque a escolha a qualquer momento.
 - **Apagar o que o app guardou**: em **Perfil › Apagar dados locais**, remove lista, alertas, preferências, última visita e a escolha sobre anúncios. Para guardar uma cópia antes, use **Exportar backup**.
 - Importante: **apagar dados locais não remove cookies que o Google já gravou**. Para isso, use o navegador.
