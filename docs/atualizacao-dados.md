@@ -1,6 +1,6 @@
 # Atualização dos dados estáticos
 
-Resumos gerados em `src/data` (e copiados para `expo-app/src/data`): `ceaps.json` (Senado), `poderes.json` (Siconfi) e `emendas.json` (CGU).
+Resumos gerados em `src/data` (e copiados para `expo-app/src/data`): `ceaps.json` (Senado), `poderes.json` (Siconfi), `emendas.json` (CGU), `deputados.json` (Câmara) e `senadores.json` (Senado).
 
 - **Cadência:** `atualizar-dados.yml` roda nos dias 1 e 15 e à mão. Sem diferença, nada é aberto.
 - **Validação:** `node scripts/validate-data.mjs --prev-ref=HEAD` confere formato, contagens mínimas, data de geração e queda de cobertura (mais de 20% de perda reprova) contra a versão do commit atual. Se falhar, o fluxo descarta os arquivos gerados, mantém os anteriores e abre uma issue.

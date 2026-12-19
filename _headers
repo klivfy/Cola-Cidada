@@ -16,6 +16,14 @@
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://ep2.adtrafficquality.google; style-src 'self'; font-src 'self'; img-src 'self' data: https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://www.gstatic.com; connect-src https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://*.google.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
+# O Cloudflare serve anuncio.html em /anuncio (307 de /anuncio.html): sem esta regra o iframe herda X-Frame-Options: DENY e quebra.
+/anuncio
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  ! Cross-Origin-Opener-Policy
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://ep2.adtrafficquality.google; style-src 'self'; font-src 'self'; img-src 'self' data: https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://www.gstatic.com; connect-src https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://*.google.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
 /ads.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600

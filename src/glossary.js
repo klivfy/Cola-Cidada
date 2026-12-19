@@ -94,7 +94,7 @@ function renderTerms(items) {
         <b class="u-fs-14 u-c-text">${esc(t.term)}</b>
         <span class="chip blue">${esc(t.category)}</span>
       </div>
-      <p class="u-fs-13 u-fw-500 u-c-text">${esc(t.summary)}</p>
+      <p class="u-fs-13 u-fw-600 u-c-text">${esc(t.summary)}</p>
       <p class="sm muted u-lh-1_4">${esc(t.explanation)}</p>
     </div>`
     )

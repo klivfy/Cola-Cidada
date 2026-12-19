@@ -4,7 +4,7 @@ Produção: https://monitor-cidadao.com.br. Worker: `monitor-cidadao`.
 
 ## Como publicar
 
-Todo push em `main` executa `.github/workflows/deploy.yml`: testes unitários, `wrangler deploy` (que roda `npm run build:public` e publica só `dist/`) e `scripts/verify-public.mjs`. O fluxo também pode ser disparado à mão (Actions → Publicar → Run workflow).
+Quando o CI da `main` termina verde, `.github/workflows/deploy.yml` publica: confere de novo os testes unitários, roda `wrangler deploy` (que executa `npm run build:public` e publica só `dist/`) e `scripts/verify-public.mjs`. Um CI vermelho, inclusive o job de navegador, não publica. O fluxo também pode ser disparado à mão (Actions → Publicar → Run workflow); nesse caso o navegador roda de novo antes do deploy.
 
 O fluxo verifica primeiro a URL `workers.dev` do Worker (bloqueante) e depois o domínio próprio (apenas aviso): a Cloudflare pode responder 403 a IPs de datacenter do GitHub no domínio da zona. Para tornar o domínio bloqueante, crie uma regra de WAF que pule o desafio para o runner.
 

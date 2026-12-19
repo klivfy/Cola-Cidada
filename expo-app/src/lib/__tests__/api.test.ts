@@ -104,31 +104,21 @@ describe('Câmara', () => {
 });
 
 describe('Senado', () => {
-  const lista = {
-    ListaParlamentarEmExercicio: {
-      Parlamentares: {
-        Parlamentar: [
-          { IdentificacaoParlamentar: { CodigoParlamentar: '5012', NomeParlamentar: 'Ana Souza', SiglaPartidoParlamentar: 'ABC', UfParlamentar: 'MG' }, Mandato: { PrimeiraLegislaturaDoMandato: { DataInicio: '2019-02-01', DataFim: '2027-01-31' } } },
-          { IdentificacaoParlamentar: { CodigoParlamentar: '6001', NomeParlamentar: 'Bruno Lima', SiglaPartidoParlamentar: 'XYZ', UfParlamentar: 'SP' }, Mandato: {} },
-        ],
-      },
-    },
-  };
-
-  it('mapeia os senadores e usa o mandato informado ou o padrão', async () => {
-    fetchMock.mockResolvedValue(ok(lista));
+  it('lê os senadores do arquivo estático, sem pedir a API', async () => {
     const all = await allSenators();
-    expect(all[0]).toMatchObject({ senadoId: 5012, name: 'Ana Souza', mandate: ['2019-02-01', '2027-01-31'] });
-    expect(all[1].mandate).toEqual(['2023-02-01', '2027-01-31']);
+    expect(all.length).toBeGreaterThanOrEqual(70);
+    expect(all[0].senadoId).toEqual(expect.any(Number));
+    expect(all[0].mandate).toHaveLength(2);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('busca por nome, UF exata ou partido; sem texto devolve os primeiros', async () => {
-    fetchMock.mockResolvedValue(ok(lista));
-    expect((await searchSenators('ana')).map((s) => s.name)).toEqual(['Ana Souza']);
-    expect((await searchSenators('sp')).map((s) => s.name)).toEqual(['Bruno Lima']);
-    expect((await searchSenators('a')).map((s) => s.name)).toEqual(['Ana Souza', 'Bruno Lima']); // "a" está nos dois nomes
-    expect((await searchSenators('xyz')).map((s) => s.name)).toEqual(['Bruno Lima']);
-    expect(await searchSenators('')).toHaveLength(2);
-    expect(fetchMock).toHaveBeenCalledTimes(1); // lista dos 81 é baixada uma vez
+    const all = await allSenators();
+    const sample = all.find((s) => s.uf === 'SP') || all[0];
+    expect((await searchSenators(sample.name)).some((s) => s.senadoId === sample.senadoId)).toBe(true);
+    expect((await searchSenators(sample.uf.toLowerCase())).some((s) => s.senadoId === sample.senadoId)).toBe(true);
+    expect((await searchSenators(sample.party)).every((s) => s.party === sample.party)).toBe(true);
+    expect(await searchSenators('')).toHaveLength(Math.min(8, all.length));
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

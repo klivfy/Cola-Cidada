@@ -5,8 +5,8 @@ import { contentSecurityPolicy } from '../../scripts/csp-from-headers.mjs';
 // Os testes não dependem das APIs públicas nem de terceiros: tudo fora do servidor local é bloqueado (fontes e ícones
 // vêm do próprio app), então as telas são exercitadas também nos estados de erro/vazio.
 export const POLITICIANS = [
-  { id: 'camara-160561', source: 'camara', camaraId: 160561, name: 'Deputado Teste', party: 'PL', uf: 'SP', roleKey: 'dep-federal', mandate: ['2027-02-01', '2031-01-31'] },
-  { id: 'senado-5982', source: 'senado', senadoId: '5982', name: 'Senador Teste', party: 'MDB', uf: 'SE', roleKey: 'senador', mandate: ['2027-02-01', '2035-01-31'] },
+  { id: 'camara-900001', source: 'camara', camaraId: 900001, name: 'Deputado Teste', party: 'PL', uf: 'SP', roleKey: 'dep-federal', mandate: ['2027-02-01', '2031-01-31'] },
+  { id: 'senado-900002', source: 'senado', senadoId: '900002', name: 'Senador Teste', party: 'MDB', uf: 'SE', roleKey: 'senador', mandate: ['2027-02-01', '2035-01-31'] },
   { id: 'mg-1', source: 'al-mg', name: 'Dep. Estadual Teste', party: 'PT', uf: 'MG', roleKey: 'dep-estadual', house: 'Assembleia Legislativa de Minas Gerais (ALMG)', mandate: ['2023-03-15', '2027-03-14'] },
 ];
 
@@ -68,9 +68,17 @@ export async function chooseSection(page, section) {
   if (power) {
     await page.locator(`#painel-power [data-power="${power}"]`).click();
   }
-  if (await picker.isVisible()) await picker.selectOption(section);
-  else await page.locator(`#painel-tabs [data-section="${section}"]`).click();
-  await expect(picker).toHaveValue(section);
+  // Tribunais e conselhos ficam numa aba só ("judiciario"); o órgão é escolhido dentro dela.
+  const tab = SECTION_POWER[section] === 'judiciario' ? 'judiciario' : section;
+  // Poder com uma aba só (Judiciário, Contas): a barra some e o clique no poder já escolheu a aba.
+  const tabBtn = page.locator(`#painel-tabs [data-section="${tab}"]`);
+  if (await picker.isVisible()) await picker.selectOption(tab);
+  else if (await tabBtn.isVisible()) await tabBtn.click();
+  await expect(picker).toHaveValue(tab);
+  if (tab !== section) {
+    await page.locator('#painel-court').selectOption(section);
+    await expect(page.locator('#painel-court')).toHaveValue(section);
+  }
 }
 
 export { expect };

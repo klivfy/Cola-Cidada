@@ -336,7 +336,14 @@ test.describe('abas por teclado (padrão WAI-ARIA)', () => {
     await seed(page);
     await go(page, 'comparador');
     await checkTabs(page, '#job-tabs');
-    await checkTabs(page, '#house-tabs');
+    // Câmara/Senado é filtro de chips (botões de alternância), não abas
+    const house = page.locator('#house-tabs [data-house]');
+    await expect(house.first()).toHaveAttribute('aria-pressed', 'true');
+    await house.last().focus();
+    await page.keyboard.press('Enter');
+    await expect(house.last()).toHaveAttribute('aria-pressed', 'true');
+    await expect(house.first()).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#senado-pane')).toBeVisible();
   });
 
   test('análise de proposição', async ({ page }) => {
