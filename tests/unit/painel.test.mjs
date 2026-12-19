@@ -57,6 +57,12 @@ test('seção padrão (presidencia) pertence ao Executivo — filtro inicial do 
   assert.equal(home?.group, 'executivo');
 });
 
+test('fonte e vaga do Painel cobrem tribunais superiores e CNJ', () => {
+  const painel = readFileSync(new URL('../../src/views/painel.js', import.meta.url), 'utf8');
+  assert.match(painel, /\['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'\]\.includes\(section\.key\)/);
+  assert.match(painel, /personnelSpending\(b\.ente, b\.poder, b\.match, \{ complete: !!b\.heavy \}\)/);
+});
+
 test('contas: Presidência, Câmara, Senado, tribunais superiores e CNJ; em cada estado o governo, a assembleia, a prefeitura e a câmara da capital', () => {
   assert.deepEqual(federalBodies().map((b) => b.key), ['presidencia', 'camara', 'senado', 'stf', 'stj', 'tst', 'tse', 'stm', 'cnj']);
   for (const u of FEDERATION_UNITS) {

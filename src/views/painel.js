@@ -474,7 +474,7 @@ async function renderPanel(panel) {
   let source;
   try {
     list = await loadSection(section.key, view.uf);
-    if (['stf', 'stj', 'tst', 'tse', 'stm'].includes(section.key)) {
+    if (['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'].includes(section.key)) {
       const court = await loadCourt(section.key);
       stfNote = court.vaga || '';
       source = `${court.fonte} · ${fmtDay(court.consultadoEm) || 'Data não informada'}`;
@@ -606,7 +606,9 @@ async function renderBodies(results, count, ufSel) {
       const load = async (retrying) => {
         box.innerHTML = skeleton('Consultando o Tesouro Nacional…', 1);
         try {
-          const data = b.budget ? await budgetSummary(b.ente) : await personnelSpending(b.ente, b.poder, b.match);
+          const data = b.budget
+            ? await budgetSummary(b.ente)
+            : await personnelSpending(b.ente, b.poder, b.match, { complete: !!b.heavy });
           box.innerHTML = accountsHtml(b, data) + '<button class="btn outlined sm" data-refresh>Atualizar contas</button>';
           box.dataset.loaded = '1';
           box.querySelector('[data-refresh]').onclick = () => {

@@ -5,11 +5,16 @@ import { COURT_SECTIONS } from './judiciario.js';
 
 const SICONFI = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 const cache = new Map();
+/** Período RGF completo (ente+poder+ano+quadrimestre): um download serve STF/STJ/TST/… */
+const rgfPeriodCache = new Map();
+const rgfPeriodPending = new Map();
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const SICONFI_TIMEOUT_MS = 15_000;
 
 export function clearAccountsCache() {
   cache.clear();
+  rgfPeriodCache.clear();
+  rgfPeriodPending.clear();
   contractCache.clear();
 }
 
@@ -85,10 +90,71 @@ export async function budgetSummary(ente) {
   return null;
 }
 
+function summarizePersonnel(found, year, period, consultedAt) {
+  const total = found.find((i) => i.cod_conta === 'DespesaComPessoalBruta' && String(i.coluna).startsWith('TOTAL'));
+  const net = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && String(i.coluna).startsWith('TOTAL'));
+  const rcl = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && String(i.coluna).startsWith('% sobre a RCL'));
+  return {
+    year,
+    period,
+    periodLabel: `12 meses até o ${period}º quadrimestre de ${year}`,
+    consultedAt,
+    institution: found[0].instituicao,
+    gross: total?.valor ?? null,
+    net: net?.valor ?? null,
+    rclPct: rcl?.valor ?? null,
+  };
+}
+
+/** Baixa (ou reusa) o RGF inteiro de um período: tribunais da União compartilham o mesmo relatório (poder J). */
+async function loadRgfPeriod(ente, poder, year, period) {
+  const key = `${ente.kind}:${ente.ibge}|${poder}|${year}|${period}`;
+  const hit = rgfPeriodCache.get(key);
+  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit;
+  if (rgfPeriodPending.has(key)) return rgfPeriodPending.get(key);
+
+  const work = (async () => {
+    const all = [];
+    let consultedAt;
+    for (let offset = 0; offset < 20000; offset += 5000) {
+      const page = await getItems('rgf', {
+        an_exercicio: year,
+        in_periodicidade: 'Q',
+        nr_periodo: period,
+        co_tipo_demonstrativo: 'RGF',
+        no_anexo: 'RGF-Anexo 01',
+        co_esfera: esferaOf(ente),
+        co_poder: poder,
+        id_ente: ente.ibge,
+        ...(offset ? { offset } : {}),
+      });
+      const items = page.items || [];
+      consultedAt = page.consultedAt;
+      all.push(...items);
+      if (!page.hasMore) break;
+    }
+    const packed = { items: all, consultedAt, at: Date.now() };
+    rgfPeriodCache.set(key, packed);
+    return packed;
+  })().finally(() => rgfPeriodPending.delete(key));
+
+  rgfPeriodPending.set(key, work);
+  return work;
+}
+
 // Despesa com pessoal por órgão (RGF, anexo 1), nos 12 meses até o quadrimestre. `match` escolhe o órgão
 // dentro do Poder (ex.: a Assembleia, e não o Tribunal de Contas que entra no mesmo relatório do Legislativo).
-export async function personnelSpending(ente, poder, match) {
+// `opts.complete`: baixa o período inteiro e cacheia (STF/STJ/… no mesmo poder reusam sem novo download).
+export async function personnelSpending(ente, poder, match, opts = {}) {
+  const complete = opts.complete === true;
   for (const [year, period] of recentPeriods(3, 4)) {
+    if (complete) {
+      const { items, consultedAt } = await loadRgfPeriod(ente, poder, year, period);
+      const found = items.filter((i) => match.test(i.instituicao));
+      if (!found.length) continue;
+      return summarizePersonnel(found, year, period, consultedAt);
+    }
+
     const found = [];
     let consultedAt;
     for (let offset = 0; offset < 20000; offset += 5000) {
@@ -110,19 +176,7 @@ export async function personnelSpending(ente, poder, match) {
       if (!page.hasMore || (found.length && !items.slice(-1).some((i) => match.test(i.instituicao)))) break;
     }
     if (!found.length) continue;
-    const total = found.find((i) => i.cod_conta === 'DespesaComPessoalBruta' && i.coluna.startsWith('TOTAL'));
-    const net = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && i.coluna.startsWith('TOTAL'));
-    const rcl = found.find((i) => i.cod_conta === 'DespesaComPessoalTotal' && i.coluna.startsWith('% sobre a RCL'));
-    return {
-      year,
-      period,
-      periodLabel: `12 meses até o ${period}º quadrimestre de ${year}`,
-      consultedAt,
-      institution: found[0].instituicao,
-      gross: total?.valor ?? null,
-      net: net?.valor ?? null,
-      rclPct: rcl?.valor ?? null,
-    };
+    return summarizePersonnel(found, year, period, consultedAt);
   }
   return null;
 }

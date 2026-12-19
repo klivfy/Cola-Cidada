@@ -13,6 +13,10 @@ function loadSw() {
     return {
       addAll: async (urls) => urls.forEach((u) => m.set(new URL(u, 'https://x.test').href, 'shell')),
       put: async (req, res) => { m.set(typeof req === 'string' ? req : req.url, res); },
+      match: async (req) => {
+        const k = typeof req === 'string' ? req : req.url;
+        return m.has(k) ? m.get(k) : undefined;
+      },
       keys: async () => [...m.keys()].map((url) => ({ url })),
       delete: async (r) => m.delete(r.url),
     };
@@ -42,6 +46,16 @@ function loadSw() {
   return { stores, fire, request, fetchCalls, listeners };
 }
 
+function cacheName() {
+  const m = readFileSync(new URL('../../sw.js', import.meta.url), 'utf8').match(/CACHE_NAME = '([^']+)'/);
+  return m[1];
+}
+
+function photosCacheName() {
+  const m = readFileSync(new URL('../../sw.js', import.meta.url), 'utf8').match(/PHOTOS_CACHE = '([^']+)'/);
+  return m[1];
+}
+
 test('outras origens e pedidos que não são GET não entram no cache', async () => {
   const sw = loadSw();
   await sw.fire(sw.request('https://apidatalake.tesouro.gov.br/x'));
@@ -55,13 +69,28 @@ test('arquivos do próprio site entram, mas o cache extra respeita o limite e ma
   const sw = loadSw();
   await sw.listeners.install({ waitUntil: (p) => p });
   await new Promise((r) => setTimeout(r, 10));
-  const cache = [...sw.stores.values()][0];
-  const shellSize = cache.size;
+  const shell = sw.stores.get(cacheName());
+  const shellSize = shell.size;
   assert.ok(shellSize > 20, 'app shell instalado');
-  for (let i = 0; i < 150; i += 1) await sw.fire(sw.request(`https://x.test/fotos/extra-${i}.jpg`));
-  assert.equal(cache.size, shellSize + 120);
-  assert.ok(!cache.has('https://x.test/fotos/extra-0.jpg'), 'o mais antigo saiu');
-  assert.ok(cache.has('https://x.test/fotos/extra-149.jpg'), 'o mais novo ficou');
+  for (let i = 0; i < 150; i += 1) await sw.fire(sw.request(`https://x.test/src/data/extra-${i}.json`));
+  assert.equal(shell.size, shellSize + 120);
+  assert.ok(!shell.has('https://x.test/src/data/extra-0.json'), 'o mais antigo saiu');
+  assert.ok(shell.has('https://x.test/src/data/extra-149.json'), 'o mais novo ficou');
+});
+
+test('fotos e bandeiras usam cache próprio e não expulsam o shell', async () => {
+  const sw = loadSw();
+  await sw.listeners.install({ waitUntil: (p) => p });
+  await new Promise((r) => setTimeout(r, 10));
+  const shell = sw.stores.get(cacheName());
+  const shellSize = shell.size;
+  for (let i = 0; i < 450; i += 1) await sw.fire(sw.request(`https://x.test/fotos/tse/extra-${i}.jpg`));
+  assert.equal(shell.size, shellSize, 'shell intacto após carregar fotos');
+  const photos = sw.stores.get(photosCacheName());
+  assert.ok(photos, 'cache de fotos aberto');
+  assert.equal(photos.size, 400);
+  assert.ok(!photos.has('https://x.test/fotos/tse/extra-0.jpg'), 'foto antiga saiu do cache de mídia');
+  assert.ok(photos.has('https://x.test/fotos/tse/extra-449.jpg'), 'foto nova ficou');
 });
 
 test('ao ativar, versões antigas do cache são apagadas', async () => {
