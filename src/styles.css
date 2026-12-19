@@ -110,7 +110,6 @@
 
   --secondary: var(--md-sys-color-secondary);
   /* Acento de superfície — não usar como cor de texto (AA); texto = on-* / muted */
-  --secondary-c: #4a8f78;
   --on-secondary: var(--md-sys-color-on-secondary);
   --secondary-container: var(--md-sys-color-secondary-container);
   --on-secondary-container: var(--md-sys-color-on-secondary-container);
@@ -118,7 +117,6 @@
   --on-secondary-soft: var(--md-sys-color-on-secondary-container);
 
   --tertiary: var(--md-sys-color-tertiary);
-  --tertiary-c: #c48a1a;
   --on-tertiary: var(--md-sys-color-on-tertiary);
   --tertiary-container: var(--md-sys-color-tertiary-container);
   --on-tertiary-container: var(--md-sys-color-on-tertiary-container);
@@ -262,7 +260,6 @@
   --on-primary-soft: var(--md-sys-color-on-primary-container);
 
   --secondary: var(--md-sys-color-secondary);
-  --secondary-c: #9fd0bc;
   --on-secondary: var(--md-sys-color-on-secondary);
   --secondary-container: var(--md-sys-color-secondary-container);
   --on-secondary-container: var(--md-sys-color-on-secondary-container);
@@ -270,7 +267,6 @@
   --on-secondary-soft: var(--md-sys-color-on-secondary-container);
 
   --tertiary: var(--md-sys-color-tertiary);
-  --tertiary-c: #ffdf9a;
   --on-tertiary: var(--md-sys-color-on-tertiary);
   --tertiary-container: var(--md-sys-color-tertiary-container);
   --on-tertiary-container: var(--md-sys-color-on-tertiary-container);
@@ -976,6 +972,20 @@ dl dd > b {
   background: var(--md-sys-color-surface-container);
   border: none;
   box-shadow: none;
+}
+
+/* Destaque por fundo tonal (no lugar da borda lateral colorida): informativo, alerta e estado. */
+.card.callout {
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--line));
+}
+.card.callout.alert {
+  background: color-mix(in srgb, var(--error) 8%, var(--card));
+  border-color: color-mix(in srgb, var(--error) 32%, var(--line));
+}
+.card.callout.warn {
+  background: color-mix(in srgb, var(--tertiary) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--tertiary) 36%, var(--line));
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -173,7 +173,7 @@ export function openAnalysisModal(item) {
 
     <!-- Conteúdo da Aba 1: Sumário Didático -->
     <div id="tab-summary-content" class="stack u-gap-14 u-mt-14">
-      <div class="card stack u-gap-8 u-bl-4-solid-primary">
+      <div class="card callout stack u-gap-8">
         <span class="sm muted u-fw-700 u-tt-uppercase">Ementa Oficial</span>
         <p class="sm u-lh-1_4">${esc(s.summary)}</p>
         <div class="row sm u-mt-4">
@@ -235,7 +235,7 @@ export function openAnalysisModal(item) {
           ${s.analysis.foreignMatches
             .map(
               (m) => `
-            <div class="card stack u-gap-4 u-bl-3-solid-red">
+            <div class="card callout alert stack u-gap-4">
               <div class="row between sm">
                 <b>Tema alheio estimado: ${esc(m.domainLabel)}</b>
                 <span class="chip red sm">Sinais: ${m.intensity}</span>

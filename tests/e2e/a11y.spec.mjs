@@ -17,6 +17,9 @@ for (const theme of ['light', 'dark']) {
     await go(page, 'painel');
     await chooseSection(page, 'orgaos');
     await page.locator('[data-accounts]').first().click();
+    // O clique rola a página até a conta e, conforme o tempo de carga, o cabeçalho fixo cobre parte dos filtros: o axe
+    // acusa "target-size" por ocultação parcial. Volta ao topo para medir sempre a mesma posição.
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
     {
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
