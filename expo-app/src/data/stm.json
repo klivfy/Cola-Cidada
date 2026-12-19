@@ -1,6 +1,6 @@
 {
  "fonte": "Wikipédia (Superior Tribunal Militar · composição), conferida com o portal do STM",
- "consultadoEm": "2026-12-18",
+ "consultadoEm": "2026-12-19",
  "vaga": "",
  "ministros": [
   {
@@ -24,6 +24,10 @@
     "autor": "José Cruz/ABr",
     "licenca": "CC BY 3.0 br",
     "url": "https://commons.wikimedia.org/wiki/File:Posse_Maria_Elizabeth_Teixeira_Rocha_cropped.jpg"
+   },
+   "naturalidade": {
+    "cidade": "Belo Horizonte",
+    "uf": "MG"
    }
   },
   {
@@ -40,7 +44,13 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "OAB",
    "aposentadoriaCompulsoria": 2035,
-   "nascimento": "1960-10-06"
+   "nascimento": "1960-10-06",
+   "photo": "/fotos/stm/artur-vidigal-de-oliveira.jpg",
+   "fotoCredito": {
+    "autor": "Ministério da Defesa",
+    "licenca": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sess%C3%A3o_Solene_de_posse_dos_ministros-_brigadeiro,_William_de_Oliveira_Barros_e_Artur_Vidigal_de_Oliveira_nos_cargos_de_presidente_e_vice-presidente_do_Superior_Tribunal_Militar_(STM)_(16650148138).jpg"
+   }
   },
   {
    "id": "stm-jose-barroso-filho",
@@ -74,11 +84,15 @@
    "origem": "Aeronáutica",
    "aposentadoriaCompulsoria": 2028,
    "nascimento": "1953-04-25",
+   "naturalidade": {
+    "cidade": "Fortaleza",
+    "uf": "CE"
+   },
    "photo": "/fotos/stm/francisco-joseli-parente-camelo.jpg",
    "fotoCredito": {
-    "autor": "Senado Federal",
-    "licenca": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:CCJ_-_Comiss%C3%A3o_de_Constitui%C3%A7%C3%A3o,_Justi%C3%A7a_e_Cidadania_(16456521324).jpg"
+    "autor": "TSE - Tribunal Superior Eleitoral",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Joseli_Camelo_e_Alexandre_de_Moraes_(14.02.2023).2.jpg"
    }
   },
   {
@@ -223,7 +237,13 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "OAB",
    "aposentadoriaCompulsoria": 2059,
-   "nascimento": "1984-03-22"
+   "nascimento": "1984-03-22",
+   "photo": "/fotos/stm/veronica-sterman.jpg",
+   "fotoCredito": {
+    "autor": "Ricardo Stuckert / PR",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nomea%C3%A7%C3%A3o_Ver%C3%B4nica_Sterman.jpg"
+   }
   },
   {
    "id": "stm-anisio-david-de-oliveira-junior",
@@ -256,5 +276,6 @@
    "aposentadoriaCompulsoria": 2039,
    "nascimento": "1964-02-28"
   }
- ]
+ ],
+ "fonteNaturalidade": "Wikidata (CC0); fotos do Wikimedia Commons quando a licença é livre (créditos em cada pessoa)"
 }

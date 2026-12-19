@@ -1,0 +1,24 @@
+{
+ "_comentario": "QIDs/arquivos Commons opcionais por id. Sem entrada, build-magistrados.mjs busca no Wikidata (só aceita arquivo cujo nome combine com a pessoa).",
+ "stj-villas-boas-cueva": {
+  "qid": "Q19607952",
+  "arquivo": "Ricardo Villas Bôas Cueva.jpg"
+ },
+ "tse-ricardo-villas-boas-cueva": {
+  "qid": "Q19607952",
+  "arquivo": "Ricardo Villas Bôas Cueva.jpg"
+ },
+ "stj-afranio-vilela": {
+  "qid": "Q123739469"
+ },
+ "tst-delaide-miranda-arantes": {
+  "arquivo": "MinistraDelaideAlves.jpg"
+ },
+ "stm-veronica-sterman": {
+  "qid": "Q133493800",
+  "arquivo": "Nomeação Verônica Sterman.jpg"
+ },
+ "cnj-jaceguara-dantas-da-silva": {
+  "arquivo": "Jaceguara Dantas da Silva - 51926686816.jpg"
+ }
+}

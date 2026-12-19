@@ -1,6 +1,6 @@
 {
  "fonte": "Wikipédia (Tribunal Superior do Trabalho · composição atual), conferida com o portal do TST",
- "consultadoEm": "2026-12-18",
+ "consultadoEm": "2026-12-19",
  "vaga": "",
  "ministros": [
   {
@@ -17,7 +17,7 @@
    "indicadoPor": "Fernando Henrique Cardoso",
    "origem": "MPT",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "São Paulo",
     "uf": "SP"
    },
    "photo": "/fotos/tst/ives-gandra-martins-filho.jpg",
@@ -39,11 +39,7 @@
    "state": "BR",
    "posse": "2001-06-21",
    "indicadoPor": "Fernando Henrique Cardoso",
-   "origem": "OAB",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "RS"
-   }
+   "origem": "OAB"
   },
   {
    "id": "tst-lelio-bentes-correa",
@@ -57,11 +53,7 @@
    "state": "BR",
    "posse": "2003-07-29",
    "indicadoPor": "Luiz Inácio Lula da Silva",
-   "origem": "MPT",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "RJ"
-   }
+   "origem": "MPT"
   },
   {
    "id": "tst-vieira-de-mello-filho",
@@ -78,14 +70,8 @@
    "cargo": "Presidente",
    "origem": "Carreira",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Belo Horizonte",
     "uf": "MG"
-   },
-   "photo": "/fotos/tst/vieira-de-mello-filho.jpg",
-   "fotoCredito": {
-    "autor": "Senado Federal",
-    "licenca": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Plen%C3%A1rio_do_Senado_-_54820218794.jpg"
    }
   },
   {
@@ -102,7 +88,7 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "Carreira",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Dores do Indaiá",
     "uf": "MG"
    }
   },
@@ -119,11 +105,7 @@
    "posse": "2007-10-04",
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "cargo": "Vice-presidente",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "MG"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-mauricio-godinho-delgado",
@@ -137,11 +119,7 @@
    "state": "BR",
    "posse": "2007-11-01",
    "indicadoPor": "Luiz Inácio Lula da Silva",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "MG"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-katia-magalhaes-arruda",
@@ -157,14 +135,8 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "Carreira",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Ceará",
     "uf": "CE"
-   },
-   "photo": "/fotos/tst/katia-magalhaes-arruda.jpg",
-   "fotoCredito": {
-    "autor": "Senado Federal",
-    "licenca": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Plen%C3%A1rio_do_Senado_(34452830573).jpg"
    }
   },
   {
@@ -179,11 +151,7 @@
    "state": "BR",
    "posse": "2009-12-14",
    "indicadoPor": "Luiz Inácio Lula da Silva",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "SE"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-jose-roberto-freire-pimenta",
@@ -199,14 +167,14 @@
    "indicadoPor": "Luiz Inácio Lula da Silva",
    "origem": "Carreira",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "São Sebastião do Paraíso",
     "uf": "MG"
    },
    "photo": "/fotos/tst/jose-roberto-freire-pimenta.jpg",
    "fotoCredito": {
     "autor": "Wilson Dias/ABr",
     "licenca": "CC BY 3.0 br",
-    "url": "https://commons.wikimedia.org/wiki/File:Ministros_TST.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Roberto_Freire_Pimenta_in_2010.jpg"
    }
   },
   {
@@ -223,7 +191,7 @@
    "indicadoPor": "Dilma Rousseff",
    "origem": "OAB",
    "naturalidade": {
-    "cidade": "",
+    "cidade": "Pontalina",
     "uf": "GO"
    },
    "photo": "/fotos/tst/delaide-miranda-arantes.jpg",
@@ -245,11 +213,7 @@
    "state": "BR",
    "posse": "2012-07-16",
    "indicadoPor": "Dilma Rousseff",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "RS"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-alexandre-de-souza-agra-belmonte",
@@ -263,11 +227,7 @@
    "state": "BR",
    "posse": "2012-07-16",
    "indicadoPor": "Dilma Rousseff",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "RJ"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-claudio-mascarenhas-brandao",
@@ -281,11 +241,7 @@
    "state": "BR",
    "posse": "2013-07-11",
    "indicadoPor": "Dilma Rousseff",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "BA"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-douglas-alencar-rodrigues",
@@ -299,11 +255,7 @@
    "state": "BR",
    "posse": "2014-04-22",
    "indicadoPor": "Dilma Rousseff",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "GO"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-maria-helena-mallmann",
@@ -317,11 +269,7 @@
    "state": "BR",
    "posse": "2014-12-23",
    "indicadoPor": "Dilma Rousseff",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "RS"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-breno-medeiros",
@@ -335,11 +283,7 @@
    "state": "BR",
    "posse": "2017-11-09",
    "indicadoPor": "Michel Temer",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "PR"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-alexandre-luiz-ramos",
@@ -353,11 +297,7 @@
    "state": "BR",
    "posse": "2018-04-04",
    "indicadoPor": "Michel Temer",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "RS"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-luiz-jose-dezena-da-silva",
@@ -371,11 +311,7 @@
    "state": "BR",
    "posse": "2018-12-05",
    "indicadoPor": "Michel Temer",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "SP"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-evandro-pereira-valadao-lopes",
@@ -389,11 +325,7 @@
    "state": "BR",
    "posse": "2019-07-04",
    "indicadoPor": "Jair Bolsonaro",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "RJ"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-amaury-rodrigues-pinto-junior",
@@ -407,11 +339,7 @@
    "state": "BR",
    "posse": "2021-07-21",
    "indicadoPor": "Jair Bolsonaro",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "PR"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-alberto-bastos-balazeiro",
@@ -425,11 +353,7 @@
    "state": "BR",
    "posse": "2021-07-21",
    "indicadoPor": "Jair Bolsonaro",
-   "origem": "MPT",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "BA"
-   }
+   "origem": "MPT"
   },
   {
    "id": "tst-morgana-de-almeida-richa",
@@ -443,11 +367,7 @@
    "state": "BR",
    "posse": "2021-12-22",
    "indicadoPor": "Jair Bolsonaro",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "PR"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-sergio-pinto-martins",
@@ -461,11 +381,7 @@
    "state": "BR",
    "posse": "2022-05-19",
    "indicadoPor": "Jair Bolsonaro",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "SP"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-liana-chaib",
@@ -479,11 +395,7 @@
    "state": "BR",
    "posse": "2022-12-16",
    "indicadoPor": "Jair Bolsonaro",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "PI"
-   }
+   "origem": "Carreira"
   },
   {
    "id": "tst-antonio-fabricio-de-matos-goncalves",
@@ -497,11 +409,7 @@
    "state": "BR",
    "posse": "2024-07-02",
    "indicadoPor": "Luiz Inácio Lula da Silva",
-   "origem": "OAB",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "MG"
-   }
+   "origem": "OAB"
   },
   {
    "id": "tst-margareth-rodrigues-costa",
@@ -515,11 +423,8 @@
    "state": "BR",
    "posse": "2026-05-07",
    "indicadoPor": "Luiz Inácio Lula da Silva",
-   "origem": "Carreira",
-   "naturalidade": {
-    "cidade": "",
-    "uf": "BA"
-   }
+   "origem": "Carreira"
   }
- ]
+ ],
+ "fonteNaturalidade": "Wikidata (CC0); fotos do Wikimedia Commons quando a licença é livre (créditos em cada pessoa)"
 }

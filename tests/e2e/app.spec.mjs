@@ -781,8 +781,8 @@ test.describe('fluxos', () => {
     await expect(page.locator('#creditos')).toContainText('Fotos dos ministros do STJ (Wikimedia Commons)');
     await expect(page.locator('#creditos')).toContainText('Fotos dos conselheiros do CNJ (Wikimedia Commons)');
     await expect(page.locator('#creditos')).toContainText('Marcelo Camargo/Agência Brasil · CC BY 3.0 br');
-    // 55 fotos creditadas dos tribunais + 32 partidos + 27 estados
-    await expect(page.locator('#creditos li')).toHaveCount(55 + 32 + 27);
+    // fotos creditadas dos tribunais (STF+STJ+TST+STM+TSE+CNJ) + 32 partidos + 27 estados
+    await expect(page.locator('#creditos li')).toHaveCount(59 + 32 + 27);
     await expect(page.locator('#creditos')).toContainText('não têm vínculo partidário');
   });
 

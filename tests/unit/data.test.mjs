@@ -119,6 +119,11 @@ test('tribunais superiores: composição STJ/TST/STM/TSE com ids únicos e posse
     assert.ok(Array.isArray(m.mandate) && m.mandate.length === 2, m.id);
   }
   assert.equal(cnj.ministros.filter((m) => m.cargo === 'Presidente').length, 1);
+  assert.match(tse.vaga || '', /vaga.*aberta/i);
+  assert.ok(
+    tse.ministros.filter((m) => m.cargo === 'Substituto').length >= 6,
+    'TSE traz os substitutos oficiais; a 7ª cadeira de jurista pode estar vaga'
+  );
 });
 
 test('entes do Siconfi: um código para cada estado e para cada capital', () => {

@@ -1,6 +1,6 @@
 {
  "fonte": "Wikipédia (Conselho Nacional de Justiça · composição atual), conferida com o portal do CNJ",
- "consultadoEm": "2026-12-18",
+ "consultadoEm": "2026-12-19",
  "vaga": "",
  "ministros": [
   {
@@ -57,6 +57,10 @@
     "autor": "Comissão Nacional da Verdade",
     "licenca": "Public domain",
     "url": "https://commons.wikimedia.org/wiki/File:Benedito_Gon%C3%A7alves.png"
+   },
+   "naturalidade": {
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
    }
   },
   {
@@ -77,11 +81,9 @@
     "2028-05-17"
    ],
    "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal.",
-   "photo": "/fotos/cnj/katia-magalhaes-arruda.jpg",
-   "fotoCredito": {
-    "autor": "Senado Federal",
-    "licenca": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Plen%C3%A1rio_do_Senado_(34452830573).jpg"
+   "naturalidade": {
+    "cidade": "Ceará",
+    "uf": "CE"
    }
   },
   {
@@ -101,7 +103,13 @@
     "2026-02-03",
     "2028-02-02"
    ],
-   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal.",
+   "photo": "/fotos/cnj/jaceguara-dantas-da-silva.jpg",
+   "fotoCredito": {
+    "autor": "Embaixada dos EUA - Brasil",
+    "licenca": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Jaceguara_Dantas_da_Silva_-_51926686816.jpg"
+   }
   },
   {
    "id": "cnj-fabio-francisco-esteves",
@@ -234,7 +242,13 @@
     "2026-08-07",
     "2028-08-06"
    ],
-   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
+   "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal.",
+   "photo": "/fotos/cnj/carlos-vinicius-alves-ribeiro.jpg",
+   "fotoCredito": {
+    "autor": "[[User:]]",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Carlos-vinicius-jurista-plenario-.jpg"
+   }
   },
   {
    "id": "cnj-ulisses-rabaneda-dos-santos",
@@ -312,5 +326,6 @@
    ],
    "nota": "Mandato de biênio no CNJ (até duas vezes). Parte dos conselheiros também integra outro tribunal."
   }
- ]
+ ],
+ "fonteNaturalidade": "Wikidata (CC0); fotos do Wikimedia Commons quando a licença é livre (créditos em cada pessoa)"
 }

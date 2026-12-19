@@ -6,12 +6,12 @@
 // do rosto quando a foto original é larga), reduzida para 96×134 e gravada em fotos/stf/{nome}.jpg; autoria e licença de cada
 // uma ficam em `fotoCredito`. O portal do STF não deixa consulta automática, por isso as fontes são o Wikidata e o Commons.
 //
-// Uso: node scripts/build-stf.mjs      Precisa do ImageMagick (`convert`).
+// Uso: node scripts/build-stf.mjs      Precisa do ImageMagick (`convert`) ou Pillow.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commonsInfo, download } from './lib/commons.mjs';
+import { toPortrait } from './lib/portrait.mjs';
 import { readJson } from './build-fotos.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,14 +34,6 @@ export async function birthplace(person) {
     cur = await entity(up);
   }
   return null;
-}
-
-function toPortrait(jpeg, recorte) {
-  const args = ['-', ...(recorte ? ['-crop', recorte, '+repage'] : []), '-resize', '96x134^', '-gravity', 'north', '-extent', '96x134', '-strip', '-interlace', 'Plane', '-sampling-factor', '4:2:0', '-quality', '60', 'jpg:-'];
-  const r = spawnSync('convert', args, { input: jpeg, maxBuffer: 32 << 20 });
-  if (r.error) throw new Error(`ImageMagick (convert) não encontrado: ${r.error.message}`);
-  if (r.status !== 0) throw new Error(`convert falhou: ${r.stderr}`);
-  return r.stdout;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
