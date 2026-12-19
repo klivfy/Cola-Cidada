@@ -35,6 +35,8 @@ npm run build:public   # conferir o pacote
 npm run deploy         # npx wrangler deploy (produção)
 ```
 
+Publicação automática, verificação do commit servido e reversão: veja [docs/publicacao.md](docs/publicacao.md).
+
 O commit publicado precisa conter `wrangler.jsonc`, `_headers` e `scripts/build-public.mjs`. Se o Wrangler mostrar `Detected Project Settings`, o clone do Cloudflare não achou o `wrangler.jsonc` no commit configurado.
 
 ## Testes

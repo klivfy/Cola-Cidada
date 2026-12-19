@@ -150,6 +150,13 @@ test('deploy Cloudflare não publica dependências nem código de desenvolviment
     assert.ok(!existsSync(new URL(`dist/${entry}`, root)), `${entry} incluído no pacote`);
   }
   assert.ok(read('_headers').includes('Content-Security-Policy:'), '_headers sem CSP');
+  // version.json identifica o commit publicado e nunca fica em cache (usado por scripts/verify-public.mjs)
+  const sha = 'a'.repeat(40);
+  execFileSync(process.execPath, ['scripts/build-public.mjs'], { cwd: root, env: { ...process.env, GITHUB_SHA: sha } });
+  const info = JSON.parse(readFileSync(new URL('dist/version.json', root), 'utf8'));
+  assert.equal(info.commit, sha);
+  assert.ok(!Number.isNaN(Date.parse(info.builtAt)));
+  assert.match(read('_headers'), /\/version\.json\n {2}Content-Type: application\/json\n {2}Cache-Control: no-cache/);
   assert.equal(config.name, 'monitor-cidadao');
   assert.match(JSON.stringify(config.routes || []), /monitor-cidadao\.com\.br/);
   assert.equal(config.previews && typeof config.previews, 'object');

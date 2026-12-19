@@ -6,6 +6,8 @@ Este documento propõe **30 melhorias de recursos existentes e 30 novas funçõe
 
 Na entrega seguinte da fase 1, a Central web passou a persistir leitura individual e coletiva dos alertas, inclusive em backup; o indicador do cabeçalho conta somente os não lidos (M15 web). Os cartões de Tesouro e PNCP mostram o horário real da consulta, mesmo quando o resultado veio do cache, e a soma parcial de contratos fica identificada (M11 parcial). Os textos dos alertas passaram a explicar a cobertura CEAP/CEAPS e que valor alto não indica irregularidade (M16 parcial). A paridade desses fluxos no Expo e as demais métricas de cobertura ainda precisam de implementação.
 
+Atualização de 18/12/2026 (M05–M07): a publicação ganhou `version.json` com o commit servido, o fluxo `deploy.yml` (testes, `wrangler deploy` e verificação pública por `scripts/verify-public.mjs`) e o procedimento de credencial e reversão em [publicacao.md](publicacao.md). O Wrangler fixado passou de 4.154.0 para 4.176.0, pois a versão antiga não aceitava a `compatibility_date` atual. A CSP e os demais cabeçalhos foram conferidos no preview local do Wrangler; a conferência na URL pública depende de criar o token sem restrição de IP (erro `9109`).
+
 ## 1. Diagnóstico do projeto
 
 A aplicação tem duas interfaces: PWA em JavaScript/CSS, sem bundler, e Expo SDK 57 com React Native/TypeScript. Ambas consultam fontes públicas e mantêm a lista de acompanhamento no aparelho. Já existem Painel Público, perfis, acompanhamento, votações da Câmara e Senado, comparação entre deputados, alertas, contas públicas, contratos do PNCP, emendas, créditos de imagens e temas claro/escuro. Na web também existem backup JSON, relatório para impressão/PDF, cards de compartilhamento e ferramentas de análise textual.

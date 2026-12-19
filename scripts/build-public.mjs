@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { extname, join, relative } from 'node:path';
 import { APP_DESCRIPTION, APP_NAME, COMPANY_NAME, SITE_ORIGIN } from '../src/brand.js';
 
@@ -129,6 +130,18 @@ manifest.name = APP_NAME;
 manifest.short_name = APP_NAME;
 manifest.description = APP_DESCRIPTION;
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+
+/** Identifica a revisão publicada: GITHUB_SHA no CI, `git rev-parse` local. */
+function currentCommit() {
+  const fromEnv = (process.env.GITHUB_SHA || process.env.CF_PAGES_COMMIT_SHA || process.env.WORKERS_CI_COMMIT_SHA || '').trim();
+  if (/^[0-9a-f]{40}$/i.test(fromEnv)) return fromEnv.toLowerCase();
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return 'desconhecido';
+  }
+}
+await writeFile(join(output, 'version.json'), `${JSON.stringify({ commit: currentCommit(), builtAt: new Date().toISOString() }, null, 2)}\n`);
 
 const minified = await minifyPublicAssets(output);
 const minifyNote = minified.skipped

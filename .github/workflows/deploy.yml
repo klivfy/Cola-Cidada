@@ -1,0 +1,41 @@
+name: Publicar (Cloudflare Workers)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Uma publicação por vez; a mais nova espera a atual terminar (nunca cancela um deploy em andamento).
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publicar e verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Conferir credenciais
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Faltam os secrets CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Veja docs/publicacao.md."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run test:unit
+      - name: Publicar
+        run: npx wrangler@4.176.0 deploy --message "${GITHUB_SHA}"
+      - name: Verificar versão pública (commit, cabeçalhos, service worker)
+        run: node scripts/verify-public.mjs https://monitor-cidadao.com.br "${GITHUB_SHA}"
