@@ -450,6 +450,21 @@ function createSheet(o, m, { dismiss, reopen }) {
   };
 }
 
+// Anuncia o fim de uma carga a leitores de tela. O esqueleto (role="status") some junto com a lista, então a conclusão
+// precisa de uma região viva que continue no DOM. Uma região por tela, fora das listas.
+export function announce(root, text) {
+  let el = root.querySelector('[data-announcer]');
+  if (!el) {
+    el = document.createElement('p');
+    el.className = 'sr-only';
+    el.setAttribute('role', 'status');
+    el.dataset.announcer = '';
+    root.prepend(el);
+  }
+  el.textContent = '';
+  requestAnimationFrame(() => { el.textContent = text; });
+}
+
 // Espaço reservado com a forma do conteúdo que vai chegar (evita o salto de layout) e a legenda do que está
 // acontecendo, anunciada como status. Larguras e brilho ficam no CSS (.sk-*), sem atributo de estilo.
 export function skeleton(label, rows = 2) {

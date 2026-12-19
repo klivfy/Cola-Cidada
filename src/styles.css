@@ -434,7 +434,7 @@ a {
   font-family: var(--md-sys-typescale-font);
   font-size: 1rem;
   line-height: 1.5rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
 }
 
 .body-medium {
@@ -461,14 +461,14 @@ a {
   font-family: var(--md-sys-typescale-font);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.01em;
 }
 
 .label-small, .xs {
   font-family: var(--md-sys-typescale-font);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.01em;
 }
 
 /* Material Symbols Outlined */
@@ -865,6 +865,19 @@ dl dd > b {
   }
 }
 
+/* Remover da lista: contorno e ícone em vermelho, sem competir com a ação principal */
+.btn.outlined.danger-outline {
+  color: var(--md-sys-color-error);
+  border-color: var(--md-sys-color-error);
+  background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.outlined.danger-outline:hover {
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+  }
+}
+
 /* Danger Button M3 */
 .btn.danger {
   background: var(--md-sys-color-error-container);
@@ -1028,7 +1041,7 @@ dl dd > b {
   font-family: var(--md-sys-typescale-font);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.01em;
   background: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-on-surface-variant);
   border: none;
@@ -1148,7 +1161,7 @@ a.chip {
   min-width: 0;
   min-height: 2.75rem;
   border-radius: var(--md-sys-shape-corner-small);
-  background: var(--md-sys-color-surface-container-highest);
+  background: var(--md-sys-color-surface-container-lowest);
   color: var(--md-sys-color-on-surface);
   border: 1px solid var(--md-sys-color-outline);
   outline: 0;
@@ -2679,9 +2692,6 @@ a.card:active {
 #painel-power[hidden] {
   display: none;
 }
-#painel-power button {
-  min-height: 40px;
-}
 #painel-tabs {
   display: flex;
   width: 100%;
@@ -2704,11 +2714,29 @@ a.card:active {
   margin-block: 0.25rem 0.5rem;
 }
 .comparador-themes-wrap > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
   cursor: pointer;
   color: var(--muted);
   font-weight: 600;
-  list-style-position: outside;
+  list-style: none;
 }
+.comparador-themes-wrap > summary::-webkit-details-marker { display: none; }
+.comparador-themes-wrap > summary::after {
+  /* chevron desenhado em CSS: a fonte de ícones é um subconjunto e não traz expand_more */
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.comparador-themes-wrap[open] > summary::after { transform: rotate(-135deg); }
 .comparador-themes-wrap[hidden] {
   display: none;
 }
