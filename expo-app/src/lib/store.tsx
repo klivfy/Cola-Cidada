@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 
 import { initialState, recoverStoredState, reduce, type Action } from './state';
-import type { Alert, AppState, Politician, Prefs } from './types';
+import type { Alert, SavedItem, AppState, Politician, Prefs } from './types';
 import { parseBackup } from './backup';
 import { nextVisit, VISIT_KEY } from './visit';
 
@@ -22,6 +22,9 @@ interface Store {
   remove: (id: string) => () => void;
   /** guarda os alertas ainda desconhecidos e devolve quantos eram novos */
   addAlerts: (alerts: Alert[]) => number;
+  /** guarda ou remove um registro para ler depois; devolve true quando ficou guardado */
+  toggleSaved: (item: SavedItem) => boolean;
+  removeSaved: (id: string) => void;
   setPref: (key: keyof Prefs, value: boolean) => void;
   setDomicile: (state: string, city: string) => void;
   /** valida o backup e substitui os dados atuais; devolve o motivo em caso de recusa */
@@ -145,6 +148,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return count;
   }, [applyAction]);
 
+  const toggleSaved = useCallback((item: SavedItem) => {
+    const was = stateRef.current.saved.some((r) => r.id === item.id);
+    applyAction({ type: 'toggleSaved', item: { ...item, savedAt: item.savedAt ?? new Date().toISOString() } });
+    return !was;
+  }, [applyAction]);
+
+  const removeSaved = useCallback((id: string) => applyAction({ type: 'removeSaved', id }), [applyAction]);
+
   const setPref = useCallback((key: keyof Prefs, value: boolean) => applyAction({ type: 'setPref', key, value }), [applyAction]);
 
   const setDomicile = useCallback((uf: string, city: string) => applyAction({ type: 'setDomicile', state: uf, city }), [applyAction]);
@@ -175,7 +186,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, setPref, setDomicile, restore, purge }), [state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, setPref, setDomicile, restore, purge]);
+  const value = useMemo(() => ({ state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, setPref, setDomicile, restore, purge }), [state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, setPref, setDomicile, restore, purge]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

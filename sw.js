@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monitor-cidadao-v60';
+const CACHE_NAME = 'monitor-cidadao-v61';
 // Além do app shell, guarda no máximo este número de arquivos do próprio site (o resto é descartado, o mais antigo primeiro).
 const MAX_RUNTIME_ENTRIES = 120;
 // Shell mínimo para a rota padrão (Painel). Demais views/JSON pesados entram sob demanda.
@@ -29,6 +29,7 @@ const APP_SHELL = [
   '/src/refresh.js',
   '/src/visit.js',
   '/src/provenance.js',
+  '/src/saved-views.js',
   '/src/data/executivo.json',
   '/src/data/stf.json',
   '/src/data/entes.json',

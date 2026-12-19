@@ -6,6 +6,7 @@ import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } 
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
 import { creditsHtml } from '../creditos.js';
+import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
 
 // Ficha/dossiê/share/plenário ficam fora do caminho crítico do Painel.
@@ -210,6 +211,8 @@ export async function render(root) {
       </div>
     </div>
 
+    ${savedViewsHtml()}
+
     <section id="painel-panel" class="stack u-gap-14"></section>
 
     <section class="creditos" id="creditos">
@@ -320,6 +323,23 @@ export async function render(root) {
     });
   });
   applyPowerFilter();
+  bindSavedViews(root, 'painel', {
+    read: () => ({ section: view.section, uf: view.uf, city: view.city, q: view.q }),
+    apply: (f) => {
+      const target = SECTIONS.find((x) => x.key === f.section);
+      if (!target) return;
+      if (target.key !== view.section) {
+        // o poder do cargo precisa estar na barra para a aba aparecer marcada
+        root.querySelector(`#painel-power [data-power="${target.group}"]`)?.click();
+      }
+      if (target.key !== view.section) tabs.querySelector(`[data-section="${target.key}"]`)?.click();
+      if (target.filter === 'uf' || target.key === 'orgaos' || target.requiresUf) view.uf = f.uf || '';
+      view.city = target.key === 'vereadores' ? f.city || '' : '';
+      view.q = target.key === 'orgaos' ? '' : f.q || '';
+      view.shown = PAGE;
+      renderPanel(panel);
+    },
+  });
   await renderPanel(panel);
   return () => observer.disconnect();
 }

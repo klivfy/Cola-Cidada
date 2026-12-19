@@ -726,10 +726,13 @@ export async function openPoliticianDetails(p) {
                   ${safeUrl(item.url) ? `<a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" class="sm u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
                     <span>Ficha oficial de tramitação</span><span class="mi u-fs-14" aria-hidden="true">open_in_new</span>
                   </a>` : ''}
-                  <button class="btn ghost sm btn-analyze-proj u-p-4-8 u-fs-11_5" data-index="${idx}">
-                    <span class="mi u-fs-14 u-c-primary" aria-hidden="true">psychology</span>
-                    <span>Estimativa local de temas</span>
-                  </button>
+                  <span class="row">
+                    ${saveButtonHtml(projectRecord(item), idx, `${item.type} ${item.number}/${item.year}`)}
+                    <button class="btn ghost sm btn-analyze-proj u-p-4-8 u-fs-11_5" data-index="${idx}">
+                      <span class="mi u-fs-14 u-c-primary" aria-hidden="true">psychology</span>
+                      <span>Estimativa local de temas</span>
+                    </button>
+                  </span>
                 </div>
               </div>`
               )
@@ -737,6 +740,7 @@ export async function openPoliticianDetails(p) {
           </div>
         `;
 
+        wireSaveButtons(paneProjetos, projects.map(projectRecord));
         paneProjetos.querySelectorAll('.btn-analyze-proj').forEach((b) => {
           b.onclick = () => {
             const idx = parseInt(b.dataset.index, 10);
@@ -869,17 +873,54 @@ export async function openPoliticianDetails(p) {
                   <span>Resultado: <b>${esc(v.result || 'Concluído')}</b></span>
                   <span>${fmtDate(v.date)}</span>
                 </div>
+                <div>${v.code != null ? saveButtonHtml(senateVoteRecord(p, v), votes.indexOf(v), v.matter) : ''}</div>
               </div>`
               )
               .join('')}
           </div>
         `;
+        wireSaveButtons(paneSenator, votes.map((v) => (v.code != null ? senateVoteRecord(p, v) : null)));
       }
     } catch (err) {
       paneSenator.innerHTML = `<p class="muted">Erro ao carregar dados do Senado: ${esc(err.message)}</p>`;
     }
   }
 }
+
+// Botão "Guardar" de um registro da ficha: alterna em store.saved sem remontar a lista.
+const saveButtonHtml = (record, index, label) => {
+  const saved = store.isSaved(record.id);
+  return `<button type="button" class="btn ghost sm u-p-4-8 u-fs-11_5" data-save="${index}" aria-pressed="${saved}" aria-label="Guardar para ler depois: ${esc(label.slice(0, 70))}">${saved ? 'Guardado' : 'Guardar'}</button>`;
+};
+function wireSaveButtons(container, records) {
+  container.querySelectorAll('[data-save]').forEach((b) => {
+    b.onclick = () => {
+      const record = records[Number(b.dataset.save)];
+      if (!record) return;
+      try {
+        const now = store.toggleSaved(record);
+        b.setAttribute('aria-pressed', String(now));
+        b.textContent = now ? 'Guardado' : 'Guardar';
+      } catch {
+        // O aviso global de armazenamento já explica a falha.
+      }
+    };
+  });
+}
+const projectRecord = (item) => ({
+  id: `proposicao:${item.id}`,
+  kind: 'projeto',
+  title: `${item.type} ${item.number}/${item.year}: ${item.summary}`,
+  url: item.url,
+  source: 'Câmara dos Deputados',
+});
+const senateVoteRecord = (p, v) => ({
+  id: `senado-voto:${p.senadoId}:${v.code}`,
+  kind: 'votacao',
+  title: `${p.name} votou "${v.vote}" em ${v.matter}${v.summary ? `: ${v.summary}` : ''}`,
+  url: null,
+  source: 'Senado Federal',
+});
 
 export function bindPoliticianActions(root) {
   root.querySelectorAll('[data-remove]').forEach((b) => {

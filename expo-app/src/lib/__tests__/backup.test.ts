@@ -10,7 +10,7 @@ describe('backup', () => {
     const json = exportBackup(state);
     expect(JSON.parse(json).schemaVersion).toBe(1);
     expect(parseBackup(json)).toEqual(state);
-    expect(previewBackup(json)).toEqual({ politicians: 1, alerts: 0, domicile: 'Belo Horizonte - MG' });
+    expect(previewBackup(json)).toEqual({ politicians: 1, alerts: 0, saved: 0, queries: 0, domicile: 'Belo Horizonte - MG' });
   });
 
   it('aceita backup da web sem alertas, com tema e campos extras', () => {
@@ -19,6 +19,22 @@ describe('backup', () => {
     expect(s.prefs.plenario).toBe(false);
     expect(s.prefs.rollcall).toBe(true);
     expect(s.alerts).toEqual([]);
+  });
+
+  it('guardados e consultas da web sobrevivem à ida e volta; item inválido é recusado', () => {
+    const web = JSON.stringify({
+      schemaVersion: 1, politicians: [],
+      saved: [{ id: 'alerta:1', kind: 'alerta', title: 'Voto', url: 'https://www.camara.leg.br/x', source: 'Votos', savedAt: '2026-12-01T00:00:00Z' }],
+      queries: [{ id: 'q-1', name: 'Gastos', filters: { kind: 'gasto' } }],
+    });
+    const s = parseBackup(web);
+    expect(s.saved).toHaveLength(1);
+    const again = parseBackup(exportBackup(s));
+    expect(again.saved).toEqual(s.saved);
+    expect(again.queries).toEqual(s.queries);
+    expect(previewBackup(web)).toMatchObject({ saved: 1, queries: 1 });
+    expect(() => parseBackup('{"politicians":[],"saved":[{"id":"a","kind":"x","title":"y","url":"javascript:1"}]}')).toThrow('Registro guardado inválido');
+    expect(() => parseBackup('{"politicians":[],"queries":[{"id":"a","name":"n"}]}')).toThrow('Consulta salva inválida');
   });
 
   it('recusa texto inválido, versão futura, URL insegura e formato errado sem alterar nada', () => {

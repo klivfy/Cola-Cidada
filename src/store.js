@@ -147,12 +147,12 @@ export const store = {
     return true;
   },
   removeSaved(id) { this.set({ saved: state.saved.filter((r) => r.id !== id) }); },
-  // Consulta salva com o mesmo nome (sem diferenciar caixa) é atualizada, não duplicada.
+  // Consulta salva com o mesmo nome (sem diferenciar caixa) na mesma tela é atualizada, não duplicada.
   saveQuery(name, filters) {
     const label = String(name || '').trim().slice(0, 60);
     if (!label) return null;
     const clean = Object.fromEntries(Object.entries(filters).map(([k, v]) => [k, String(v ?? '')]));
-    const existing = state.queries.find((q) => q.name.toLowerCase() === label.toLowerCase());
+    const existing = state.queries.find((q) => q.name.toLowerCase() === label.toLowerCase() && (q.filters.scope || '') === (clean.scope || ''));
     if (existing) {
       this.set({ queries: state.queries.map((q) => (q === existing ? { ...q, filters: clean } : q)) });
       return existing.id;
