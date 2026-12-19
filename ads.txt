@@ -1,0 +1,3 @@
+# ads.txt do Monitor Cidadão (IAB). Só linhas de vendedores autorizados.
+# Preencha com a linha que o painel AdSense mostra em Sites > ads.txt, no formato:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

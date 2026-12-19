@@ -10,6 +10,7 @@ const rootFiles = [
   'manifest.webmanifest',
   'icon.svg',
   '_headers',
+  'ads.txt',
   'fonts/OFL-Public-Sans.txt',
   'fonts/OFL-Archivo.txt',
 ];

@@ -152,10 +152,12 @@ export const store = {
     localStorage.removeItem(KEY);
     try {
       localStorage.removeItem('monitor-cidadao:visit'); // marco de "última visita" também é dado pessoal
+      localStorage.removeItem('monitor-cidadao:ads-consent'); // escolha sobre anúncios volta a "não perguntado"
     } catch {
       // sem acesso ao armazenamento: o estado principal já foi removido acima
     }
     state = defaults();
     listeners.forEach((fn) => fn(state));
+    window.dispatchEvent(new CustomEvent('monitor-cidadao:ads-consent', { detail: null }));
   },
 };
