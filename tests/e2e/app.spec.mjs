@@ -559,13 +559,13 @@ test.describe('fluxos', () => {
     await expect(page.locator('#painel-tabs [data-section="orgaos"]')).toBeHidden();
     await power.locator('[data-power="contas"]').click();
     const picker = page.locator('#painel-section');
-    if (await picker.isVisible()) {
-      await expect(picker.locator('option[value="orgaos"]')).toBeEnabled();
-      await expect(picker.locator('option[value="senado"]')).toBeDisabled();
-    } else {
-      await expect(page.locator('#painel-tabs [data-section="orgaos"]')).toBeVisible();
-      await expect(page.locator('#painel-tabs [data-section="senado"]')).toBeHidden();
-    }
+    // Contas tem uma aba só: a barra de cargo e o seletor compacto somem, e o painel vira região com o nome da aba.
+    await expect(page.locator('#painel-tabs')).toBeHidden();
+    await expect(picker).toBeHidden();
+    await expect(picker.locator('option[value="orgaos"]')).toBeEnabled();
+    await expect(picker.locator('option[value="senado"]')).toBeDisabled();
+    await expect(page.locator('#painel-panel')).toHaveAttribute('role', 'region');
+    await expect(page.locator('#painel-panel')).toHaveAttribute('aria-label', 'Contas');
     await power.locator('[data-power="all"]').click();
     await expect(page.locator('#painel-section option[value="presidencia"]')).toBeEnabled();
     if (await picker.isVisible()) {
@@ -591,10 +591,9 @@ test.describe('fluxos', () => {
     await expect(court).toBeFocused();
     await expect(page.locator('#painel-q')).toBeVisible();
     await expect(page.locator('#painel-count')).toContainText(/resultado/);
-    const tabs = page.locator('#painel-tabs');
-    if (!(await tabs.evaluate((t) => t.classList.contains('compact')))) {
-      await expect(tabs.locator('[data-section="judiciario"]')).toHaveAttribute('aria-selected', 'true');
-    }
+    // Com o filtro Judiciário, a aba única não aparece: o seletor de órgão é o controle.
+    await expect(page.locator('#painel-tabs')).toBeHidden();
+    await expect(page.locator('#painel-panel')).toHaveAttribute('aria-label', 'Judiciário');
   });
 
   test('painel: assembleia abre no estado do domicílio; acompanhar só dentro do perfil e grava o mandato da UF', async ({ page }) => {

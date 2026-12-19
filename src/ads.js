@@ -95,12 +95,19 @@ function paint(root) {
   const deny = el('button', { type: 'button', className: 'btn outlined' }, 'Agora não');
   allow.onclick = () => setConsent('granted');
   deny.onclick = () => setConsent('denied');
+  const policy = el('a', { href: '#/cookies' }, 'Política de Cookies');
   box.append(
     el('p', { className: 'ad-ask' },
-      'O Monitor Cidadão pode mostrar anúncios não personalizados do Google para se manter. Se você permitir, o Google carrega scripts e pode usar cookies neste aparelho. Os anúncios não usam o que você acompanha nem o que consulta aqui, e você pode mudar de ideia no Perfil.'),
+      'Anúncios não personalizados do Google ajudam a manter o app. Se você permitir, o Google carrega scripts e pode gravar cookies neste aparelho, sem usar o que você acompanha ou consulta. Detalhes na ',
+      policy,
+      '; você pode mudar de ideia no Perfil.'),
     el('div', { className: 'row ad-actions' }, allow, deny)
   );
 }
+
+// Telas que já têm a escolha e a explicação (Perfil › Anúncios, Política de Cookies): o bloco não se repete nelas.
+export const ROUTES_WITHOUT_AD = new Set(['perfil', 'cookies']);
+const currentRoute = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || 'painel';
 
 /** Monta o bloco de publicidade em `root` e o repinta quando o consentimento muda. */
 export function mountAds(root) {
@@ -108,4 +115,10 @@ export function mountAds(root) {
   loadStyles();
   paint(root);
   window.addEventListener('monitor-cidadao:ads-consent', () => paint(root));
+  // Esconde (sem repintar): trocar de tela não recarrega o iframe do anúncio.
+  const syncRoute = () => {
+    root.hidden = ROUTES_WITHOUT_AD.has(currentRoute());
+  };
+  syncRoute();
+  window.addEventListener('hashchange', syncRoute);
 }

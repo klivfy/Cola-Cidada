@@ -59,6 +59,22 @@ test.describe('anúncios', () => {
     });
   }
 
+  test('o bloco não se repete no Perfil nem na Política de Cookies, que já têm a escolha', async ({ page }) => {
+    await withAds(page);
+    await seed(page);
+    await page.goto('/#/painel');
+    const slot = page.locator('aside.ad-slot');
+    await expect(slot).toBeVisible();
+    await expect(slot.getByRole('link', { name: 'Política de Cookies' })).toHaveAttribute('href', '#/cookies');
+    for (const route of ['perfil', 'cookies']) {
+      await page.goto(`/#/${route}`);
+      await page.waitForSelector('#view > *');
+      await expect(slot).toBeHidden();
+    }
+    await page.goto('/#/alertas');
+    await expect(slot).toBeVisible();
+  });
+
   test('Perfil permite mudar a escolha; apagar dados locais a limpa', async ({ page }) => {
     await withAds(page);
     await seed(page);
