@@ -170,7 +170,7 @@ function mpvCard(m) {
       <b class="sm">Medida provisória ${esc(m.number)}/${esc(m.year)}</b>
       <span class="xs muted">${m.date ? fmtDate(m.date) : ''}</span>
     </div>
-    <h3 class="u-fw-700 u-fs-14_5 u-lh-1_4">${esc(m.summary)}</h3>
+    <h3 class="u-fw-700 u-fs-14 u-lh-1_4">${esc(m.summary)}</h3>
 
     <div class="row">
       ${safeUrl(m.url) ? `<a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer" class="btn primary sm u-fw-600">
