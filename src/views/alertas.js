@@ -118,6 +118,8 @@ export function onStore(root, { prefs, alerts, saved = [], queries = [] }) {
   const unread = unreadCount(alerts);
   $('#alerts-unread', root).textContent = `${unread} ${unread === 1 ? 'não lido' : 'não lidos'} no total`;
   $('#alerts-summary', root).hidden = !alerts.length;
+  // Sem nada no histórico, os filtros não teriam o que filtrar: o vazio (com o caminho para o Painel) vem primeiro.
+  $('#alert-search', root).hidden = !alerts.length;
   $('#alerts-empty', root).hidden = alerts.length > 0;
   $('#mark-all-read', root).parentElement.hidden = !unread;
   const savedIds = new Set(saved.map((r) => r.id));
@@ -125,7 +127,7 @@ export function onStore(root, { prefs, alerts, saved = [], queries = [] }) {
   applyFilter(root);
   if (item) {
     const next = [...stream.children].find((el) => el.dataset.alertId === item.dataset.alertId && !el.hidden);
-    (next?.querySelector(focused.hasAttribute('data-alert-save') ? '[data-alert-save]' : focused.localName) || $('#alert-filters', root)).focus();
+    (next?.querySelector(focused.hasAttribute('data-alert-save') ? '[data-alert-save]' : focused.localName) || (alerts.length ? $('#alert-filters', root) : $('#check', root))).focus();
   } else if (!unread && focused.id === 'mark-all-read') {
     $('#check', root).focus();
   }
@@ -239,7 +241,7 @@ export function render(root) {
         </div>
         ${'Notification' in window ? `
           <div class="stack u-gap-8">
-            <h3 class="h3">Notificações no dispositivo</h3>
+            <h3 class="h3">Notificações neste aparelho</h3>
             <p class="sm muted" id="notification-status" role="status"></p>
             <div><button type="button" class="btn outlined sm" id="btn-enable-notify">Ativar notificações</button></div>
           </div>` : ''}

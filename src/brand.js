@@ -7,6 +7,14 @@ export const APP_DESCRIPTION =
 export const COMPANY_NAME = 'Klivfy Tecnologia';
 export const COMPANY_BLURB =
   'Software cívico para consulta a dados abertos de mandatos — Câmara, Senado, TSE e Tesouro — com acompanhamento opcional só no aparelho.';
+export const COMPANY_LEGAL_NAME = 'Klivfy Tecnologia e Consultoria em TI LTDA';
+export const COMPANY_CNPJ = '68.027.889/0001-34';
+export const COMPANY_ADDRESS = 'Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150';
+/** `tel` = valor do link tel: (E.164); `label` = texto exibido. */
+export const COMPANY_PHONES = [
+  { tel: '+551130387214', label: '+55 (11) 3038-7214' },
+  { tel: '+551152839382', label: '+55 (11) 5283-9382' },
+];
 export const COMPANY_EMAIL = 'contato@klivfy.com.br';
 export const PRIVACY_EMAIL = 'privacidade@klivfy.com';
 export const SITE_ORIGIN = 'https://monitor-cidadao.com.br';

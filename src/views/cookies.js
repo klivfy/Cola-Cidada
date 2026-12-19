@@ -1,5 +1,5 @@
 // Política de Cookies. Texto-fonte em docs/politica-de-cookies.md: mantenha os dois alinhados.
-import { APP_NAME, COMPANY_NAME, PRIVACY_EMAIL, SITE_ORIGIN } from '../brand.js';
+import { APP_NAME, COMPANY_ADDRESS, COMPANY_CNPJ, COMPANY_LEGAL_NAME, PRIVACY_EMAIL, SITE_ORIGIN } from '../brand.js';
 
 export const COOKIES_UPDATED = '19 de dezembro de 2026';
 
@@ -12,7 +12,7 @@ export function render(root) {
       <section class="stack settings-section" aria-labelledby="ck-1">
         <h2 class="h2" id="ck-1">1. Introdução e data de atualização</h2>
         <p><b>Última atualização: ${COOKIES_UPDATED}.</b></p>
-        <p>Esta política explica, em linguagem simples, o que o ${APP_NAME} (${SITE_ORIGIN.replace('https://', '')}) guarda no seu aparelho, para que serve e como você controla. Ela complementa a seção <b>Privacidade &amp; LGPD</b> do <a href="#/perfil">Perfil</a> e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Guia Orientativo de Cookies da ANPD.</p>
+        <p>Esta política explica, em linguagem simples, o que o ${APP_NAME} (${SITE_ORIGIN.replace('https://', '')}) guarda no seu aparelho, para que serve e como você controla. Ela complementa a seção <b>Privacidade e LGPD</b> do <a href="#/perfil">Perfil</a> e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Guia Orientativo de Cookies da ANPD.</p>
         <ul class="stack u-gap-8">
           <li><b>O site não grava cookies próprios.</b></li>
           <li><b>Não usamos ferramentas de medição de audiência, pixels de rede social, vídeos incorporados nem mapas de terceiros.</b></li>
@@ -85,7 +85,7 @@ export function render(root) {
         <h2 class="h2" id="ck-6">6. Como gerenciar ou desativar</h2>
         <h3 class="h3">No site</h3>
         <ul class="stack u-gap-8">
-          <li><b>Banner de anúncios:</b> o bloco "Publicidade" oferece <b>Permitir anúncios</b> ou <b>Agora não</b>. As duas opções têm o mesmo peso, e com "Agora não" nada é carregado do Google.</li>
+          <li><b>Banner de anúncios:</b> o bloco "Publicidade" oferece <b>Permitir anúncios</b> ou <b>Agora não</b>. As duas opções têm o mesmo peso, e com "Agora não" nada é carregado do Google. O bloco não aparece no Perfil nem nesta página, que já têm a escolha e a explicação.</li>
           <li><b>Mudar de ideia:</b> em <a href="#/perfil">Perfil</a> › Anúncios, troque a escolha quando quiser.</li>
           <li><b>Apagar o que o app guardou:</b> em Perfil › Apagar dados locais. Remove lista, alertas, preferências, última visita e a escolha sobre anúncios. Para guardar uma cópia antes, use Exportar backup.</li>
           <li><b>Atenção:</b> apagar dados locais <b>não remove cookies que o Google já gravou</b>. Para isso, use o navegador.</li>
@@ -105,7 +105,7 @@ export function render(root) {
         <h2 class="h2" id="ck-7">7. Alterações e contato</h2>
         <p>Podemos atualizar esta política quando o app mudar. A <b>data no topo</b> mostra a versão atual. Mudança que passe a usar uma nova categoria de cookies só vale depois de novo pedido de consentimento, e o banner volta a aparecer.</p>
         <p><b>Encarregado de dados (DPO) e canal de privacidade:</b> <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>. Você pode pedir informações, acesso, correção, eliminação ou revogação de consentimento (art. 18 da LGPD). Se não for atendido, pode reclamar à <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">ANPD</a>.</p>
-        <p class="muted">Controlador: ${COMPANY_NAME}, responsável pelo ${APP_NAME}.</p>
+        <p class="muted">Controlador: ${COMPANY_LEGAL_NAME}, CNPJ ${COMPANY_CNPJ}, ${COMPANY_ADDRESS}. Responsável pelo ${APP_NAME}.</p>
       </section>
     </div>`;
 }

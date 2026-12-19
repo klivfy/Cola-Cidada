@@ -47,7 +47,7 @@ test('o script do Google só é citado em src/anuncio.js; o app não carrega o A
   }
   assert.doesNotMatch(read('src/main.js'), /import[^;\n]*from '\.\/ads\.js'/);
   assert.doesNotMatch(read('index.html'), /googlesyndication|adsbygoogle/);
-  assert.match(read('src/ads.js'), /\/anuncio\.html/);
+  assert.match(read('src/ads.js'), /src: '\/anuncio'/);
   assert.match(read('src/ads.js'), /sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox'/);
   const ads = read('src/anuncio.js');
   assert.match(ads, /requestNonPersonalizedAds = 1/);

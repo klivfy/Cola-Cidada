@@ -28,6 +28,11 @@ test('falha das fontes aparece como indisponibilidade e oferece nova tentativa',
 test('backup inválido e falha de gravação preservam os dados atuais', async ({ page }) => {
   await seed(page);
   await go(page, 'perfil');
+  // O refresh das fichas roda no ócio e pode marcar rosterMissing; a foto do backup vem depois disso.
+  await expect.poll(() => page.evaluate(async () => {
+    const { store } = await import('/src/store.js');
+    return store.get().politicians.every((p) => p.rosterMissing || p.name !== 'Deputado Teste' || p.id !== 'camara-900001');
+  })).toBe(true);
   const outcome = await page.evaluate(async () => {
     const { store } = await import('/src/store.js');
     const original = store.exportJson();
@@ -108,7 +113,7 @@ test('relatório não trata consulta que falhou como ausência de registros', as
 test('resumo "desde sua última visita" lista só novidades já verificadas depois da visita anterior', async ({ page }) => {
   await seed(page, {
     alerts: [
-      { id: 'novo', ts: '2026-12-12T12:00:00Z', seenAt: new Date().toISOString(), kind: 'gasto', politicianId: 'camara-160561', text: 'Gasto novo do Deputado Teste', read: false },
+      { id: 'novo', ts: '2026-12-12T12:00:00Z', seenAt: new Date().toISOString(), kind: 'gasto', politicianId: 'camara-900001', text: 'Gasto novo do Deputado Teste', read: false },
       { id: 'velho', ts: '2020-01-01T12:00:00Z', seenAt: '2020-01-02T12:00:00Z', kind: 'votacao', text: 'Alerta antigo', read: true },
     ],
   });

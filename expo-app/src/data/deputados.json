@@ -1,0 +1,3597 @@
+{
+  "geradoEm": "2026-12-19",
+  "fonte": "Dados abertos da Câmara dos Deputados",
+  "deputados": [
+    {
+      "camaraId": 204379,
+      "name": "Acácio Favacho",
+      "party": "MDB",
+      "uf": "AP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204379.jpg"
+    },
+    {
+      "camaraId": 220714,
+      "name": "Adail Filho",
+      "party": "MDB",
+      "uf": "AM",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220714.jpg"
+    },
+    {
+      "camaraId": 221328,
+      "name": "Adilson Barroso",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/221328.jpg"
+    },
+    {
+      "camaraId": 204560,
+      "name": "Adolfo Viana",
+      "party": "PSDB",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204560.jpg"
+    },
+    {
+      "camaraId": 204528,
+      "name": "Adriana Ventura",
+      "party": "NOVO",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204528.jpg"
+    },
+    {
+      "camaraId": 121948,
+      "name": "Adriano do Baldy",
+      "party": "PP",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/121948.jpg"
+    },
+    {
+      "camaraId": 74646,
+      "name": "Aécio Neves",
+      "party": "PSDB",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74646.jpg"
+    },
+    {
+      "camaraId": 160508,
+      "name": "Afonso Florence",
+      "party": "PT",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160508.jpg"
+    },
+    {
+      "camaraId": 136811,
+      "name": "Afonso Hamm",
+      "party": "PP",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/136811.jpg"
+    },
+    {
+      "camaraId": 178835,
+      "name": "Afonso Motta",
+      "party": "PDT",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178835.jpg"
+    },
+    {
+      "camaraId": 160527,
+      "name": "Aguinaldo Ribeiro",
+      "party": "PP",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160527.jpg"
+    },
+    {
+      "camaraId": 204495,
+      "name": "Airton Faleiro",
+      "party": "PT",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204495.jpg"
+    },
+    {
+      "camaraId": 204549,
+      "name": "AJ Albuquerque",
+      "party": "PP",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204549.jpg"
+    },
+    {
+      "camaraId": 73579,
+      "name": "Alberto Fraga",
+      "party": "PL",
+      "uf": "DF",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73579.jpg"
+    },
+    {
+      "camaraId": 220538,
+      "name": "Albuquerque",
+      "party": "REPUBLICANOS",
+      "uf": "RR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220538.jpg"
+    },
+    {
+      "camaraId": 160559,
+      "name": "Alceu Moreira",
+      "party": "MDB",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160559.jpg"
+    },
+    {
+      "camaraId": 204501,
+      "name": "Alencar Santana",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204501.jpg"
+    },
+    {
+      "camaraId": 178972,
+      "name": "Alex Manente",
+      "party": "CIDADANIA",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178972.jpg"
+    },
+    {
+      "camaraId": 220542,
+      "name": "Alexandre Guimarães",
+      "party": "MDB",
+      "uf": "TO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220542.jpg"
+    },
+    {
+      "camaraId": 160545,
+      "name": "Alexandre Leite",
+      "party": "UNIÃO",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160545.jpg"
+    },
+    {
+      "camaraId": 220554,
+      "name": "Alexandre Lindenmeyer",
+      "party": "PT",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220554.jpg"
+    },
+    {
+      "camaraId": 221148,
+      "name": "Alfredinho",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/221148.jpg"
+    },
+    {
+      "camaraId": 220576,
+      "name": "Alfredo Gaspar",
+      "party": "PL",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220576.jpg"
+    },
+    {
+      "camaraId": 74057,
+      "name": "Alice Portugal",
+      "party": "PCdoB",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74057.jpg"
+    },
+    {
+      "camaraId": 178927,
+      "name": "Aliel Machado",
+      "party": "PV",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178927.jpg"
+    },
+    {
+      "camaraId": 204353,
+      "name": "Aline Gurgel",
+      "party": "UNIÃO",
+      "uf": "AP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204353.jpg"
+    },
+    {
+      "camaraId": 178937,
+      "name": "Altineu Côrtes",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178937.jpg"
+    },
+    {
+      "camaraId": 178881,
+      "name": "Aluisio Mendes",
+      "party": "REPUBLICANOS",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178881.jpg"
+    },
+    {
+      "camaraId": 220707,
+      "name": "Amanda Gentil",
+      "party": "PP",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220707.jpg"
+    },
+    {
+      "camaraId": 204356,
+      "name": "Amaro Neto",
+      "party": "PP",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204356.jpg"
+    },
+    {
+      "camaraId": 220715,
+      "name": "Amom Mandel",
+      "party": "REPUBLICANOS",
+      "uf": "AM",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220715.jpg"
+    },
+    {
+      "camaraId": 107970,
+      "name": "Ana Paula Leão",
+      "party": "PP",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/107970.jpg"
+    },
+    {
+      "camaraId": 220556,
+      "name": "Ana Paula Lima",
+      "party": "PT",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220556.jpg"
+    },
+    {
+      "camaraId": 220632,
+      "name": "Ana Pimentel",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220632.jpg"
+    },
+    {
+      "camaraId": 178831,
+      "name": "André Abdon",
+      "party": "PP",
+      "uf": "AP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178831.jpg"
+    },
+    {
+      "camaraId": 220657,
+      "name": "André Fernandes",
+      "party": "PL",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220657.jpg"
+    },
+    {
+      "camaraId": 204423,
+      "name": "André Ferreira",
+      "party": "PL",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204423.jpg"
+    },
+    {
+      "camaraId": 133439,
+      "name": "André Figueiredo",
+      "party": "PDT",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/133439.jpg"
+    },
+    {
+      "camaraId": 178882,
+      "name": "André Fufuca",
+      "party": "PP",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178882.jpg"
+    },
+    {
+      "camaraId": 204515,
+      "name": "André Janones",
+      "party": "REDE",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204515.jpg"
+    },
+    {
+      "camaraId": 220676,
+      "name": "Andreia Siqueira",
+      "party": "PSB",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220676.jpg"
+    },
+    {
+      "camaraId": 123756,
+      "name": "Antônia Lúcia",
+      "party": "MDB",
+      "uf": "AC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/123756.jpg"
+    },
+    {
+      "camaraId": 220544,
+      "name": "Antonio Andrade",
+      "party": "PSDB",
+      "uf": "TO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220544.jpg"
+    },
+    {
+      "camaraId": 160553,
+      "name": "Antonio Brito",
+      "party": "PSD",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160553.jpg"
+    },
+    {
+      "camaraId": 220638,
+      "name": "Antonio Carlos Rodrigues",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220638.jpg"
+    },
+    {
+      "camaraId": 220675,
+      "name": "Antônio Doido",
+      "party": "MDB",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220675.jpg"
+    },
+    {
+      "camaraId": 220549,
+      "name": "Any Ortiz",
+      "party": "PP",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220549.jpg"
+    },
+    {
+      "camaraId": 73433,
+      "name": "Arlindo Chinaglia",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73433.jpg"
+    },
+    {
+      "camaraId": 141391,
+      "name": "Arnaldo Jardim",
+      "party": "CIDADANIA",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141391.jpg"
+    },
+    {
+      "camaraId": 160541,
+      "name": "Arthur Lira",
+      "party": "PP",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160541.jpg"
+    },
+    {
+      "camaraId": 160600,
+      "name": "Arthur Oliveira Maia",
+      "party": "UNIÃO",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160600.jpg"
+    },
+    {
+      "camaraId": 74090,
+      "name": "Átila Lins",
+      "party": "PSD",
+      "uf": "AM",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74090.jpg"
+    },
+    {
+      "camaraId": 123086,
+      "name": "Átila Lira",
+      "party": "PP",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/123086.jpg"
+    },
+    {
+      "camaraId": 160665,
+      "name": "Augusto Coutinho",
+      "party": "REPUBLICANOS",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160665.jpg"
+    },
+    {
+      "camaraId": 160512,
+      "name": "Aureo Ribeiro",
+      "party": "SOLIDARIEDADE",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160512.jpg"
+    },
+    {
+      "camaraId": 69871,
+      "name": "Bacelar",
+      "party": "PV",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/69871.jpg"
+    },
+    {
+      "camaraId": 178975,
+      "name": "Baleia Rossi",
+      "party": "MDB",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178975.jpg"
+    },
+    {
+      "camaraId": 220605,
+      "name": "Bandeira de Mello",
+      "party": "PV",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220605.jpg"
+    },
+    {
+      "camaraId": 220612,
+      "name": "Bebeto",
+      "party": "PP",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220612.jpg"
+    },
+    {
+      "camaraId": 73701,
+      "name": "Benedita da Silva",
+      "party": "PT",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73701.jpg"
+    },
+    {
+      "camaraId": 109429,
+      "name": "Benes Leocádio",
+      "party": "UNIÃO",
+      "uf": "RN",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/109429.jpg"
+    },
+    {
+      "camaraId": 204358,
+      "name": "Beto Pereira",
+      "party": "REPUBLICANOS",
+      "uf": "MS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204358.jpg"
+    },
+    {
+      "camaraId": 220698,
+      "name": "Beto Preto",
+      "party": "PSD",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220698.jpg"
+    },
+    {
+      "camaraId": 220683,
+      "name": "Beto Richa",
+      "party": "PSDB",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220683.jpg"
+    },
+    {
+      "camaraId": 204374,
+      "name": "Bia Kicis",
+      "party": "PL",
+      "uf": "DF",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204374.jpg"
+    },
+    {
+      "camaraId": 204388,
+      "name": "Bibo Nunes",
+      "party": "PL",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204388.jpg"
+    },
+    {
+      "camaraId": 160538,
+      "name": "Bohn Gass",
+      "party": "PT",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160538.jpg"
+    },
+    {
+      "camaraId": 210989,
+      "name": "Bruno Farias",
+      "party": "REPUBLICANOS",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/210989.jpg"
+    },
+    {
+      "camaraId": 220635,
+      "name": "Bruno Ganem",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220635.jpg"
+    },
+    {
+      "camaraId": 220574,
+      "name": "Cabo Gilberto Silva",
+      "party": "PL",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220574.jpg"
+    },
+    {
+      "camaraId": 220548,
+      "name": "Camila Jara",
+      "party": "PT",
+      "uf": "MS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220548.jpg"
+    },
+    {
+      "camaraId": 204572,
+      "name": "Capitão Alberto Neto",
+      "party": "PL",
+      "uf": "AM",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204572.jpg"
+    },
+    {
+      "camaraId": 220690,
+      "name": "Capitão Alden",
+      "party": "PL",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220690.jpg"
+    },
+    {
+      "camaraId": 178829,
+      "name": "Capitão Augusto",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178829.jpg"
+    },
+    {
+      "camaraId": 213762,
+      "name": "Carla Dickson",
+      "party": "PL",
+      "uf": "RN",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/213762.jpg"
+    },
+    {
+      "camaraId": 204361,
+      "name": "Carlos Chiodini",
+      "party": "MDB",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204361.jpg"
+    },
+    {
+      "camaraId": 178962,
+      "name": "Carlos Gomes",
+      "party": "REPUBLICANOS",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178962.jpg"
+    },
+    {
+      "camaraId": 178993,
+      "name": "Carlos Henrique Gaguim",
+      "party": "UNIÃO",
+      "uf": "TO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178993.jpg"
+    },
+    {
+      "camaraId": 204460,
+      "name": "Carlos Jordy",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204460.jpg"
+    },
+    {
+      "camaraId": 74262,
+      "name": "Carlos Sampaio",
+      "party": "PSD",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74262.jpg"
+    },
+    {
+      "camaraId": 204426,
+      "name": "Carlos Veras",
+      "party": "PT",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204426.jpg"
+    },
+    {
+      "camaraId": 141398,
+      "name": "Carlos Zarattini",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141398.jpg"
+    },
+    {
+      "camaraId": 220704,
+      "name": "Carol Dartora",
+      "party": "PT",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220704.jpg"
+    },
+    {
+      "camaraId": 204369,
+      "name": "Caroline de Toni",
+      "party": "PL",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204369.jpg"
+    },
+    {
+      "camaraId": 220699,
+      "name": "Castro Neto",
+      "party": "MDB",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220699.jpg"
+    },
+    {
+      "camaraId": 206018,
+      "name": "Célia Xakriabá",
+      "party": "PSOL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/206018.jpg"
+    },
+    {
+      "camaraId": 178876,
+      "name": "Célio Silveira",
+      "party": "MDB",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178876.jpg"
+    },
+    {
+      "camaraId": 204488,
+      "name": "Célio Studart",
+      "party": "PSD",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204488.jpg"
+    },
+    {
+      "camaraId": 73441,
+      "name": "Celso Russomanno",
+      "party": "REPUBLICANOS",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73441.jpg"
+    },
+    {
+      "camaraId": 204496,
+      "name": "Celso Sabino",
+      "party": "PDT",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204496.jpg"
+    },
+    {
+      "camaraId": 204504,
+      "name": "Cezinha de Madureira",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204504.jpg"
+    },
+    {
+      "camaraId": 205476,
+      "name": "Charles Fernandes",
+      "party": "PSD",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/205476.jpg"
+    },
+    {
+      "camaraId": 74171,
+      "name": "Chico Alencar",
+      "party": "PSOL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74171.jpg"
+    },
+    {
+      "camaraId": 204462,
+      "name": "Chris Tonietto",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204462.jpg"
+    },
+    {
+      "camaraId": 220665,
+      "name": "Clarissa Tércio",
+      "party": "PP",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220665.jpg"
+    },
+    {
+      "camaraId": 74537,
+      "name": "Claudio Cajado",
+      "party": "PP",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74537.jpg"
+    },
+    {
+      "camaraId": 141408,
+      "name": "Cleber Verde",
+      "party": "MDB",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141408.jpg"
+    },
+    {
+      "camaraId": 88256,
+      "name": "Clodoaldo Magalhães",
+      "party": "PV",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/88256.jpg"
+    },
+    {
+      "camaraId": 98148,
+      "name": "Cobalchini",
+      "party": "MDB",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/98148.jpg"
+    },
+    {
+      "camaraId": 220594,
+      "name": "Coronel Assis",
+      "party": "PL",
+      "uf": "MT",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220594.jpg"
+    },
+    {
+      "camaraId": 204378,
+      "name": "Coronel Chrisóstomo",
+      "party": "PL",
+      "uf": "RO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204378.jpg"
+    },
+    {
+      "camaraId": 220595,
+      "name": "Coronel Fernanda",
+      "party": "PL",
+      "uf": "MT",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220595.jpg"
+    },
+    {
+      "camaraId": 220666,
+      "name": "Coronel Meira",
+      "party": "PL",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220666.jpg"
+    },
+    {
+      "camaraId": 220590,
+      "name": "Coronel Ulysses",
+      "party": "UNIÃO",
+      "uf": "AC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220590.jpg"
+    },
+    {
+      "camaraId": 178963,
+      "name": "Covatti Filho",
+      "party": "PP",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178963.jpg"
+    },
+    {
+      "camaraId": 220608,
+      "name": "Cristiane Lopes",
+      "party": "PODE",
+      "uf": "RO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220608.jpg"
+    },
+    {
+      "camaraId": 204355,
+      "name": "Da Vitoria",
+      "party": "PP",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204355.jpg"
+    },
+    {
+      "camaraId": 141411,
+      "name": "Dagoberto Nogueira",
+      "party": "PP",
+      "uf": "MS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141411.jpg"
+    },
+    {
+      "camaraId": 220555,
+      "name": "Daiana Santos",
+      "party": "PCdoB",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220555.jpg"
+    },
+    {
+      "camaraId": 220692,
+      "name": "Dal Barreto",
+      "party": "UNIÃO",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220692.jpg"
+    },
+    {
+      "camaraId": 74467,
+      "name": "Damião Feliciano",
+      "party": "UNIÃO",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74467.jpg"
+    },
+    {
+      "camaraId": 220629,
+      "name": "Dandara",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220629.jpg"
+    },
+    {
+      "camaraId": 220603,
+      "name": "Dani Cunha",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220603.jpg"
+    },
+    {
+      "camaraId": 220571,
+      "name": "Daniel Agrobom",
+      "party": "PSD",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220571.jpg"
+    },
+    {
+      "camaraId": 74060,
+      "name": "Daniel Almeida",
+      "party": "PCdoB",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74060.jpg"
+    },
+    {
+      "camaraId": 220582,
+      "name": "Daniel Barbosa",
+      "party": "PP",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220582.jpg"
+    },
+    {
+      "camaraId": 204367,
+      "name": "Daniel Freitas",
+      "party": "PL",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204367.jpg"
+    },
+    {
+      "camaraId": 204409,
+      "name": "Daniel Trzeciak",
+      "party": "PSDB",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204409.jpg"
+    },
+    {
+      "camaraId": 204459,
+      "name": "Daniela do Waguinho",
+      "party": "REPUBLICANOS",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204459.jpg"
+    },
+    {
+      "camaraId": 220557,
+      "name": "Daniela Reinehr",
+      "party": "PL",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220557.jpg"
+    },
+    {
+      "camaraId": 62881,
+      "name": "Danilo Forte",
+      "party": "PP",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/62881.jpg"
+    },
+    {
+      "camaraId": 160552,
+      "name": "Danrlei de Deus Hinterholz",
+      "party": "PSD",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160552.jpg"
+    },
+    {
+      "camaraId": 204511,
+      "name": "David Soares",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204511.jpg"
+    },
+    {
+      "camaraId": 220539,
+      "name": "Defensor Stélio Dener",
+      "party": "UNIÃO",
+      "uf": "RR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220539.jpg"
+    },
+    {
+      "camaraId": 220565,
+      "name": "Delegada Adriana Accorsi",
+      "party": "PT",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220565.jpg"
+    },
+    {
+      "camaraId": 220625,
+      "name": "Delegada Ione",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220625.jpg"
+    },
+    {
+      "camaraId": 220561,
+      "name": "Delegada Katarina",
+      "party": "PSD",
+      "uf": "SE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220561.jpg"
+    },
+    {
+      "camaraId": 220642,
+      "name": "Delegado Bruno Lima",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220642.jpg"
+    },
+    {
+      "camaraId": 220673,
+      "name": "Delegado Caveira",
+      "party": "PL",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220673.jpg"
+    },
+    {
+      "camaraId": 220649,
+      "name": "Delegado da Cunha",
+      "party": "UNIÃO",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220649.jpg"
+    },
+    {
+      "camaraId": 178908,
+      "name": "Delegado Éder Mauro",
+      "party": "PL",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178908.jpg"
+    },
+    {
+      "camaraId": 220583,
+      "name": "Delegado Fabio Costa",
+      "party": "PP",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220583.jpg"
+    },
+    {
+      "camaraId": 204512,
+      "name": "Delegado Marcelo Freitas",
+      "party": "UNIÃO",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204512.jpg"
+    },
+    {
+      "camaraId": 220701,
+      "name": "Delegado Matheus Laiola",
+      "party": "UNIÃO",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220701.jpg"
+    },
+    {
+      "camaraId": 220652,
+      "name": "Delegado Palumbo",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220652.jpg"
+    },
+    {
+      "camaraId": 220654,
+      "name": "Delegado Paulo Bilynskyj",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220654.jpg"
+    },
+    {
+      "camaraId": 220553,
+      "name": "Denise Pessôa",
+      "party": "PT",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220553.jpg"
+    },
+    {
+      "camaraId": 220689,
+      "name": "Detinha",
+      "party": "PL",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220689.jpg"
+    },
+    {
+      "camaraId": 160588,
+      "name": "Diego Andrade",
+      "party": "PSD",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160588.jpg"
+    },
+    {
+      "camaraId": 220691,
+      "name": "Diego Coronel",
+      "party": "REPUBLICANOS",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220691.jpg"
+    },
+    {
+      "camaraId": 178929,
+      "name": "Diego Garcia",
+      "party": "UNIÃO",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178929.jpg"
+    },
+    {
+      "camaraId": 73768,
+      "name": "Dilceu Sperafico",
+      "party": "PP",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73768.jpg"
+    },
+    {
+      "camaraId": 220671,
+      "name": "Dilvanda Faro",
+      "party": "PT",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220671.jpg"
+    },
+    {
+      "camaraId": 160599,
+      "name": "Dimas Fabiano",
+      "party": "PP",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160599.jpg"
+    },
+    {
+      "camaraId": 220602,
+      "name": "Dimas Gadelha",
+      "party": "PT",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220602.jpg"
+    },
+    {
+      "camaraId": 143632,
+      "name": "Domingos Neto",
+      "party": "PSD",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/143632.jpg"
+    },
+    {
+      "camaraId": 160758,
+      "name": "Domingos Sávio",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160758.jpg"
+    },
+    {
+      "camaraId": 220573,
+      "name": "Dorinaldo Malafaia",
+      "party": "PT",
+      "uf": "AP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220573.jpg"
+    },
+    {
+      "camaraId": 204450,
+      "name": "Doutor Luizinho",
+      "party": "PP",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204450.jpg"
+    },
+    {
+      "camaraId": 227991,
+      "name": "Dr Flávio",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/227991.jpg"
+    },
+    {
+      "camaraId": 220614,
+      "name": "Dr. Daniel Soranz",
+      "party": "PSD",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220614.jpg"
+    },
+    {
+      "camaraId": 220610,
+      "name": "Dr. Fernando Máximo",
+      "party": "PL",
+      "uf": "RO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220610.jpg"
+    },
+    {
+      "camaraId": 220688,
+      "name": "Dr. Francisco",
+      "party": "PT",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220688.jpg"
+    },
+    {
+      "camaraId": 204518,
+      "name": "Dr. Frederico",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204518.jpg"
+    },
+    {
+      "camaraId": 220570,
+      "name": "Dr. Ismael Alexandrino",
+      "party": "PSD",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220570.jpg"
+    },
+    {
+      "camaraId": 204481,
+      "name": "Dr. Jaziel",
+      "party": "PL",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204481.jpg"
+    },
+    {
+      "camaraId": 204351,
+      "name": "Dr. Luiz Ovando",
+      "party": "PP",
+      "uf": "MS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204351.jpg"
+    },
+    {
+      "camaraId": 220528,
+      "name": "Dr. Victor Linhalis",
+      "party": "PSB",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220528.jpg"
+    },
+    {
+      "camaraId": 204412,
+      "name": "Dr. Zacharias Calil",
+      "party": "MDB",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204412.jpg"
+    },
+    {
+      "camaraId": 220674,
+      "name": "Dra. Alessandra Haber",
+      "party": "PODE",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220674.jpg"
+    },
+    {
+      "camaraId": 220686,
+      "name": "Duarte Jr.",
+      "party": "AVANTE",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220686.jpg"
+    },
+    {
+      "camaraId": 220540,
+      "name": "Duda Ramos",
+      "party": "PODE",
+      "uf": "RR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220540.jpg"
+    },
+    {
+      "camaraId": 220623,
+      "name": "Duda Salabert",
+      "party": "PSOL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220623.jpg"
+    },
+    {
+      "camaraId": 204541,
+      "name": "Eduardo Bismarck",
+      "party": "PV",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204541.jpg"
+    },
+    {
+      "camaraId": 141421,
+      "name": "Eduardo da Fonte",
+      "party": "PP",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141421.jpg"
+    },
+    {
+      "camaraId": 220589,
+      "name": "Eduardo Velloso",
+      "party": "SOLIDARIEDADE",
+      "uf": "AC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220589.jpg"
+    },
+    {
+      "camaraId": 74075,
+      "name": "Elcione Barbalho",
+      "party": "MDB",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74075.jpg"
+    },
+    {
+      "camaraId": 204364,
+      "name": "Eli Borges",
+      "party": "REPUBLICANOS",
+      "uf": "TO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204364.jpg"
+    },
+    {
+      "camaraId": 178854,
+      "name": "Elmar Nascimento",
+      "party": "UNIÃO",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178854.jpg"
+    },
+    {
+      "camaraId": 198783,
+      "name": "Emanuel Pinheiro Neto",
+      "party": "PSD",
+      "uf": "MT",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/198783.jpg"
+    },
+    {
+      "camaraId": 161550,
+      "name": "Emidinho Madeira",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/161550.jpg"
+    },
+    {
+      "camaraId": 230765,
+      "name": "Enfermeira Rejane",
+      "party": "PCdoB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/230765.jpg"
+    },
+    {
+      "camaraId": 220663,
+      "name": "Eriberto Medeiros",
+      "party": "PSB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220663.jpg"
+    },
+    {
+      "camaraId": 220645,
+      "name": "Erika Hilton",
+      "party": "PSOL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220645.jpg"
+    },
+    {
+      "camaraId": 160575,
+      "name": "Erika Kokay",
+      "party": "PT",
+      "uf": "DF",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160575.jpg"
+    },
+    {
+      "camaraId": 160640,
+      "name": "Eros Biondini",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160640.jpg"
+    },
+    {
+      "camaraId": 204482,
+      "name": "Euclydes Pettersen",
+      "party": "REPUBLICANOS",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204482.jpg"
+    },
+    {
+      "camaraId": 178871,
+      "name": "Evair Vieira de Melo",
+      "party": "REPUBLICANOS",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178871.jpg"
+    },
+    {
+      "camaraId": 178905,
+      "name": "Fabio Garcia",
+      "party": "UNIÃO",
+      "uf": "MT",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178905.jpg"
+    },
+    {
+      "camaraId": 220681,
+      "name": "Fábio Macedo",
+      "party": "PODE",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220681.jpg"
+    },
+    {
+      "camaraId": 171623,
+      "name": "Fabio Reis",
+      "party": "PSD",
+      "uf": "SE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/171623.jpg"
+    },
+    {
+      "camaraId": 204368,
+      "name": "Fabio Schiochet",
+      "party": "UNIÃO",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204368.jpg"
+    },
+    {
+      "camaraId": 220653,
+      "name": "Fábio Teruel",
+      "party": "MDB",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220653.jpg"
+    },
+    {
+      "camaraId": 220712,
+      "name": "Fausto Jr.",
+      "party": "UNIÃO",
+      "uf": "AM",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220712.jpg"
+    },
+    {
+      "camaraId": 66828,
+      "name": "Fausto Pinato",
+      "party": "UNIÃO",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/66828.jpg"
+    },
+    {
+      "camaraId": 220646,
+      "name": "Felipe Becari",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220646.jpg"
+    },
+    {
+      "camaraId": 72442,
+      "name": "Felipe Carreras",
+      "party": "PSB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/72442.jpg"
+    },
+    {
+      "camaraId": 204398,
+      "name": "Felipe Francischini",
+      "party": "PODE",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204398.jpg"
+    },
+    {
+      "camaraId": 160666,
+      "name": "Félix Mendonça Júnior",
+      "party": "PDT",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160666.jpg"
+    },
+    {
+      "camaraId": 204407,
+      "name": "Fernanda Melchionna",
+      "party": "PSOL",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204407.jpg"
+    },
+    {
+      "camaraId": 220656,
+      "name": "Fernanda Pessoa",
+      "party": "PSD",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220656.jpg"
+    },
+    {
+      "camaraId": 141431,
+      "name": "Fernando Coelho Filho",
+      "party": "UNIÃO",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141431.jpg"
+    },
+    {
+      "camaraId": 204445,
+      "name": "Fernando Mineiro",
+      "party": "PT",
+      "uf": "RN",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204445.jpg"
+    },
+    {
+      "camaraId": 92699,
+      "name": "Fernando Monteiro",
+      "party": "PSD",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/92699.jpg"
+    },
+    {
+      "camaraId": 204427,
+      "name": "Fernando Rodolfo",
+      "party": "PRD",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204427.jpg"
+    },
+    {
+      "camaraId": 204411,
+      "name": "Filipe Barros",
+      "party": "PL",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204411.jpg"
+    },
+    {
+      "camaraId": 220545,
+      "name": "Filipe Martins",
+      "party": "PL",
+      "uf": "TO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220545.jpg"
+    },
+    {
+      "camaraId": 160598,
+      "name": "Flávia Morais",
+      "party": "MDB",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160598.jpg"
+    },
+    {
+      "camaraId": 191923,
+      "name": "Flávio Nogueira",
+      "party": "PT",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/191923.jpg"
+    },
+    {
+      "camaraId": 220700,
+      "name": "Florentino Neto",
+      "party": "PT",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220700.jpg"
+    },
+    {
+      "camaraId": 220551,
+      "name": "Franciane Bayer",
+      "party": "REPUBLICANOS",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220551.jpg"
+    },
+    {
+      "camaraId": 204494,
+      "name": "Fred Costa",
+      "party": "PRD",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204494.jpg"
+    },
+    {
+      "camaraId": 220534,
+      "name": "Fred Linhares",
+      "party": "REPUBLICANOS",
+      "uf": "DF",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220534.jpg"
+    },
+    {
+      "camaraId": 224117,
+      "name": "Gabriel Mota",
+      "party": "UNIÃO",
+      "uf": "RR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/224117.jpg"
+    },
+    {
+      "camaraId": 220708,
+      "name": "Gabriel Nunes",
+      "party": "PSD",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220708.jpg"
+    },
+    {
+      "camaraId": 204473,
+      "name": "General Girão",
+      "party": "PL",
+      "uf": "RN",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204473.jpg"
+    },
+    {
+      "camaraId": 220611,
+      "name": "General Pazuello",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220611.jpg"
+    },
+    {
+      "camaraId": 178966,
+      "name": "Geovania de Sá",
+      "party": "REPUBLICANOS",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178966.jpg"
+    },
+    {
+      "camaraId": 220702,
+      "name": "Geraldo Mendes",
+      "party": "UNIÃO",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220702.jpg"
+    },
+    {
+      "camaraId": 74374,
+      "name": "Geraldo Resende",
+      "party": "UNIÃO",
+      "uf": "MS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74374.jpg"
+    },
+    {
+      "camaraId": 204394,
+      "name": "Gervásio Maia",
+      "party": "PCdoB",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204394.jpg"
+    },
+    {
+      "camaraId": 204491,
+      "name": "Gilberto Abramo",
+      "party": "REPUBLICANOS",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204491.jpg"
+    },
+    {
+      "camaraId": 74270,
+      "name": "Gilberto Nascimento",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74270.jpg"
+    },
+    {
+      "camaraId": 74581,
+      "name": "Gilmar Machado",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74581.jpg"
+    },
+    {
+      "camaraId": 220529,
+      "name": "Gilson Daniel",
+      "party": "PODE",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220529.jpg"
+    },
+    {
+      "camaraId": 204365,
+      "name": "Gilson Marques",
+      "party": "NOVO",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204365.jpg"
+    },
+    {
+      "camaraId": 220526,
+      "name": "Gilvan da Federal",
+      "party": "PL",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220526.jpg"
+    },
+    {
+      "camaraId": 160673,
+      "name": "Giovani Cherini",
+      "party": "PL",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160673.jpg"
+    },
+    {
+      "camaraId": 152605,
+      "name": "Glauber Braga",
+      "party": "PSOL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/152605.jpg"
+    },
+    {
+      "camaraId": 204419,
+      "name": "Glaustin da Fokus",
+      "party": "PODE",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204419.jpg"
+    },
+    {
+      "camaraId": 107283,
+      "name": "Gleisi Hoffmann",
+      "party": "PT",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/107283.jpg"
+    },
+    {
+      "camaraId": 198197,
+      "name": "Greyce Elias",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/198197.jpg"
+    },
+    {
+      "camaraId": 204531,
+      "name": "Guilherme Derrite",
+      "party": "PP",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204531.jpg"
+    },
+    {
+      "camaraId": 220664,
+      "name": "Guilherme Uchoa",
+      "party": "PSD",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220664.jpg"
+    },
+    {
+      "camaraId": 220568,
+      "name": "Gustavo Gayer",
+      "party": "PL",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220568.jpg"
+    },
+    {
+      "camaraId": 204408,
+      "name": "Gustinho Ribeiro",
+      "party": "PP",
+      "uf": "SE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204408.jpg"
+    },
+    {
+      "camaraId": 204456,
+      "name": "Gutemberg Reis",
+      "party": "MDB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204456.jpg"
+    },
+    {
+      "camaraId": 178964,
+      "name": "Heitor Schuch",
+      "party": "PSD",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178964.jpg"
+    },
+    {
+      "camaraId": 178873,
+      "name": "Helder Salomão",
+      "party": "PT",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178873.jpg"
+    },
+    {
+      "camaraId": 220537,
+      "name": "Helena Lima",
+      "party": "PSD",
+      "uf": "RR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220537.jpg"
+    },
+    {
+      "camaraId": 204444,
+      "name": "Helio Lopes",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204444.jpg"
+    },
+    {
+      "camaraId": 220672,
+      "name": "Henderson Pinto",
+      "party": "UNIÃO",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220672.jpg"
+    },
+    {
+      "camaraId": 204539,
+      "name": "Hercílio Coelho Diniz",
+      "party": "MDB",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204539.jpg"
+    },
+    {
+      "camaraId": 178884,
+      "name": "Hildo Rocha",
+      "party": "MDB",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178884.jpg"
+    },
+    {
+      "camaraId": 141450,
+      "name": "Hugo Leal",
+      "party": "PSD",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141450.jpg"
+    },
+    {
+      "camaraId": 160674,
+      "name": "Hugo Motta",
+      "party": "REPUBLICANOS",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160674.jpg"
+    },
+    {
+      "camaraId": 220563,
+      "name": "Icaro de Valmir",
+      "party": "REPUBLICANOS",
+      "uf": "SE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220563.jpg"
+    },
+    {
+      "camaraId": 204533,
+      "name": "Idilvan Alencar",
+      "party": "PSB",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204533.jpg"
+    },
+    {
+      "camaraId": 204508,
+      "name": "Igor Timo",
+      "party": "UNIÃO",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204508.jpg"
+    },
+    {
+      "camaraId": 74295,
+      "name": "Inácio Arruda",
+      "party": "PCdoB",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74295.jpg"
+    },
+    {
+      "camaraId": 98615,
+      "name": "Ismael",
+      "party": "PL",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/98615.jpg"
+    },
+    {
+      "camaraId": 204436,
+      "name": "Isnaldo Bulhões Jr.",
+      "party": "MDB",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204436.jpg"
+    },
+    {
+      "camaraId": 225846,
+      "name": "Itamar Paim",
+      "party": "PL",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/225846.jpg"
+    },
+    {
+      "camaraId": 220696,
+      "name": "Ivoneide Caetano",
+      "party": "PT",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220696.jpg"
+    },
+    {
+      "camaraId": 220670,
+      "name": "Iza Arruda",
+      "party": "MDB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220670.jpg"
+    },
+    {
+      "camaraId": 220527,
+      "name": "Jack Rocha",
+      "party": "PT",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220527.jpg"
+    },
+    {
+      "camaraId": 220697,
+      "name": "Jadyel Alencar",
+      "party": "REPUBLICANOS",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220697.jpg"
+    },
+    {
+      "camaraId": 74848,
+      "name": "Jandira Feghali",
+      "party": "PCdoB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74848.jpg"
+    },
+    {
+      "camaraId": 220567,
+      "name": "Jeferson Rodrigues",
+      "party": "PSDB",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220567.jpg"
+    },
+    {
+      "camaraId": 74273,
+      "name": "Jefferson Campos",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74273.jpg"
+    },
+    {
+      "camaraId": 141456,
+      "name": "Jilmar Tatto",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141456.jpg"
+    },
+    {
+      "camaraId": 141458,
+      "name": "João Carlos Bacelar",
+      "party": "PL",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141458.jpg"
+    },
+    {
+      "camaraId": 230957,
+      "name": "João Cury",
+      "party": "MDB",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/230957.jpg"
+    },
+    {
+      "camaraId": 178970,
+      "name": "João Daniel",
+      "party": "PT",
+      "uf": "SE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178970.jpg"
+    },
+    {
+      "camaraId": 74550,
+      "name": "João Leão",
+      "party": "PP",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74550.jpg"
+    },
+    {
+      "camaraId": 141459,
+      "name": "João Maia",
+      "party": "PP",
+      "uf": "RN",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141459.jpg"
+    },
+    {
+      "camaraId": 178910,
+      "name": "Joaquim Passarinho",
+      "party": "PL",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178910.jpg"
+    },
+    {
+      "camaraId": 160548,
+      "name": "Jonas Donizette",
+      "party": "PSB",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160548.jpg"
+    },
+    {
+      "camaraId": 205550,
+      "name": "Jorge Braz",
+      "party": "REPUBLICANOS",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/205550.jpg"
+    },
+    {
+      "camaraId": 214694,
+      "name": "Jorge Goetten",
+      "party": "REPUBLICANOS",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/214694.jpg"
+    },
+    {
+      "camaraId": 178857,
+      "name": "Jorge Solla",
+      "party": "PT",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178857.jpg"
+    },
+    {
+      "camaraId": 141464,
+      "name": "José Airton Félix Cirilo",
+      "party": "PT",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141464.jpg"
+    },
+    {
+      "camaraId": 204472,
+      "name": "José Medeiros",
+      "party": "PL",
+      "uf": "MT",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204472.jpg"
+    },
+    {
+      "camaraId": 204391,
+      "name": "José Nelto",
+      "party": "UNIÃO",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204391.jpg"
+    },
+    {
+      "camaraId": 74079,
+      "name": "José Priante",
+      "party": "MDB",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74079.jpg"
+    },
+    {
+      "camaraId": 74554,
+      "name": "José Rocha",
+      "party": "UNIÃO",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74554.jpg"
+    },
+    {
+      "camaraId": 209189,
+      "name": "Joseildo Ramos",
+      "party": "PT",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/209189.jpg"
+    },
+    {
+      "camaraId": 220578,
+      "name": "Josenildo",
+      "party": "PDT",
+      "uf": "AP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220578.jpg"
+    },
+    {
+      "camaraId": 204563,
+      "name": "Josimar Maranhãozinho",
+      "party": "PL",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204563.jpg"
+    },
+    {
+      "camaraId": 215043,
+      "name": "Josivaldo JP",
+      "party": "UNIÃO",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/215043.jpg"
+    },
+    {
+      "camaraId": 204474,
+      "name": "Juarez Costa",
+      "party": "REPUBLICANOS",
+      "uf": "MT",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204474.jpg"
+    },
+    {
+      "camaraId": 220559,
+      "name": "Julia Zanatta",
+      "party": "PL",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220559.jpg"
+    },
+    {
+      "camaraId": 220640,
+      "name": "Juliana Cardoso",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220640.jpg"
+    },
+    {
+      "camaraId": 66385,
+      "name": "Julio Arcoverde",
+      "party": "PP",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/66385.jpg"
+    },
+    {
+      "camaraId": 74317,
+      "name": "Júlio Cesar",
+      "party": "PSD",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74317.jpg"
+    },
+    {
+      "camaraId": 204372,
+      "name": "Julio Cesar Ribeiro",
+      "party": "REPUBLICANOS",
+      "uf": "DF",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204372.jpg"
+    },
+    {
+      "camaraId": 74253,
+      "name": "Julio Lopes",
+      "party": "PP",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74253.jpg"
+    },
+    {
+      "camaraId": 204457,
+      "name": "Juninho do Pneu",
+      "party": "PSDB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204457.jpg"
+    },
+    {
+      "camaraId": 204520,
+      "name": "Junio Amaral",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204520.jpg"
+    },
+    {
+      "camaraId": 204497,
+      "name": "Júnior Ferrari",
+      "party": "PSD",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204497.jpg"
+    },
+    {
+      "camaraId": 204574,
+      "name": "Junior Lourenço",
+      "party": "MDB",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204574.jpg"
+    },
+    {
+      "camaraId": 204550,
+      "name": "Júnior Mano",
+      "party": "PSB",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204550.jpg"
+    },
+    {
+      "camaraId": 178886,
+      "name": "Juscelino Filho",
+      "party": "PSDB",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178886.jpg"
+    },
+    {
+      "camaraId": 220677,
+      "name": "Keniston Braga",
+      "party": "MDB",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220677.jpg"
+    },
+    {
+      "camaraId": 162067,
+      "name": "Kiko Celeguim",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/162067.jpg"
+    },
+    {
+      "camaraId": 204536,
+      "name": "Kim Kataguiri",
+      "party": "MISSÃO",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204536.jpg"
+    },
+    {
+      "camaraId": 98057,
+      "name": "Lafayette de Andrada",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/98057.jpg"
+    },
+    {
+      "camaraId": 74856,
+      "name": "Laura Carneiro",
+      "party": "PSD",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74856.jpg"
+    },
+    {
+      "camaraId": 178832,
+      "name": "Leandre",
+      "party": "PSD",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178832.jpg"
+    },
+    {
+      "camaraId": 220566,
+      "name": "Lêda Borges",
+      "party": "REPUBLICANOS",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220566.jpg"
+    },
+    {
+      "camaraId": 80815,
+      "name": "Leo Prates",
+      "party": "REPUBLICANOS",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/80815.jpg"
+    },
+    {
+      "camaraId": 74156,
+      "name": "Leonardo Monteiro",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74156.jpg"
+    },
+    {
+      "camaraId": 92102,
+      "name": "Leur Lomanto Júnior",
+      "party": "UNIÃO",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/92102.jpg"
+    },
+    {
+      "camaraId": 139285,
+      "name": "Lídice da Mata",
+      "party": "PSB",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/139285.jpg"
+    },
+    {
+      "camaraId": 74585,
+      "name": "Lincoln Portela",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74585.jpg"
+    },
+    {
+      "camaraId": 74858,
+      "name": "Lindbergh Farias",
+      "party": "PT",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74858.jpg"
+    },
+    {
+      "camaraId": 220662,
+      "name": "Lucas Ramos",
+      "party": "PSB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220662.jpg"
+    },
+    {
+      "camaraId": 204404,
+      "name": "Lucas Redecker",
+      "party": "PSD",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204404.jpg"
+    },
+    {
+      "camaraId": 220581,
+      "name": "Luciano Amaral",
+      "party": "PSD",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220581.jpg"
+    },
+    {
+      "camaraId": 74478,
+      "name": "Luciano Bivar",
+      "party": "MDB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74478.jpg"
+    },
+    {
+      "camaraId": 178931,
+      "name": "Luciano Ducci",
+      "party": "PSB",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178931.jpg"
+    },
+    {
+      "camaraId": 220616,
+      "name": "Luciano Vieira",
+      "party": "PSDB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220616.jpg"
+    },
+    {
+      "camaraId": 178954,
+      "name": "Lucio Mosquini",
+      "party": "PL",
+      "uf": "RO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178954.jpg"
+    },
+    {
+      "camaraId": 160510,
+      "name": "Luis Tibé",
+      "party": "AVANTE",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160510.jpg"
+    },
+    {
+      "camaraId": 204410,
+      "name": "Luisa Canziani",
+      "party": "UNIÃO",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204410.jpg"
+    },
+    {
+      "camaraId": 141485,
+      "name": "Luiz Carlos Busato",
+      "party": "UNIÃO",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141485.jpg"
+    },
+    {
+      "camaraId": 73778,
+      "name": "Luiz Carlos Hauly",
+      "party": "PODE",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73778.jpg"
+    },
+    {
+      "camaraId": 204485,
+      "name": "Luiz Carlos Motta",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204485.jpg"
+    },
+    {
+      "camaraId": 74041,
+      "name": "Luiz Couto",
+      "party": "PT",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74041.jpg"
+    },
+    {
+      "camaraId": 141487,
+      "name": "Luiz Fernando Faria",
+      "party": "UNIÃO",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141487.jpg"
+    },
+    {
+      "camaraId": 220658,
+      "name": "Luiz Gastão",
+      "party": "PSD",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220658.jpg"
+    },
+    {
+      "camaraId": 204455,
+      "name": "Luiz Lima",
+      "party": "NOVO",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204455.jpg"
+    },
+    {
+      "camaraId": 162332,
+      "name": "Luiz Nishimori",
+      "party": "PSD",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/162332.jpg"
+    },
+    {
+      "camaraId": 204526,
+      "name": "Luiz Philippe de Orleans e Bragança",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204526.jpg"
+    },
+    {
+      "camaraId": 74784,
+      "name": "Luiza Erundina",
+      "party": "PSOL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74784.jpg"
+    },
+    {
+      "camaraId": 178866,
+      "name": "Luizianne Lins",
+      "party": "REDE",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178866.jpg"
+    },
+    {
+      "camaraId": 220669,
+      "name": "Lula da Fonte",
+      "party": "PP",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220669.jpg"
+    },
+    {
+      "camaraId": 166402,
+      "name": "Magda Mofatto",
+      "party": "PL",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/166402.jpg"
+    },
+    {
+      "camaraId": 220648,
+      "name": "Marangoni",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220648.jpg"
+    },
+    {
+      "camaraId": 156190,
+      "name": "Marcel van Hattem",
+      "party": "NOVO",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/156190.jpg"
+    },
+    {
+      "camaraId": 179000,
+      "name": "Marcelo Álvaro Antônio",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/179000.jpg"
+    },
+    {
+      "camaraId": 220599,
+      "name": "Marcelo Crivella",
+      "party": "REPUBLICANOS",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220599.jpg"
+    },
+    {
+      "camaraId": 133810,
+      "name": "Marcelo Moraes",
+      "party": "PL",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/133810.jpg"
+    },
+    {
+      "camaraId": 204558,
+      "name": "Marcelo Nilo",
+      "party": "REPUBLICANOS",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204558.jpg"
+    },
+    {
+      "camaraId": 160161,
+      "name": "Marcelo Queiroz",
+      "party": "PSDB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160161.jpg"
+    },
+    {
+      "camaraId": 178983,
+      "name": "Marcio Alvino",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178983.jpg"
+    },
+    {
+      "camaraId": 179001,
+      "name": "Márcio Biolchi",
+      "party": "MDB",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/179001.jpg"
+    },
+    {
+      "camaraId": 220687,
+      "name": "Márcio Honaiser",
+      "party": "SOLIDARIEDADE",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220687.jpg"
+    },
+    {
+      "camaraId": 81055,
+      "name": "Márcio Jerry",
+      "party": "PCdoB",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/81055.jpg"
+    },
+    {
+      "camaraId": 150418,
+      "name": "Márcio Marinho",
+      "party": "REPUBLICANOS",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/150418.jpg"
+    },
+    {
+      "camaraId": 160535,
+      "name": "Marcon",
+      "party": "PT",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160535.jpg"
+    },
+    {
+      "camaraId": 204431,
+      "name": "Marcos Aurélio Sampaio",
+      "party": "MDB",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204431.jpg"
+    },
+    {
+      "camaraId": 204506,
+      "name": "Marcos Pereira",
+      "party": "REPUBLICANOS",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204506.jpg"
+    },
+    {
+      "camaraId": 220547,
+      "name": "Marcos Pollon",
+      "party": "PL",
+      "uf": "MS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220547.jpg"
+    },
+    {
+      "camaraId": 178943,
+      "name": "Marcos Soares",
+      "party": "PSDB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178943.jpg"
+    },
+    {
+      "camaraId": 220604,
+      "name": "Marcos Tavares",
+      "party": "PDT",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220604.jpg"
+    },
+    {
+      "camaraId": 220668,
+      "name": "Maria Arraes",
+      "party": "PSB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220668.jpg"
+    },
+    {
+      "camaraId": 74398,
+      "name": "Maria do Rosário",
+      "party": "PT",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74398.jpg"
+    },
+    {
+      "camaraId": 204540,
+      "name": "Maria Rosas",
+      "party": "REPUBLICANOS",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204540.jpg"
+    },
+    {
+      "camaraId": 220637,
+      "name": "Marina Silva",
+      "party": "REDE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220637.jpg"
+    },
+    {
+      "camaraId": 220655,
+      "name": "Mario Frias",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220655.jpg"
+    },
+    {
+      "camaraId": 74158,
+      "name": "Mário Heringer",
+      "party": "PDT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74158.jpg"
+    },
+    {
+      "camaraId": 178858,
+      "name": "Mário Negromonte Jr.",
+      "party": "PSB",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178858.jpg"
+    },
+    {
+      "camaraId": 204566,
+      "name": "Marreca Filho",
+      "party": "PODE",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204566.jpg"
+    },
+    {
+      "camaraId": 220572,
+      "name": "Marussa Boldrin",
+      "party": "REPUBLICANOS",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220572.jpg"
+    },
+    {
+      "camaraId": 178843,
+      "name": "Marx Beltrão",
+      "party": "UNIÃO",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178843.jpg"
+    },
+    {
+      "camaraId": 220661,
+      "name": "Matheus Noronha",
+      "party": "PL",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220661.jpg"
+    },
+    {
+      "camaraId": 220609,
+      "name": "Maurício Carvalho",
+      "party": "UNIÃO",
+      "uf": "RO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220609.jpg"
+    },
+    {
+      "camaraId": 220628,
+      "name": "Mauricio do Vôlei",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220628.jpg"
+    },
+    {
+      "camaraId": 220550,
+      "name": "Mauricio Marcon",
+      "party": "PL",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220550.jpg"
+    },
+    {
+      "camaraId": 220647,
+      "name": "Mauricio Neves",
+      "party": "PP",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220647.jpg"
+    },
+    {
+      "camaraId": 204486,
+      "name": "Mauro Benevides Filho",
+      "party": "UNIÃO",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204486.jpg"
+    },
+    {
+      "camaraId": 220607,
+      "name": "Max Lemos",
+      "party": "UNIÃO",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220607.jpg"
+    },
+    {
+      "camaraId": 220591,
+      "name": "Meire Serafim",
+      "party": "UNIÃO",
+      "uf": "AC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220591.jpg"
+    },
+    {
+      "camaraId": 74428,
+      "name": "Mendonça Filho",
+      "party": "PL",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74428.jpg"
+    },
+    {
+      "camaraId": 188097,
+      "name": "Merlong Solano",
+      "party": "PT",
+      "uf": "PI",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/188097.jpg"
+    },
+    {
+      "camaraId": 220585,
+      "name": "Mersinho Lucena",
+      "party": "PSD",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220585.jpg"
+    },
+    {
+      "camaraId": 220530,
+      "name": "Messias Donato",
+      "party": "UNIÃO",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220530.jpg"
+    },
+    {
+      "camaraId": 171786,
+      "name": "Miguel Ângelo",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/171786.jpg"
+    },
+    {
+      "camaraId": 178985,
+      "name": "Miguel Lombardi",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178985.jpg"
+    },
+    {
+      "camaraId": 154178,
+      "name": "Milton Vieira",
+      "party": "REPUBLICANOS",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/154178.jpg"
+    },
+    {
+      "camaraId": 178895,
+      "name": "Misael Varella",
+      "party": "PSD",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178895.jpg"
+    },
+    {
+      "camaraId": 160561,
+      "name": "Missionário José Olimpio",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160561.jpg"
+    },
+    {
+      "camaraId": 238160,
+      "name": "Moaceny Félix",
+      "party": "MDB",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/238160.jpg"
+    },
+    {
+      "camaraId": 178997,
+      "name": "Moses Rodrigues",
+      "party": "UNIÃO",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178997.jpg"
+    },
+    {
+      "camaraId": 220617,
+      "name": "Murillo Gouvea",
+      "party": "PSDB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220617.jpg"
+    },
+    {
+      "camaraId": 220584,
+      "name": "Murilo Galdino",
+      "party": "REPUBLICANOS",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220584.jpg"
+    },
+    {
+      "camaraId": 204453,
+      "name": "Natália Bonavides",
+      "party": "PT",
+      "uf": "RN",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204453.jpg"
+    },
+    {
+      "camaraId": 204449,
+      "name": "Nelson Barbudo",
+      "party": "PODE",
+      "uf": "MT",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204449.jpg"
+    },
+    {
+      "camaraId": 220622,
+      "name": "Nely Aquino",
+      "party": "PODE",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220622.jpg"
+    },
+    {
+      "camaraId": 220703,
+      "name": "Neto Carletto",
+      "party": "PODE",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220703.jpg"
+    },
+    {
+      "camaraId": 178896,
+      "name": "Newton Cardoso Jr",
+      "party": "MDB",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178896.jpg"
+    },
+    {
+      "camaraId": 204479,
+      "name": "Nicoletti",
+      "party": "PL",
+      "uf": "RR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204479.jpg"
+    },
+    {
+      "camaraId": 209787,
+      "name": "Nikolas Ferreira",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/209787.jpg"
+    },
+    {
+      "camaraId": 178986,
+      "name": "Nilto Tatto",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178986.jpg"
+    },
+    {
+      "camaraId": 204498,
+      "name": "Olival Marques",
+      "party": "PODE",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204498.jpg"
+    },
+    {
+      "camaraId": 178987,
+      "name": "Orlando Silva",
+      "party": "PCdoB",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178987.jpg"
+    },
+    {
+      "camaraId": 73692,
+      "name": "Osmar Terra",
+      "party": "PL",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73692.jpg"
+    },
+    {
+      "camaraId": 204441,
+      "name": "Otoni de Paula",
+      "party": "PSD",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204441.jpg"
+    },
+    {
+      "camaraId": 220706,
+      "name": "Padovani",
+      "party": "PP",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220706.jpg"
+    },
+    {
+      "camaraId": 160556,
+      "name": "Padre João",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160556.jpg"
+    },
+    {
+      "camaraId": 180214,
+      "name": "Pastor Diniz",
+      "party": "UNIÃO",
+      "uf": "RR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/180214.jpg"
+    },
+    {
+      "camaraId": 160642,
+      "name": "Pastor Eurico",
+      "party": "PSDB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160642.jpg"
+    },
+    {
+      "camaraId": 204570,
+      "name": "Pastor Gil",
+      "party": "PL",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204570.jpg"
+    },
+    {
+      "camaraId": 220615,
+      "name": "Pastor Henrique Vieira",
+      "party": "PSOL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220615.jpg"
+    },
+    {
+      "camaraId": 204553,
+      "name": "Pastor Sargento Isidório",
+      "party": "AVANTE",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204553.jpg"
+    },
+    {
+      "camaraId": 74160,
+      "name": "Patrus Ananias",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74160.jpg"
+    },
+    {
+      "camaraId": 171617,
+      "name": "Paulão",
+      "party": "PT",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/171617.jpg"
+    },
+    {
+      "camaraId": 141518,
+      "name": "Paulinho da Força",
+      "party": "SOLIDARIEDADE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141518.jpg"
+    },
+    {
+      "camaraId": 141516,
+      "name": "Paulo Abi-Ackel",
+      "party": "PSDB",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141516.jpg"
+    },
+    {
+      "camaraId": 220650,
+      "name": "Paulo Alexandre Barbosa",
+      "party": "PSD",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220650.jpg"
+    },
+    {
+      "camaraId": 178860,
+      "name": "Paulo Azi",
+      "party": "UNIÃO",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178860.jpg"
+    },
+    {
+      "camaraId": 160517,
+      "name": "Paulo Folletto",
+      "party": "PSB",
+      "uf": "ES",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160517.jpg"
+    },
+    {
+      "camaraId": 160558,
+      "name": "Paulo Freire Costa",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160558.jpg"
+    },
+    {
+      "camaraId": 204492,
+      "name": "Paulo Guedes",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204492.jpg"
+    },
+    {
+      "camaraId": 233592,
+      "name": "Paulo Lemos",
+      "party": "PT",
+      "uf": "AP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/233592.jpg"
+    },
+    {
+      "camaraId": 220685,
+      "name": "Paulo Litro",
+      "party": "UNIÃO",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220685.jpg"
+    },
+    {
+      "camaraId": 74574,
+      "name": "Paulo Magalhães",
+      "party": "PSD",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74574.jpg"
+    },
+    {
+      "camaraId": 74400,
+      "name": "Paulo Pimenta",
+      "party": "PT",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74400.jpg"
+    },
+    {
+      "camaraId": 141488,
+      "name": "Paulo Teixeira",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141488.jpg"
+    },
+    {
+      "camaraId": 220630,
+      "name": "Pedro Aihara",
+      "party": "PP",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220630.jpg"
+    },
+    {
+      "camaraId": 220667,
+      "name": "Pedro Campos",
+      "party": "PSB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220667.jpg"
+    },
+    {
+      "camaraId": 122974,
+      "name": "Pedro Lucas Fernandes",
+      "party": "UNIÃO",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/122974.jpg"
+    },
+    {
+      "camaraId": 204395,
+      "name": "Pedro Lupion",
+      "party": "REPUBLICANOS",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204395.jpg"
+    },
+    {
+      "camaraId": 122158,
+      "name": "Pedro Paulo",
+      "party": "PSD",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/122158.jpg"
+    },
+    {
+      "camaraId": 160604,
+      "name": "Pedro Uczai",
+      "party": "PT",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160604.jpg"
+    },
+    {
+      "camaraId": 204406,
+      "name": "Pedro Westphalen",
+      "party": "PP",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204406.jpg"
+    },
+    {
+      "camaraId": 161440,
+      "name": "Pezenti",
+      "party": "MDB",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/161440.jpg"
+    },
+    {
+      "camaraId": 204524,
+      "name": "Pinheirinho",
+      "party": "PP",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204524.jpg"
+    },
+    {
+      "camaraId": 73486,
+      "name": "Pompeo de Mattos",
+      "party": "PDT",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73486.jpg"
+    },
+    {
+      "camaraId": 160601,
+      "name": "Pr. Marco Feliciano",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160601.jpg"
+    },
+    {
+      "camaraId": 226075,
+      "name": "Priscila Costa",
+      "party": "PL",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/226075.jpg"
+    },
+    {
+      "camaraId": 220533,
+      "name": "Prof. Reginaldo Veras",
+      "party": "PV",
+      "uf": "DF",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220533.jpg"
+    },
+    {
+      "camaraId": 204390,
+      "name": "Professor Alcides",
+      "party": "PSDB",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204390.jpg"
+    },
+    {
+      "camaraId": 221338,
+      "name": "Professora Luciene Cavalcante",
+      "party": "PSOL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/221338.jpg"
+    },
+    {
+      "camaraId": 160641,
+      "name": "Professora Marcivania",
+      "party": "PCdoB",
+      "uf": "AP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160641.jpg"
+    },
+    {
+      "camaraId": 220586,
+      "name": "Rafael Brito",
+      "party": "MDB",
+      "uf": "AL",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220586.jpg"
+    },
+    {
+      "camaraId": 233594,
+      "name": "Rafael Fera",
+      "party": "PODE",
+      "uf": "RO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/233594.jpg"
+    },
+    {
+      "camaraId": 220532,
+      "name": "Rafael Prudente",
+      "party": "MDB",
+      "uf": "DF",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220532.jpg"
+    },
+    {
+      "camaraId": 220626,
+      "name": "Rafael Simoes",
+      "party": "UNIÃO",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220626.jpg"
+    },
+    {
+      "camaraId": 204567,
+      "name": "Raimundo Costa",
+      "party": "PSD",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204567.jpg"
+    },
+    {
+      "camaraId": 74084,
+      "name": "Raimundo Santos",
+      "party": "PSD",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74084.jpg"
+    },
+    {
+      "camaraId": 74161,
+      "name": "Reginaldo Lopes",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74161.jpg"
+    },
+    {
+      "camaraId": 220606,
+      "name": "Reimont",
+      "party": "PT",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220606.jpg"
+    },
+    {
+      "camaraId": 178989,
+      "name": "Renata Abreu",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178989.jpg"
+    },
+    {
+      "camaraId": 153423,
+      "name": "Renilce Nicodemos",
+      "party": "MDB",
+      "uf": "PA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/153423.jpg"
+    },
+    {
+      "camaraId": 73801,
+      "name": "Renildo Calheiros",
+      "party": "PCdoB",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73801.jpg"
+    },
+    {
+      "camaraId": 175765,
+      "name": "Ribamar Silva",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/175765.jpg"
+    },
+    {
+      "camaraId": 221329,
+      "name": "Ricardo Abrão",
+      "party": "PSDB",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/221329.jpg"
+    },
+    {
+      "camaraId": 220543,
+      "name": "Ricardo Ayres",
+      "party": "REPUBLICANOS",
+      "uf": "TO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220543.jpg"
+    },
+    {
+      "camaraId": 73788,
+      "name": "Ricardo Barros",
+      "party": "PP",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73788.jpg"
+    },
+    {
+      "camaraId": 204362,
+      "name": "Ricardo Guidi",
+      "party": "PL",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204362.jpg"
+    },
+    {
+      "camaraId": 220694,
+      "name": "Ricardo Maia",
+      "party": "MDB",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220694.jpg"
+    },
+    {
+      "camaraId": 220633,
+      "name": "Ricardo Salles",
+      "party": "NOVO",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220633.jpg"
+    },
+    {
+      "camaraId": 204489,
+      "name": "Robério Monteiro",
+      "party": "PSB",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204489.jpg"
+    },
+    {
+      "camaraId": 220693,
+      "name": "Roberta Roma",
+      "party": "PL",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220693.jpg"
+    },
+    {
+      "camaraId": 220588,
+      "name": "Roberto Duarte",
+      "party": "REPUBLICANOS",
+      "uf": "AC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220588.jpg"
+    },
+    {
+      "camaraId": 220613,
+      "name": "Roberto Monteiro Pai",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220613.jpg"
+    },
+    {
+      "camaraId": 220624,
+      "name": "Robinson Faria",
+      "party": "PP",
+      "uf": "RN",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220624.jpg"
+    },
+    {
+      "camaraId": 220546,
+      "name": "Rodolfo Nogueira",
+      "party": "PL",
+      "uf": "MS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220546.jpg"
+    },
+    {
+      "camaraId": 230767,
+      "name": "Rodrigo da Zaeli",
+      "party": "PL",
+      "uf": "MT",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/230767.jpg"
+    },
+    {
+      "camaraId": 141531,
+      "name": "Rodrigo de Castro",
+      "party": "UNIÃO",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141531.jpg"
+    },
+    {
+      "camaraId": 220641,
+      "name": "Rodrigo Gambale",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220641.jpg"
+    },
+    {
+      "camaraId": 141533,
+      "name": "Rodrigo Rollemberg",
+      "party": "PSB",
+      "uf": "DF",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141533.jpg"
+    },
+    {
+      "camaraId": 165470,
+      "name": "Rodrigo Valadares",
+      "party": "PL",
+      "uf": "SE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/165470.jpg"
+    },
+    {
+      "camaraId": 220695,
+      "name": "Rogéria Santos",
+      "party": "REPUBLICANOS",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220695.jpg"
+    },
+    {
+      "camaraId": 204480,
+      "name": "Rogério Correia",
+      "party": "PT",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204480.jpg"
+    },
+    {
+      "camaraId": 160629,
+      "name": "Romero Rodrigues",
+      "party": "PODE",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160629.jpg"
+    },
+    {
+      "camaraId": 204525,
+      "name": "Rosana Valle",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204525.jpg"
+    },
+    {
+      "camaraId": 178945,
+      "name": "Rosangela Gomes",
+      "party": "REPUBLICANOS",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178945.jpg"
+    },
+    {
+      "camaraId": 220644,
+      "name": "Rosangela Moro",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220644.jpg"
+    },
+    {
+      "camaraId": 220620,
+      "name": "Rosângela Reis",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220620.jpg"
+    },
+    {
+      "camaraId": 74371,
+      "name": "Rubens Otoni",
+      "party": "PT",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74371.jpg"
+    },
+    {
+      "camaraId": 178887,
+      "name": "Rubens Pereira Júnior",
+      "party": "PT",
+      "uf": "MA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178887.jpg"
+    },
+    {
+      "camaraId": 73604,
+      "name": "Rui Falcão",
+      "party": "PT",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73604.jpg"
+    },
+    {
+      "camaraId": 160635,
+      "name": "Ruy Carneiro",
+      "party": "PODE",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160635.jpg"
+    },
+    {
+      "camaraId": 204535,
+      "name": "Sâmia Bomfim",
+      "party": "PSOL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204535.jpg"
+    },
+    {
+      "camaraId": 220631,
+      "name": "Samuel Viana",
+      "party": "UNIÃO",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220631.jpg"
+    },
+    {
+      "camaraId": 204416,
+      "name": "Sanderson",
+      "party": "PL",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204416.jpg"
+    },
+    {
+      "camaraId": 160621,
+      "name": "Sandro Alex",
+      "party": "PSD",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160621.jpg"
+    },
+    {
+      "camaraId": 204387,
+      "name": "Sargento Fahur",
+      "party": "PL",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204387.jpg"
+    },
+    {
+      "camaraId": 220621,
+      "name": "Sargento Gonçalves",
+      "party": "PL",
+      "uf": "RN",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220621.jpg"
+    },
+    {
+      "camaraId": 220618,
+      "name": "Sargento Portugal",
+      "party": "PODE",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220618.jpg"
+    },
+    {
+      "camaraId": 220713,
+      "name": "Saullo Vianna",
+      "party": "MDB",
+      "uf": "AM",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220713.jpg"
+    },
+    {
+      "camaraId": 226837,
+      "name": "Saulo Pedroso",
+      "party": "PSD",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/226837.jpg"
+    },
+    {
+      "camaraId": 73808,
+      "name": "Sérgio Brito",
+      "party": "PSD",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/73808.jpg"
+    },
+    {
+      "camaraId": 178933,
+      "name": "Sergio Souza",
+      "party": "MDB",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178933.jpg"
+    },
+    {
+      "camaraId": 204557,
+      "name": "Sidney Leite",
+      "party": "PSD",
+      "uf": "AM",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204557.jpg"
+    },
+    {
+      "camaraId": 74356,
+      "name": "Silas Câmara",
+      "party": "REPUBLICANOS",
+      "uf": "AM",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74356.jpg"
+    },
+    {
+      "camaraId": 204360,
+      "name": "Silvia Cristina",
+      "party": "PP",
+      "uf": "RO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204360.jpg"
+    },
+    {
+      "camaraId": 204425,
+      "name": "Silvio Costa Filho",
+      "party": "REPUBLICANOS",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204425.jpg"
+    },
+    {
+      "camaraId": 220569,
+      "name": "Silvye Alves",
+      "party": "UNIÃO",
+      "uf": "GO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220569.jpg"
+    },
+    {
+      "camaraId": 220651,
+      "name": "Simone Marquetto",
+      "party": "PP",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220651.jpg"
+    },
+    {
+      "camaraId": 104552,
+      "name": "Socorro Neri",
+      "party": "PP",
+      "uf": "AC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/104552.jpg"
+    },
+    {
+      "camaraId": 220643,
+      "name": "Sônia Guajajara",
+      "party": "PSOL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220643.jpg"
+    },
+    {
+      "camaraId": 178946,
+      "name": "Soraya Santos",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178946.jpg"
+    },
+    {
+      "camaraId": 178947,
+      "name": "Sóstenes Cavalcante",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178947.jpg"
+    },
+    {
+      "camaraId": 92776,
+      "name": "Stefano Aguiar",
+      "party": "PSD",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/92776.jpg"
+    },
+    {
+      "camaraId": 204534,
+      "name": "Tabata Amaral",
+      "party": "PSB",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204534.jpg"
+    },
+    {
+      "camaraId": 220682,
+      "name": "Tadeu Veneri",
+      "party": "PT",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220682.jpg"
+    },
+    {
+      "camaraId": 204464,
+      "name": "Talíria Petrone",
+      "party": "PSOL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204464.jpg"
+    },
+    {
+      "camaraId": 220598,
+      "name": "Tarcísio Motta",
+      "party": "PSOL",
+      "uf": "RJ",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220598.jpg"
+    },
+    {
+      "camaraId": 220560,
+      "name": "Thiago de Joaldo",
+      "party": "REPUBLICANOS",
+      "uf": "SE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220560.jpg"
+    },
+    {
+      "camaraId": 220597,
+      "name": "Thiago Flores",
+      "party": "UNIÃO",
+      "uf": "RO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220597.jpg"
+    },
+    {
+      "camaraId": 143084,
+      "name": "Tiago Dimas",
+      "party": "PODE",
+      "uf": "TO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/143084.jpg"
+    },
+    {
+      "camaraId": 220684,
+      "name": "Tião Medeiros",
+      "party": "PP",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220684.jpg"
+    },
+    {
+      "camaraId": 160976,
+      "name": "Tiririca",
+      "party": "PSD",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160976.jpg"
+    },
+    {
+      "camaraId": 178934,
+      "name": "Toninho Wandscheer",
+      "party": "PP",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178934.jpg"
+    },
+    {
+      "camaraId": 157130,
+      "name": "Túlio Gadêlha",
+      "party": "PSD",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/157130.jpg"
+    },
+    {
+      "camaraId": 160610,
+      "name": "Valmir Assunção",
+      "party": "PT",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160610.jpg"
+    },
+    {
+      "camaraId": 74376,
+      "name": "Vander Loubet",
+      "party": "PT",
+      "uf": "MS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74376.jpg"
+    },
+    {
+      "camaraId": 204396,
+      "name": "Vermelho",
+      "party": "PL",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204396.jpg"
+    },
+    {
+      "camaraId": 137070,
+      "name": "Vicentinho Júnior",
+      "party": "PSDB",
+      "uf": "TO",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/137070.jpg"
+    },
+    {
+      "camaraId": 141555,
+      "name": "Vinicius Carvalho",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/141555.jpg"
+    },
+    {
+      "camaraId": 160591,
+      "name": "Vinicius Gurgel",
+      "party": "PL",
+      "uf": "AP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160591.jpg"
+    },
+    {
+      "camaraId": 178992,
+      "name": "Vitor Lippi",
+      "party": "PSD",
+      "uf": "SP",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/178992.jpg"
+    },
+    {
+      "camaraId": 91228,
+      "name": "Waldemar Oliveira",
+      "party": "AVANTE",
+      "uf": "PE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/91228.jpg"
+    },
+    {
+      "camaraId": 160569,
+      "name": "Waldenor Pereira",
+      "party": "PT",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160569.jpg"
+    },
+    {
+      "camaraId": 160518,
+      "name": "Weliton Prado",
+      "party": "PSD",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160518.jpg"
+    },
+    {
+      "camaraId": 74043,
+      "name": "Wellington Roberto",
+      "party": "PSD",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74043.jpg"
+    },
+    {
+      "camaraId": 224333,
+      "name": "Welter",
+      "party": "PT",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/224333.jpg"
+    },
+    {
+      "camaraId": 74044,
+      "name": "Wilson Santiago",
+      "party": "REPUBLICANOS",
+      "uf": "PB",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/74044.jpg"
+    },
+    {
+      "camaraId": 220564,
+      "name": "Yandra Moura",
+      "party": "UNIÃO",
+      "uf": "SE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220564.jpg"
+    },
+    {
+      "camaraId": 220660,
+      "name": "Yury Bruno",
+      "party": "MDB",
+      "uf": "CE",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220660.jpg"
+    },
+    {
+      "camaraId": 230768,
+      "name": "Zé Adriano",
+      "party": "PP",
+      "uf": "AC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/230768.jpg"
+    },
+    {
+      "camaraId": 220536,
+      "name": "Zé Haroldo Cathedral",
+      "party": "UNIÃO",
+      "uf": "RR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220536.jpg"
+    },
+    {
+      "camaraId": 204559,
+      "name": "Zé Neto",
+      "party": "PT",
+      "uf": "BA",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204559.jpg"
+    },
+    {
+      "camaraId": 160632,
+      "name": "Zé Silva",
+      "party": "UNIÃO",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160632.jpg"
+    },
+    {
+      "camaraId": 220558,
+      "name": "Zé Trovão",
+      "party": "PL",
+      "uf": "SC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220558.jpg"
+    },
+    {
+      "camaraId": 204517,
+      "name": "Zé Vitor",
+      "party": "PL",
+      "uf": "MG",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/204517.jpg"
+    },
+    {
+      "camaraId": 160592,
+      "name": "Zeca Dirceu",
+      "party": "PT",
+      "uf": "PR",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/160592.jpg"
+    },
+    {
+      "camaraId": 220592,
+      "name": "Zezinho Barbary",
+      "party": "PP",
+      "uf": "AC",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220592.jpg"
+    },
+    {
+      "camaraId": 220552,
+      "name": "Zucco",
+      "party": "PL",
+      "uf": "RS",
+      "photo": "https://www.camara.leg.br/internet/deputado/bandep/220552.jpg"
+    }
+  ]
+}
