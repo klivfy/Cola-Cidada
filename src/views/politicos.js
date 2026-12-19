@@ -665,7 +665,7 @@ export async function openPoliticianDetails(p) {
               .map((ex) => {
                 const isHigh = (ex.value || 0) >= 3000;
                 return `
-                <div class="card soft stack u-gap-4 u-p-10 ${isHigh ? 'u-bl-3-solid-tertiary' : 'u-bl-none'}">
+                <div class="${isHigh ? 'card callout warn' : 'card soft'} stack u-gap-4 u-p-10">
                   <div class="row between">
                     <span class="sm u-fw-600">${esc(ex.supplier || 'Fornecedor')}</span>
                     <b class="${isHigh ? 'u-c-tertiary' : 'u-c-text'}">${typeof ex.value === 'number' ? brl(ex.value) : 'valor não informado'}</b>

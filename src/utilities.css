@@ -26,10 +26,6 @@
 .u-border-none{border:none!important}
 .u-bb-1-solid-line{border-bottom:1px solid var(--line)!important}
 .u-bb-2-solid-primary{border-bottom:2px solid var(--primary)!important}
-.u-bl-3-solid-red{border-left:3px solid var(--red)!important}
-.u-bl-4-solid-primary{border-left:4px solid var(--primary)!important}
-.u-bl-4-solid-secondary{border-left:4px solid var(--secondary)!important}
-.u-bl-4-solid-tertiary{border-left:4px solid var(--tertiary)!important}
 .u-br-10{border-radius:10px!important}
 .u-br-12{border-radius:12px!important}
 .u-br-14{border-radius:14px!important}
@@ -243,19 +239,13 @@
 .u-z-index-2{z-index:2!important}
 
 /* --- Variantes condicionais (escritas à mão) --- */
-.u-bl-3-solid-primary{border-left:3px solid var(--primary)!important}
-.u-bl-3-solid-error{border-left:3px solid var(--error)!important}
-.u-bl-3-solid-tertiary{border-left:3px solid var(--tertiary)!important}
-.u-bl-none{border-left:none!important}
 
-.card.cola-item{padding:.75rem .875rem;background:var(--s1);border:1px solid var(--line);border-left:4px solid var(--s3)}
-.card.cola-item.matched{background:var(--card);border-color:var(--outline-variant);border-left-color:var(--primary)}
 
 .step-dot{width:.5rem;height:.5rem;border-radius:var(--r-full);background:var(--s3);transition:width .25s ease,background-color .25s ease}
 .step-dot.on{width:1.375rem;background:var(--primary)}
 
-.card.verdict{gap:.5rem;border:1px solid var(--green);background:rgba(16,185,129,.08)}
-.card.verdict.bad{border-color:var(--red);background:rgba(239,68,68,.08)}
-.card.verdict.faint{background:rgba(16,185,129,.06)}
-.card.verdict.faint.bad{background:rgba(239,68,68,.06)}
+.card.verdict{gap:.5rem;border:1px solid var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.card.verdict.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.card.verdict.faint{background:color-mix(in srgb,var(--green) 6%,transparent)}
+.card.verdict.faint.bad{background:color-mix(in srgb,var(--red) 6%,transparent)}
 @media (prefers-reduced-motion: reduce){.step-dot{transition:none}}
