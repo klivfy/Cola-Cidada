@@ -37,13 +37,13 @@ typography:
   display:
     fontFamily: "'Archivo', 'Public Sans', system-ui, sans-serif"
     fontSize: "1.75rem"
-    fontWeight: 650
+    fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   headline:
     fontFamily: "'Archivo', 'Public Sans', system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 650
+    fontSize: "1.5rem"
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   title:
@@ -60,139 +60,55 @@ typography:
     letterSpacing: "0"
   label:
     fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 500
+    fontSize: "0.8125rem"
+    fontWeight: 600
     lineHeight: 1.33
-    letterSpacing: "0.02em"
-  display-large:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "3.5625rem"
-    fontWeight: 400
-    lineHeight: 1.4
     letterSpacing: "0"
-  display-medium:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "2.8125rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  display-small:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  headline-large:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "2rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  headline-medium:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "1.75rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  headline-small:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  title-large:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  title-medium:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  body-large:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  body-medium:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  label-large:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  label-medium:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  label-small:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  scale-3-25:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "3.25rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  scale-1-625:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "1.625rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  scale-1-0625:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  scale-0-9375:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  scale-0-90625:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.90625rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  scale-0-84375:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.84375rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0"
-  scale-0-8125:
+  text-xs:
     fontFamily: "'Public Sans', system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "0"
-  scale-0-625:
+  text-sm:
     fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "0.625rem"
+    fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "0"
-  scale-13px:
+  text-md:
     fontFamily: "'Public Sans', system-ui, sans-serif"
-    fontSize: "13px"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0"
+  text-lg:
+    fontFamily: "'Public Sans', system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0"
+  text-xl:
+    fontFamily: "'Public Sans', system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0"
+  text-2xl:
+    fontFamily: "'Public Sans', system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0"
+  text-3xl:
+    fontFamily: "'Public Sans', system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0"
+  text-4xl:
+    fontFamily: "'Public Sans', system-ui, sans-serif"
+    fontSize: "2rem"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "0"
@@ -204,14 +120,10 @@ typography:
     letterSpacing: "0"
 rounded:
   hairline: "2px"
-  xxs: "6px"
-  chip: "10px"
   xs: "4px"
   sm: "8px"
   md: "12px"
   lg: "16px"
-  xl: "14px"
-  xxl: "18px"
   full: "9999px"
 spacing:
   xs: "4px"
@@ -256,8 +168,10 @@ Contrastes-alvo: corpo ≥4.5:1; títulos grandes ≥3:1. Primary `#0a4560` em b
 - **Public Sans** (400–700): UI, corpo, labels — workhorse cívico, OFL local.
 - **Archivo** (500–700): títulos de página, marca, cifras de placa (`.board-figure`, `.stat-value`, `.amount`, …).
 - Material Symbols Outlined: ícones locais.
-- **Rampa em uso:** escala M3 (display 57/45/36, headline 32/28/24, title 22/18, body 16/14, label 14/12/11 px) mais degraus intermediários que vêm dos utilitários (`.u-fs-*`). Os degraus `scale-*` documentam o que já existe; não crie degrau novo sem necessidade.
-- **Raios em uso:** 2, 4, 6, 8, 10, 12, 14, 16 e 18px, mais pílula. Os de 2, 6, 10, 14 e 18px são legados documentados; use 4, 8, 12 ou 16px em código novo.
+- **Rampa única:** 13, 14, 16, 18, 20, 24, 28 e 32 px, nos tokens `--fs-xs` a `--fs-4xl` (`src/styles.css`) e nos utilitários `.u-fs-13` a `.u-fs-32`. Não use tamanho literal nem degrau a meio pixel; texto corrido nunca abaixo de 13 px. Ícones (`.mi`) e iniciais de avatar seguem o contêiner e ficam fora da rampa.
+- **Pesos:** 400 (corpo), 600 (rótulo, título, ênfase) e 700 (cifra e título forte). Sem 500, 650 ou 800.
+- **Tracking:** 0 no corpo e nos títulos; só rótulos em caixa alta, se houver, ganham espaçamento.
+- **Raios:** tokens `--r-sm` (8px), `--r-md` (12px), `--r-lg` (16px), `--r-full` (pílula), mais 2px em traços finos e 50% em círculos.
 - **Cores fora da paleta de tema:** `brand-green` (`#009C3B`) só no fundo do ícone da marca; `scrim` no fundo de diálogos; `ink` em impressão e máscaras. Destaques de cartão usam fundo tonal (`.card.callout`), nunca borda lateral colorida.
 
 ## Layout & components
