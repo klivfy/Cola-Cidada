@@ -5,9 +5,32 @@ import { politicianCard, bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
 import { upcomingAgenda, clearLiveCache, isLiveAborted } from '../api.js';
 import { safeUrl } from '../urls.js';
+import { getVisit, summarizeSince } from '../visit.js';
 
 // Refresh de roster não remonta o Resumo no meio do carregamento de votações.
 export function onStore() {}
+
+function sinceHtml(state) {
+  const { previous } = getVisit();
+  const sum = summarizeSince(state.alerts, previous, state.politicians);
+  if (!sum) return '';
+  const when = new Date(sum.since).toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const note = '<p class="xs muted">Conta os alertas já verificados neste aparelho. Os alertas só consultam o Congresso quando você pede, em <a href="#/alertas">Alertas</a>.</p>';
+  if (!sum.total) {
+    return `<section class="card stack u-gap-8" id="since-card" aria-labelledby="since-title">
+      <h2 id="since-title" class="h2">Desde sua última visita</h2>
+      <p class="sm">Nenhuma novidade registrada desde ${esc(when)}.</p>${note}</section>`;
+  }
+  const parts = Object.entries(sum.byKind).map(([k, n]) => `${n} ${esc(sum.kindLabels[k] || 'registros')}`);
+  const people = sum.byPerson.slice(0, 3).map((p) => `${esc(p.name)} (${p.count})`).join(', ');
+  return `<section class="card stack u-gap-8" id="since-card" aria-labelledby="since-title">
+    <h2 id="since-title" class="h2">Desde sua última visita</h2>
+    <p class="sm"><b>${sum.total} ${sum.total === 1 ? 'novidade' : 'novidades'}</b> desde ${esc(when)}: ${parts.join(', ')}.${people ? ` Mais ativos: ${people}.` : ''}</p>
+    <ul class="stack u-gap-4 sm">${sum.items.map((a) => `<li>${esc(a.text)}</li>`).join('')}</ul>
+    ${note}
+    <a class="btn outlined sm u-align-self-flex-start" href="#/alertas"><span class="mi" aria-hidden="true">notifications</span>Ver todos os alertas</a>
+  </section>`;
+}
 
 export async function render(root) {
   const { politicians } = store.get();
@@ -51,6 +74,7 @@ export async function render(root) {
     </div>
 
     <div class="stack u-gap-24 resumo-narrative u-maxw-680">
+      ${sinceHtml(store.get())}
       <section class="stack u-gap-12" aria-labelledby="pol-list-title">
         <div class="row between">
           <h2 id="pol-list-title" class="h2">Quem você acompanha</h2>

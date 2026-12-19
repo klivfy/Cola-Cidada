@@ -13,6 +13,7 @@ import {
 // Painel é a rota padrão: fica no caminho crítico. As demais telas entram sob demanda.
 import * as painel from './views/painel.js';
 import { refreshFollowed } from './refresh.js';
+import { touchVisit } from './visit.js';
 import { unreadCount } from './alerts.js';
 import { beginLiveWork } from './api.js';
 
@@ -413,6 +414,7 @@ window.addEventListener('hashchange', () => {
 // Refresh de fichas roda em segundo plano: APIs oficiais não devem segurar a primeira tela
 // (e os e2e bloqueiam a rede externa — um await aqui travava #view).
 // store.set no refresh já notifica os assinantes (onStore no lugar, ou render); não remontar de novo.
+touchVisit();
 render();
 refreshFollowed().catch(() => {});
 

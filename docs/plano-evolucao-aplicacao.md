@@ -12,6 +12,8 @@ Atualização de 18/12/2026 (M08, M09, M14): o relatório local (dossiê) deixou
 
 Atualização de 19/12/2026 (M12, M13): `scripts/validate-data.mjs` valida os resumos gerados contra a versão anterior e o fluxo de atualização descarta arquivo incompleto, abre issue e dispara o CI no PR gerado; `verificar-atraso.yml` avisa quando um arquivo passa de 45 dias; as fichas acompanhadas registram mudanças de nome, partido, UF e situação com data. Detalhes em [atualizacao-dados.md](atualizacao-dados.md). Falta a reconciliação da transição de mandatos de 2027.
 
+Atualização de 19/12/2026 (N01, primeira entrega na web): o Resumo mostra "Desde sua última visita" com os alertas já verificados no aparelho depois da visita anterior, agrupados por tipo e pessoa, sem duplicatas e com aviso de que a consulta ao Congresso continua manual. O marco da visita fica só no aparelho, fora do backup. Pendente: paridade no Expo e inclusão de votações do feed que ainda não viraram alerta.
+
 ## 1. Diagnóstico do projeto
 
 A aplicação tem duas interfaces: PWA em JavaScript/CSS, sem bundler, e Expo SDK 57 com React Native/TypeScript. Ambas consultam fontes públicas e mantêm a lista de acompanhamento no aparelho. Já existem Painel Público, perfis, acompanhamento, votações da Câmara e Senado, comparação entre deputados, alertas, contas públicas, contratos do PNCP, emendas, créditos de imagens e temas claro/escuro. Na web também existem backup JSON, relatório para impressão/PDF, cards de compartilhamento e ferramentas de análise textual.
