@@ -33,7 +33,10 @@ export function render(root) {
             <input class="input" id="dom-city" pattern=".*\\S.*" title="Informe o município" enterkeyhint="done" placeholder="Opcional até escolher a UF">
           </div>
         </div>
-        <button type="submit" class="btn outlined u-align-self-flex-start" id="btn-save-domicile">Salvar domicílio</button>
+        <div class="row">
+          <button type="submit" class="btn outlined u-align-self-flex-start" id="btn-save-domicile">Salvar domicílio</button>
+          <a class="btn ghost" href="#/minha-regiao">Ver minha região</a>
+        </div>
       </form>
 
       <section class="stack settings-section">
@@ -194,7 +197,7 @@ export function render(root) {
     if (text === null) return finishRestore('Não foi possível ler o arquivo de backup. Tente novamente.');
     const preview = store.previewImport(text);
     if (!preview) return finishRestore('Arquivo de backup inválido. Escolha um JSON exportado pelo aplicativo.');
-    const valid = window.confirm(`Backup versão ${preview.version}\n${preview.politicians} pessoa(s) acompanhada(s)\n${preview.alerts} alerta(s)\nDomicílio: ${preview.domicile}\nTema: ${preview.theme}\n\nRestaurar? Isto substituirá a lista, os alertas, o domicílio e todas as preferências atuais deste aparelho.`);
+    const valid = window.confirm(`Backup versão ${preview.version}\n${preview.politicians} pessoa(s) acompanhada(s)\n${preview.alerts} alerta(s)\n${preview.saved} registro(s) guardado(s)\n${preview.queries} consulta(s) salva(s)\nDomicílio: ${preview.domicile}\nTema: ${preview.theme}\n\nRestaurar? Isto substituirá a lista, os alertas, os registros guardados, as consultas salvas, o domicílio e todas as preferências atuais deste aparelho.`);
     if (!valid) return finishRestore();
     if (!store.importJson(text)) {
       return finishRestore('Não foi possível restaurar o backup. Confira o arquivo e o espaço disponível no aparelho.');

@@ -120,12 +120,27 @@ function bodyCard(b, i) {
 const fmtDay = (d) => (d ? d.split('-').reverse().join('/') : '');
 const queriedAt = (iso) => iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'horário indisponível';
 
+// Contratos exibidos, por id, para o botão "Guardar" montar o registro sem repetir dados no HTML.
+const shownContracts = new Map();
+const contractRecord = (c) => ({
+  id: `contrato:${c.id}`,
+  kind: 'contrato',
+  title: `${c.value == null ? 'Valor não informado' : brl(c.value)} · ${c.supplier || 'fornecedor não informado'}: ${c.object.slice(0, 200)}`,
+  url: c.url,
+  source: 'PNCP',
+});
+
 function contractItem(c) {
+  if (c.id) shownContracts.set(c.id, c);
+  const saved = c.id && store.isSaved(`contrato:${c.id}`);
   return `<li class="stack u-gap-2 sm u-bg-s2 u-p-8-12 u-br-r-sm">
     <div class="row between"><b>${c.value == null ? 'valor não informado' : brl(c.value)}</b><span class="xs muted">${fmtDay(c.date)}</span></div>
     <span>${esc(c.object.slice(0, 220))}${c.object.length > 220 ? '…' : ''}</span>
     <span class="xs muted">${esc(c.supplier)}${c.kind ? ` · ${esc(c.kind)}` : ''}${c.emenda ? ' · <b>emenda parlamentar</b>' : ''}</span>
-    ${safeUrl(c.url) ? `<a class="xs" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">Ver no PNCP<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
+    <span class="row">
+      ${safeUrl(c.url) ? `<a class="xs" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">Ver no PNCP<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
+      ${c.id ? `<button type="button" class="btn ghost sm" data-contract-save="${esc(c.id)}" aria-pressed="${Boolean(saved)}" aria-label="Guardar contrato para ler depois: ${esc(c.object.slice(0, 60))}">${saved ? 'Guardado' : 'Guardar'}</button>` : ''}
+    </span>
   </li>`;
 }
 
@@ -546,6 +561,19 @@ async function renderBodies(results, count, ufSel) {
       await load();
     };
   });
+
+  results.onclick = (event) => { // propriedade, não addEventListener: renderBodies roda de novo sobre o mesmo nó
+    const btn = event.target.closest('[data-contract-save]');
+    const c = btn && shownContracts.get(btn.dataset.contractSave);
+    if (!c) return;
+    try {
+      const nowSaved = store.toggleSaved(contractRecord(c));
+      btn.setAttribute('aria-pressed', String(nowSaved));
+      btn.textContent = nowSaved ? 'Guardado' : 'Guardar';
+    } catch {
+      // O aviso global de armazenamento já explica a falha.
+    }
+  };
 
   results.querySelectorAll('[data-accounts]').forEach((btn) => {
     btn.onclick = async () => {

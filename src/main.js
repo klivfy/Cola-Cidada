@@ -28,6 +28,7 @@ const viewLoaders = {
   comparador: () => import('./views/comparador.js'),
   alertas: () => import('./views/alertas.js'),
   perfil: () => import('./views/perfil.js'),
+  'minha-regiao': () => import('./views/regiao.js'),
 };
 
 async function loadView(key) {
@@ -62,6 +63,7 @@ const routes = {
   comparador: { icon: 'compare_arrows', label: 'Comparador', short: 'Comparador' },
   alertas: { icon: 'notifications', label: 'Alertas', short: 'Alertas' },
   perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
+  'minha-regiao': { label: 'Minha região', parent: 'perfil', nav: false },
 };
 
 const routeKeys = Object.keys(routes);
