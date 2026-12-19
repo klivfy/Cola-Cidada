@@ -527,6 +527,22 @@ test.describe('fluxos', () => {
     await expect(page.locator('#theme-select')).toHaveValue('light');
   });
 
+  test('painel: o indicador das abas segue a aba ativa quando o filtro por poder mostra/oculta abas', async ({ page }) => {
+    await seed(page);
+    await go(page, 'painel');
+    const tabs = page.locator('#painel-tabs');
+    if (await tabs.evaluate((t) => t.classList.contains('compact'))) test.skip(true, 'modo compacto usa o seletor');
+    await page.locator('#painel-power [data-power="legislativo"]').click();
+    await tabs.locator('[data-section="camara"]').click();
+    await page.locator('#painel-power [data-power="all"]').click();
+    const tab = tabs.locator('[data-section="camara"]');
+    const ind = tabs.locator('.tab-ind');
+    await expect.poll(async () => {
+      const [a, b] = await Promise.all([ind.boundingBox(), tab.boundingBox()]);
+      return Math.max(Math.abs(a.x - b.x), Math.abs(a.width - b.width));
+    }).toBeLessThanOrEqual(1);
+  });
+
   test('painel: filtros por poder ficam visíveis e restringem abas e o seletor compacto', async ({ page }) => {
     await seed(page);
     await go(page, 'painel');
