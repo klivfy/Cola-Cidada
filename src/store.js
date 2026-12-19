@@ -110,7 +110,8 @@ export const store = {
   setPref(k, v) { this.set({ prefs: { ...state.prefs, [k]: v } }); },
   addAlerts(list) {
     const known = new Set(state.alerts.map((a) => a.id));
-    const fresh = list.filter((a) => !known.has(a.id)).map((a) => ({ ...a, read: false }));
+    const seenAt = new Date().toISOString();
+    const fresh = list.filter((a) => !known.has(a.id)).map((a) => ({ ...a, read: false, seenAt }));
     if (fresh.length) this.set({ alerts: [...fresh, ...state.alerts].slice(0, 200) });
     return fresh.length;
   },

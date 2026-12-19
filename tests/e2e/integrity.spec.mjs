@@ -104,3 +104,28 @@ test('relatório não trata consulta que falhou como ausência de registros', as
   await expect(report).toContainText('não significa que não haja registros');
   await expect(report).not.toContainText('Soma da amostra');
 });
+
+test('resumo "desde sua última visita" lista só novidades já verificadas depois da visita anterior', async ({ page }) => {
+  await seed(page, {
+    alerts: [
+      { id: 'novo', ts: '2026-12-12T12:00:00Z', seenAt: new Date().toISOString(), kind: 'gasto', politicianId: 'camara-160561', text: 'Gasto novo do Deputado Teste', read: false },
+      { id: 'velho', ts: '2020-01-01T12:00:00Z', seenAt: '2020-01-02T12:00:00Z', kind: 'votacao', text: 'Alerta antigo', read: true },
+    ],
+  });
+  // visita anterior há dois dias: o marco "last" é antigo, então esta abertura vira uma nova visita
+  const twoDays = new Date(Date.now() - 2 * 86_400_000).toISOString();
+  await page.evaluate((iso) => localStorage.setItem('monitor-cidadao:visit', JSON.stringify({ last: iso, previous: null })), twoDays);
+  await go(page, 'inicio');
+  const card = page.locator('#since-card');
+  await expect(card).toContainText('1 novidade');
+  await expect(card).toContainText('Gasto novo do Deputado Teste');
+  await expect(card).not.toContainText('Alerta antigo');
+  await expect(card).toContainText('só consultam o Congresso quando você pede');
+});
+
+test('primeira visita não mostra o resumo', async ({ page }) => {
+  await seed(page);
+  await page.evaluate(() => localStorage.removeItem('monitor-cidadao:visit'));
+  await go(page, 'inicio');
+  await expect(page.locator('#since-card')).toHaveCount(0);
+});
