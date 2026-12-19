@@ -3,6 +3,8 @@ import { $, $$, initImageFallback, toast } from './ui.js';
 import { prefersReducedMotion } from './motion.js';
 import { initDynamicStyles } from './dynamic.js';
 import {
+  ADSENSE_CLIENT,
+  ADSENSE_SLOTS,
   APP_BLURB,
   APP_NAME,
   APP_TAGLINE,
@@ -165,7 +167,10 @@ function shell() {
           .join('')}
       </nav>
 
-      <!-- 5. Rodapé curto — detalhes de LGPD ficam no Perfil -->
+      <!-- 5. Publicidade (só existe com AdSense configurado e consentimento; fora de <main>, longe dos dados) -->
+      <div id="ad-root" class="no-print"></div>
+
+      <!-- 6. Rodapé curto — detalhes de LGPD ficam no Perfil -->
       <footer class="footer-corporate no-print" role="contentinfo">
         <div class="footer-inner u-maxw-1400 u-m-0-auto">
           <div class="footer-bottom u-border-none u-pt-0">
@@ -324,6 +329,12 @@ document.fonts?.load('24px "Material Symbols Outlined"', 'home').then(
 shell();
 initDynamicStyles();
 applyTheme();
+// Anúncios: nada é baixado sem AdSense configurado; depois do primeiro render, para não competir com o conteúdo.
+if (ADSENSE_CLIENT && ADSENSE_SLOTS.rodape) {
+  const start = () => import('./ads.js').then((m) => m.mountAds($('#ad-root'))).catch(() => {});
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 4000 });
+  else setTimeout(start, 1500);
+}
 let lastTheme = store.get().theme;
 
 store.subscribe((s) => {

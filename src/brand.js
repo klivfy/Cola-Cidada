@@ -11,6 +11,14 @@ export const COMPANY_EMAIL = 'contato@klivfy.com.br';
 export const SITE_ORIGIN = 'https://monitor-cidadao.com.br';
 export const FILE_SLUG = 'monitor-cidadao';
 
+/**
+ * Google AdSense. Sem ID de bloco (slot) válido = bloco desligado: nenhuma interface, nenhum pedido ao Google.
+ * Preencha com os IDs do painel AdSense (formato `ca-pub-` + 16 dígitos; slot só dígitos) e
+ * publique `ads.txt` com a mesma conta. Passo a passo em docs/anuncios.md.
+ */
+export const ADSENSE_CLIENT = 'ca-pub-8952189998878016';
+export const ADSENSE_SLOTS = { rodape: '5886664067' };
+
 export function pageTitle(section) {
   return section ? `${section} · ${APP_NAME}` : APP_NAME;
 }
