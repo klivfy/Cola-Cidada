@@ -17,6 +17,8 @@ export const DATASETS = {
   ceaps: { path: 'src/data/ceaps.json', minSenadores: 60 },
   poderes: { path: 'src/data/poderes.json', minEntes: 50 },
   emendas: { path: 'src/data/emendas.json', minAutores: 300, minCidades: 30 },
+  deputados: { path: 'src/data/deputados.json', minDeputados: 500 },
+  senadores: { path: 'src/data/senadores.json', minSenadores: 70 },
 };
 
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
@@ -70,6 +72,18 @@ export function validateDataset(name, next, prev, { today = new Date().toISOStri
     for (const ano of Object.keys(prev?.anos || {})) if (!next.anos?.[ano]) issues.push(`ano ${ano} sumiu do resumo`);
     checkDrop(issues, 'autores', autores, count(prev?.autores));
     checkDrop(issues, 'cidades', cidades, count(prev?.cidades));
+  } else if (name === 'deputados') {
+    const n = count(next.deputados);
+    if (n < rule.minDeputados) issues.push(`só ${n} deputados (mínimo ${rule.minDeputados})`);
+    const ruins = (next.deputados || []).filter((d) => !d?.camaraId || !d?.name || !d?.uf);
+    if (ruins.length) issues.push(`${ruins.length} deputados sem id, nome ou UF`);
+    checkDrop(issues, 'deputados', n, count(prev?.deputados));
+  } else if (name === 'senadores') {
+    const n = count(next.senadores);
+    if (n < rule.minSenadores) issues.push(`só ${n} senadores (mínimo ${rule.minSenadores})`);
+    const ruins = (next.senadores || []).filter((s) => !s?.senadoId || !s?.name || !s?.uf);
+    if (ruins.length) issues.push(`${ruins.length} senadores sem id, nome ou UF`);
+    checkDrop(issues, 'senadores', n, count(prev?.senadores));
   }
   return issues;
 }

@@ -1,0 +1,1057 @@
+{
+  "geradoEm": "2026-12-19",
+  "fonte": "Dados abertos do Senado Federal",
+  "senadores": [
+    {
+      "senadoId": "5672",
+      "name": "Alan Rick",
+      "fullName": "Alan Rick Miranda",
+      "party": "REPUBLICANOS",
+      "uf": "AC",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5672.jpg",
+      "email": "sen.alanrick@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5982",
+      "name": "Alessandro Vieira",
+      "fullName": "Alessandro Vieira",
+      "party": "MDB",
+      "uf": "SE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5982.jpg",
+      "email": "sen.alessandrovieira@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6358",
+      "name": "Ana Paula Lobato",
+      "fullName": "Ana Paula Dias Lobato Nova Alves",
+      "party": "PSB",
+      "uf": "MA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6358.jpg",
+      "email": "sen.anapaulalobato@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5967",
+      "name": "Angelo Coronel",
+      "fullName": "Angelo Mario Coronel de Azevedo Martins",
+      "party": "REPUBLICANOS",
+      "uf": "BA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5967.jpg",
+      "email": "sen.angelocoronel@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6009",
+      "name": "Astronauta Marcos Pontes",
+      "fullName": "Marcos Cesar Pontes",
+      "party": "PL",
+      "uf": "SP",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6009.jpg",
+      "email": "sen.astronautamarcospontes@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "4639",
+      "name": "Beto Faro",
+      "fullName": "José Roberto Oliveira Faro",
+      "party": "PT",
+      "uf": "PA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador4639.jpg",
+      "email": "sen.betofaro@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "6336",
+      "name": "Camilo Santana",
+      "fullName": "Camilo Sobreira de Santana",
+      "party": "PT",
+      "uf": "CE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6336.jpg",
+      "email": "sen.camilosantana@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "6295",
+      "name": "Carlos Fávaro",
+      "fullName": "Carlos Henrique Baqueta Fávaro",
+      "party": "PSD",
+      "uf": "MT",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6295.jpg",
+      "email": "sen.carlosfavaro@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5936",
+      "name": "Carlos Portinho",
+      "fullName": "Carlos Francisco Portinho",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5936.jpg",
+      "email": "sen.carlosportinho@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5990",
+      "name": "Carlos Viana",
+      "fullName": "Carlos Alberto Dias Viana",
+      "party": "PSD",
+      "uf": "MG",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5990.jpg",
+      "email": "sen.carlosviana@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "470",
+      "name": "Chico Rodrigues",
+      "fullName": "Francisco de Assis Rodrigues",
+      "party": "PSB",
+      "uf": "RR",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador470.jpg",
+      "email": "sen.chicorodrigues@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5973",
+      "name": "Cid Gomes",
+      "fullName": "Cid Ferreira Gomes",
+      "party": "PSB",
+      "uf": "CE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5973.jpg",
+      "email": "sen.cidgomes@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6337",
+      "name": "Cleitinho",
+      "fullName": "Cleiton Gontijo de Azevedo",
+      "party": "REPUBLICANOS",
+      "uf": "MG",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6337.jpg",
+      "email": "sen.cleitinho@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "475",
+      "name": "Confúcio Moura",
+      "fullName": "Confúcio Aires Moura",
+      "party": "MDB",
+      "uf": "RO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador475.jpg",
+      "email": "sen.confuciomoura@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6335",
+      "name": "Damares Alves",
+      "fullName": "Damares Regina Alves",
+      "party": "REPUBLICANOS",
+      "uf": "DF",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6335.jpg",
+      "email": "sen.damaresalves@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5998",
+      "name": "Daniella Ribeiro",
+      "fullName": "Daniella Velloso Borges Ribeiro",
+      "party": "PP",
+      "uf": "PB",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5998.jpg",
+      "email": "sen.daniellaribeiro@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "3830",
+      "name": "Davi Alcolumbre",
+      "fullName": "David Samuel Alcolumbre Tobelem",
+      "party": "UNIÃO",
+      "uf": "AP",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador3830.jpg",
+      "email": "sen.davialcolumbre@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5793",
+      "name": "Dr. Hiran",
+      "fullName": "Hiran Manuel Gonçalves da Silva",
+      "party": "PP",
+      "uf": "RR",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5793.jpg",
+      "email": "sen.drhiran@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5906",
+      "name": "Dra. Eudócia",
+      "fullName": "Eudocia Maria Holanda de Araujo Caldas",
+      "party": "PSDB",
+      "uf": "AL",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5906.jpg",
+      "email": "sen.draeudocia@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "4994",
+      "name": "Eduardo Braga",
+      "fullName": "Carlos Eduardo de Souza Braga",
+      "party": "MDB",
+      "uf": "AM",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador4994.jpg",
+      "email": "sen.eduardobraga@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5976",
+      "name": "Eduardo Girão",
+      "fullName": "Luis Eduardo Grangeiro Girão",
+      "party": "NOVO",
+      "uf": "CE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5976.jpg",
+      "email": "sen.eduardogirao@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "3777",
+      "name": "Eduardo Gomes",
+      "fullName": "Carlos Eduardo Torres Gomes",
+      "party": "PL",
+      "uf": "TO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador3777.jpg",
+      "email": "sen.eduardogomes@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "4642",
+      "name": "Efraim Filho",
+      "fullName": "Efraim de Araújo Morais Filho",
+      "party": "PL",
+      "uf": "PB",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador4642.jpg",
+      "email": "sen.efraimfilho@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5718",
+      "name": "Eliziane Gama",
+      "fullName": "Eliziane Pereira Gama Melo",
+      "party": "PSD",
+      "uf": "MA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5718.jpg",
+      "email": "sen.elizianegama@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "22",
+      "name": "Esperidião Amin",
+      "fullName": "Esperidião Amin Helou Filho",
+      "party": "PP",
+      "uf": "SC",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador22.jpg",
+      "email": "sen.esperidiaoamin@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5953",
+      "name": "Fabiano Contarato",
+      "fullName": "Fabiano Contarato",
+      "party": "PT",
+      "uf": "ES",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5953.jpg",
+      "email": "sen.fabianocontarato@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5917",
+      "name": "Fernando Dueire",
+      "fullName": "Fernando Antonio Caminha Dueire",
+      "party": "PSD",
+      "uf": "PE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5917.jpg",
+      "email": "sen.fernandodueire@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "345",
+      "name": "Flávio Arns",
+      "fullName": "Flávio José Arns",
+      "party": "PSB",
+      "uf": "PR",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador345.jpg",
+      "email": "sen.flavioarns@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5894",
+      "name": "Flávio Bolsonaro",
+      "fullName": "Flávio Nantes Bolsonaro",
+      "party": "PL",
+      "uf": "RJ",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5894.jpg",
+      "email": "sen.flaviobolsonaro@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5900",
+      "name": "Gil Paraibano",
+      "fullName": "Gil Marques de Medeiros",
+      "party": "PP",
+      "uf": "PI",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5900.jpg",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6008",
+      "name": "Giordano",
+      "fullName": "Alexandre Luiz Giordano",
+      "party": "PODE",
+      "uf": "SP",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6008.jpg",
+      "email": "sen.giordano@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6341",
+      "name": "Hamilton Mourão",
+      "fullName": "Antonio Hamilton Martins Mourão",
+      "party": "REPUBLICANOS",
+      "uf": "RS",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6341.jpg",
+      "email": "sen.hamiltonmourao@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5008",
+      "name": "Humberto Costa",
+      "fullName": "Humberto Sérgio Costa Lima",
+      "party": "PT",
+      "uf": "PE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5008.jpg",
+      "email": "sen.humbertocosta@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5385",
+      "name": "Irajá",
+      "fullName": "Irajá Silvestre Filho",
+      "party": "PSD",
+      "uf": "TO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5385.jpg",
+      "email": "sen.iraja@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6010",
+      "name": "Ivete da Silveira",
+      "fullName": "Ivete Marli Appel da Silveira",
+      "party": "MDB",
+      "uf": "SC",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6010.jpg",
+      "email": "sen.ivetedasilveira@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "4770",
+      "name": "Izalci Lucas",
+      "fullName": "Izalci Lucas Ferreira",
+      "party": "PL",
+      "uf": "DF",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador4770.jpg",
+      "email": "sen.izalcilucas@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "35",
+      "name": "Jader Barbalho",
+      "fullName": "Jader Fontenelle Barbalho",
+      "party": "MDB",
+      "uf": "PA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador35.jpg",
+      "email": "sen.jaderbarbalho@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6340",
+      "name": "Jaime Bagattoli",
+      "fullName": "Jaime Maximino Bagattoli",
+      "party": "PL",
+      "uf": "RO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6340.jpg",
+      "email": "sen.jaimebagattoli@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "581",
+      "name": "Jaques Wagner",
+      "fullName": "Jaques Wagner",
+      "party": "PT",
+      "uf": "BA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador581.jpg",
+      "email": "sen.jaqueswagner@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "4531",
+      "name": "Jayme Campos",
+      "fullName": "Jayme Veríssimo de Campos",
+      "party": "UNIÃO",
+      "uf": "MT",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador4531.jpg",
+      "email": "sen.jaymecampos@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5895",
+      "name": "Jorge Kajuru",
+      "fullName": "Jorge Kajuru Reis da Costa Nasser",
+      "party": "PSB",
+      "uf": "GO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5895.jpg",
+      "email": "sen.jorgekajuru@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6342",
+      "name": "Jorge Seif",
+      "fullName": "Jorge Seif Júnior",
+      "party": "PL",
+      "uf": "SC",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6342.jpg",
+      "email": "sen.jorgeseif@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "6369",
+      "name": "Jussara Lima",
+      "fullName": "Antônia Jussara Gomes Alves Sousa Lima",
+      "party": "PSD",
+      "uf": "PI",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6369.jpg",
+      "email": "sen.jussaralima@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "4811",
+      "name": "Laércio Oliveira",
+      "fullName": "Laércio José de Oliveira",
+      "party": "PP",
+      "uf": "SE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador4811.jpg",
+      "email": "sen.laerciooliveira@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5977",
+      "name": "Leany Lemos",
+      "fullName": "Leany Barreiro de Sousa Lemos",
+      "party": "PSB",
+      "uf": "DF",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5977.jpg",
+      "email": "sen.leanylemos@senado.leg.br\n\n",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5926",
+      "name": "Lucas Barreto",
+      "fullName": "Luiz Cantuária Barreto",
+      "party": "PSD",
+      "uf": "AP",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5926.jpg",
+      "email": "sen.lucasbarreto@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "1186",
+      "name": "Luis Carlos Heinze",
+      "fullName": "Luis Carlos Heinze",
+      "party": "PP",
+      "uf": "RS",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador1186.jpg",
+      "email": "sen.luiscarlosheinze@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "631",
+      "name": "Magno Malta",
+      "fullName": "Magno Pereira Malta",
+      "party": "PL",
+      "uf": "ES",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador631.jpg",
+      "email": "sen.magnomalta@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5376",
+      "name": "Mara Gabrilli",
+      "fullName": "Mara Cristina Gabrilli",
+      "party": "PSD",
+      "uf": "SP",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5376.jpg",
+      "email": "sen.maragabrilli@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "742",
+      "name": "Marcelo Castro",
+      "fullName": "Marcelo Costa e Castro",
+      "party": "MDB",
+      "uf": "PI",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador742.jpg",
+      "email": "sen.marcelocastro@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "285",
+      "name": "Marcio Bittar",
+      "fullName": "Marcio Miguel Bittar",
+      "party": "PL",
+      "uf": "AC",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador285.jpg",
+      "email": "sen.marciobittar@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5422",
+      "name": "Marcos Rogério",
+      "fullName": "Marcos Rogério da Silva Brito",
+      "party": "PL",
+      "uf": "RO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5422.jpg",
+      "email": "sen.marcosrogerio@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5942",
+      "name": "Marcos do Val",
+      "fullName": "Marcos Ribeiro do Val",
+      "party": "AVANTE",
+      "uf": "ES",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5942.jpg",
+      "email": "sen.marcosdoval@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5985",
+      "name": "Nelsinho Trad",
+      "fullName": "Nelson Trad Filho",
+      "party": "PSD",
+      "uf": "MS",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5985.jpg",
+      "email": "sen.nelsinhotrad@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5525",
+      "name": "Omar Aziz",
+      "fullName": "Omar José Abdel Aziz",
+      "party": "PSD",
+      "uf": "AM",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5525.jpg",
+      "email": "sen.omaraziz@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5924",
+      "name": "Oriovisto Guimarães",
+      "fullName": "Oriovisto Guimaraes",
+      "party": "PSDB",
+      "uf": "PR",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5924.jpg",
+      "email": "sen.oriovistoguimaraes@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5523",
+      "name": "Otto Alencar",
+      "fullName": "Otto Roberto Mendonça de Alencar",
+      "party": "PSD",
+      "uf": "BA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5523.jpg",
+      "email": "sen.ottoalencar@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "825",
+      "name": "Paulo Paim",
+      "fullName": "Paulo Renato Paim",
+      "party": "PT",
+      "uf": "RS",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador825.jpg",
+      "email": "sen.paulopaim@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5502",
+      "name": "Plínio Valério",
+      "fullName": "Francisco Plínio Valério Tomaz",
+      "party": "PSDB",
+      "uf": "AM",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5502.jpg",
+      "email": "sen.pliniovalerio@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5386",
+      "name": "Professora Dorinha Seabra",
+      "fullName": "Maria Auxiliadora Seabra Rezende",
+      "party": "UNIÃO",
+      "uf": "TO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5386.jpg",
+      "email": "sen.professoradorinhaseabra@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5012",
+      "name": "Randolfe Rodrigues",
+      "fullName": "Randolph Frederich Rodrigues Alves",
+      "party": "PT",
+      "uf": "AP",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5012.jpg",
+      "email": "sen.randolferodrigues@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "70",
+      "name": "Renan Calheiros",
+      "fullName": "José Renan Vasconcelos Calheiros",
+      "party": "MDB",
+      "uf": "AL",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador70.jpg",
+      "email": "sen.renancalheiros@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5207",
+      "name": "Renan Filho",
+      "fullName": "José Renan Vasconcelos Calheiros Filho",
+      "party": "MDB",
+      "uf": "AL",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5207.jpg",
+      "email": "sen.renanfilho@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5257",
+      "name": "Renzo Braz",
+      "fullName": "Renzo do Amaral Braz",
+      "party": "PP",
+      "uf": "MG",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5257.jpg",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6025",
+      "name": "Roberta Acioly",
+      "fullName": "Roberta Leontina Xisto Acioly",
+      "party": "REPUBLICANOS",
+      "uf": "RR",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6025.jpg",
+      "email": "sen.robertaacioly@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "4694",
+      "name": "Rogerio Marinho",
+      "fullName": "Rogério Simonetti Marinho",
+      "party": "PL",
+      "uf": "RN",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador4694.jpg",
+      "email": "sen.rogeriomarinho@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5352",
+      "name": "Rogério Carvalho",
+      "fullName": "Rogério Carvalho Santos",
+      "party": "PT",
+      "uf": "SE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5352.jpg",
+      "email": "sen.rogeriocarvalho@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5322",
+      "name": "Romário",
+      "fullName": "Romario de Souza Faria",
+      "party": "S/Partido",
+      "uf": "RJ",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5322.jpg",
+      "email": "sen.romario@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "6331",
+      "name": "Sergio Moro",
+      "fullName": "Sergio Fernando Moro",
+      "party": "PL",
+      "uf": "PR",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6331.jpg",
+      "email": "sen.sergiomoro@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5988",
+      "name": "Soraya Thronicke",
+      "fullName": "Soraya Vieira Thronicke",
+      "party": "PSB",
+      "uf": "MS",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5988.jpg",
+      "email": "sen.sorayathronicke@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5959",
+      "name": "Styvenson Valentim",
+      "fullName": "Eann Styvenson Valentim Mendes",
+      "party": "PODE",
+      "uf": "RN",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5959.jpg",
+      "email": "sen.styvensonvalentim@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "4560",
+      "name": "Sérgio Petecão",
+      "fullName": "Sérgio de Oliveira Cunha",
+      "party": "PSD",
+      "uf": "AC",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador4560.jpg",
+      "email": "sen.sergiopetecao@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "6338",
+      "name": "Teresa Leitão",
+      "fullName": "Maria Teresa Leitão de Melo",
+      "party": "PT",
+      "uf": "PE",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6338.jpg",
+      "email": "sen.teresaleitao@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5736",
+      "name": "Tereza Cristina",
+      "fullName": "Tereza Cristina Correa da Costa Dias",
+      "party": "PP",
+      "uf": "MS",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5736.jpg",
+      "email": "sen.terezacristina@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5899",
+      "name": "Vanderlan Cardoso",
+      "fullName": "Vanderlan Vieira Cardoso",
+      "party": "PSD",
+      "uf": "GO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5899.jpg",
+      "email": "sen.vanderlancardoso@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5748",
+      "name": "Veneziano Vital do Rêgo",
+      "fullName": "Veneziano Vital do Rêgo Segundo Neto",
+      "party": "MDB",
+      "uf": "PB",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5748.jpg",
+      "email": "sen.venezianovitaldorego@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "1173",
+      "name": "Wellington Fagundes",
+      "fullName": "Wellington Antonio Fagundes",
+      "party": "PL",
+      "uf": "MT",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador1173.jpg",
+      "email": "sen.wellingtonfagundes@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5411",
+      "name": "Weverton",
+      "fullName": "Weverton Rocha Marques de Sousa",
+      "party": "PDT",
+      "uf": "MA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5411.jpg",
+      "email": "sen.wevertonrocha@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "5070",
+      "name": "Wilder Morais",
+      "fullName": "Wilder Pedro de Morais",
+      "party": "PL",
+      "uf": "GO",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5070.jpg",
+      "email": "sen.wildermorais@senado.leg.br",
+      "mandate": [
+        "2023-02-01",
+        "2031-01-31"
+      ]
+    },
+    {
+      "senadoId": "5783",
+      "name": "Zenaide Maia",
+      "fullName": "Zenaide Maia Calado Pereira dos Santos",
+      "party": "PSD",
+      "uf": "RN",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5783.jpg",
+      "email": "sen.zenaidemaia@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    },
+    {
+      "senadoId": "3806",
+      "name": "Zequinha Marinho",
+      "fullName": "José da Cruz Marinho",
+      "party": "PODE",
+      "uf": "PA",
+      "photo": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador3806.jpg",
+      "email": "sen.zequinhamarinho@senado.leg.br",
+      "mandate": [
+        "2019-02-01",
+        "2027-01-31"
+      ]
+    }
+  ]
+}

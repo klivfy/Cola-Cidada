@@ -1,8 +1,8 @@
 import { test, expect, seed, go, chooseSection } from './fixtures.mjs';
 
 const alerts = [
-  { id: 'a1', ts: '2026-11-03', kind: 'votacao', politicianId: 'camara-160561', text: 'Deputado Teste votou SIM no projeto de saneamento.', read: true, url: 'https://www.camara.leg.br/x' },
-  { id: 'a2', ts: '2026-12-01', kind: 'gasto', politicianId: 'senado-5982', text: 'Senador Teste declarou despesa com passagens aéreas.', read: false },
+  { id: 'a1', ts: '2026-11-03', kind: 'votacao', politicianId: 'camara-900001', text: 'Deputado Teste votou SIM no projeto de saneamento.', read: true, url: 'https://www.camara.leg.br/x' },
+  { id: 'a2', ts: '2026-12-01', kind: 'gasto', politicianId: 'senado-900002', text: 'Senador Teste declarou despesa com passagens aéreas.', read: false },
   { id: 'a3', ts: '2026-12-10', kind: 'plenario', text: 'Câmara — Aprovada a reforma da previdência municipal.', read: false },
 ];
 
@@ -20,7 +20,7 @@ test.describe('Alertas: busca, guardados e consultas', () => {
     await expect(shown).toContainText('Deputado Teste');
     await expect(page.locator('#alerts-count')).toContainText('1 alerta de 3');
     await page.getByLabel('Buscar no texto').fill('');
-    await page.getByLabel('Pessoa').selectOption('senado-5982');
+    await page.getByLabel('Pessoa').selectOption('senado-900002');
     await expect(shown).toHaveCount(1);
     await page.getByLabel('Pessoa').selectOption('');
     await page.getByLabel('De', { exact: true }).fill('2026-12-02');

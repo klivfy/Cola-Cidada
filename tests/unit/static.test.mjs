@@ -59,6 +59,7 @@ test('service worker guarda o shell do Painel, sem JSON/views pesados', () => {
     assert.equal(sw.includes(`'/${f}'`), false, `${f} não deveria estar no APP_SHELL`);
   }
   assert.match(sw, /camara\.leg\.br.*\n[\s\S]*respondWith\(fetch\(e\.request\)\)/, 'Congresso deve ir só pela rede');
+  assert.match(sw, /isShellAsset/, 'shell versionado deve sair do cache sem revalidar');
 });
 
 test('rotas secundárias entram sob demanda; painel fica no caminho crítico', () => {

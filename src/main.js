@@ -441,8 +441,11 @@ window.addEventListener('hashchange', () => {
 // store.set no refresh já notifica os assinantes (onStore no lugar, ou render); não remontar de novo.
 touchVisit();
 render();
-refreshFollowed().catch(() => {});
 
-// Depois da primeira pintura, aquece as outras rotas no ócio (offline/SW já as listam no shell).
-if (typeof requestIdleCallback === 'function') requestIdleCallback(() => prefetchViews(), { timeout: 4000 });
-else setTimeout(prefetchViews, 2000);
+// Refresh e prefetch esperam o ócio: a primeira tela não disputa rede com a atualização das fichas.
+const afterFirstPaint = () => {
+  refreshFollowed().catch(() => {});
+  prefetchViews();
+};
+if (typeof requestIdleCallback === 'function') requestIdleCallback(afterFirstPaint, { timeout: 6000 });
+else setTimeout(afterFirstPaint, 2500);
