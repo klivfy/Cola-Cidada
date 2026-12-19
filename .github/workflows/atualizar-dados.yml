@@ -30,12 +30,23 @@ jobs:
       - run: node scripts/build-ceaps.mjs
       - run: node scripts/build-poderes.mjs
       - run: node scripts/build-emendas.mjs
+      - name: Validar os arquivos gerados contra a versão anterior
+        run: node scripts/validate-data.mjs --prev-ref=HEAD | tee /tmp/validacao.txt
       - run: node expo-app/scripts/sync-data.mjs
       - run: npm run test:unit
       - run: npx tsc --noEmit
         working-directory: expo-app
       - run: npm test -- --runInBand
         working-directory: expo-app
+      - name: Descartar arquivos e avisar a manutenção se a atualização falhou
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git checkout -- src/data expo-app/src/data
+          title="Atualização de dados públicos falhou ($(date -u +%Y-%m-%d))"
+          body="O fluxo [Atualizar dados públicos](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) falhou. Os arquivos anteriores foram mantidos.\n\n$(cat /tmp/validacao.txt 2>/dev/null)"
+          gh issue create --title "$title" --body "$(printf '%b' "$body")" || true
       - name: Abrir PR se algo mudou
         env:
           GH_TOKEN: ${{ github.token }}
@@ -51,6 +62,8 @@ jobs:
           git add src/data expo-app/src/data
           git commit -m "Atualiza cota dos senadores, gastos por Poder e emendas ($(date -u +%Y-%m-%d))"
           git push -u origin "$branch"
+          # PRs abertos com o GITHUB_TOKEN não disparam o CI: dispara-se o fluxo de CI na branch.
           gh pr create --base main --head "$branch" \
             --title "Atualiza cota dos senadores, gastos por Poder e emendas ($(date -u +%Y-%m-%d))" \
-            --body "Atualização automática dos resumos gerados (CEAPS, RGF por Poder e emendas). Confira a diferença em src/data. Os testes unitários passaram neste fluxo; rode o CI completo antes de mesclar (feche e reabra o PR, ou empurre um commit, pois PRs abertos pelo GITHUB_TOKEN não disparam o CI)."
+            --body "Atualização automática dos resumos gerados (CEAPS, RGF por Poder e emendas). Confira a diferença em src/data. Os testes unitários passaram neste fluxo; o CI completo foi disparado na branch; só mescle depois que ele passar."
+          gh workflow run ci.yml --ref "$branch"

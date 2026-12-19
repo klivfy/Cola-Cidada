@@ -1,0 +1,13 @@
+# Atualização dos dados estáticos
+
+Resumos gerados em `src/data` (e copiados para `expo-app/src/data`): `ceaps.json` (Senado), `poderes.json` (Siconfi) e `emendas.json` (CGU).
+
+- **Cadência:** `atualizar-dados.yml` roda nos dias 1 e 15 e à mão. Sem diferença, nada é aberto.
+- **Validação:** `node scripts/validate-data.mjs --prev-ref=HEAD` confere formato, contagens mínimas, data de geração e queda de cobertura (mais de 20% de perda reprova) contra a versão do commit atual. Se falhar, o fluxo descarta os arquivos gerados, mantém os anteriores e abre uma issue.
+- **CI do PR gerado:** PRs abertos com `GITHUB_TOKEN` não acionam o CI, então o fluxo dispara `ci.yml` na branch (`workflow_dispatch`). Só mescle depois que passar.
+- **Atraso:** `verificar-atraso.yml` roda às segundas e abre uma issue se algum arquivo tiver mais de 45 dias (`--max-age-days=45`). Mantém-se uma issue aberta por vez.
+- **Competência x geração:** `geradoEm` é o dia em que o arquivo foi gerado, não a competência dos indicadores (cada arquivo traz seus próprios períodos).
+
+## Fichas das pessoas acompanhadas (M13)
+
+`refreshFollowed` reconcilia por ID oficial, preserva o `id` e a escolha local, marca `rosterMissing` quando a pessoa sai da lista oficial (sem transferir o acompanhamento a um substituto) e registra em `mudancas` (últimas 5) as trocas de nome, partido, UF e situação com a data em que foram vistas.

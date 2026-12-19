@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch: # disparado pelo fluxo de atualização de dados (PRs abertos com GITHUB_TOKEN não acionam o CI)
   push:
     branches: [main]
 

@@ -49,9 +49,26 @@ export function senadoKey(id) {
   return Number.isFinite(n) ? n : id;
 }
 
+const TRACKED = { name: 'Nome', party: 'Partido', uf: 'UF', situacao: 'Situação' };
+const MAX_CHANGES = 5;
+
+/** Mudanças de campos que a pessoa precisa saber, com a data em que a atualização as viu. */
+function trackChanges(local, next, today) {
+  const seen = [];
+  for (const [key, label] of Object.entries(TRACKED)) {
+    const from = local[key];
+    const to = next[key];
+    if (from == null || from === '' || to == null || to === '' || from === to) continue;
+    seen.push({ campo: label, de: String(from), para: String(to), em: today });
+  }
+  if (!seen.length) return local.mudancas;
+  return [...seen, ...(local.mudancas || [])].slice(0, MAX_CHANGES);
+}
+
 /** Junta o registro local com o oficial. Nunca altera `id`. */
 export function mergeOfficial(local, fresh, { found = true } = {}) {
   const next = { ...local };
+  const today = new Date().toISOString().slice(0, 10);
   if (found && fresh) {
     for (const key of OFFICIAL_KEYS) {
       if (fresh[key] != null && fresh[key] !== '') next[key] = fresh[key];
@@ -59,10 +76,12 @@ export function mergeOfficial(local, fresh, { found = true } = {}) {
     if (fresh.camaraId != null) next.camaraId = fresh.camaraId;
     if (fresh.senadoId != null) next.senadoId = fresh.senadoId;
     delete next.rosterMissing;
+    const mudancas = trackChanges(local, next, today);
+    if (mudancas) next.mudancas = mudancas;
   } else {
     next.rosterMissing = true;
   }
-  next.refreshedAt = new Date().toISOString().slice(0, 10);
+  next.refreshedAt = today;
   return next;
 }
 
