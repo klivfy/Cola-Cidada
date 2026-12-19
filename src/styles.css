@@ -2743,6 +2743,7 @@ a.card:active {
 }
 #painel-tabs button {
   flex-grow: 1;
+  justify-content: center;
   padding-inline: 0.75rem;
   font-size: 0.875rem;
 }
