@@ -133,9 +133,14 @@ function contractsHtml(b, data) {
   if (!data.total) return `<p class="sm muted">Nenhum contrato publicado no PNCP nos últimos ${data.days} dias por esta prefeitura. Fonte: PNCP, consultado em ${esc(queriedAt(data.consultedAt))}.</p>`;
   return `
     <dl class="painel-figures">
-      <div><dt>Contratos publicados (${data.days} dias)</dt><dd><b>${data.total.toLocaleString('pt-BR')}</b>${data.partial ? '<span class="xs muted">somados os 500 mais recentes</span>' : ''}</dd></div>
-      <div><dt>Soma dos valores informados</dt><dd><b>${money(data.sum)}</b><span class="xs muted">${data.partial ? 'Apenas os contratos mais recentes consultados; ' : ''}empenhos e contratos, sem descontar repetições</span></dd></div>
+      <div><dt>Contratos publicados (${data.days} dias)</dt><dd><b>${data.total.toLocaleString('pt-BR')}</b>${data.partial ? `<span class="xs muted">somados só os ${data.sampled.toLocaleString('pt-BR')} mais recentes${data.sampleFrom ? `, de ${esc(fmtDay(data.sampleFrom))} a ${esc(fmtDay(data.sampleTo))}` : ''}</span>` : ''}</dd></div>
+      <div><dt>Soma dos valores informados</dt><dd><b>${money(data.sum)}</b><span class="xs muted">${data.partial ? `Soma parcial, não é o total dos ${data.total.toLocaleString('pt-BR')}; ` : ''}empenhos, contratos e aditivos entram juntos, então não é despesa nova${data.withoutValue ? `; ${data.withoutValue} sem valor informado ficam fora da soma` : ''}</span></dd></div>
     </dl>
+    ${
+      data.byKind.length > 1
+        ? `<p class="xs muted">Por tipo de instrumento: ${data.byKind.map((k) => `${esc(k.kind)} (${k.count.toLocaleString('pt-BR')}, ${esc(money(k.sum))})`).join('; ')}.</p>`
+        : ''
+    }
     <h3 class="sm u-fw-700">Maiores contratos</h3>
     <ul class="stack u-gap-8">${data.biggest.map(contractItem).join('')}</ul>
     <h3 class="sm u-fw-700">Mais recentes</h3>
