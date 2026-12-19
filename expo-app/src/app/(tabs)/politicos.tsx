@@ -49,7 +49,7 @@ export default function PoliticosScreen() {
                   Todos os cargos estão abertos no Painel público. Abra um perfil e toque em “Acompanhar”, se quiser.
                 </ThemedText>
               </View>
-            ) : null
+            ) : undefined
           }
           renderItem={({ item }) => (
             <PoliticianCard
