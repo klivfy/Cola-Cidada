@@ -37,5 +37,11 @@ jobs:
       - run: npm run test:unit
       - name: Publicar
         run: npx wrangler@4.176.0 deploy --message "${GITHUB_SHA}"
-      - name: Verificar versão pública (commit, cabeçalhos, service worker)
+      # O Worker em workers.dev serve o mesmo pacote e não passa pelo WAF da zona: prova que o deploy entrou.
+      - name: Verificar versão publicada (workers.dev)
+        run: node scripts/verify-public.mjs https://monitor-cidadao.klivfy-open-source.workers.dev "${GITHUB_SHA}"
+      # O domínio próprio pode devolver 403 (desafio de bot da Cloudflare) para IPs de datacenter como os do GitHub.
+      # Por isso esta etapa só avisa; para torná-la bloqueante, crie uma regra de WAF "Skip" para o IP/UA do runner.
+      - name: Verificar domínio de produção
+        continue-on-error: true
         run: node scripts/verify-public.mjs https://monitor-cidadao.com.br "${GITHUB_SHA}"

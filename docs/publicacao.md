@@ -6,6 +6,8 @@ Produção: https://monitor-cidadao.com.br. Worker: `monitor-cidadao`.
 
 Todo push em `main` executa `.github/workflows/deploy.yml`: testes unitários, `wrangler deploy` (que roda `npm run build:public` e publica só `dist/`) e `scripts/verify-public.mjs`. O fluxo também pode ser disparado à mão (Actions → Publicar → Run workflow).
 
+O fluxo verifica primeiro a URL `workers.dev` do Worker (bloqueante) e depois o domínio próprio (apenas aviso): a Cloudflare pode responder 403 a IPs de datacenter do GitHub no domínio da zona. Para tornar o domínio bloqueante, crie uma regra de WAF que pule o desafio para o runner.
+
 A verificação falha se a URL pública não servir o commit esperado (`/version.json`), se a CSP diferir de `_headers`, se faltar `nosniff`/`Referrer-Policy`, ou se `/sw.js` e `/manifest.webmanifest` estiverem com cabeçalhos errados.
 
 Manual, a partir de um clone limpo com credenciais:
