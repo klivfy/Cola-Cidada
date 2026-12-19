@@ -11,6 +11,8 @@ import { birthplace, isMagistrate, partyName } from './simbolos.js';
 import { plenaryPanelHtml } from './views/plenaryPanel.js';
 import { currentLegislatureLabel } from './legislature.js';
 import { APP_NAME } from './brand.js';
+import { buildReportData, sealReport } from './dossier-canon.js';
+import { summarizeExpenses, expenseSampleText, fmtQueried } from './provenance.js';
 
 export async function openDossierModal(p) {
   const m = mandateProgress(p);
@@ -64,7 +66,62 @@ export async function openDossierModal(p) {
     }
 
     const tse = getTseElectoralProfile(p);
-    const totalSpent = expenses.reduce((acc, x) => acc + (x.value || 0), 0);
+    const consultedAt = new Date().toISOString();
+    const ceap = summarizeExpenses(expenses, { requested: 80 });
+    const totalSpent = ceap.total;
+    // Mesmos valores que o relatório mostra; o código SHA-256 do rodapé cobre este conteúdo.
+    const sections = {};
+    if (tse.available) {
+      sections.tse = { fonte: 'TSE (dados abertos, base local)', eleicao: tse.electionYear, numeroUrna: tse.ballotNumber, resultado: tse.status, patrimonioDeclarado: tse.declaredAssets ?? null };
+    }
+    if (plenary) {
+      sections.plenario = {
+        fonte: p.source === 'senado' ? 'Senado Federal (dados abertos)' : 'Câmara dos Deputados (dados abertos)',
+        consultadoEm: consultedAt,
+        periodo: { de: plenary.attendance?.from ?? null, ate: plenary.attendance?.to ?? null },
+        sessoes: plenary.attendance?.sessions ?? null,
+        presencas: plenary.attendance?.presences ?? null,
+        votacoes: plenary.fidelity?.votings ?? null,
+        votosRegistrados: plenary.fidelity?.voted ?? null,
+        alinhadosBancada: plenary.fidelity?.aligned ?? null,
+        contraBancada: plenary.fidelity?.diverged ?? null,
+      };
+    }
+    if (expenses.length) {
+      sections.ceap = {
+        fonte: 'Câmara dos Deputados (cota parlamentar)',
+        consultadoEm: consultedAt,
+        periodo: { de: ceap.from, ate: ceap.to },
+        amostra: ceap.count,
+        somaParcial: ceap.partial,
+        semValor: ceap.missing,
+        somaDaAmostra: Math.round(ceap.total * 100) / 100,
+        primeiros: expenses.slice(0, 5).map((x) => ({ data: x.date ?? null, descricao: x.supplier || x.type || null, valor: typeof x.value === 'number' ? x.value : null })),
+      };
+    }
+    if (propositions.length) {
+      sections.projetos = {
+        fonte: 'Câmara dos Deputados (proposições)',
+        consultadoEm: consultedAt,
+        itens: propositions.slice(0, 4).map((x) => ({ id: `${x.type} ${x.number}/${x.year}`, data: x.date ?? null })),
+      };
+    }
+    if (votes.length) {
+      sections.votosSenado = {
+        fonte: 'Senado Federal (dados abertos)',
+        consultadoEm: consultedAt,
+        itens: votes.slice(0, 5).map((v) => ({ materia: v.matter, voto: v.vote })),
+      };
+    }
+    const sealed = await sealReport(
+      buildReportData({
+        person: { id: p.id, nome: p.name, cargo: ROLES[p.roleKey]?.label || 'Parlamentar', uf: p.uf || null },
+        issuedAt: consultedAt,
+        sections,
+        unavailable,
+      })
+    );
+    const srcLine = (text) => `<p class="xs muted">${esc(text)}</p>`;
     const ufLabel = p.uf ? esc(p.uf) : 'não informado';
     const issuedAt = new Date().toLocaleDateString('pt-BR');
 
@@ -127,7 +184,7 @@ export async function openDossierModal(p) {
           </div>
           <div class="u-bg-s1 u-p-10 u-br-8">
             <span class="sm muted u-d-block">Patrimônio declarado no registro de candidatura:</span>
-            <b class="u-fs-15 u-c-primary">${tse.declaredAssets != null ? brl(tse.declaredAssets) : 'Não declarado'}</b>
+            <b class="u-fs-15 u-c-primary">${tse.declaredAssets != null ? brl(tse.declaredAssets) : 'Não informado na base local'}</b>
           </div>
         </div>`
             : ''
@@ -139,6 +196,7 @@ export async function openDossierModal(p) {
         <div class="stack u-gap-8 u-bt-1-solid-line u-pt-12">
           <h4 class="u-fs-14 u-tt-uppercase u-fw-700 u-c-text">Presença em Plenário & Fidelidade à Bancada</h4>
           ${plenaryPanelHtml(plenary)}
+          ${srcLine(`Fonte: ${sections.plenario.fonte}, consultado em ${fmtQueried(consultedAt)}.`)}
         </div>`
             : ''
         }
@@ -151,7 +209,8 @@ export async function openDossierModal(p) {
             <h4 class="u-fs-14 u-tt-uppercase u-fw-700 u-c-text">Despesas da cota parlamentar (CEAP)</h4>
             <span class="sm u-fw-700 u-c-primary">Soma da amostra: ${brl(totalSpent)}</span>
           </div>
-          <p class="sm muted">Amostra dos ${expenses.length} comprovantes mais recentes consultados nesta emissão — <b>não é o total do mandato</b>. Abaixo, os 5 primeiros da amostra:</p>
+          <p class="sm muted">${esc(expenseSampleText(ceap))} ${ceap.partial ? '<b>Não é o total do mandato.</b> ' : ''}Abaixo, os 5 primeiros da amostra:</p>
+          ${srcLine(`Fonte: ${sections.ceap.fonte}, consultado em ${fmtQueried(consultedAt)}.`)}
           <div class="stack u-gap-4">
             ${expenses
               .slice(0, 5)
@@ -160,7 +219,7 @@ export async function openDossierModal(p) {
               <div class="row between sm u-bg-s1 u-p-6-10 u-br-6">
                 <span class="truncate u-maxw-320">${esc(ex.supplier || ex.type)}</span>
                 <span class="muted">${fmtDate(ex.date)}</span>
-                <b>${brl(ex.value || 0)}</b>
+                <b>${typeof ex.value === 'number' ? brl(ex.value) : 'valor não informado'}</b>
               </div>`
               )
               .join('')}
@@ -236,22 +295,21 @@ export async function openDossierModal(p) {
         }
     `;
 
-    const hashBuffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(reportBody));
-    const sha256Hex = Array.from(new Uint8Array(hashBuffer))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
 
     dossierContent.innerHTML = `
       <div class="dossier-paper stack u-gap-16 u-bg-card u-border-1-solid-line u-br-14 u-p-24">
         ${reportBody}
         <div class="u-bt-1-dashed-line u-pt-12 u-mt-6">
           <div class="row between sm muted">
-            <span>Impressão digital local (SHA-256 do HTML deste relatório):</span>
-            <span>Gerada neste aparelho — não é selo do órgão</span>
+            <span>Código local (SHA-256 do conteúdo verificável abaixo):</span>
+            <span>Gerado neste aparelho — não é selo do órgão</span>
           </div>
-          <code class="sm u-d-block u-mt-4 u-word-break-break-all u-fs-10 u-c-muted u-bg-s2 u-p-6 u-br-6">
-            ${sha256Hex}
-          </code>
+          <code class="sm u-d-block u-mt-4 u-word-break-break-all u-fs-10 u-c-muted u-bg-s2 u-p-6 u-br-6" id="dossier-sha">${sealed.sha256}</code>
+          <p class="xs muted u-mt-4">O código só mostra que o conteúdo abaixo não foi alterado depois de gerado: mudar qualquer valor muda o código. Não certifica a origem nem a exatidão dos dados. Para conferir, calcule o SHA-256 do texto exato abaixo (por exemplo com <code>sha256sum</code>).</p>
+          <details class="u-mt-4">
+            <summary class="sm">Ver o conteúdo verificável (JSON)</summary>
+            <pre class="xs u-fs-10 u-p-6 u-bg-s2 u-br-6 u-word-break-break-all u-ws-pre-wrap" id="dossier-json">${esc(sealed.json)}</pre>
+          </details>
         </div>
       </div>
     `;
