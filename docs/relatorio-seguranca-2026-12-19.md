@@ -34,7 +34,7 @@ A CSP (`script-src 'self'`, sem `unsafe-inline`) funcionou como esperado: em nen
 
 - **Evidência:** o Worker usa `not_found_handling: single-page-application` e responde **200 com o index.html** para qualquer caminho inexistente, com qualquer `Sec-Fetch-Mode`. Com 900 pedidos simultâneos, o cache de fotos terminou com 300 entradas que eram HTML.
 - **Impacto:** offline, uma foto ou um JSON que falhou volta como página HTML; o cache de fotos enche de lixo e expulsa fotos reais.
-- **Correção:** `sw.js` só guarda HTML para navegação ou para `/`, e o cache de fotos só aceita `image/*`. `CACHE_NAME` sobe para `v73` e o de fotos para `v69` (descarta o lixo já gravado). Depois da correção: 0 entradas HTML com o mesmo estresse. Teste em `tests/unit/sw-cache.test.mjs`.
+- **Correção:** `sw.js` só guarda HTML para navegação ou para `/`, e o cache de fotos só aceita `image/*`. `CACHE_NAME` sobe para `v74` e o de fotos para `v69` (descarta o lixo já gravado). Depois da correção: 0 entradas HTML com o mesmo estresse. Teste em `tests/unit/sw-cache.test.mjs`.
 
 ### B3. Backup aceitava chaves soltas e tipos errados (Baixa, corrigido)
 
