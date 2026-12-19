@@ -93,7 +93,7 @@ export function politicianCard(p, { heading = 3 } = {}) {
         }
         <div class="row u-gap-6 u-mt-8">
           ${partyChip(p, sourceChipClass)}
-          <span class="chip ${sourceChipClass} xs">${sourceLabel}</span>
+          <span class="chip ${sourceChipClass} xs">${esc(sourceLabel)}</span>
         </div>
       </div>
     </div>
@@ -114,18 +114,18 @@ export function politicianCard(p, { heading = 3 } = {}) {
 
     <!-- Ações do Card -->
     <div class="card-actions">
-      <button class="btn primary sm" data-details="${p.id}">
+      <button class="btn primary sm" data-details="${esc(p.id)}">
         <span class="mi u-fs-16" aria-hidden="true">analytics</span>
         <span>Ver ficha</span>
       </button>
       <div class="icon-group">
-      <button class="btn outlined sm icon" data-dossier="${p.id}" title="Gerar relatório local em PDF" aria-label="Relatório PDF de ${esc(p.name)}">
+      <button class="btn outlined sm icon" data-dossier="${esc(p.id)}" title="Gerar relatório local em PDF" aria-label="Relatório PDF de ${esc(p.name)}">
         <span class="mi u-fs-16" aria-hidden="true">description</span>
       </button>
-      <button class="btn outlined sm icon" data-share="${p.id}" title="Gerar Card Visual para WhatsApp / Redes" aria-label="Compartilhar card de ${esc(p.name)}">
+      <button class="btn outlined sm icon" data-share="${esc(p.id)}" title="Gerar Card Visual para WhatsApp / Redes" aria-label="Compartilhar card de ${esc(p.name)}">
         <span class="mi u-fs-16" aria-hidden="true">share</span>
       </button>
-      <button class="btn outlined danger-outline sm icon" data-remove="${p.id}" title="Deixar de acompanhar" aria-label="Deixar de acompanhar ${esc(p.name)}">
+      <button class="btn outlined danger-outline sm icon" data-remove="${esc(p.id)}" title="Deixar de acompanhar" aria-label="Deixar de acompanhar ${esc(p.name)}">
         <span class="mi u-fs-16" aria-hidden="true">delete</span>
       </button>
       </div>

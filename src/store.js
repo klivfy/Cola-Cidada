@@ -29,6 +29,13 @@ function normalize(value, legacy = false) {
   const alerts = value.alerts ?? [];
   for (const p of politicians) {
     if (!isRecord(p) || typeof p.id !== 'string' || typeof p.name !== 'string') throw new Error('Político inválido');
+    // Os códigos da Câmara e do Senado entram no caminho das consultas às APIs: só dígitos.
+    for (const key of ['camaraId', 'senadoId']) {
+      if (p[key] != null && !/^\d{1,12}$/.test(String(p[key]))) {
+        if (legacy) delete p[key];
+        else throw new Error('Código parlamentar inválido');
+      }
+    }
     for (const key of ['photo', 'url', 'pageUrl', 'tseUrl', 'receiptUrl']) {
       if (p[key] != null && !safeUrl(p[key])) {
         if (legacy) delete p[key];
@@ -48,7 +55,20 @@ function normalize(value, legacy = false) {
   if (value.prefs != null && (!isRecord(value.prefs) || Object.values(value.prefs).some((v) => typeof v !== 'boolean'))) throw new Error('Preferências inválidas');
   if (value.domicile != null && (!isRecord(value.domicile) || typeof value.domicile.state !== 'string' || typeof value.domicile.city !== 'string')) throw new Error('Domicílio inválido');
   if (value.theme != null && !['system', 'light', 'dark'].includes(value.theme)) throw new Error('Tema inválido');
-  return { ...defaults(), ...value, politicians, alerts, saved, queries, prefs: { ...defaults().prefs, ...value.prefs } };
+  // Contadores e marcas com tipo errado: no aparelho (legado) voltam ao padrão; num backup importado, o arquivo é recusado.
+  const flags = {};
+  if (value.onboardingDone != null) {
+    if (typeof value.onboardingDone === 'boolean') flags.onboardingDone = value.onboardingDone;
+    else if (!legacy) throw new Error('Formato de backup inválido');
+  }
+  if (value.auditCount != null) {
+    if (Number.isSafeInteger(value.auditCount) && value.auditCount >= 0) flags.auditCount = value.auditCount;
+    else if (!legacy) throw new Error('Formato de backup inválido');
+  }
+  // Só as chaves que o app conhece ficam guardadas: um backup não acrescenta campos soltos ao armazenamento.
+  const base = defaults();
+  const known = Object.fromEntries(['theme', 'domicile', 'schemaVersion'].filter((k) => value[k] != null).map((k) => [k, value[k]]));
+  return { ...base, ...known, ...flags, politicians, alerts, saved, queries, prefs: { ...base.prefs, ...value.prefs } };
 }
 
 function parseBackup(jsonString) {

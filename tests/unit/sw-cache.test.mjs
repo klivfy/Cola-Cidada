@@ -4,7 +4,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-function loadSw() {
+// Tipo de conteúdo como a hospedagem devolve; com spa, todo caminho responde o index.html (modo single-page-application).
+const typeOf = (url, spa) => {
+  if (spa) return 'text/html; charset=utf-8';
+  const path = new URL(url).pathname;
+  if (/\.(jpe?g|png|webp)$/.test(path)) return 'image/jpeg';
+  if (path.endsWith('.json')) return 'application/json';
+  if (path.endsWith('.js')) return 'text/javascript';
+  return 'text/html; charset=utf-8';
+};
+
+function loadSw({ spa = false } = {}) {
   const listeners = {};
   const stores = new Map();
   const cacheOf = (name) => {
@@ -33,7 +43,11 @@ function loadSw() {
       keys: async () => [...stores.keys()],
       delete: async (n) => stores.delete(n),
     },
-    fetch: async (r) => { fetchCalls.push(r.url); return { ok: true, clone() { return this; } }; },
+    fetch: async (r) => {
+      fetchCalls.push(r.url);
+      const type = typeOf(r.url, spa);
+      return { ok: true, headers: { get: (h) => (h.toLowerCase() === 'content-type' ? type : null) }, clone() { return this; } };
+    },
   };
   vm.runInNewContext(readFileSync(new URL('../../sw.js', import.meta.url), 'utf8'), sandbox);
   const request = (url, method = 'GET') => ({ url, method, mode: 'cors' });
@@ -111,4 +125,20 @@ test('ao ativar, versões antigas do cache são apagadas', async () => {
   sw.listeners.activate({ waitUntil: (p) => { done = p; } });
   await done;
   assert.ok(![...sw.stores.keys()].includes('monitor-cidadao-v1'));
+});
+
+test('o index.html da hospedagem (caminho inexistente) não entra no cache como foto, JSON ou módulo', async () => {
+  const sw = loadSw({ spa: true });
+  await sw.listeners.install({ waitUntil: (p) => p });
+  await new Promise((r) => setTimeout(r, 10));
+  const shell = sw.stores.get(cacheName());
+  const shellSize = shell.size;
+  await sw.fire(sw.request('https://x.test/fotos/tse/2024/nao-existe.jpg'));
+  await sw.fire(sw.request('https://x.test/src/data/cidades/zz.json'));
+  await sw.fire(sw.request('https://x.test/src/nao-existe.js'));
+  assert.equal(shell.size, shellSize, 'nada novo no cache do app');
+  assert.equal(sw.stores.get(photosCacheName())?.size ?? 0, 0, 'nada no cache de fotos');
+  // A navegação para a raiz continua guardada: é o próprio app.
+  await sw.fire({ url: 'https://x.test/index.html', method: 'GET', mode: 'navigate' });
+  assert.ok(shell.has('/') || shell.has('https://x.test/'), 'página raiz segue no cache');
 });

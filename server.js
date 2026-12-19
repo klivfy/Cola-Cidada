@@ -18,7 +18,14 @@ const types = {
 const port = process.env.PORT || 5173;
 
 createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let path;
+  try {
+    path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  } catch {
+    // "%" solto ou sequência UTF-8 inválida: sem isto a exceção derruba o servidor inteiro (e a suíte e2e com ele).
+    res.writeHead(400).end('Bad request');
+    return;
+  }
   const file = normalize(join(root, path === '/' ? 'index.html' : path === '/anuncio' ? 'anuncio.html' : path));
   if (!file.startsWith(root) || file.includes('node_modules')) { res.writeHead(403).end(); return; }
   try {
