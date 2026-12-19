@@ -1,20 +1,24 @@
 /* Publicidade: carregado só quando o AdSense está configurado (ver src/ads.js). Altura reservada evita deslocamento de layout. */
 .ad-slot {
-  max-width: 44rem;
+  box-sizing: border-box;
+  width: min(44rem, calc(100% - 2rem));
   margin: 3rem auto 0;
   padding: 0.75rem 1rem 1rem;
   border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: 0.75rem;
+  border-radius: var(--r-md);
   color: var(--md-sys-color-on-surface-variant);
   background: var(--md-sys-color-surface-container-lowest, transparent);
-  min-height: 15rem;
   contain: layout;
 }
-.ad-label { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.ad-label { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 600; }
 .ad-ask { margin: 0 0 1rem; font-size: 0.875rem; line-height: 1.5; }
 .ad-actions { gap: 0.5rem; flex-wrap: wrap; }
 .ad-body { min-height: 12.5rem; }
 .ad-body .adsbygoogle { display: block; min-height: 12.5rem; }
 .ad-frame { display: block; width: 100%; min-height: 12.5rem; border: 0; background: transparent; }
 .ad-frame-body { margin: 0; background: transparent; }
-.ad-slot[hidden] { display: none; }
+.ad-slot[hidden],
+#ad-root[hidden] { display: none; }
+/* Com consentimento, o bloco só aparece depois que o Google preenche (ver watchFrame em ads.js). */
+.ad-slot:has(.ad-body):not([data-ad-state='filled']) { position: absolute; visibility: hidden; pointer-events: none; box-sizing: border-box; width: min(44rem, calc(100% - 2rem)); min-height: 0; margin: 0; }
+.ad-ask a { text-decoration: underline; }

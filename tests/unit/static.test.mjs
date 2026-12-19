@@ -59,6 +59,7 @@ test('service worker guarda o shell do Painel, sem JSON/views pesados', () => {
     assert.equal(sw.includes(`'/${f}'`), false, `${f} não deveria estar no APP_SHELL`);
   }
   assert.match(sw, /camara\.leg\.br.*\n[\s\S]*respondWith\(fetch\(e\.request\)\)/, 'Congresso deve ir só pela rede');
+  assert.match(sw, /isShellAsset/, 'shell versionado deve sair do cache sem revalidar');
 });
 
 test('rotas secundárias entram sob demanda; painel fica no caminho crítico', () => {
@@ -167,6 +168,17 @@ test('deploy Cloudflare não publica dependências nem código de desenvolviment
   assert.match(JSON.stringify(config.routes || []), /monitor-cidadao\.com\.br/);
   assert.equal(config.previews && typeof config.previews, 'object');
   assert.equal(config.preview_urls, true);
+});
+
+test('publicação espera o CI da main, inclusive o navegador', () => {
+  const deploy = read('.github/workflows/deploy.yml');
+  assert.match(deploy, /workflow_run:/);
+  assert.match(deploy, /workflows: \[CI\]/);
+  assert.match(deploy, /workflow_run\.conclusion == 'success'/);
+  assert.match(deploy, /workflow_run\.head_sha/);
+  assert.doesNotMatch(deploy, /^on:\n(?:.*\n)*?  push:/m);
+  assert.match(deploy, /github\.event_name == 'workflow_dispatch'/);
+  assert.match(deploy, /npm run test:e2e/);
 });
 
 test('dados gerados têm cache curto com revalidação em segundo plano', () => {

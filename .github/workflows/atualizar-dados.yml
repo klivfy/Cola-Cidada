@@ -30,6 +30,7 @@ jobs:
       - run: node scripts/build-ceaps.mjs
       - run: node scripts/build-poderes.mjs
       - run: node scripts/build-emendas.mjs
+      - run: node scripts/build-congresso.mjs
       - name: Validar os arquivos gerados contra a versão anterior
         run: node scripts/validate-data.mjs --prev-ref=HEAD | tee /tmp/validacao.txt
       - run: node expo-app/scripts/sync-data.mjs

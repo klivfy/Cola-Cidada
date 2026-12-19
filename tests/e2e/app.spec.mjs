@@ -125,8 +125,18 @@ test.describe('telas', () => {
 
   test('CSP do _headers não bloqueia nada do app', async ({ page }) => {
     await page.route('http://localhost:4173/**', async (route) => {
-      const res = await route.fetch();
-      await route.fulfill({ response: res, headers: { ...res.headers(), 'content-security-policy': CSP } });
+      try {
+        const res = await route.fetch();
+        // Lê o corpo antes de devolver: a resposta do fetch some se a navegação seguinte a descartar.
+        const body = await res.body();
+        await route.fulfill({
+          status: res.status(),
+          headers: { ...res.headers(), 'content-security-policy': CSP },
+          body,
+        });
+      } catch (err) {
+        if (!page.isClosed()) throw err;
+      }
     });
     const violations = [];
     await page.exposeFunction('__csp', (v) => violations.push(v));
@@ -137,6 +147,7 @@ test.describe('telas', () => {
     await page.locator('[data-details]').first().click();
     await page.waitForSelector('#pol-tabs');
     expect(violations).toEqual([]);
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
   });
 });
 
@@ -366,7 +377,7 @@ test.describe('navegação entre telas', () => {
     await navLink(page, 'comparador').click(); // adiante na navegação
     // espera a tela nova montar antes de voltar: com a página lenta os dois hashchange se acumulariam e o app,
     // ao tratá-los, já leria o endereço final (inicio → inicio, sem transição)
-    await expect(page.locator('#view h1')).toContainText('Votações');
+    await expect(page.locator('#view h1')).toHaveText('Comparador');
     await page.goBack(); // para trás
     await expect(page.locator('#view h1')).toHaveText('Resumo do acompanhamento');
     const diag = async () => `ambiente: ${JSON.stringify(env)} chamadas: ${JSON.stringify(await page.evaluate(() => window.__vt))} hash: ${await page.evaluate(() => location.hash)}`;
@@ -384,7 +395,7 @@ test.describe('navegação entre telas', () => {
     });
     await navLink(page, 'comparador').click();
     await expect(page).toHaveURL(/#\/comparador$/);
-    await expect(page.locator('#view h1')).toContainText('Votações');
+    await expect(page.locator('#view h1')).toHaveText('Comparador');
     expect(await page.evaluate(() => window.__dirs)).toEqual([]);
   });
 });
@@ -395,14 +406,18 @@ test.describe('abas e carregamento', () => {
     await go(page, 'comparador');
     const tabs = page.locator('#job-tabs > button');
     const ind = page.locator('#job-tabs > .tab-ind');
+    // o indicador é um traço sob o rótulo: centrado na aba, mais estreito que ela e na metade de baixo
     const gap = async (tab) => {
       const [a, b] = await Promise.all([ind.boundingBox(), tab.boundingBox()]);
-      return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.width - b.width), Math.abs(a.height - b.height));
+      const off = Math.abs(a.x + a.width / 2 - (b.x + b.width / 2));
+      const inside = a.width > 0 && a.width <= b.width && a.y > b.y + b.height / 2 && a.y + a.height <= b.y + b.height;
+      return inside ? off : 99;
     };
     await expect(ind).toHaveClass(/ready/);
-    expect(await gap(tabs.nth(0)), 'indicador sobre a aba ativa').toBeLessThanOrEqual(1);
-    // a pílula passa a ser o indicador, não o botão
+    expect(await gap(tabs.nth(0)), 'indicador sob a aba ativa').toBeLessThanOrEqual(1);
+    // um só sinal de seleção: sem pílula no botão nem sublinhado do texto, que o traço já faz
     expect(await tabs.nth(0).evaluate((b) => getComputedStyle(b).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    expect(await tabs.nth(0).evaluate((b) => getComputedStyle(b).textDecorationLine)).toBe('none');
 
     const anim = await page.evaluate(() => {
       const btn = document.querySelectorAll('#job-tabs > button')[1];
@@ -449,7 +464,7 @@ test.describe('fluxos', () => {
     await page.locator('.toast-action').click();
     await expect(page.locator('.pol-card')).toHaveCount(3);
     const ids = await page.evaluate(() => JSON.parse(localStorage.getItem('monitor-cidadao:v1')).politicians.map((p) => p.id));
-    expect(ids[0]).toBe('camara-160561');
+    expect(ids[0]).toBe('camara-900001');
   });
 
   test('aviso: arrastar para o lado dispensa; arrasto curto volta e o aviso fica', async ({ page }) => {
@@ -539,7 +554,7 @@ test.describe('fluxos', () => {
     const ind = tabs.locator('.tab-ind');
     await expect.poll(async () => {
       const [a, b] = await Promise.all([ind.boundingBox(), tab.boundingBox()]);
-      return Math.max(Math.abs(a.x - b.x), Math.abs(a.width - b.width));
+      return Math.abs(a.x + a.width / 2 - (b.x + b.width / 2)) + (a.width <= b.width ? 0 : 99);
     }).toBeLessThanOrEqual(1);
   });
 
@@ -559,13 +574,13 @@ test.describe('fluxos', () => {
     await expect(page.locator('#painel-tabs [data-section="orgaos"]')).toBeHidden();
     await power.locator('[data-power="contas"]').click();
     const picker = page.locator('#painel-section');
-    if (await picker.isVisible()) {
-      await expect(picker.locator('option[value="orgaos"]')).toBeEnabled();
-      await expect(picker.locator('option[value="senado"]')).toBeDisabled();
-    } else {
-      await expect(page.locator('#painel-tabs [data-section="orgaos"]')).toBeVisible();
-      await expect(page.locator('#painel-tabs [data-section="senado"]')).toBeHidden();
-    }
+    // Contas tem uma aba só: a barra de cargo e o seletor compacto somem, e o painel vira região com o nome da aba.
+    await expect(page.locator('#painel-tabs')).toBeHidden();
+    await expect(picker).toBeHidden();
+    await expect(picker.locator('option[value="orgaos"]')).toBeEnabled();
+    await expect(picker.locator('option[value="senado"]')).toBeDisabled();
+    await expect(page.locator('#painel-panel')).toHaveAttribute('role', 'region');
+    await expect(page.locator('#painel-panel')).toHaveAttribute('aria-label', 'Contas');
     await power.locator('[data-power="all"]').click();
     await expect(page.locator('#painel-section option[value="presidencia"]')).toBeEnabled();
     if (await picker.isVisible()) {
@@ -573,6 +588,27 @@ test.describe('fluxos', () => {
     } else {
       await expect(page.locator('#painel-tabs [data-section="presidencia"]')).toBeVisible();
     }
+  });
+
+  test('painel: Judiciário é uma aba só, com seletor de órgão dentro dela', async ({ page }) => {
+    await seed(page);
+    await go(page, 'painel');
+    await page.locator('#painel-power [data-power="all"]').click();
+    for (const k of ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj']) {
+      await expect(page.locator(`#painel-tabs [data-section="${k}"]`)).toHaveCount(0);
+    }
+    await chooseSection(page, 'stj');
+    const court = page.locator('#painel-court');
+    await expect(court).toBeVisible();
+    await expect(court).toHaveValue('stj');
+    await expect(page.locator('#painel-q')).toHaveAttribute('placeholder', 'Nome do ministro');
+    await court.selectOption('cnj');
+    await expect(court).toBeFocused();
+    await expect(page.locator('#painel-q')).toBeVisible();
+    await expect(page.locator('#painel-count')).toContainText(/resultado/);
+    // Com o filtro Judiciário, a aba única não aparece: o seletor de órgão é o controle.
+    await expect(page.locator('#painel-tabs')).toBeHidden();
+    await expect(page.locator('#painel-panel')).toHaveAttribute('aria-label', 'Judiciário');
   });
 
   test('painel: assembleia abre no estado do domicílio; acompanhar só dentro do perfil e grava o mandato da UF', async ({ page }) => {
@@ -912,7 +948,8 @@ test.describe('fluxos', () => {
     await go(page, 'comparador');
     await expect(page).toHaveTitle(/Votações/);
     await page.locator('#job-tabs [data-job=medidas]').click();
-    await expect(page.locator('#view h1')).toHaveText('Medidas e emendas');
+    await expect(page.locator('#view h1')).toHaveText('Comparador');
+    await expect(page.locator('#comparador-blurb')).toContainText('Medidas provisórias');
     await expect(page).toHaveTitle(/Medidas e emendas/);
     await expect(page.locator('#house-tabs')).toBeHidden();
     await expect(page.locator('#medidas-pane .emendas-guide')).toBeVisible();

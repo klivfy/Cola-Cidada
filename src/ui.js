@@ -491,7 +491,8 @@ export function tablist(container, panelFor) {
   const tabs = [...container.querySelectorAll(':scope > button')];
   container.setAttribute('role', 'tablist');
 
-  // Indicador que desliza de uma aba à outra (posição e largura pelo CSSOM, que a CSP permite).
+  // Indicador que desliza de uma aba à outra: um traço sob o rótulo, o único sinal de seleção além do peso.
+  // Posição e largura vão só por transform (translate + scaleX de uma base de 1px), pelo CSSOM, que a CSP permite.
   // Só nos grupos com o visual de pílula (.tabs); outros estilos de abas ficam como estão.
   const pill = container.classList.contains('tabs');
   const ind = document.createElement('i');
@@ -510,9 +511,15 @@ export function tablist(container, panelFor) {
       ind.classList.remove('ready');
       requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('ready')));
     }
-    ind.style.width = `${t.offsetWidth}px`;
-    ind.style.height = `${t.offsetHeight}px`;
-    ind.style.transform = `translate(${t.offsetLeft}px, ${t.offsetTop}px)`;
+    // o traço mede o rótulo, não o botão (abas esticadas no Painel ficariam com um traço de meia tela)
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    const text = range.getBoundingClientRect();
+    const box = t.getBoundingClientRect();
+    const left = t.offsetLeft + (text.width ? text.left - box.left : 0);
+    const width = Math.max(text.width || t.offsetWidth, 8);
+    const bottom = t.offsetTop + t.offsetHeight - (parseFloat(getComputedStyle(t).paddingBottom) || 0) + 3;
+    ind.style.transform = `translate(${left}px, ${bottom}px) scaleX(${width})`;
   };
   // só anima depois da primeira posição, para o indicador não "voar" ao aparecer
   if (pill) {

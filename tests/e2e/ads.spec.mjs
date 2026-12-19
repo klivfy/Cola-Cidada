@@ -1,21 +1,42 @@
+import { readFileSync } from 'node:fs';
 import { test, expect, seed } from './fixtures.mjs';
 
+const BRAND_SOURCE = readFileSync(new URL('../../src/brand.js', import.meta.url), 'utf8');
+
+// O iframe do anúncio tem origem opaca e ainda pode pedir brand.js quando o teste termina.
+async function fulfillBrand(page, route, body) {
+  try {
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/javascript; charset=utf-8',
+      headers: { 'access-control-allow-origin': '*' },
+      body,
+    });
+  } catch (err) {
+    if (!page.isClosed()) throw err;
+  }
+}
+
+function brandForAds({ slot = '1234567890' } = {}) {
+  return BRAND_SOURCE
+    .replace(/ADSENSE_CLIENT = '[^']*'/, "ADSENSE_CLIENT = 'ca-pub-1234567890123456'")
+    .replace(/rodape: '[^']*'/, `rodape: '${slot}'`);
+}
+
 // brand.js é trocado em voo para simular um site com AdSense configurado; o Google é sempre simulado.
-async function withAds(page) {
+async function withAds(page, status = null) {
   const googleRequests = [];
-  await page.route('http://localhost:4173/src/brand.js', async (route) => {
-    const res = await route.fetch();
-    const body = (await res.text())
-      .replace(/ADSENSE_CLIENT = '[^']*'/, "ADSENSE_CLIENT = 'ca-pub-1234567890123456'")
-      .replace(/rodape: '[^']*'/, "rodape: '1234567890'");
-    await route.fulfill({ response: res, body });
-  });
+  await page.route('http://localhost:4173/src/brand.js', (route) => fulfillBrand(page, route, brandForAds()));
   await page.route(/^https:\/\/pagead2\.googlesyndication\.com\//, async (route) => {
     googleRequests.push(route.request().url());
-    await route.fulfill({ contentType: 'text/javascript', body: 'window.__adsLoaded = true;' });
+    await route.fulfill({ contentType: 'text/javascript', body: status ? `window.adsbygoogle = window.adsbygoogle || []; window.adsbygoogle.push = () => document.querySelector('ins.adsbygoogle').setAttribute('data-ad-status', '${status}');` : 'window.__adsLoaded = true;' });
   });
   return googleRequests;
 }
+
+test.afterEach(async ({ page }) => {
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
 
 test.describe('anúncios', () => {
   test('sem escolha não chama o Google; "Permitir" carrega o script; "Agora não" some e persiste', async ({ page }) => {
@@ -46,6 +67,35 @@ test.describe('anúncios', () => {
     expect(await page.evaluate(() => window.adsbygoogle)).toBeUndefined();
   });
 
+  for (const [status, visible] of [['unfilled', false], ['filled', true]]) {
+    test(`bloco ${status} ${visible ? 'aparece' : 'some sem deixar caixa vazia'}`, async ({ page }) => {
+      await withAds(page, status);
+      await seed(page);
+      await page.goto('/#/painel');
+      await page.getByRole('button', { name: 'Permitir anúncios' }).click();
+      const slot = page.locator('aside.ad-slot');
+      if (visible) await expect(slot).toHaveAttribute('data-ad-state', 'filled');
+      await expect(slot).toBeVisible({ visible });
+      if (!visible) await expect(slot).toBeHidden();
+    });
+  }
+
+  test('o bloco não se repete no Perfil nem na Política de Cookies, que já têm a escolha', async ({ page }) => {
+    await withAds(page);
+    await seed(page);
+    await page.goto('/#/painel');
+    const slot = page.locator('aside.ad-slot');
+    await expect(slot).toBeVisible();
+    await expect(slot.getByRole('link', { name: 'Política de Cookies' })).toHaveAttribute('href', '#/cookies');
+    for (const route of ['perfil', 'cookies']) {
+      await page.goto(`/#/${route}`);
+      await page.waitForSelector('#view > *');
+      await expect(slot).toBeHidden();
+    }
+    await page.goto('/#/alertas');
+    await expect(slot).toBeVisible();
+  });
+
   test('Perfil permite mudar a escolha; apagar dados locais a limpa', async ({ page }) => {
     await withAds(page);
     await seed(page);
@@ -63,10 +113,7 @@ test.describe('anúncios', () => {
   test('sem ID de bloco nada aparece e o script de anúncios nem é pedido', async ({ page }) => {
     const asked = [];
     page.on('request', (r) => asked.push(r.url()));
-    await page.route('http://localhost:4173/src/brand.js', async (route) => {
-      const res = await route.fetch();
-      await route.fulfill({ response: res, body: (await res.text()).replace(/rodape: '[^']*'/, "rodape: ''") });
-    });
+    await page.route('http://localhost:4173/src/brand.js', (route) => fulfillBrand(page, route, brandForAds({ slot: '' })));
     await seed(page);
     await page.goto('/#/perfil');
     await page.reload();

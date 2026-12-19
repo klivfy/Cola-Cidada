@@ -26,13 +26,13 @@
 .u-border-none{border:none!important}
 .u-bb-1-solid-line{border-bottom:1px solid var(--line)!important}
 .u-bb-2-solid-primary{border-bottom:2px solid var(--primary)!important}
-.u-br-10{border-radius:10px!important}
-.u-br-12{border-radius:12px!important}
-.u-br-14{border-radius:14px!important}
-.u-br-18{border-radius:18px!important}
+.u-br-10{border-radius:var(--r-md)!important}
+.u-br-12{border-radius:var(--r-md)!important}
+.u-br-14{border-radius:var(--r-lg)!important}
+.u-br-18{border-radius:var(--r-lg)!important}
 .u-br-50pct{border-radius:50%!important}
-.u-br-6{border-radius:6px!important}
-.u-br-8{border-radius:8px!important}
+.u-br-6{border-radius:var(--r-sm)!important}
+.u-br-8{border-radius:var(--r-sm)!important}
 .u-br-r{border-radius:var(--r)!important}
 .u-br-r-lg{border-radius:var(--r-lg)!important}
 .u-br-r-md{border-radius:var(--r-md)!important}
@@ -67,33 +67,18 @@
 .u-flex-shrink-0{flex-shrink:0!important}
 .u-fwrap-nowrap{flex-wrap:nowrap!important}
 .u-fwrap-wrap{flex-wrap:wrap!important}
-.u-fs-10{font-size:0.8125rem!important}
-.u-fs-10_5{font-size:0.8125rem!important}
-.u-fs-11{font-size:0.8125rem!important}
-.u-fs-11_5{font-size:0.8125rem!important}
-.u-fs-12{font-size:0.8125rem!important}
-.u-fs-12_5{font-size:0.8125rem!important}
-.u-fs-13{font-size:0.8125rem!important}
-.u-fs-13_5{font-size:0.84375rem!important}
-.u-fs-14{font-size:0.875rem!important}
-.u-fs-14_5{font-size:0.90625rem!important}
-.u-fs-15{font-size:0.9375rem!important}
-.u-fs-15_5{font-size:0.96875rem!important}
-.u-fs-17{font-size:1.0625rem!important}
-.u-fs-18{font-size:1.125rem!important}
-.u-fs-20{font-size:1.25rem!important}
-.u-fs-22{font-size:1.375rem!important}
-.u-fs-24{font-size:1.5rem!important}
-.u-fs-26{font-size:1.625rem!important}
-.u-fs-28{font-size:1.75rem!important}
-.u-fs-16{font-size:1rem!important}
-.u-fs-32{font-size:2rem!important}
+.u-fs-13{font-size:var(--fs-xs)!important}
+.u-fs-14{font-size:var(--fs-sm)!important}
+.u-fs-18{font-size:var(--fs-lg)!important}
+.u-fs-20{font-size:var(--fs-xl)!important}
+.u-fs-24{font-size:var(--fs-2xl)!important}
+.u-fs-28{font-size:var(--fs-3xl)!important}
+.u-fs-16{font-size:var(--fs-md)!important}
+.u-fs-32{font-size:var(--fs-4xl)!important}
 .u-font-style-italic{font-style:italic!important}
 .u-fw-400{font-weight:400!important}
-.u-fw-500{font-weight:500!important}
 .u-fw-600{font-weight:600!important}
 .u-fw-700{font-weight:700!important}
-.u-fw-800{font-weight:800!important}
 .u-gap-2{gap:0.125rem!important}
 .u-gap-3{gap:0.1875rem!important}
 .u-gap-4{gap:0.25rem!important}
@@ -241,8 +226,6 @@
 /* --- Variantes condicionais (escritas à mão) --- */
 
 
-.step-dot{width:.5rem;height:.5rem;border-radius:var(--r-full);background:var(--s3);transition:width .25s ease,background-color .25s ease}
-.step-dot.on{width:1.375rem;background:var(--primary)}
 
 .card.verdict{gap:.5rem;border:1px solid var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
 .card.verdict.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}

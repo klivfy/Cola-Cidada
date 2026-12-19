@@ -11,6 +11,10 @@ import {
   COMPANY_EMAIL,
   COMPANY_NAME,
   pageTitle,
+  COMPANY_LEGAL_NAME,
+  COMPANY_CNPJ,
+  COMPANY_ADDRESS,
+  COMPANY_PHONES,
 } from './brand.js';
 // Painel é a rota padrão: fica no caminho crítico. As demais telas entram sob demanda.
 import * as painel from './views/painel.js';
@@ -109,7 +113,7 @@ function shell() {
               <span class="mi u-fs-18" aria-hidden="true">person</span>
             </div>
             <div class="user-text">
-              <b class="u-fs-12">Meu Perfil</b>
+              <b class="u-fs-13">Meu Perfil</b>
               <span class="xs muted">Dados neste aparelho</span>
             </div>
           </a>
@@ -144,7 +148,7 @@ function shell() {
               <span>Instalar Aplicativo</span>
             </button>
 
-            <small class="muted u-fs-10_5 u-p-0-4">
+            <small class="muted u-fs-13 u-p-0-4">
               © ${new Date().getFullYear()} ${COMPANY_NAME}
             </small>
           </div>
@@ -178,16 +182,21 @@ function shell() {
       <footer class="footer-corporate no-print" role="contentinfo">
         <div class="footer-inner u-maxw-1400 u-m-0-auto">
           <div class="footer-bottom u-border-none u-pt-0">
-            <div class="u-fs-12">© ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}</div>
+            <div class="u-fs-13">© ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}</div>
             <div class="footer-badges">
               <a class="footer-email" href="#/cookies">Política de Cookies</a>
               <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
               <span class="footer-badge-item">
                 <span class="mi u-fs-14 u-c-primary" aria-hidden="true">lock</span>
-                Dados só neste dispositivo
+                Dados só neste aparelho
               </span>
             </div>
           </div>
+          <address class="footer-company">
+            <span><b>${COMPANY_LEGAL_NAME}</b> · CNPJ ${COMPANY_CNPJ}</span>
+            <span>${COMPANY_ADDRESS}</span>
+            <span class="footer-phones">${COMPANY_PHONES.map((p) => `<a class="footer-email" href="tel:${p.tel}">${p.label}</a>`).join('')}</span>
+          </address>
         </div>
       </footer>
 
@@ -432,8 +441,11 @@ window.addEventListener('hashchange', () => {
 // store.set no refresh já notifica os assinantes (onStore no lugar, ou render); não remontar de novo.
 touchVisit();
 render();
-refreshFollowed().catch(() => {});
 
-// Depois da primeira pintura, aquece as outras rotas no ócio (offline/SW já as listam no shell).
-if (typeof requestIdleCallback === 'function') requestIdleCallback(() => prefetchViews(), { timeout: 4000 });
-else setTimeout(prefetchViews, 2000);
+// Refresh e prefetch esperam o ócio: a primeira tela não disputa rede com a atualização das fichas.
+const afterFirstPaint = () => {
+  refreshFollowed().catch(() => {});
+  prefetchViews();
+};
+if (typeof requestIdleCallback === 'function') requestIdleCallback(afterFirstPaint, { timeout: 6000 });
+else setTimeout(afterFirstPaint, 2500);

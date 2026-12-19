@@ -14,6 +14,7 @@ import { useAsync } from '@/hooks/use-async';
 import { useTheme } from '@/hooks/use-theme';
 import { budgetSummary, federalBodies, money, personnelSpending, recentContracts, SICONFI_URL, stateBodies, type Body, type Contract } from '@/lib/contas';
 import { CHECKED_AT, POLOS_CHECKED_AT, courtVacancy, loadSection, matches, placeOf, SECTIONS, UNITS, type SectionKey } from '@/lib/directory';
+import { COURT_SECTIONS, JUDICIARIO_TAB, courtByKey, isCourtSource, tabOf, tabSections } from '@/lib/judiciario';
 import { formatDate, ROLES } from '@/lib/mandate';
 import { partyOrBirth } from '@/lib/simbolos';
 import { useStore } from '@/lib/store';
@@ -226,6 +227,7 @@ export default function PainelScreen() {
   const theme = useTheme();
   const { state } = useStore();
   const [section, setSection] = useState<SectionKey>('presidencia');
+  const [lastCourt, setLastCourt] = useState<SectionKey>(COURT_SECTIONS[0].key as SectionKey);
   const [pickedUf, setPickedUf] = useState('');
   const [pickedCity, setPickedCity] = useState('');
   const [query, setQuery] = useState('');
@@ -247,8 +249,14 @@ export default function PainelScreen() {
   const city = cities.includes(pickedCity) ? pickedCity : '';
   const visible = (list.data ?? []).filter((p) => (!uf || p.uf === uf) && (!city || p.city === city) && matches(p, query));
 
+  const isCourt = isCourtSource(section);
+  const tabs = useMemo(() => tabSections(SECTIONS), []);
+
   const pickSection = (k: SectionKey) => {
-    setSection(k);
+    // a aba Judiciário reabre o último órgão visto; trocar de órgão dentro dela mantém o foco nela
+    const target = (k as string) === JUDICIARIO_TAB ? lastCourt : k;
+    if (isCourtSource(target)) setLastCourt(target);
+    setSection(target);
     setQuery('');
     setPickedUf('');
     setPickedCity('');
@@ -261,13 +269,20 @@ export default function PainelScreen() {
         subtitle="Quem ocupa cada cargo, do Presidente aos vereadores das capitais e das maiores cidades de cada estado. Tudo aberto, sem cadastro: abra um perfil e, se quiser, acompanhe essa pessoa."
       />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist" contentContainerStyle={styles.chips}>
-        {SECTIONS.map((s) => (
-          <Chip key={s.key} role="tab" label={s.label} on={s.key === section} onPress={() => pickSection(s.key)} />
+        {tabs.map((s) => (
+          <Chip key={s.key} role="tab" label={s.label} on={s.key === tabOf(section)} onPress={() => pickSection(s.key as SectionKey)} />
         ))}
       </ScrollView>
       <ThemedText type="small" themeColor="textSecondary">
-        {current.hint}
+        {isCourt ? courtByKey(section)?.hint : current.hint}
       </ThemedText>
+      {isCourt ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist" accessibilityLabel="Órgão do Judiciário" contentContainerStyle={styles.chips}>
+          {COURT_SECTIONS.map((c) => (
+            <Chip key={c.key} role="tab" label={c.label} a11y={c.house} on={c.key === section} onPress={() => pickSection(c.key as SectionKey)} />
+          ))}
+        </ScrollView>
+      ) : null}
       {section !== 'presidencia' && section !== 'stf' && section !== 'orgaos' ? (
         <TextInput
           value={query}
@@ -315,7 +330,7 @@ export default function PainelScreen() {
     </View>
   );
 
-  const vacancy = ['stf', 'stj', 'tst', 'tse', 'stm', 'cnj'].includes(section) ? courtVacancy(section) : '';
+  const vacancy = isCourt ? courtVacancy(section) : '';
   const footer =
     vacancy ? (
       <ThemedText type="small" themeColor="textSecondary">

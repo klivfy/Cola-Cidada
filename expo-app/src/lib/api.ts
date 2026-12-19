@@ -1,6 +1,8 @@
 // Cliente das APIs de Dados Abertos da Câmara dos Deputados e do Senado Federal (as mesmas do PWA).
 import type { DeputyProfile, DeputyResult, Proposition, SenatorResult } from './types';
 import { currentLegislature } from './legislature';
+import deputadosFile from '@/data/deputados.json';
+import senadoresFile from '@/data/senadores.json';
 
 export const CAMARA_BASE = 'https://dadosabertos.camara.leg.br/api/v2';
 export const SENADO_BASE = 'https://legis.senado.leg.br/dadosabertos';
@@ -103,6 +105,11 @@ let deputiesCache: DeputyResult[] | null = null;
 /** Todos os deputados em exercício: a API entrega até 100 por página (≈ 6 páginas), então a lista é montada uma vez. */
 export async function allDeputies(): Promise<DeputyResult[]> {
   if (deputiesCache) return deputiesCache;
+  const packed = deputadosFile as { deputados?: DeputyResult[] };
+  if (Array.isArray(packed.deputados) && packed.deputados.length >= 500) {
+    deputiesCache = packed.deputados;
+    return deputiesCache;
+  }
   const list: any[] = [];
   for (let page = 1; page <= 10; page++) {
     const { dados } = await getJson(`${CAMARA_BASE}/deputados?itens=100&pagina=${page}&ordem=ASC&ordenarPor=nome`);
@@ -119,6 +126,20 @@ let senatorsCache: SenatorResult[] | null = null;
 
 export async function allSenators(): Promise<SenatorResult[]> {
   if (senatorsCache) return senatorsCache;
+  const packed = senadoresFile as { senadores?: (Omit<SenatorResult, 'senadoId' | 'mandate'> & { senadoId: string | number; mandate: string[] })[] };
+  if (Array.isArray(packed.senadores) && packed.senadores.length >= 70) {
+    senatorsCache = packed.senadores.map((s) => ({
+      senadoId: Number(s.senadoId),
+      name: s.name,
+      fullName: s.fullName,
+      party: s.party,
+      uf: s.uf,
+      photo: s.photo,
+      email: s.email,
+      mandate: [s.mandate[0], s.mandate[1]] as [string, string],
+    }));
+    return senatorsCache;
+  }
   const data = await getJson(`${SENADO_BASE}/senador/lista/atual.json`);
   const list: any[] = data?.ListaParlamentarEmExercicio?.Parlamentares?.Parlamentar || [];
   senatorsCache = list.map((item) => {

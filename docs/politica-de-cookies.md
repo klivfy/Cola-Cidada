@@ -7,7 +7,7 @@
 
 **Última atualização: 19 de dezembro de 2026.**
 
-Esta política explica, em linguagem simples, o que o Monitor Cidadão (https://monitor-cidadao.com.br/) guarda no seu aparelho, para que serve e como você controla. Ela complementa a seção **Privacidade & LGPD** do Perfil do app e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Guia Orientativo de Cookies da ANPD.
+Esta política explica, em linguagem simples, o que o Monitor Cidadão (https://monitor-cidadao.com.br/) guarda no seu aparelho, para que serve e como você controla. Ela complementa a seção **Privacidade e LGPD** do Perfil do app e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Guia Orientativo de Cookies da ANPD.
 
 Resumo:
 
@@ -68,7 +68,7 @@ Fontes tipográficas e ícones são servidos pelo próprio site, sem pedido a te
 
 ### No site
 
-- **Banner de anúncios**: ao abrir o app, o bloco "Publicidade" oferece **Permitir anúncios** ou **Agora não**. "Agora não" tem o mesmo peso e **nada é carregado do Google**.
+- **Banner de anúncios**: ao abrir o app, o bloco "Publicidade" oferece **Permitir anúncios** ou **Agora não**. "Agora não" tem o mesmo peso e **nada é carregado do Google**. O bloco não aparece no Perfil nem na própria política, que já têm a escolha e a explicação.
 - **Mudar de ideia**: em **Perfil › Anúncios**, troque a escolha a qualquer momento.
 - **Apagar o que o app guardou**: em **Perfil › Apagar dados locais**, remove lista, alertas, preferências, última visita e a escolha sobre anúncios. Para guardar uma cópia antes, use **Exportar backup**.
 - Importante: **apagar dados locais não remove cookies que o Google já gravou**. Para isso, use o navegador.
@@ -90,4 +90,4 @@ Podemos atualizar esta política quando o app mudar (por exemplo, ao adotar outr
 
 **Encarregado de dados (DPO) e canal de privacidade: privacidade@klivfy.com.** Você pode pedir informações, acesso, correção, eliminação ou revogação de consentimento (art. 18 da LGPD). Se não for atendido, pode reclamar à **ANPD** (https://www.gov.br/anpd).
 
-Controlador: Klivfy Tecnologia, responsável pelo Monitor Cidadão.
+Controlador: Klivfy Tecnologia e Consultoria em TI LTDA, CNPJ 68.027.889/0001-34, Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150. Responsável pelo Monitor Cidadão.

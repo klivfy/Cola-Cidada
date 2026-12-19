@@ -93,6 +93,17 @@ test('fotos e bandeiras usam cache próprio e não expulsam o shell', async () =
   assert.ok(photos.has('https://x.test/fotos/tse/extra-449.jpg'), 'foto nova ficou');
 });
 
+test('shell em cache não volta à rede; JSON continua revalidando', async () => {
+  const sw = loadSw();
+  await sw.listeners.install({ waitUntil: (p) => p });
+  await new Promise((r) => setTimeout(r, 10));
+  const before = sw.fetchCalls.length;
+  await sw.fire(sw.request('https://x.test/src/main.js'));
+  assert.equal(sw.fetchCalls.length, before, 'JS do shell não revalida');
+  await sw.fire(sw.request('https://x.test/src/data/executivo.json'));
+  assert.equal(sw.fetchCalls.length, before + 1, 'JSON continua indo à rede');
+});
+
 test('ao ativar, versões antigas do cache são apagadas', async () => {
   const sw = loadSw();
   sw.stores.set('monitor-cidadao-v1', new Map());

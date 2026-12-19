@@ -19,7 +19,7 @@ const port = process.env.PORT || 5173;
 
 createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  const file = normalize(join(root, path === '/' ? 'index.html' : path));
+  const file = normalize(join(root, path === '/' ? 'index.html' : path === '/anuncio' ? 'anuncio.html' : path));
   if (!file.startsWith(root) || file.includes('node_modules')) { res.writeHead(403).end(); return; }
   try {
     const data = await readFile(file);
