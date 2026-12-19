@@ -2640,15 +2640,20 @@ html[data-nav-dir='back'] { --vt-x: -28px; }
   top: 0;
   left: 0;
   z-index: 0;
-  width: 0;
-  height: 0;
-  border-radius: var(--md-sys-shape-corner-full);
-  background: var(--md-sys-color-surface-container-lowest);
+  width: 1px;
+  height: 3px;
+  transform-origin: 0 0;
+  background: var(--md-sys-color-primary);
   pointer-events: none;
 }
 
+/* Com o traço que desliza, ele é o sublinhado: o do texto sairia em dobro durante a animação. */
+.tabs.has-ind button[aria-selected='true'] {
+  text-decoration: none;
+}
+
 .tab-ind.ready {
-  transition: transform var(--dur-medium) var(--ease-standard), width var(--dur-medium) var(--ease-standard);
+  transition: transform var(--dur-medium) var(--ease-standard);
 }
 
 .tab-enter {
@@ -2738,6 +2743,7 @@ a.card:active {
 }
 #painel-tabs button {
   flex-grow: 1;
+  justify-content: center;
   padding-inline: 0.75rem;
   font-size: 0.875rem;
 }

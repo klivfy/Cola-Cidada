@@ -145,7 +145,7 @@ test.describe('Consultas salvas no Painel e no Comparador; guardar na ficha', ()
     await page.locator('#search-filter').fill('');
     await page.getByRole('button', { name: 'Aplicar' }).click();
     await expect(page.locator('#search-filter')).toHaveValue('saneamento');
-    await expect(page.locator('#house-tabs [data-house="senado"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#house-tabs [data-house="senado"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('ficha de deputado: guardar um projeto de lei', async ({ page }) => {
