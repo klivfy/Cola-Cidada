@@ -6,6 +6,7 @@ export const CAMARA_BASE = 'https://dadosabertos.camara.leg.br/api/v2';
 export const SENADO_BASE = 'https://legis.senado.leg.br/dadosabertos';
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const REQUEST_TIMEOUT_MS = 15_000;
 const cache = new Map<string, { json: unknown; at: number }>();
 
 export function clearApiCache() {
@@ -24,10 +25,19 @@ export async function getJson<T = any>(url: string, retryDelayMs = 600): Promise
   let lastError: unknown;
   for (let attempt = 0; attempt < 4; attempt++) {
     if (attempt) await new Promise((r) => setTimeout(r, retryDelayMs * attempt));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     try {
-      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: controller.signal });
       if (res.status === 429 || res.status >= 500) {
         lastError = new Error(`HTTP ${res.status} para ${url}`);
+        if (res.status === 429) {
+          // respeita Retry-After (até 10 s) na próxima espera
+          const raw = res.headers?.get?.('Retry-After');
+          const seconds = Number(raw);
+          const wait = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(String(raw)) - Date.now();
+          if (Number.isFinite(wait) && wait > 0) await new Promise((r) => setTimeout(r, Math.min(10_000, wait)));
+        }
         continue;
       }
       if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} para ${url}`), { final: true });
@@ -36,7 +46,9 @@ export async function getJson<T = any>(url: string, retryDelayMs = 600): Promise
       return json as T;
     } catch (err) {
       if ((err as { final?: boolean }).final) throw err;
-      lastError = err;
+      lastError = (err as Error)?.name === 'AbortError' ? new Error(`Consulta excedeu ${REQUEST_TIMEOUT_MS / 1000}s: ${url}`) : err;
+    } finally {
+      clearTimeout(timer);
     }
   }
   throw lastError;

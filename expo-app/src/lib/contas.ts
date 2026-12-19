@@ -8,6 +8,8 @@ import { CITIES, UNITS } from './directory';
 const SICONFI = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 const cache = new Map<string, any>();
 
+const SICONFI_TIMEOUT_MS = 15_000;
+
 type Params = Record<string, string | number>;
 
 async function getItems(path: string, params: Params): Promise<{ items?: any[]; hasMore?: boolean }> {
@@ -18,14 +20,18 @@ async function getItems(path: string, params: Params): Promise<{ items?: any[]; 
   let lastError: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt) await new Promise((r) => setTimeout(r, 800 * attempt));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), SICONFI_TIMEOUT_MS);
     try {
-      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: controller.signal });
       if (!res.ok) throw new Error(`Siconfi respondeu ${res.status}`);
       const json = await res.json();
       cache.set(url, json);
       return json;
     } catch (err) {
-      lastError = err;
+      lastError = (err as Error)?.name === 'AbortError' ? new Error(`Siconfi excedeu ${SICONFI_TIMEOUT_MS / 1000}s`) : err;
+    } finally {
+      clearTimeout(timer);
     }
   }
   throw lastError;
