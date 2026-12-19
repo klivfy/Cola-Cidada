@@ -1,4 +1,4 @@
-// Página do iframe de anúncios. Só carrega o Google quando está embutida: abrir /anuncio.html sozinha não pede nada.
+// Página do iframe de anúncios. Só carrega o Google quando está embutida: abrir /anuncio sozinha não pede nada.
 import { ADSENSE_CLIENT, ADSENSE_SLOTS } from './brand.js';
 
 const CLIENT_RE = /^ca-pub-\d{16}$/;
@@ -30,21 +30,46 @@ function loadAdsense(client) {
   });
 }
 
+// Avisa o app só se o bloco foi preenchido ou não; nenhum dado do anúncio sai daqui.
+function report(state) {
+  try {
+    window.parent.postMessage(`monitor-cidadao:ad-${state}`, '*');
+  } catch {
+    // sem pai alcançável: nada a avisar
+  }
+}
+
+function watchStatus(ins) {
+  const check = () => {
+    const status = ins.dataset.adStatus;
+    if (status === 'filled' || status === 'unfilled') {
+      obs.disconnect();
+      report(status);
+    }
+  };
+  const obs = new MutationObserver(check);
+  obs.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+  check();
+}
+
 if (framed() && CLIENT_RE.test(ADSENSE_CLIENT) && SLOT_RE.test(ADSENSE_SLOTS.rodape || '')) {
   const ins = document.querySelector('ins.adsbygoogle');
   if (ins) {
     ins.dataset.adClient = ADSENSE_CLIENT;
     ins.dataset.adSlot = ADSENSE_SLOTS.rodape;
+    const fail = () => {
+      ins.hidden = true;
+      report('unfilled');
+    };
     loadAdsense(ADSENSE_CLIENT)
       .then(() => {
         try {
+          watchStatus(ins);
           (window.adsbygoogle = window.adsbygoogle || []).push({});
         } catch {
-          ins.hidden = true;
+          fail();
         }
       })
-      .catch(() => {
-        ins.hidden = true;
-      });
+      .catch(fail);
   }
 }
