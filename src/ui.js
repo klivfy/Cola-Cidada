@@ -511,12 +511,15 @@ export function tablist(container, panelFor) {
       ind.classList.remove('ready');
       requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('ready')));
     }
-    const cs = getComputedStyle(t);
-    const padL = parseFloat(cs.paddingLeft) || 0;
-    const padR = parseFloat(cs.paddingRight) || 0;
-    const width = Math.max(t.offsetWidth - padL - padR, 8);
-    const bottom = t.offsetTop + t.offsetHeight - (parseFloat(cs.paddingBottom) || 0) + 3;
-    ind.style.transform = `translate(${t.offsetLeft + padL}px, ${bottom}px) scaleX(${width})`;
+    // o traço mede o rótulo, não o botão (abas esticadas no Painel ficariam com um traço de meia tela)
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    const text = range.getBoundingClientRect();
+    const box = t.getBoundingClientRect();
+    const left = t.offsetLeft + (text.width ? text.left - box.left : 0);
+    const width = Math.max(text.width || t.offsetWidth, 8);
+    const bottom = t.offsetTop + t.offsetHeight - (parseFloat(getComputedStyle(t).paddingBottom) || 0) + 3;
+    ind.style.transform = `translate(${left}px, ${bottom}px) scaleX(${width})`;
   };
   // só anima depois da primeira posição, para o indicador não "voar" ao aparecer
   if (pill) {
