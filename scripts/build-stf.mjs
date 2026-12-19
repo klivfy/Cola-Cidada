@@ -15,7 +15,7 @@ import { toPortrait } from './lib/portrait.mjs';
 import { readJson } from './build-fotos.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const UA = { 'User-Agent': 'MonitorCidadao/1.0 (https://github.com/klivfy/Cola-Cidada; contato@klivfy.com.br)' };
+const UA = { 'User-Agent': 'MonitorCidadao/1.0 (https://github.com/klivfy/Cola-Cidada; contato@klivfy.com)' };
 const entity = async (id) => (await (await fetch(`https://www.wikidata.org/wiki/Special:EntityData/${id}.json`, { headers: UA, signal: AbortSignal.timeout(60000) })).json()).entities[id];
 const claim = (e, p) => e.claims?.[p]?.[0]?.mainsnak?.datavalue?.value;
 const label = (e) => e.labels?.pt?.value || e.labels?.en?.value;

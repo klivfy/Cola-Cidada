@@ -16,7 +16,7 @@ import { birthplace } from './build-stf.mjs';
 import { readJson } from './build-fotos.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const UA = { 'User-Agent': 'MonitorCidadao/1.0 (https://github.com/klivfy/Cola-Cidada; contato@klivfy.com.br)' };
+const UA = { 'User-Agent': 'MonitorCidadao/1.0 (https://github.com/klivfy/Cola-Cidada; contato@klivfy.com)' };
 const COURTS = ['stj', 'tst', 'stm', 'tse', 'cnj'];
 const FREE = /^(Public domain|CC0|CC BY(-SA)?|Attribution)/i;
 
