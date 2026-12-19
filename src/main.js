@@ -147,10 +147,6 @@ function shell() {
               <span class="mi" aria-hidden="true">install_mobile</span>
               <span>Instalar Aplicativo</span>
             </button>
-
-            <small class="muted u-fs-13 u-p-0-4">
-              © ${new Date().getFullYear()} ${COMPANY_NAME}
-            </small>
           </div>
         </aside>
 

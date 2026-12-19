@@ -2681,7 +2681,7 @@ a.card:active {
   scrollbar-width: none;
 }
 #painel-power::-webkit-scrollbar { display: none; }
-#painel-power .chip { flex: none; }
+#painel-power .chip { flex: 1 1 0; min-width: max-content; justify-content: center; }
 #painel-power[hidden] {
   display: none;
 }
@@ -3155,3 +3155,9 @@ img.avatar {
 .cookie-table thead th { position: static; }
 .cookie-policy code { overflow-wrap: anywhere; }
 .cookie-policy a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Painel: botão da ficha centrado no box (sem folga do gap), campos mais espaçados e filtros de poder uniformes */
+.painel-open { gap: 0; }
+#sv { margin-bottom: 1rem; }
+.painel-field .label { margin-bottom: 0.5rem; }
+.painel-filters { margin-top: 0.25rem; }
