@@ -1,5 +1,5 @@
 // Política de Cookies. Texto-fonte em docs/politica-de-cookies.md: mantenha os dois alinhados.
-import { APP_NAME, COMPANY_NAME, PRIVACY_EMAIL, SITE_ORIGIN } from '../brand.js';
+import { APP_NAME, COMPANY_ADDRESS, COMPANY_CNPJ, COMPANY_LEGAL_NAME, PRIVACY_EMAIL, SITE_ORIGIN } from '../brand.js';
 
 export const COOKIES_UPDATED = '19 de dezembro de 2026';
 
@@ -105,7 +105,7 @@ export function render(root) {
         <h2 class="h2" id="ck-7">7. Alterações e contato</h2>
         <p>Podemos atualizar esta política quando o app mudar. A <b>data no topo</b> mostra a versão atual. Mudança que passe a usar uma nova categoria de cookies só vale depois de novo pedido de consentimento, e o banner volta a aparecer.</p>
         <p><b>Encarregado de dados (DPO) e canal de privacidade:</b> <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>. Você pode pedir informações, acesso, correção, eliminação ou revogação de consentimento (art. 18 da LGPD). Se não for atendido, pode reclamar à <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">ANPD</a>.</p>
-        <p class="muted">Controlador: ${COMPANY_NAME}, responsável pelo ${APP_NAME}.</p>
+        <p class="muted">Controlador: ${COMPANY_LEGAL_NAME}, CNPJ ${COMPANY_CNPJ}, ${COMPANY_ADDRESS}. Responsável pelo ${APP_NAME}.</p>
       </section>
     </div>`;
 }
