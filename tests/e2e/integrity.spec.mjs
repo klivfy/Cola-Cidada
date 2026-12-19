@@ -129,3 +129,14 @@ test('primeira visita não mostra o resumo', async ({ page }) => {
   await go(page, 'inicio');
   await expect(page.locator('#since-card')).toHaveCount(0);
 });
+
+test('apagar dados locais remove também o marco da última visita', async ({ page }) => {
+  await seed(page);
+  await go(page, 'perfil');
+  expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:visit'))).not.toBeNull();
+  page.once('dialog', (d) => d.accept());
+  await page.locator('#purge').click();
+  await expect(page.locator('body')).toContainText('Dados locais apagados');
+  expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:visit'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:v1'))).toBeNull();
+});

@@ -14,6 +14,8 @@ Atualização de 19/12/2026 (M12, M13): `scripts/validate-data.mjs` valida os re
 
 Atualização de 19/12/2026 (N01, primeira entrega na web): o Resumo mostra "Desde sua última visita" com os alertas já verificados no aparelho depois da visita anterior, agrupados por tipo e pessoa, sem duplicatas e com aviso de que a consulta ao Congresso continua manual. O marco da visita fica só no aparelho, fora do backup. Pendente: paridade no Expo e inclusão de votações do feed que ainda não viraram alerta.
 
+Atualização de 19/12/2026 (M27, parcial): o service worker só guarda arquivos do próprio site, limita o cache extra a 120 arquivos (o shell fica) e passa direto para a rede as outras origens (Tesouro, PNCP, Commons) e pedidos que não são GET; "Apagar dados locais" remove também o marco da última visita e o texto explica que o cache offline só tem arquivos públicos. Verificado em `tests/unit/sw-cache.test.mjs`. Pendente: orçamento por tipo de arquivo e política de expiração por versão de dados.
+
 ## 1. Diagnóstico do projeto
 
 A aplicação tem duas interfaces: PWA em JavaScript/CSS, sem bundler, e Expo SDK 57 com React Native/TypeScript. Ambas consultam fontes públicas e mantêm a lista de acompanhamento no aparelho. Já existem Painel Público, perfis, acompanhamento, votações da Câmara e Senado, comparação entre deputados, alertas, contas públicas, contratos do PNCP, emendas, créditos de imagens e temas claro/escuro. Na web também existem backup JSON, relatório para impressão/PDF, cards de compartilhamento e ferramentas de análise textual.
