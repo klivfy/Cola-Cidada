@@ -122,7 +122,7 @@ function bodyCard(b, i) {
       }
       ${
         safeUrl(b.portal)
-          ? `<a class="btn ghost sm" href="${esc(safeUrl(b.portal))}" target="_blank" rel="noopener noreferrer">${esc(b.portalLabel)}<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-15" aria-hidden="true">open_in_new</span></a>`
+          ? `<a class="btn ghost sm" href="${esc(safeUrl(b.portal))}" target="_blank" rel="noopener noreferrer">${esc(b.portalLabel)}<span class="sr-only"> (abre em nova aba)</span><span class="mi u-fs-16" aria-hidden="true">open_in_new</span></a>`
           : ''
       }
     </div>

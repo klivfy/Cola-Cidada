@@ -113,7 +113,7 @@ function shell() {
               <span class="mi u-fs-18" aria-hidden="true">person</span>
             </div>
             <div class="user-text">
-              <b class="u-fs-12">Meu Perfil</b>
+              <b class="u-fs-13">Meu Perfil</b>
               <span class="xs muted">Dados neste aparelho</span>
             </div>
           </a>
@@ -148,7 +148,7 @@ function shell() {
               <span>Instalar Aplicativo</span>
             </button>
 
-            <small class="muted u-fs-10_5 u-p-0-4">
+            <small class="muted u-fs-13 u-p-0-4">
               © ${new Date().getFullYear()} ${COMPANY_NAME}
             </small>
           </div>
@@ -182,7 +182,7 @@ function shell() {
       <footer class="footer-corporate no-print" role="contentinfo">
         <div class="footer-inner u-maxw-1400 u-m-0-auto">
           <div class="footer-bottom u-border-none u-pt-0">
-            <div class="u-fs-12">© ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}</div>
+            <div class="u-fs-13">© ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}</div>
             <div class="footer-badges">
               <a class="footer-email" href="#/cookies">Política de Cookies</a>
               <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>

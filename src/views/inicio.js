@@ -147,7 +147,7 @@ export async function render(root) {
             .map((p) => {
               const shown = voteDisplay(v.byPol[p.id]);
               return `
-                <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-12 u-gap-8">
+                <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-13 u-gap-8">
                   <b>${esc(p.name.split(' ')[0])}</b>
                   <span class="xs muted">(${esc(p.party)}/${esc(p.uf)})</span>
                   <span class="vote ${shown.css}">${esc(shown.label)}</span>
@@ -176,7 +176,7 @@ export async function render(root) {
             .map((s) => {
               const shown = voteDisplay(v.bySenator[s.id]);
               return `
-                <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-12 u-gap-8">
+                <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-13 u-gap-8">
                   <b>${esc(s.name.split(' ')[0])}</b>
                   <span class="xs muted">(${esc(s.party)}/${esc(s.uf)})</span>
                   <span class="vote ${shown.css}">${esc(shown.label)}</span>
@@ -213,7 +213,7 @@ export async function render(root) {
                 <span class="chip ${it.type === 'senado' ? 'blue' : 'green'}">${esc(it.badge)}</span>
                 <span class="xs muted">${fmtDate(it.date)}</span>
               </div>
-              <h3 class="u-fs-14_5 u-fw-600 u-lh-1_4">${esc(it.title)}</h3>
+              <h3 class="u-fs-14 u-fw-600 u-lh-1_4">${esc(it.title)}</h3>
               <div class="stack u-gap-6">
                 <span class="xs muted u-fw-700 u-tt-uppercase">Como votaram quem você acompanha</span>
                 <div class="row u-gap-8">

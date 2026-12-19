@@ -11,7 +11,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
     ? `
     <div class="stat u-p-10">
       <span>${senate ? 'Presença nas Votações Nominais' : 'Presença em Sessões Deliberativas'}</span>
-      <b class="u-fs-22 u-c-primary">${a.rate}%</b>
+      <b class="u-fs-24 u-c-primary">${a.rate}%</b>
       <span class="xs muted">${a.presences} de ${a.sessions} ${esc(unit)} (${esc(fmtDate(a.from))} a ${esc(fmtDate(a.to))})</span>
       ${
         senate
@@ -28,7 +28,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
     <div class="grid u-cols-1fr-1fr u-gap-8">
       <div class="stat u-p-10">
         <span>Votos Alinhados à Bancada</span>
-        <b class="u-fs-22 u-c-text">${f.rate}%</b>
+        <b class="u-fs-24 u-c-text">${f.rate}%</b>
         <span class="xs muted">${f.aligned} de ${f.measured} votações com orientação clara</span>
       </div>
       <div class="stat u-p-10">

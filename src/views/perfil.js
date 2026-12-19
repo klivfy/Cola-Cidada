@@ -91,7 +91,7 @@ export function render(root) {
         <div class="user-quick-card u-mb-12" aria-hidden="true">
           <span class="mi citizen-shield" aria-hidden="true">shield</span>
           <div class="u-flex-1">
-            <b class="u-fs-11_5 u-d-block">Dados só neste aparelho</b>
+            <b class="u-fs-13 u-d-block">Dados só neste aparelho</b>
             <span class="xs muted">Lista, alertas e preferências não saem do aparelho</span>
           </div>
         </div>
