@@ -1,6 +1,7 @@
-const CACHE_NAME = 'monitor-cidadao-v61';
+const CACHE_NAME = 'monitor-cidadao-v62';
 // Fotos/bandeiras em cache separado: não competem com o shell nem com JSON no limite de runtime.
-const PHOTOS_CACHE = 'monitor-cidadao-fotos-v61';
+const PHOTOS_CACHE = 'monitor-cidadao-fotos-v62';
+// Além do app shell, guarda no máximo este número de arquivos do próprio site (o resto é descartado, o mais antigo primeiro).
 const MAX_RUNTIME_ENTRIES = 120;
 const MAX_PHOTO_ENTRIES = 400;
 // Shell mínimo para a rota padrão (Painel). Demais views/JSON pesados entram sob demanda.
@@ -32,6 +33,7 @@ const APP_SHELL = [
   '/src/refresh.js',
   '/src/visit.js',
   '/src/provenance.js',
+  '/src/saved-views.js',
   '/src/data/executivo.json',
   '/src/data/stf.json',
   '/src/data/entes.json',

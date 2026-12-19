@@ -157,7 +157,7 @@ export default function PerfilScreen() {
             {pasted.trim() ? (
               preview ? (
                 <ThemedText type="small" accessibilityLiveRegion="polite">
-                  Esta cópia tem {preview.politicians} acompanhados, {preview.alerts} alertas e domicílio {preview.domicile}. Restaurar substitui os dados atuais deste aparelho.
+                  Esta cópia tem {preview.politicians} acompanhados, {preview.alerts} alertas, {preview.saved} registros guardados, {preview.queries} consultas salvas e domicílio {preview.domicile}. Restaurar substitui os dados atuais deste aparelho.
                 </ThemedText>
               ) : (
                 <ThemedText type="small" accessibilityRole="alert">Esse texto não é uma cópia válida. Nada foi alterado.</ThemedText>

@@ -87,9 +87,22 @@ export interface Prefs {
   notify?: boolean;
 }
 
+/** Registro guardado para ler depois; mesmo formato do backup da web. */
+export interface SavedItem {
+  id: string;
+  kind: string;
+  title: string;
+  url?: string | null;
+  source?: string | null;
+  savedAt?: string;
+}
+
 export interface AppState {
   politicians: Politician[];
   alerts: Alert[];
+  saved: SavedItem[];
+  /** consultas salvas na web: o app só as preserva no backup, sem tela própria */
+  queries: unknown[];
   prefs: Prefs;
   domicile: { state: string; city: string };
 }

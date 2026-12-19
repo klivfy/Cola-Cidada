@@ -6,6 +6,7 @@ import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
 import { safeUrl } from '../urls.js';
 import { pageTitle } from '../brand.js';
+import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 
 // Refresh de roster no boot não remonta o Comparador (evita segunda tempestade de API).
 export function onStore() {}
@@ -231,6 +232,8 @@ export async function render(root) {
         </fieldset>
       </details>
     </div>
+
+    ${savedViewsHtml()}
 
     ${followedList(politicians)}
 
@@ -478,6 +481,18 @@ export async function render(root) {
       activeTheme = btn.dataset.filter;
       applyFilters();
     };
+  });
+
+  bindSavedViews(root, 'comparador', {
+    read: () => ({ house, theme: activeTheme, q: filterInput.value }),
+    apply: (f) => {
+      if (job !== 'votacoes') $('#job-tabs [data-job="votacoes"]', root)?.click();
+      if (f.house && f.house !== house) $(`#house-tabs [data-house="${f.house}"]`, root)?.click();
+      filterInput.value = f.q || '';
+      const chip = $(`#theme-chips [data-filter="${f.theme || 'all'}"]`, root);
+      if (chip) chip.click();
+      applyFilters();
+    },
   });
 
   // Lista completa de votos: montada só quando a pessoa abre (centenas de nomes por votação)

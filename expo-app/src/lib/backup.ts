@@ -1,4 +1,4 @@
-import type { Alert, AppState, Politician } from './types';
+import type { Alert, AppState, Politician, SavedItem } from './types';
 import { defaultPrefs } from './state';
 
 // Mesmo formato do backup da web (schemaVersion 1): os mesmos dados pessoais vão e voltam entre os dois apps.
@@ -42,23 +42,32 @@ export function parseBackup(json: string): AppState {
   for (const a of alerts) {
     if (!record(a) || typeof a.id !== 'string' || typeof a.text !== 'string' || (a.url != null && !httpUrl(a.url))) throw new Error('Alerta inválido');
   }
+  const saved = value.saved ?? [];
+  if (!Array.isArray(saved) || saved.length > 200 || saved.some((r) => !record(r) || typeof r.id !== 'string' || typeof r.title !== 'string' ||
+      typeof r.kind !== 'string' || (r.url != null && !httpUrl(r.url)))) throw new Error('Registro guardado inválido');
+  const queries = value.queries ?? [];
+  if (!Array.isArray(queries) || queries.length > 20 || queries.some((q) => !record(q) || typeof q.id !== 'string' || typeof q.name !== 'string' || !record(q.filters))) throw new Error('Consulta salva inválida');
   if (value.prefs != null && (!record(value.prefs) || Object.values(value.prefs).some((v) => typeof v !== 'boolean'))) throw new Error('Preferências inválidas');
   const d = value.domicile;
   if (d != null && (!record(d) || typeof d.state !== 'string' || typeof d.city !== 'string')) throw new Error('Domicílio inválido');
   return {
     politicians: value.politicians as unknown as Politician[],
     alerts: alerts as unknown as Alert[],
+    saved: saved as unknown as SavedItem[],
+    queries,
     prefs: { ...defaultPrefs(), ...((value.prefs as object | undefined) ?? {}) },
     domicile: d ? { state: String(d.state), city: String(d.city) } : { state: 'SP', city: 'São Paulo' },
   };
 }
 
-export function previewBackup(json: string): { politicians: number; alerts: number; domicile: string } | null {
+export function previewBackup(json: string): { politicians: number; alerts: number; saved: number; queries: number; domicile: string } | null {
   try {
     const s = parseBackup(json);
     return {
       politicians: s.politicians.length,
       alerts: s.alerts.length,
+      saved: s.saved.length,
+      queries: s.queries.length,
       domicile: s.domicile.state ? `${s.domicile.city || '—'} - ${s.domicile.state}` : 'não definido',
     };
   } catch {
