@@ -23,6 +23,12 @@ import { openAnalysisModal } from '../analysis.js';
 import { currentLegislatureLabel } from '../legislature.js';
 import { safeUrl } from '../urls.js';
 import { APP_NAME } from '../brand.js';
+import { summarizeExpenses, expenseSampleText, fmtQueried } from '../provenance.js';
+
+// Reembolsos CEAP pedidos à Câmara por consulta: a soma exibida é desta amostra, não da legislatura inteira.
+const EXPENSE_SAMPLE = 80;
+const CAMARA_EXPENSES_LINK =
+  '<a href="https://www.camara.leg.br/transparencia/gastos-parlamentares" target="_blank" rel="noopener noreferrer">Câmara dos Deputados (cota parlamentar)<span class="sr-only"> (abre em nova aba)</span></a>';
 
 export function politicianCard(p, { heading = 3 } = {}) {
   const isState =
@@ -183,13 +189,13 @@ function cityFactsHtml(c, ano, popAno, em) {
     ['Posição no estado (PIB)', place],
     [`PIB (${ano})`, compactBrl.format(c.pib)],
     [`População (Censo ${popAno})`, c.populacao ? c.populacao.toLocaleString('pt-BR') : 'não informada'],
-    ['PIB por habitante', c.pibPerCapita ? brl(c.pibPerCapita) : 'não informado'],
+    [`PIB por habitante (PIB ${ano} ÷ população ${popAno})`, c.pibPerCapita ? brl(c.pibPerCapita) : 'não informado'],
   ];
   return `
     <section class="card soft stack u-gap-8 u-p-14" aria-labelledby="city-facts-title">
       <h3 class="sm u-fw-700" id="city-facts-title">A cidade: ${esc(c.nome)}</h3>
       <dl class="office-list">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      <p class="xs muted">Fonte: IBGE (PIB dos Municípios e Censo Demográfico).</p>
+      <p class="xs muted">Fonte: <a href="https://www.ibge.gov.br/cidades-e-estados" target="_blank" rel="noopener noreferrer">IBGE<span class="sr-only"> (abre em nova aba)</span></a> (PIB dos Municípios ${esc(ano)} e Censo Demográfico ${esc(popAno)}). Os anos diferem porque o IBGE publica as duas pesquisas em ciclos próprios.</p>
       ${cityEmendasHtml(em)}
     </section>`;
 }
@@ -530,8 +536,8 @@ export async function openPoliticianDetails(p) {
           </div>
           <div class="stat u-p-10">
             <span>Patrimônio Declarado</span>
-            <b class="u-fs-18">${tse.declaredAssets != null ? brl(tse.declaredAssets) : 'Não declarado'}</b>
-            <span class="xs muted">Bens declarados no registro de candidatura</span>
+            <b class="u-fs-18">${tse.declaredAssets != null ? brl(tse.declaredAssets) : 'Não informado na base local'}</b>
+            <span class="xs muted">Bens declarados ao TSE no registro de candidatura de ${esc(tse.electionYear)}; não reflete o patrimônio atual</span>
           </div>
         </div>
         <div class="row between sm u-bg-s2 u-p-8-12 u-br-r-sm">
@@ -613,31 +619,28 @@ export async function openPoliticianDetails(p) {
 
     // 1. Carrega Gastos CEAP
     try {
-      const expenses = await deputyExpenses(p.camaraId, 80);
+      const expenses = await deputyExpenses(p.camaraId, EXPENSE_SAMPLE);
+      const consultedAt = new Date().toISOString();
       if (!expenses.length) {
-        paneGastos.innerHTML = '<p class="muted">Nenhum reembolso da cota parlamentar registrado nesta legislatura.</p>';
+        paneGastos.innerHTML = `<p class="muted">Nenhum reembolso da cota parlamentar registrado nesta legislatura.</p>
+          <p class="xs muted">Fonte: ${CAMARA_EXPENSES_LINK}, consultado em ${esc(fmtQueried(consultedAt))}.</p>`;
       } else {
-        const total = expenses.reduce((acc, x) => acc + (x.value || 0), 0);
-        const categories = {};
-        for (const x of expenses) {
-          categories[x.type] = (categories[x.type] || 0) + (x.value || 0);
-        }
-        const topCategories = Object.entries(categories)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 4);
+        const sum = summarizeExpenses(expenses, { requested: EXPENSE_SAMPLE });
+        const topCategories = sum.categories.slice(0, 4);
 
         paneGastos.innerHTML = `
           <div class="card soft row between u-p-14 u-bg-primary-soft">
             <div>
-              <span class="xs muted u-tt-uppercase u-fw-700">Soma dos Reembolsos Consultados</span>
-              <h2 class="u-fs-22 u-c-primary u-fw-800 u-mt-2">${brl(total)}</h2>
-              <span class="xs muted">Base: Últimos ${expenses.length} reembolsos registrados na Câmara</span>
+              <span class="xs muted u-tt-uppercase u-fw-700">${sum.partial ? 'Soma parcial dos reembolsos consultados' : 'Soma dos reembolsos da legislatura'}</span>
+              <h2 class="u-fs-22 u-c-primary u-fw-800 u-mt-2">${brl(sum.total)}</h2>
+              <span class="xs muted" id="ceap-sample">${esc(expenseSampleText(sum))}${sum.partial ? ' Não é o total da legislatura.' : ''}</span>
             </div>
             <span class="chip green">${currentLegislatureLabel()}</span>
           </div>
+          <p class="xs muted">Fonte: ${CAMARA_EXPENSES_LINK}, consultado em ${esc(fmtQueried(consultedAt))}. Valor líquido reembolsado; um valor alto não indica irregularidade.</p>
 
           <div>
-            <span class="sm muted u-fw-700">Principais Áreas de Despesa:</span>
+            <span class="sm muted u-fw-700">Principais áreas de despesa nesta amostra:</span>
             <div class="stack u-gap-6 u-mt-6">
               ${topCategories
                 .map(
@@ -665,7 +668,7 @@ export async function openPoliticianDetails(p) {
                 <div class="card soft stack u-gap-4 u-p-10 ${isHigh ? 'u-bl-3-solid-tertiary' : 'u-bl-none'}">
                   <div class="row between">
                     <span class="sm u-fw-600">${esc(ex.supplier || 'Fornecedor')}</span>
-                    <b class="${isHigh ? 'u-c-tertiary' : 'u-c-text'}">${brl(ex.value || 0)}</b>
+                    <b class="${isHigh ? 'u-c-tertiary' : 'u-c-text'}">${typeof ex.value === 'number' ? brl(ex.value) : 'valor não informado'}</b>
                   </div>
                   <div class="row between xs muted">
                     <span class="truncate u-maxw-260">${esc(ex.type)}</span>

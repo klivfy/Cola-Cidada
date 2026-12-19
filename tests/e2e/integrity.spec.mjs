@@ -140,3 +140,26 @@ test('apagar dados locais remove também o marco da última visita', async ({ pa
   expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:visit'))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:v1'))).toBeNull();
 });
+
+test('gastos CEAP mostram soma parcial, período, consulta e valor ausente sem virar zero', async ({ page }) => {
+  const dados = Array.from({ length: 80 }, (_, i) => ({
+    ano: 2027, mes: 3, tipoDespesa: i % 2 ? 'COMBUSTÍVEIS E LUBRIFICANTES.' : 'PASSAGEM AÉREA',
+    nomeFornecedor: `Fornecedor ${i}`, dataDocumento: `2027-03-${String((i % 28) + 1).padStart(2, '0')}`,
+    valorLiquido: i === 0 ? null : 10, urlDocumento: null,
+  }));
+  await page.route('https://dadosabertos.camara.leg.br/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ dados: route.request().url().includes('/despesas') ? dados : [] }) })
+  );
+  await seed(page);
+  await go(page, 'meus-politicos');
+  await page.locator('[data-details]').first().click();
+  const pane = page.locator('#tab-gastos');
+  await expect(pane).toContainText('Soma parcial dos reembolsos consultados');
+  await expect(pane).toContainText('R$ 790,00');
+  await expect(page.locator('#ceap-sample')).toHaveText(
+    'Soma parcial dos 80 reembolsos mais recentes, de 01/03/2027 a 28/03/2027; 1 sem valor informado (fora da soma). Não é o total da legislatura.'
+  );
+  await expect(pane).toContainText('consultado em');
+  await expect(pane.locator('a[href^="https://www.camara.leg.br/"]')).toHaveCount(1);
+  await expect(pane).toContainText('valor não informado');
+});
