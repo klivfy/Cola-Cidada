@@ -52,3 +52,44 @@ export function resumoOrcamento(orgao, dados) {
 }
 
 export const pctTexto = (f) => (f == null ? 'não informado' : `${Math.round(f * 100).toLocaleString('pt-BR')}%`);
+
+// ---- Orçamento por Poder de estados, capitais e cidades-polo (src/data/orcamento-entes.json) ----
+// Gerado por scripts/build-orcamento-entes.mjs a partir da matriz orçamentária do Siconfi, conferida com o RREO.
+
+export const PODERES_ORC = [
+  { key: 'E', nome: 'Executivo' },
+  { key: 'L', nome: 'Legislativo', nota: 'inclui o tribunal de contas' },
+  { key: 'J', nome: 'Judiciário' },
+  { key: 'M', nome: 'Ministério Público' },
+  { key: 'D', nome: 'Defensoria Pública' },
+];
+
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/** Entes da UF na ordem estado, capital, polos. */
+export function entesOrcamentoDaUf(dados, uf) {
+  const ordem = { estado: 0, capital: 1, polo: 2 };
+  return (dados?.entes || []).filter((e) => e.uf === uf).sort((a, b) => ordem[a.tipo] - ordem[b.tipo] || a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+
+/** "acumulado em 2026 até outubro". A matriz é mensal: o saldo de outubro é o acumulado de janeiro a outubro. */
+export function competenciaEntes(dados) {
+  if (!dados?.ano || !Number.isInteger(dados?.mes)) return 'período não informado';
+  return `acumulado em ${dados.ano} até ${MESES[dados.mes - 1]}`;
+}
+
+/** Fração do ano até o fim do mês de referência (para ler a execução: 80% pago em outubro é o esperado). */
+export function fracaoDoAnoEntes(dados) {
+  if (!dados?.ano || !Number.isInteger(dados?.mes)) return null;
+  const fim = new Date(Date.UTC(dados.ano, dados.mes, 0)).toISOString().slice(0, 10);
+  return fracaoDoAno(dados.ano, fim);
+}
+
+/** Valores de um Poder prontos para a tela; sem dotação confirmada, os percentuais sobre ela ficam nulos. */
+export function resumoPoder(p) {
+  return {
+    pagoSobreAutorizado: fracao(p?.pago, p?.dotacaoAtualizada),
+    empenhadoSobreAutorizado: fracao(p?.empenhado, p?.dotacaoAtualizada),
+    liquidadoSobreAutorizado: fracao(p?.liquidado, p?.dotacaoAtualizada),
+  };
+}

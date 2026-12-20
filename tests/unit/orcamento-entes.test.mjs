@@ -1,0 +1,82 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { entesOrcamentoDaUf, competenciaEntes, fracaoDoAnoEntes, resumoPoder } from '../../src/orcamento.js';
+import { reduzirMsc, porPoder, conferir, montarEnte, competenciasCandidatas, totaisRreo } from '../../scripts/build-orcamento-entes.mjs';
+
+const dados = JSON.parse(readFileSync(new URL('../../src/data/orcamento-entes.json', import.meta.url), 'utf8'));
+
+const item = (conta, po, valor, natureza = 'C') => ({ conta_contabil: conta, poder_orgao: po, valor, natureza_conta: natureza, tipo_valor: 'ending_balance' });
+
+test('reduzirMsc soma por estágio e órgão', () => {
+  const r = reduzirMsc([item('622130100', '10111', 100), item('622130200', '10111', 50), item('622130400', '20211', 7)]);
+  assert.equal(r['emp|10111'], 150);
+  assert.equal(r['emp|20211'], 7);
+});
+
+test('porPoder agrupa pelo primeiro dígito do órgão', () => {
+  const g = porPoder({ 'emp|10111': 5, 'emp|10112': 3, 'emp|20211': 2, 'pag|10111': 4 });
+  assert.equal(g.poderes.E.empenhado, 8);
+  assert.equal(g.poderes.L.empenhado, 2);
+  assert.equal(g.poderes.E.pago, 4);
+});
+
+test('conferir aceita 1% e separa a dotação', () => {
+  const total = { dotacaoAtualizada: 120, empenhado: 100, liquidado: 90, pago: 80 };
+  const rreo = { dotacaoAtualizada: 100, empenhado: 100, liquidado: 90, pago: 80 };
+  const c = conferir(total, rreo);
+  assert.equal(c.ok, true);
+  assert.equal(c.dotacaoOk, false);
+  assert.equal(conferir({ ...total, pago: 70 }, rreo).ok, false);
+  assert.equal(conferir(total, null), null);
+});
+
+test('montarEnte: sem matriz ou sem RREO não mostra valores e explica', () => {
+  const ente = { chave: 'X', tipo: 'capital', nome: 'X', uf: 'AA', ibge: 1 };
+  const comp = { ano: 2026, mes: 10 };
+  assert.equal(montarEnte(ente, comp, { msc: null }).poderes, null);
+  const semRreo = montarEnte(ente, comp, { msc: { 'emp|10111': 1, 'atu|10111': 2 }, rreo: null });
+  assert.equal(semRreo.poderes, null);
+  assert.match(semRreo.aviso, /RREO/);
+});
+
+test('montarEnte esconde a dotação que não confere, mas mantém a execução', () => {
+  const ente = { chave: 'X', tipo: 'estado', nome: 'X', uf: 'AA', ibge: 1 };
+  const msc = { 'ini|10111': 10, 'atu|10111': 130, 'emp|10111': 100, 'liq|10111': 90, 'pag|10111': 80 };
+  const rreo = { dotacaoAtualizada: 100, empenhado: 100, liquidado: 90, pago: 80 };
+  const r = montarEnte(ente, { ano: 2026, mes: 10 }, { msc, rreo });
+  assert.equal(r.dotacao, false);
+  assert.equal(r.poderes.E.dotacaoAtualizada, null);
+  assert.equal(r.poderes.E.pago, 80);
+});
+
+test('competenciasCandidatas usa só bimestres fechados', () => {
+  assert.deepEqual(competenciasCandidatas(new Date('2026-12-20T00:00:00Z'), 3).map((c) => `${c.ano}-${String(c.mes).padStart(2, '0')}`), ['2026-10', '2026-08', '2026-06']);
+});
+
+test('totaisRreo lê TotalDespesas', () => {
+  const t = totaisRreo([{ cod_conta: 'TotalDespesas', coluna: 'DOTAÇÃO ATUALIZADA (c)', valor: 5 }, { cod_conta: 'TotalDespesas', coluna: 'DESPESAS PAGAS ATÉ O BIMESTRE', valor: 3 }]);
+  assert.equal(t.dotacaoAtualizada, 5);
+  assert.equal(t.pago, 3);
+});
+
+test('arquivo gerado: cobertura, avisos e ordem dos estágios', () => {
+  assert.equal(dados.entes.length, 105);
+  assert.ok(dados.entes.filter((e) => e.poderes).length >= 84);
+  for (const e of dados.entes) {
+    if (!e.poderes) { assert.ok(e.aviso, e.nome); continue; }
+    for (const [k, p] of Object.entries(e.poderes)) {
+      assert.ok(p.pago <= p.liquidado * 1.001 && p.liquidado <= p.empenhado * 1.001, `${e.nome}/${k}`);
+      if (e.dotacao === false) assert.equal(p.dotacaoAtualizada, null);
+    }
+    if (e.tipo !== 'estado') assert.equal(e.poderes.J, undefined, `${e.nome}: município sem Judiciário`);
+  }
+});
+
+test('helpers de tela', () => {
+  assert.deepEqual(entesOrcamentoDaUf(dados, 'SP').map((e) => e.tipo), ['estado', 'capital', 'polo', 'polo']);
+  assert.equal(competenciaEntes(dados), 'acumulado em 2026 até outubro');
+  assert.ok(Math.abs(fracaoDoAnoEntes(dados) - 304 / 365) < 0.01);
+  assert.equal(resumoPoder({ pago: 50, dotacaoAtualizada: null }).pagoSobreAutorizado, null);
+  assert.equal(resumoPoder({ pago: 50, dotacaoAtualizada: 100 }).pagoSobreAutorizado, 0.5);
+});

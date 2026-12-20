@@ -13,6 +13,10 @@ import {
   type Ente, type FunctionKey, type PowerData, type PowerKey,
 } from '@/lib/poderes';
 import { formatDate } from '@/lib/mandate';
+import {
+  competenciaEntes, entesOrcamentoDaUf, fracaoDoAnoEntes, ORCAMENTO_ENTES, PODERES_ORC, resumoPoder, type EnteOrcamento, type ValoresPoder,
+} from '@/lib/orcamento-entes';
+import { pctTexto } from '@/lib/orcamento';
 import { useStore } from '@/lib/store';
 
 const pct = (v: number | null) => (v == null ? 'não informado' : `${v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`);
@@ -92,6 +96,57 @@ function FunctionBlock({ f }: { f: Ente['funcoes'] }) {
   );
 }
 
+function OrcamentoPoder({ nome, nota, p }: { nome: string; nota?: string; p: ValoresPoder }) {
+  const r = resumoPoder(p);
+  const esperado = fracaoDoAnoEntes();
+  const autorizado = p.dotacaoAtualizada;
+  return (
+    <View
+      style={styles.block}
+      accessible
+      accessibilityLabel={`${nome}: ${autorizado != null ? `autorizado ${money(autorizado)}, ` : ''}empenhado ${money(p.empenhado)}, liquidado ${money(p.liquidado)}, pago ${money(p.pago)}`}>
+      <ThemedText type="smallBold">{nome}{nota ? ` (${nota})` : ''}</ThemedText>
+      {autorizado != null ? <ThemedText type="small">Autorizado no ano: <ThemedText type="smallBold">{money(autorizado)}</ThemedText></ThemedText> : null}
+      <ThemedText type="small">Empenhado: <ThemedText type="smallBold">{money(p.empenhado)}</ThemedText></ThemedText>
+      <ThemedText type="small">Liquidado: <ThemedText type="smallBold">{money(p.liquidado)}</ThemedText></ThemedText>
+      <ThemedText type="small">Pago: <ThemedText type="smallBold">{money(p.pago)}</ThemedText></ThemedText>
+      {r.pagoSobreAutorizado != null ? (
+        <>
+          <ProgressBar pct={Math.min(100, r.pagoSobreAutorizado * 100)} label={`${nome}: pago sobre o autorizado`} />
+          <ThemedText type="small" themeColor="textSecondary">
+            Pago: {pctTexto(r.pagoSobreAutorizado)} do autorizado no ano. Até esse mês, {pctTexto(esperado)} do ano já tinha passado.
+          </ThemedText>
+        </>
+      ) : (
+        <ThemedText type="small" themeColor="textSecondary">Dotação autorizada não confirmada no relatório bimestral (RREO): só a execução é mostrada.</ThemedText>
+      )}
+    </View>
+  );
+}
+
+function OrcamentoCard({ e }: { e: EnteOrcamento }) {
+  const theme = useTheme();
+  const city = e.tipo === 'capital' || e.tipo === 'polo';
+  return (
+    <View style={[styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
+      <View>
+        <ThemedText type="smallBold" accessibilityRole="header">{e.nome}{city && e.uf ? ` — ${e.uf}` : ''}</ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">{kindLabel(e as unknown as Ente)}</ThemedText>
+      </View>
+      {e.poderes ? (
+        <>
+          {PODERES_ORC.filter((w) => e.poderes && w.key in e.poderes).map((w) => (
+            <OrcamentoPoder key={w.key} nome={w.nome} nota={w.nota} p={e.poderes![w.key]!} />
+          ))}
+          {city ? <ThemedText type="small" themeColor="textSecondary">Município não tem Judiciário próprio: a Justiça local é do estado.</ThemedText> : null}
+        </>
+      ) : (
+        <ThemedText type="small" themeColor="textSecondary">{e.aviso} Isso não significa gasto zero.</ThemedText>
+      )}
+    </View>
+  );
+}
+
 function EnteCard({ e }: { e: Ente }) {
   const theme = useTheme();
   const city = e.tipo === 'capital' || e.tipo === 'polo';
@@ -114,7 +169,7 @@ export default function PoderesScreen() {
   const theme = useTheme();
   const { state } = useStore();
   const home = (state.domicile?.state || 'SP').toUpperCase();
-  const [tab, setTab] = useState<'estado' | 'comparar'>('estado');
+  const [tab, setTab] = useState<'estado' | 'orcamento' | 'comparar'>('estado');
   const [uf, setUf] = useState(home);
   const [measure, setMeasure] = useState<string>('p:E');
   const [kind, key] = measure.split(':') as ['p' | 'f', string];
@@ -128,20 +183,36 @@ export default function PoderesScreen() {
       subtitle="Quanto o Executivo, o Legislativo e o Judiciário gastam com pessoal na União, nos estados, nas capitais e nas duas maiores cidades de cada estado, e quanto do limite da Lei de Responsabilidade Fiscal isso já consome.">
       <View style={styles.row}>
         <Chip label="Por estado e cidades" on={tab === 'estado'} onPress={() => setTab('estado')} />
+        <Chip label="Orçamento por Poder" on={tab === 'orcamento'} onPress={() => setTab('orcamento')} />
         <Chip label="Comparar estados" on={tab === 'comparar'} onPress={() => setTab('comparar')} />
       </View>
 
-      {tab === 'estado' ? (
+      {tab === 'estado' || tab === 'orcamento' ? (
         <>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel="Estado" contentContainerStyle={styles.chips}>
             {UNITS.map((u) => (
               <Chip key={u.uf} label={u.uf} on={u.uf === uf} onPress={() => setUf(u.uf)} />
             ))}
           </ScrollView>
-          <ThemedText type="smallBold" accessibilityLiveRegion="polite">A União e, em {ufName(uf)}, o governo, a capital e as duas maiores cidades</ThemedText>
-          {entesFor(uf).map((e) => (
-            <EnteCard key={e.chave} e={e} />
-          ))}
+          {tab === 'orcamento' ? (
+            <>
+              <ThemedText type="smallBold" accessibilityLiveRegion="polite">Orçamento por Poder em {ufName(uf)}, {competenciaEntes()}</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">Valores em reais, sem correção pela inflação.</ThemedText>
+              {entesOrcamentoDaUf(uf).map((e) => (
+                <OrcamentoCard key={e.chave} e={e} />
+              ))}
+              <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL(ORCAMENTO_ENTES.fonte.url)} accessibilityRole="link">
+                Fonte: {ORCAMENTO_ENTES.fonte.nome}, dados de {formatDate(ORCAMENTO_ENTES.geradoEm)}. {ORCAMENTO_ENTES.fonte.cobertura} {ORCAMENTO_ENTES.fonte.limitacoes.join(' ')} Toque para abrir o Siconfi.
+              </ThemedText>
+            </>
+          ) : (
+            <>
+              <ThemedText type="smallBold" accessibilityLiveRegion="polite">A União e, em {ufName(uf)}, o governo, a capital e as duas maiores cidades</ThemedText>
+              {entesFor(uf).map((e) => (
+                <EnteCard key={e.chave} e={e} />
+              ))}
+            </>
+          )}
         </>
       ) : (
         <>
@@ -193,9 +264,9 @@ export default function PoderesScreen() {
         </>
       )}
 
-      <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL(SICONFI_URL)} accessibilityRole="link">
+      {tab === 'orcamento' ? null : <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL(SICONFI_URL)} accessibilityRole="link">
         Dados que cada ente entrega ao Tesouro Nacional (Siconfi): Relatório de Gestão Fiscal (RGF, Anexo 01) para o pessoal de cada Poder e Declaração de Contas Anuais (DCA, Anexo I-E) para a despesa por função, consultados em {formatDate(PODERES_GERADO_EM)}. É a despesa líquida com pessoal (ativos, aposentados e pensionistas, descontadas as parcelas que a lei exclui), e não o gasto total do Poder: custeio e investimentos não entram. Cada ente informa o próprio limite; quando ele aparece acima de 100%, é o que consta no relatório entregue. Toque para abrir o Siconfi.
-      </ThemedText>
+      </ThemedText>}
     </Screen>
   );
 }

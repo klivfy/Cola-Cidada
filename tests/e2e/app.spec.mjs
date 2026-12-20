@@ -899,6 +899,28 @@ test.describe('fluxos', () => {
     await expect(page.locator('#poderes-body')).toContainText('Função não é Poder');
   });
 
+  test('orçamento por Poder: estado, capital e cidades-polo com fonte, competência e limitações', async ({ page }) => {
+    await seed(page);
+    await go(page, 'poderes');
+    await page.locator('#poderes-tabs [data-tab=orcamento]').click();
+    await page.locator('#poderes-uf').selectOption('SP');
+    await expect(page.locator('.poder-card .painel-name')).toHaveText(['São Paulo', 'São Paulo — SP', 'Guarulhos — SP', 'Osasco — SP']);
+    await expect(page.locator('#poderes-body')).toContainText('acumulado em 2026 até outubro');
+    const sp = page.locator('.poder-card').first();
+    for (const poder of ['Executivo', 'Legislativo', 'Judiciário', 'Ministério Público', 'Defensoria Pública']) await expect(sp.getByRole('heading', { name: poder })).toBeVisible();
+    await expect(sp).toContainText('Autorizado no ano');
+    await expect(sp).toContainText('Pago');
+    const osasco = page.locator('.poder-card').nth(3);
+    await expect(osasco.getByRole('heading', { name: 'Judiciário' })).toHaveCount(0);
+    await expect(osasco).toContainText('não tem Judiciário próprio');
+    await page.locator('#poderes-body details summary').click();
+    await expect(page.locator('#poderes-body details')).toContainText('Siconfi');
+    await expect(page.locator('#poderes-body details')).toContainText('Valores nominais');
+    // ente sem relatório: aviso no lugar dos números
+    await page.locator('#poderes-uf').selectOption('AP');
+    await expect(page.locator('.poder-card', { hasText: 'Macapá' })).toContainText('Isso não significa gasto zero');
+  });
+
   test.describe('data do mandato no fuso de São Paulo', () => {
     test.use({ timezoneId: 'America/Sao_Paulo' });
 

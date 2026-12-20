@@ -20,6 +20,7 @@ export const DATASETS = {
   deputados: { path: 'src/data/deputados.json', minDeputados: 500 },
   senadores: { path: 'src/data/senadores.json', minSenadores: 70 },
   orcamento: { path: 'src/data/orcamento-uniao.json', minOrgaos: 10 },
+  orcamentoEntes: { path: 'src/data/orcamento-entes.json', minEntes: 84 },
 };
 
 /** Valores acumulados no ano não caem de uma geração para outra; acima disto é estorno grande ou consulta errada. */
@@ -36,7 +37,7 @@ function checkDrop(issues, label, next, prev) {
 }
 
 /**
- * @param {'ceaps'|'poderes'|'emendas'|'deputados'|'senadores'|'orcamento'} name
+ * @param {'ceaps'|'poderes'|'emendas'|'deputados'|'senadores'|'orcamento'|'orcamentoEntes'} name
  * @param {any} next conteúdo gerado
  * @param {any} [prev] versão anterior (opcional)
  * @param {{ today?: string, maxAgeDays?: number }} [opts]
@@ -92,6 +93,8 @@ export function validateDataset(name, next, prev, { today = new Date().toISOStri
     checkDrop(issues, 'senadores', n, count(prev?.senadores));
   } else if (name === 'orcamento') {
     validateOrcamento(issues, next, prev, rule);
+  } else if (name === 'orcamentoEntes') {
+    validateOrcamentoEntes(issues, next, prev, rule);
   }
   return issues;
 }
@@ -130,6 +133,61 @@ function validateOrcamento(issues, next, prev, rule) {
   }
   if (prev && Number.isInteger(prev.ano) && Number.isInteger(next.ano) && next.ano < prev.ano) issues.push(`ano voltou de ${prev.ano} para ${next.ano}`);
   for (const p of prev?.orgaos || []) if (p?.chave && !chaves.has(p.chave)) issues.push(`${p.nome || p.chave} sumiu do resumo`);
+}
+
+/** Diferença aceita entre a soma dos Poderes (MSC) e o total do RREO, a mesma de scripts/build-orcamento-entes.mjs. */
+// O gerador arredonda a diferença a 5 casas; a folga evita reprovar o que ele aceitou no limite.
+const TOLERANCIA_RREO = 0.0101;
+
+function validateOrcamentoEntes(issues, next, prev, rule) {
+  const entes = Array.isArray(next.entes) ? next.entes : [];
+  const comValores = entes.filter((e) => e?.poderes);
+  if (comValores.length < rule.minEntes) issues.push(`só ${comValores.length} entes com valores (mínimo ${rule.minEntes})`);
+  if (!Number.isInteger(next.ano) || !Number.isInteger(next.mes) || next.mes < 1 || next.mes > 12) issues.push('ano ou mês da competência ausente');
+  else if (next.competencia !== `${next.ano}-${String(next.mes).padStart(2, '0')}`) issues.push('competencia não bate com ano e mês');
+  if (isDate(next.geradoEm) && Number.isInteger(next.ano) && next.ano > Number(next.geradoEm.slice(0, 4))) issues.push('competência no futuro');
+  if (!next.fonte?.url || !next.fonte?.nome) issues.push('fonte sem nome ou endereço');
+  const chaves = new Set();
+  for (const e of entes) {
+    const nome = e?.nome || e?.chave || '?';
+    if (!e?.chave || !e?.nome || !['estado', 'capital', 'polo'].includes(e?.tipo)) issues.push(`${nome}: sem chave, nome ou tipo`);
+    if (chaves.has(e?.chave)) issues.push(`${nome}: chave repetida`);
+    chaves.add(e?.chave);
+    if (!e?.poderes) {
+      if (!e?.aviso) issues.push(`${nome}: sem valores e sem aviso do motivo`);
+      continue;
+    }
+    if (!Object.keys(e.poderes).length) issues.push(`${nome}: nenhum Poder`);
+    const soma = { dotacaoAtualizada: 0, pago: 0 };
+    for (const [poder, v] of Object.entries(e.poderes)) {
+      const rotulo = `${nome}/${poder}`;
+      if (!['E', 'L', 'J', 'M', 'D'].includes(poder)) issues.push(`${rotulo}: Poder desconhecido`);
+      const comDotacao = e.dotacao !== false;
+      for (const c of ['dotacaoInicial', 'dotacaoAtualizada', 'empenhado', 'liquidado', 'pago']) {
+        const dot = c.startsWith('dotacao');
+        if (dot && !comDotacao) {
+          if (v?.[c] != null) issues.push(`${rotulo}: ${c} deveria ser nulo (dotação não confirmada)`);
+        } else if (typeof v?.[c] !== 'number' || v[c] < 0) issues.push(`${rotulo}: ${c} ausente ou negativo`);
+      }
+      if (v.pago > v.liquidado * FOLGA) issues.push(`${rotulo}: pago maior que liquidado`);
+      if (v.liquidado > v.empenhado * FOLGA) issues.push(`${rotulo}: liquidado maior que empenhado`);
+      if (comDotacao && v.empenhado > v.dotacaoAtualizada * FOLGA) issues.push(`${rotulo}: empenhado maior que a dotação atualizada`);
+      soma.dotacaoAtualizada += v.dotacaoAtualizada || 0;
+      soma.pago += v.pago || 0;
+    }
+    for (const c of ['dotacaoAtualizada', 'pago']) soma[c] += e.outros?.[c] || 0;
+    const rreo = e.conferencia?.rreo;
+    if (!rreo) issues.push(`${nome}: sem conferência com o RREO`);
+    else {
+      for (const c of e.dotacao === false ? ['pago'] : ['dotacaoAtualizada', 'pago']) {
+        if (rreo[c] > 0 && Math.abs(soma[c] - rreo[c]) / rreo[c] > TOLERANCIA_RREO) issues.push(`${nome}: soma dos Poderes (${c}) difere do RREO em mais de 1%`);
+      }
+    }
+    const antes = prev?.competencia === next.competencia ? (prev.entes || []).find((p) => p.chave === e.chave) : null;
+    if (antes?.poderes && !e.poderes) issues.push(`${nome}: tinha valores e perdeu`);
+  }
+  if (prev?.competencia && next.competencia && next.competencia < prev.competencia) issues.push(`competência voltou de ${prev.competencia} para ${next.competencia}`);
+  for (const p of prev?.entes || []) if (p?.chave && !chaves.has(p.chave)) issues.push(`${p.nome || p.chave} sumiu do resumo`);
 }
 
 function readPrev(ref, path) {

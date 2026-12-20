@@ -14,9 +14,9 @@ permissions:
 
 jobs:
   atualizar:
-    name: Atualizar ceaps.json, poderes.json, emendas.json e orcamento-uniao.json
+    name: Atualizar ceaps.json, poderes.json, emendas.json, orcamento-uniao.json e orcamento-entes.json
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
@@ -33,6 +33,7 @@ jobs:
       - run: node scripts/build-emendas.mjs
       - run: node scripts/build-congresso.mjs
       - run: node scripts/build-orcamento-uniao.mjs
+      - run: node scripts/build-orcamento-entes.mjs
       - name: Validar os arquivos gerados contra a versão anterior
         run: node scripts/validate-data.mjs --prev-ref=HEAD | tee /tmp/validacao.txt
       - run: node expo-app/scripts/sync-data.mjs
