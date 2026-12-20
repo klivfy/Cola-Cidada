@@ -97,12 +97,18 @@ export interface SavedItem {
   savedAt?: string;
 }
 
+/** Consulta salva; `filters.scope` vazio é a Central de Alertas. */
+export interface SavedQuery {
+  id: string;
+  name: string;
+  filters: Record<string, string>;
+}
+
 export interface AppState {
   politicians: Politician[];
   alerts: Alert[];
   saved: SavedItem[];
-  /** consultas salvas na web: o app só as preserva no backup, sem tela própria */
-  queries: unknown[];
+  queries: SavedQuery[];
   prefs: Prefs;
   domicile: { state: string; city: string };
 }

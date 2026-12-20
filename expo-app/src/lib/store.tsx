@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 
 import { initialState, recoverStoredState, reduce, type Action } from './state';
 import type { Alert, SavedItem, AppState, Politician, Prefs } from './types';
+import { upsertQuery } from './queries';
 import { parseBackup } from './backup';
 import { FEED_KEY, mergeFeedEvents, nextVisit, parseFeedEvents, VISIT_KEY } from './visit';
 
@@ -29,6 +30,9 @@ interface Store {
   /** guarda ou remove um registro para ler depois; devolve true quando ficou guardado */
   toggleSaved: (item: SavedItem) => boolean;
   removeSaved: (id: string) => void;
+  /** salva ou edita a consulta; devolve o id, ou null se o nome está vazio ou o limite foi atingido */
+  saveQuery: (name: string, filters: Record<string, string>) => string | null;
+  removeQuery: (id: string) => void;
   setPref: (key: keyof Prefs, value: boolean) => void;
   setDomicile: (state: string, city: string) => void;
   /** valida o backup e substitui os dados atuais; devolve o motivo em caso de recusa */
@@ -180,6 +184,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const removeSaved = useCallback((id: string) => applyAction({ type: 'removeSaved', id }), [applyAction]);
 
+  const saveQuery = useCallback((name: string, filters: Record<string, string>) => {
+    const next = upsertQuery(stateRef.current.queries, name, filters);
+    if (next.id) applyAction({ type: 'saveQuery', queries: next.queries });
+    return next.id;
+  }, [applyAction]);
+
+  const removeQuery = useCallback((id: string) => applyAction({ type: 'removeQuery', id }), [applyAction]);
+
   const setPref = useCallback((key: keyof Prefs, value: boolean) => applyAction({ type: 'setPref', key, value }), [applyAction]);
 
   const setDomicile = useCallback((uf: string, city: string) => applyAction({ type: 'setDomicile', state: uf, city }), [applyAction]);
@@ -213,7 +225,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ state, ready, storageError, previousVisit, feedEvents, rememberFeed, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, setPref, setDomicile, restore, purge }), [state, ready, storageError, previousVisit, feedEvents, rememberFeed, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, setPref, setDomicile, restore, purge]);
+  const value = useMemo(() => ({ state, ready, storageError, previousVisit, feedEvents, rememberFeed, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, saveQuery, removeQuery, setPref, setDomicile, restore, purge }), [state, ready, storageError, previousVisit, feedEvents, rememberFeed, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, saveQuery, removeQuery, setPref, setDomicile, restore, purge]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
