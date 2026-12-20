@@ -1,0 +1,37 @@
+name: Monitorar APIs oficiais
+
+# Fora do CI dos PRs: uma fonte externa fora do ar não pode reprovar mudança de código.
+on:
+  schedule:
+    - cron: '41 8 * * 1' # segundas, 08:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    name: Formato e cobertura das APIs
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - id: check
+        continue-on-error: true
+        run: node scripts/monitor-apis.mjs | tee /tmp/apis.txt
+      - name: Abrir issue se alguma fonte falhar (uma só aberta por vez)
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="APIs oficiais com formato ou cobertura alterados"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh issue create --title "$title" --body "$(printf 'O monitor semanal encontrou falha de formato, cobertura ou disponibilidade. O CI dos PRs não depende destas consultas.\n\n%s' "$(cat /tmp/apis.txt)")"
+          fi
+      - if: steps.check.outcome == 'failure'
+        run: exit 1
