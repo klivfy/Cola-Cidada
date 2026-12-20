@@ -13,6 +13,7 @@ import {
 } from './api.js';
 import { COURT_SOURCES } from './judiciario.js';
 import { defaultMandate } from './ui.js';
+import { officeMandate } from './legislature.js';
 
 const OFFICIAL_KEYS = [
   'name',
@@ -58,9 +59,26 @@ export function senadoKey(id) {
 const TRACKED = { name: 'Nome', party: 'Partido', uf: 'UF', situacao: 'Situação' };
 const MAX_CHANGES = 5;
 
+/** Dia local em AAAA-MM-DD, o mesmo critério da legislatura. */
+export function localToday(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function mandateLabel(mandate) {
+  return Array.isArray(mandate) && mandate[0] && mandate[1] ? `${mandate[0]} a ${mandate[1]}` : '';
+}
+
 /** Mudanças de campos que a pessoa precisa saber, com a data em que a atualização as viu. */
 function trackChanges(local, next, today) {
   const seen = [];
+  const mandateFrom = mandateLabel(local.mandate);
+  const mandateTo = mandateLabel(next.mandate);
+  if (mandateFrom && mandateTo && mandateFrom !== mandateTo) {
+    seen.push({ campo: 'Mandato', de: mandateFrom, para: mandateTo, em: today });
+  }
   for (const [key, label] of Object.entries(TRACKED)) {
     const from = local[key];
     const to = next[key];
@@ -71,10 +89,81 @@ function trackChanges(local, next, today) {
   return [...seen, ...(local.mudancas || [])].slice(0, MAX_CHANGES);
 }
 
+/** Nome comparável: sem acento, sem título e sem diferença de caixa. */
+export function foldName(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/^(dep\.?|deputad[oa]|gov\.?|governador(?:a)?|sen\.?|senador(?:a)?|prefeit[oa]|presidente)\s+/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function officeUf(p) {
+  return String(p?.uf || p?.state || '')
+    .toUpperCase()
+    .trim();
+}
+
+function personNames(p) {
+  return [...new Set([foldName(p?.fullName), foldName(p?.name)].filter(Boolean))];
+}
+
+/** Mesma pessoa se o nome civil ou o nome de urna coincidem. Sem nome, não afirma identidade. */
+export function samePerson(a, b) {
+  const left = personNames(a);
+  const right = new Set(personNames(b));
+  return left.some((name) => right.has(name));
+}
+
+function sameOffice(local, row) {
+  const ufA = officeUf(local);
+  const ufB = officeUf(row);
+  if (ufA && ufB && ufA !== ufB && ufA !== 'BR' && ufB !== 'BR') return false;
+  if (local?.roleKey && row?.roleKey && local.roleKey !== row.roleKey) return false;
+  return true;
+}
+
+/** Um único registro com o mesmo nome e o mesmo cargo. Homônimo ou lista vazia não casa. */
+export function uniqueSamePerson(local, rows) {
+  const hits = (rows || []).filter((row) => samePerson(local, row) && sameOffice(local, row));
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/**
+ * Registro oficial da pessoa acompanhada.
+ * Se o id aponta para outra pessoa, só aceita a mesma pessoa em outro registro.
+ */
+export function officialMatch(local, seat, roster) {
+  if (seat && samePerson(local, seat)) return seat;
+  return uniqueSamePerson(local, roster);
+}
+
+/**
+ * Mandato que a ficha pode receber hoje.
+ * Data de início ainda no futuro não substitui o mandato em exercício.
+ */
+export function mandateForRefresh(local, official, today) {
+  if (!Array.isArray(official) || !official[0] || !official[1]) {
+    return Array.isArray(local?.mandate) ? local.mandate : official;
+  }
+  if (String(official[0]) > String(today)) {
+    if (Array.isArray(local?.mandate) && local.mandate[0] && local.mandate[1]) return local.mandate;
+    return officeMandate(local?.roleKey, new Date(`${today}T12:00:00`)) || official;
+  }
+  return official;
+}
+
+function withRefreshMandate(local, fresh, today) {
+  if (!fresh) return fresh;
+  const mandate = mandateForRefresh(local, fresh.mandate, today);
+  return mandate ? { ...fresh, mandate } : fresh;
+}
+
 /** Junta o registro local com o oficial. Nunca altera `id`. */
-export function mergeOfficial(local, fresh, { found = true } = {}) {
+export function mergeOfficial(local, fresh, { found = true, today = localToday() } = {}) {
   const next = { ...local };
-  const today = new Date().toISOString().slice(0, 10);
   if (found && fresh) {
     for (const key of OFFICIAL_KEYS) {
       if (fresh[key] != null && fresh[key] !== '') next[key] = fresh[key];
@@ -180,6 +269,7 @@ export async function refreshFollowed() {
     for (const row of pack.rows) byRegional.set(row.id, row);
   }
 
+  const today = localToday();
   let changed = false;
   const nextList = list.map((p) => {
     let lookedUp = false;
@@ -196,7 +286,8 @@ export async function refreshFollowed() {
           photo: d.photo,
           camaraId: d.camaraId,
           roleKey: 'dep-federal',
-          mandate: Array.isArray(p.mandate) ? p.mandate : defaultMandate('dep-federal'),
+          // A lista da Câmara é de quem está em exercício; o mandato segue o ciclo desta data.
+          mandate: officeMandate('dep-federal'),
         };
       }
     } else if (p.senadoId || p.source === 'senado') {
@@ -220,8 +311,9 @@ export async function refreshFollowed() {
       fresh = byCourt.get(p.id) || null;
     } else if (p.source === 'executivo' || String(p.id || '').startsWith('exe-')) {
       lookedUp = executive !== null;
-      const e = byExec.get(p.id);
-      if (e) fresh = { ...e, uf: e.state };
+      // O id do executivo pode ser o do cargo. Outra pessoa no mesmo id não herda o acompanhamento.
+      const person = officialMatch(p, byExec.get(p.id), execPeople);
+      if (person) fresh = { ...person, uf: person.state };
     } else if (
       p.roleKey === 'dep-estadual' ||
       p.roleKey === 'vereador' ||
@@ -231,12 +323,22 @@ export async function refreshFollowed() {
       const uf = ufOf(p);
       const pack = [...assembleias, ...councils].find((x) => x.uf === uf);
       lookedUp = pack ? pack.rows !== null : false;
-      const row = byRegional.get(p.id);
-      if (row) fresh = { ...row, uf: row.state || row.uf || p.uf };
+      // O id do TSE muda a cada eleição. Sem o id antigo, só a mesma pessoa, se for única na lista.
+      const row = byRegional.get(p.id) || (pack?.rows ? uniqueSamePerson(p, pack.rows) : null);
+      if (row) {
+        const roleKey = p.roleKey || (String(p.source || '').startsWith('cm-') ? 'vereador' : 'dep-estadual');
+        fresh = {
+          ...row,
+          uf: row.state || row.uf || p.uf,
+          roleKey,
+          mandate: row.mandate || defaultMandate(roleKey, row.state || row.uf || p.uf),
+        };
+      }
     }
 
     if (!lookedUp) return p;
-    const next = mergeOfficial(p, fresh, { found: Boolean(fresh) });
+    const ready = withRefreshMandate(p, fresh, today);
+    const next = mergeOfficial(p, ready, { found: Boolean(ready), today });
     if (samePolitician(next, p)) return p;
     changed = true;
     return next;

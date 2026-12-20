@@ -11,4 +11,6 @@ Resumos gerados em `src/data` (e copiados para `expo-app/src/data`): `ceaps.json
 
 ## Fichas das pessoas acompanhadas (M13)
 
-`refreshFollowed` reconcilia por ID oficial, preserva o `id` e a escolha local, marca `rosterMissing` quando a pessoa sai da lista oficial (sem transferir o acompanhamento a um substituto) e registra em `mudancas` (últimas 5) as trocas de nome, partido, UF e situação com a data em que foram vistas.
+`refreshFollowed` reconcilia por ID oficial, preserva o `id` e a escolha local, marca `rosterMissing` quando a pessoa sai da lista oficial e registra em `mudancas` (últimas 5) as trocas de mandato, nome, partido, UF e situação com a data em que foram vistas.
+
+Na transição de 2027, o id de governador pode ser o do cargo e o id do TSE muda a cada eleição. A atualização só aplica o registro oficial quando é a mesma pessoa (nome civil ou de urna, sem acento). Se o cargo passou a outra pessoa, a ficha fica com a pessoa acompanhada e `rosterMissing`; o acompanhamento não é transferido. Quando o id antigo sumiu e há um único registro com o mesmo nome no mesmo cargo e UF, a ficha é atualizada e o `id` local permanece. Mandato com início ainda no futuro não substitui o mandato em exercício. Deputado federal em exercício recebe o ciclo da legislatura da data da atualização.
