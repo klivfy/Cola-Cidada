@@ -1,6 +1,6 @@
 # Estudo: orçamento de cada instância dos três Poderes
 
-Data: 19/12/2026. Estado: estudo, sem implementação. Objetivo: mostrar ao eleitor quanto cada instância do Executivo, do Legislativo e do Judiciário tem autorizado para gastar e quanto de fato gastou, usando só canais oficiais, com fonte, período e cobertura ao lado de cada número (padrão do M11).
+Data: 19/12/2026; Fase 0 concluída em 20/12/2026 (seção 11). Estado: estudo, sem implementação. Objetivo: mostrar ao eleitor quanto cada instância do Executivo, do Legislativo e do Judiciário tem autorizado para gastar e quanto de fato gastou, usando só canais oficiais, com fonte, período e cobertura ao lado de cada número (padrão do M11).
 
 ## 1. Resumo
 
@@ -8,7 +8,7 @@ Data: 19/12/2026. Estado: estudo, sem implementação. Objetivo: mostrar ao elei
 - A melhor fonte única para estados e municípios é a **MSC orçamentária do Siconfi** (mesmo host que o app já usa, `apidatalake.tesouro.gov.br`): traz a dimensão `poder_orgao`, mensal, desde 2019. Para a União, o **SIOP** (SPARQL aberto, sem chave) dá dotação e execução por órgão e unidade orçamentária: Câmara (01000), Senado (02000), TCU (03000), STF (10000), STJ (11000), Justiça Militar (13000), Justiça Eleitoral (14000), Justiça do Trabalho (15000), CNJ (17000), Presidência (20000).
 - **Portal da Transparência (CGU) via API exige chave** (`chave-api-dados`) e tem limite de taxa: não serve para consulta no navegador. Serve para scripts de geração no CI, com a chave em secret, e o download aberto (sem chave) continua sendo a opção preferida, como já é nas emendas.
 - **Judiciário**: além do Siconfi e do SIOP, o CNJ publica o **Justiça em Números** (custo por tribunal, por habitante, força de trabalho), útil para contexto, e cada tribunal publica o Anexo II da Resolução CNJ 102 (execução mensal), só em PDF.
-- Proposta: 5 fases. A Fase 0 (provas de conceito, sem tela) confirma CORS e conteúdo das fontes, que não puderam ser testadas desta sessão (rede restrita). A Fase 1 entrega dotação x pago por Poder em estados e capitais, reaproveitando `build-poderes.mjs` e a tela `#/poderes`.
+- Proposta: 5 fases. A Fase 0 (provas de conceito, sem tela) foi feita em 20/12/2026 e confirmou endpoints, contas, CORS e formatos (seção 11). A Fase 1 entrega dotação x execução dos órgãos federais (SIOP) na aba Contas; a Fase 2 leva o mesmo a estados e capitais por Poder (MSC), reaproveitando `build-poderes.mjs` e a tela `#/poderes`.
 
 ## 2. O que o app já agrega (não repetir)
 
@@ -32,17 +32,17 @@ Lacunas que este estudo cobre:
 
 ## 3. Fontes avaliadas
 
-Legenda de CORS: **sim** = já usado no navegador pelo app; **a verificar** = não testado (a rede desta sessão bloqueia os hosts oficiais; a Fase 0 testa); **não** = exige chave ou servidor. Como o app é estático (Cloudflare) e a CSP fecha o `connect-src`, fonte sem CORS só entra por script de geração (JSON estático em `src/data`).
+Legenda de CORS: **sim** = o servidor devolve `Access-Control-Allow-Origin` para outra origem (testado na Fase 0); **não** = sem cabeçalho CORS, exige chave ou servidor. Como o app é estático (Cloudflare) e a CSP fecha o `connect-src`, fonte sem CORS só entra por script de geração (JSON estático em `src/data`).
 
 ### 3.1 Siconfi: MSC orçamentária (recomendada para estados e municípios)
 
 - **Cobertura:** União, 27 UFs e municípios que entregam a matriz (LRF art. 51). Dimensão `poder_orgao` (PO) separa Executivo, Legislativo (Assembleia, Câmara Municipal, TCE/TCM) e Judiciário (TJ, TRE etc. quando estaduais), além de MP e Defensoria.
 - **Granularidade:** mensal (`me_referencia`), conta contábil do PCASP classes 5 e 6 (os estágios dotação inicial, créditos, empenhado, liquidado e pago são contas distintas), função/subfunção, natureza da despesa (GND), fonte de recursos.
 - **Atualização:** mensal, base atualizada diariamente; série desde jan/2019. Matriz de encerramento (MSCE) fecha o ano.
-- **Formato/API:** REST JSON no mesmo host do app (`/ords/siconfi/tt/msc_orcamentaria`, a confirmar na Fase 0), paginação por `offset` (5.000 itens), sem chave.
+- **Formato/API:** REST JSON no mesmo host do app, `GET /ords/siconfi/tt/msc_orcamentaria?id_ente=&an_referencia=&me_referencia=&co_tipo_matriz=MSCC&classe_conta=5|6&id_tv=ending_balance` (confirmado na Fase 0), paginação por `offset` (5.000 itens por página, campo `hasMore`), sem chave. Contas e sinais na seção 11.2.
 - **Licença:** dados públicos do Tesouro, Lei de Acesso à Informação e LRF; uso livre com citação da fonte.
 - **Limites:** sem limite documentado; o volume por ente/mês é grande (dezenas de milhares de linhas). Não é viável ao vivo: gerar no CI e guardar só agregados.
-- **CORS:** o host tem CORS (o app já usa, com o cuidado do `%20` e do `&origem=`); para a MSC, a verificar, mas irrelevante se for gerada no CI.
+- **CORS:** sim. A MSC devolveu `Access-Control-Allow-Origin` com a origem de quem pediu (Fase 0). Vale o cuidado que o app já tem: a CDN guarda o CORS do primeiro pedido de cada URL, por isso o `&origem=`. Mesmo assim, o volume (até 38 mil linhas por ente e mês) obriga a gerar no CI.
 - **Confiabilidade:** alta na origem (dado declarado pelo próprio ente e validado pelo Tesouro), mas há entes que não entregam ou entregam com atraso, e a classificação de PO varia entre entes. Exige validação cruzada com o RREO (soma dos Poderes ≈ total do ente).
 
 ### 3.2 Siconfi: RREO e RGF (já em uso; ampliar anexos)
@@ -53,13 +53,13 @@ Legenda de CORS: **sim** = já usado no navegador pelo app; **a verificar** = n�
 
 ### 3.3 SIOP (Secretaria de Orçamento Federal): orçamento da União
 
-- **Cobertura:** todo o orçamento fiscal e da seguridade da União, incluindo os três Poderes, MPU e DPU. Órgãos de interesse: 01000 Câmara, 02000 Senado, 03000 TCU, 10000 STF, 11000 STJ, 12000 Justiça Federal, 13000 Justiça Militar (STM), 14000 Justiça Eleitoral (TSE e TREs), 15000 Justiça do Trabalho (TST e TRTs), 16000 Justiça do DF, 17000 CNJ, 20000 Presidência da República, 34000 MPU. As unidades orçamentárias (UO) separam o tribunal superior dos regionais (ex.: 14101 TSE, 15101 TST, 17101 CNJ). Códigos a conferir no próprio SIOP na Fase 0.
+- **Cobertura:** todo o orçamento fiscal e da seguridade da União, incluindo os três Poderes, MPU e DPU. Órgãos de interesse: 01000 Câmara, 02000 Senado, 03000 TCU, 10000 STF, 11000 STJ, 12000 Justiça Federal, 13000 Justiça Militar (STM), 14000 Justiça Eleitoral (TSE e TREs), 15000 Justiça do Trabalho (TST e TRTs), 16000 Justiça do DF, 17000 CNJ, 20000 Presidência da República, 34000 MPU. As unidades orçamentárias (UO) separam o tribunal superior dos regionais (ex.: 14101 TSE, 15101 TST, 17101 CNJ). Códigos conferidos no SIOP na Fase 0 (seção 11.1).
 - **Granularidade:** PLOA, LOA (dotação inicial), LOA + créditos (dotação atualizada), empenhado, liquidado e pago, por órgão, UO, função, subfunção, programa, ação, GND, fonte, resultado primário.
 - **Atualização:** diária para execução (espelha o SIAFI); anual para PLOA/LOA.
 - **Formato/API:** endpoint SPARQL público `https://www1.siop.planejamento.gov.br/sparql/` (usado pelo pacote R `orcamentoBR` do CRAN), sem chave. Também há dados abertos em `orcamento.dados.gov.br` com dicionário de dados.
 - **Licença:** dados abertos do governo federal.
 - **Limites:** não documentados; consultas SPARQL agregadas são leves, as detalhadas são pesadas. Usar só no CI.
-- **CORS:** a verificar; supor que não e gerar no CI.
+- **CORS:** não (Fase 0: o Virtuoso não manda `Access-Control-Allow-Origin`). Gerar no CI.
 - **Confiabilidade:** alta (fonte primária do orçamento federal). O certificado do servidor já teve problemas (o pacote R oferece opção para ignorá-lo); o script deve falhar de forma visível, nunca desativar TLS.
 
 ### 3.4 Portal da Transparência (CGU)
@@ -75,7 +75,7 @@ Legenda de CORS: **sim** = já usado no navegador pelo app; **a verificar** = n�
 
 - **Cobertura:** conjuntos do Tesouro (MSC em arquivos, RREO/RGF consolidados, Despesas e Transferências, dívida).
 - **Formato:** CKAN com arquivos CSV/ZIP e API de metadados. Útil para carga histórica em lote (2019 em diante) sem paginar a API do Siconfi.
-- **CORS:** a verificar; uso previsto só no CI.
+- **CORS:** não (Fase 0: a API do CKAN não manda `Access-Control-Allow-Origin`). Uso previsto só no CI.
 
 ### 3.6 Câmara e Senado (dados abertos)
 
@@ -85,7 +85,7 @@ Legenda de CORS: **sim** = já usado no navegador pelo app; **a verificar** = n�
 
 ### 3.7 Judiciário (CNJ e tribunais)
 
-- **Justiça em Números (CNJ):** relatório anual com base de dados aberta e painel. Traz despesa total, despesa com pessoal, custo por habitante, força de trabalho e produtividade por tribunal. Anual, com um ano de defasagem. Formato: painel e base para download (a confirmar o formato exato e a licença na Fase 0). Excelente para contexto ("custo por habitante"), não para execução mensal.
+- **Justiça em Números (CNJ):** relatório anual com base de dados aberta e painel. Traz despesa total, despesa com pessoal, custo por habitante, força de trabalho e produtividade por tribunal. Anual, com um ano de defasagem. Formato e licença conferidos na Fase 0 (seção 11.4): CSV separado por ponto e vírgula, em ZIP, por ramo de Justiça, tribunal e ano desde 2009, sob a Portaria CNJ 216/2012. Excelente para contexto ("custo por habitante"), não para execução mensal.
 - **Anexo II da Resolução CNJ 102/2009:** cada órgão publica mensalmente dotação, empenhado, liquidado e pago por UO, ação e GND (o CNJ publica o seu em PDF, com origem no Tesouro Gerencial). Fonte oficial, mas em PDF e espalhada por ~90 tribunais: não vale extrair. Para tribunais federais, o SIOP traz o mesmo dado estruturado; para TJs, a MSC (PO do Judiciário estadual).
 - **CORS:** não se aplica (geração no CI).
 
@@ -98,12 +98,12 @@ Legenda de CORS: **sim** = já usado no navegador pelo app; **a verificar** = n�
 
 | Fonte | Esferas | Por Poder/órgão | Dotação x execução | Periodicidade | Chave | Navegador | Recomendação |
 |---|---|---|---|---|---|---|---|
-| Siconfi MSC orçamentária | U, E, M | Sim (PO) | Sim | Mensal | Não | A verificar (usar CI) | **Principal para E e M** |
+| Siconfi MSC orçamentária | U, E, M | Sim (PO) | Sim | Mensal | Não | Sim, mas volume exige CI | **Principal para E e M** |
 | Siconfi RREO/RGF | U, E, M | RGF sim (pessoal) | RREO sim (ente) | Bi/quadrimestral | Não | Sim | Total de controle; manter |
-| SIOP SPARQL | U | Sim (órgão, UO) | Sim | Diária | Não | A verificar (usar CI) | **Principal para União** |
+| SIOP SPARQL | U | Sim (órgão, UO) | Sim | Diária | Não | Não (CI) | **Principal para União** |
 | Portal da Transparência (API) | U | Sim | Execução | Diária | **Sim** | Não | Só CI, conferência |
 | Portal da Transparência (download) | U | Sim | Execução | Mensal | Não | Não (arquivo) | CI, complemento |
-| Tesouro Transparente | U, E, M | Depende | Depende | Mensal/anual | Não | A verificar | Carga histórica |
+| Tesouro Transparente | U, E, M | Depende | Depende | Mensal/anual | Não | Não | Carga histórica |
 | CNJ Justiça em Números | Judiciário | Sim (tribunal) | Despesa realizada | Anual | Não | Não (arquivo) | Contexto do Judiciário |
 | CNJ Res. 102 Anexo II | Judiciário | Sim | Sim | Mensal | Não | Não (PDF) | Não extrair |
 | TCEs | M (por UF) | Varia | Varia | Varia | Varia | Varia | Fora por ora |
@@ -223,3 +223,108 @@ Ordem recomendada: 0 → 1 → 2. A Fase 1 é pequena, usa uma fonte só, cobre 
 - CNJ, Justiça em Números: https://www.cnj.jus.br/pesquisas-judiciarias/justica-em-numeros/
 - CNJ, Anexo II da Resolução 102 (exemplo, nov/2023): https://www.cnj.jus.br/wp-content/uploads/2023/12/anexo2-11novembro2023.pdf
 - TCE-SP, Portal da Transparência Municipal: https://tce.sp.gov.br/transparencia
+
+## 11. Resultados da Fase 0 (20/12/2026)
+
+Testes feitos com scripts descartáveis rodando num navegador comum (a rede da sessão de desenvolvimento não alcança os hosts `gov.br`). Os scripts não entram no repositório. Nenhum arquivo foi baixado além das respostas das consultas.
+
+### 11.1 SIOP (SPARQL): confirmado
+
+- **Endpoint:** `GET https://www1.siop.planejamento.gov.br/sparql/?query=<SPARQL>&format=application/sparql-results+json`, sem chave, Virtuoso 06.01.3127. Um grafo por exercício: `http://orcamento.dados.gov.br/2000/` até `.../2026/`.
+- **Vocabulário (`loa:` = `http://vocab.e.gov.br/2013/09/loa#`):** cada `loa:ItemDespesa` tem `loa:temUnidadeOrcamentaria` (a UO tem `loa:temOrgao`, `loa:codigo` e `rdfs:label`), `loa:temGND`, `loa:temFuncao`, `loa:temAcao` etc., e os valores `loa:valorProjetoLei` (PLOA), `loa:valorDotacaoInicial` (LOA), `loa:valorLeiMaisCredito` (dotação atualizada), `loa:valorEmpenhado`, `loa:valorLiquidado`, `loa:valorPago` (`xsd:decimal`, reais).
+- **Data da extração:** `<.../id/2026/Exercicio/2026> loa:dataUltimaAtualizacao "2026-12-19T01:53:43.766-03:00"`. É a competência a mostrar ("acumulado até 19/12/2026").
+- **Consulta usada** (agregada por órgão e UO; 25 s no servidor; trocar `GROUP BY` para só `?orgao` cai para 13 s):
+
+```sparql
+PREFIX loa: <http://vocab.e.gov.br/2013/09/loa#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?orgao ?nomeOrgao ?uo ?nomeUo
+  (SUM(?ini) AS ?dotacaoInicial) (SUM(?atu) AS ?dotacaoAtualizada)
+  (SUM(?emp) AS ?empenhado) (SUM(?liq) AS ?liquidado) (SUM(?pag) AS ?pago)
+WHERE { GRAPH <http://orcamento.dados.gov.br/2026/> {
+  ?i a loa:ItemDespesa ;
+     loa:temUnidadeOrcamentaria ?u ;
+     loa:valorDotacaoInicial ?ini ; loa:valorLeiMaisCredito ?atu ;
+     loa:valorEmpenhado ?emp ; loa:valorLiquidado ?liq ; loa:valorPago ?pag .
+  ?u loa:temOrgao ?o ; loa:codigo ?uo ; rdfs:label ?nomeUo .
+  ?o loa:codigo ?orgao ; rdfs:label ?nomeOrgao .
+  FILTER (?orgao IN ("01000","02000","03000","10000","11000","13000","14000","15000","17000","20000"))
+} } GROUP BY ?orgao ?nomeOrgao ?uo ?nomeUo ORDER BY ?orgao ?uo
+```
+
+- **Resultado (2026, acumulado até 19/12/2026, R$ milhões, por órgão):**
+
+| Órgão | UOs | Dotação inicial | Dotação atualizada | Empenhado | Liquidado | Pago |
+|---|---|---|---|---|---|---|
+| 01000 Câmara dos Deputados | 2 (01101 Câmara, 01901 Fundo Rotativo) | 9.262 | 9.275 | 8.680 | 7.901 | 7.251 |
+| 02000 Senado Federal | 1 (02101) | 6.817 | 6.817 | 6.487 | 6.131 | 5.741 |
+| 03000 Tribunal de Contas da União | 1 (03101) | 3.311 | 3.311 | 3.186 | 3.042 | 2.793 |
+| 10000 Supremo Tribunal Federal | 1 (10101) | 1.099 | 1.130 | 1.079 | 1.004 | 1.004 |
+| 11000 Superior Tribunal de Justiça | 1 (11101) | 2.488 | 2.478 | 2.397 | 2.226 | 2.057 |
+| 13000 Justiça Militar da União | 1 (13101) | 935 | 936 | 911 | 881 | 866 |
+| 14000 Justiça Eleitoral | 29 (14101 TSE, 14102 a 14128 TREs, 14901 Fundo Partidário) | 14.001 | 13.825 | 13.259 | 12.441 | 12.007 |
+| 15000 Justiça do Trabalho | 26 (15101 TST, 15102 a 15125 TRTs, 15126 CSJT) | 32.341 | 32.497 | 31.522 | 30.589 | 27.833 |
+| 17000 Conselho Nacional de Justiça | 1 (17101) | 609 | 598 | 511 | 429 | 422 |
+| 20000 Presidência da República | 4 (20101 Presidência, 20118 ABIN, 20415 EBC, 20927 Fundo de Imprensa Nacional) | 3.853 | 3.964 | 3.388 | 2.855 | 2.745 |
+
+- **Consequências para a Fase 1:**
+  - Nos órgãos que reúnem vários tribunais, o cartão do tribunal superior usa a **UO** dele (14101 TSE: atualizada 2.927, pago 2.214; 15101 TST: atualizada 1.975, pago 1.670), e o total do ramo aparece como contexto, sem somar com o tribunal.
+  - A Presidência tem UOs de outras naturezas (ABIN, EBC): o cartão mostra a UO 20101 e lista as demais à parte.
+  - Há UO com dotação e execução zero (15126 CSJT: dotação inicial 2.589, atualizada 490, empenhado 0). Execução zero é dado da fonte, não erro; o validador não pode tratá-la como falha.
+  - O nome do órgão vem sem acento em alguns casos ("Camara dos Deputados"): usar o nome da UO ou um mapa revisado à mão.
+  - Valores em `xsd:decimal`; o `SUM` às vezes volta sem as casas decimais. Arredondar para reais no script.
+
+### 11.2 Siconfi, MSC orçamentária: confirmado
+
+- **Endpoint:** `GET https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=<IBGE>&an_referencia=<ano>&me_referencia=<mês>&co_tipo_matriz=MSCC&classe_conta=<5|6>&id_tv=ending_balance&offset=<n>`. Campos por linha: `conta_contabil`, `poder_orgao`, `funcao`, `subfuncao`, `natureza_despesa`, `fonte_recursos`, `ano_fonte_recursos`, `valor`, `natureza_conta` (`D`/`C`), `data_referencia`. Páginas de 5.000 linhas com `hasMore`.
+- **Volume (out/2026):** São Paulo (35) 17.452 linhas na classe 5 e 26.556 na classe 6 (6 páginas, 10 s); Minas Gerais (31) 11.891 e 37.818; município de São Paulo (3550308) 7.924 e 10.326.
+- **Contas (saldo final, `ending_balance`):**
+  - Dotação inicial: `5221101xx` (classe 5, natureza devedora). Não é `522110000`, que não aparece.
+  - Créditos adicionais: `52212xxxx`; cancelamentos: `52219xxxx`.
+  - Dotação atualizada: soma da classe 6 em `62211` (disponível) + `62212` (indisponível/contingenciado) + `62213` (utilizado), natureza credora.
+  - Empenhado: `6221301` (a liquidar) + `6221302` (em liquidação) + `6221303` (liquidado a pagar) + `6221304` (pago).
+  - Liquidado: `6221303` + `6221304`. Pago: `6221304`.
+  - Sinal: valor com `natureza_conta` igual à natureza normal da conta soma; a oposta subtrai.
+- **`poder_orgao` encontrado:** estados usam `10111` (Executivo) e `10112` (Executivo, RPPS), `20211` (Assembleia), `20212` (TCE), `30390` e `30391` (Judiciário: TJ e Justiça Militar estadual em MG e SP), `50511` (Ministério Público), `60611` (Defensoria). O município de São Paulo usa `10131`/`10132` (Prefeitura e RPPS), `20231` (Câmara Municipal), `20232` (TCM). O primeiro dígito é o Poder (1 E, 2 L, 3 J, 5 MP, 6 DP).
+- **Resultado (out/2026, R$ milhões):**
+
+| Ente | Poder/órgão | Dotação inicial | Dotação atualizada | Pago |
+|---|---|---|---|---|
+| SP (35) | 10111 Executivo | 306.661 | 317.573 | 228.728 |
+| SP (35) | 20211 Assembleia | 1.523 | 1.523 | 978 |
+| SP (35) | 20212 TCE | 1.340 | 1.343 | 912 |
+| SP (35) | 30390 Judiciário | 19.382 | 20.907 | 14.330 |
+| SP (35) | 50511 Ministério Público | 4.455 | 4.489 | 3.367 |
+| SP (35) | 60611 Defensoria | 1.860 | 1.920 | 1.471 |
+| MG (31) | 10111 Executivo | 100.091 | 108.112 | 73.230 |
+| MG (31) | 20211 Assembleia | 2.436 | 2.440 | 1.734 |
+| MG (31) | 30390 Judiciário | 16.224 | 16.384 | 10.481 |
+| MG (31) | 50511 Ministério Público | 4.791 | 4.846 | 3.571 |
+| São Paulo (3550308) | 10131 Prefeitura | 119.654 | 126.080 | 85.880 |
+| São Paulo (3550308) | 20231 Câmara Municipal | 1.339 | 1.337 | 836 |
+| São Paulo (3550308) | 20232 TCM | 639 | 632 | 433 |
+
+- **Consequências para a Fase 2:** os códigos de `poder_orgao` variam por esfera (estados com `1011x`, `2021x`, `3039x`; municípios com `1013x`, `2023x`); o mapa PO → rótulo fica em arquivo revisado à mão, e um PO desconhecido entra como "outro órgão do Poder X" com o código ao lado, sem sumir. A conferência com o RREO continua necessária (a soma inclui RPPS e intraorçamentárias).
+
+### 11.3 CORS (pedido `fetch` a partir de outra origem, `https://example.com`)
+
+| Host | Alcançável | `Access-Control-Allow-Origin` | Conclusão |
+|---|---|---|---|
+| `apidatalake.tesouro.gov.br` (MSC) | sim | devolve a origem que pediu | Sim, com o cuidado do `&origem=` (a CDN guarda o CORS do primeiro pedido: uma URL já pedida por outra origem veio sem o cabeçalho) |
+| `www1.siop.planejamento.gov.br` (SPARQL) | sim | ausente | Não: só CI |
+| `www.tesourotransparente.gov.br` (CKAN) | sim | ausente | Não: só CI |
+| `orcamento.dados.gov.br` | sim | ausente | Não: só CI |
+| `www.cnj.jus.br` | sim | ausente | Não: só CI |
+
+Resultado prático: a Fase 1 (SIOP) gera JSON estático no CI e não muda a CSP; a Fase 2 também deve gerar no CI pelo volume, embora a MSC aceite CORS.
+
+### 11.4 CNJ, Justiça em Números: confirmado
+
+- **Arquivo:** a página do Justiça em Números aponta a base 2026 (ano-base 2025) em `https://www.cnj.jus.br/wp-content/uploads/2026/09/17-set-2026.zip` (ZIP, 4,2 MB, atualizado em 17/09/2026). Bases anteriores seguem o mesmo padrão (nome com a data da atualização).
+- **Formato:** pela Portaria CNJ 216/2012, CSV separado por ponto e vírgula, um arquivo por ramo de Justiça, com os dados de cada tribunal e ano desde 2009; nomes de campos na primeira linha, com as siglas dos anexos da Resolução CNJ 76/2009. O ZIP não foi aberto nesta fase (fica para a Fase 4).
+- **Licença:** não há licença aberta explícita (CC ou similar). A Portaria 216/2012 torna a base de "consulta pública permanente", com fundamento na Lei de Acesso à Informação, e o CNJ não se responsabiliza pelo uso indevido. Tratamento proposto: dado público de reuso livre com citação da fonte e da data do arquivo, como os demais dados do app.
+- **CORS:** não (11.3). Só CI.
+
+### 11.5 Pendências que não eram desta fase
+
+- Verba de gabinete da Câmara e do Senado (3.6): não testada; continua fora até haver arquivo aberto.
