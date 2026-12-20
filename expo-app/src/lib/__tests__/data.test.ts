@@ -6,7 +6,7 @@ import federation from '@/data/federation.json';
 const PWA = '../../../../src/data';
 
 describe('dados copiados do PWA', () => {
-  it.each(['executivo.json', 'stf.json', 'stj.json', 'tst.json', 'tse.json', 'stm.json', 'cnj.json', 'entes.json', 'cidades.json', 'prefeitos-cidades.json', 'ceaps.json', 'poderes.json', 'emendas.json', 'cnpjs.json', 'deputados.json', 'senadores.json', 'orcamento-uniao.json'])('%s está igual ao do PWA', (f) => {
+  it.each(['executivo.json', 'stf.json', 'stj.json', 'tst.json', 'tse.json', 'stm.json', 'cnj.json', 'entes.json', 'cidades.json', 'prefeitos-cidades.json', 'ceaps.json', 'poderes.json', 'emendas.json', 'cnpjs.json', 'deputados.json', 'senadores.json', 'orcamento-uniao.json', 'orcamento-entes.json'])('%s está igual ao do PWA', (f) => {
     expect(require(`../../data/${f}`)).toEqual(require(`${PWA}/${f}`));
   });
 

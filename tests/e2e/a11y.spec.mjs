@@ -94,6 +94,15 @@ for (const theme of ['light', 'dark']) {
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       for (const v of violations) report.push(`poderes comparar: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
+    // orçamento por Poder: estado com os cinco Poderes e ente com aviso
+    for (const uf of ['SP', 'AP']) {
+      await page.locator('#poderes-tabs [data-tab=orcamento]').click();
+      await page.locator('#poderes-uf').selectOption(uf);
+      await page.locator('.poder-card').first().waitFor();
+      await page.waitForTimeout(300);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+      for (const v of violations) report.push(`poderes orçamento ${uf}: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
+    }
     const dialogs = [
       ['meus-politicos', null, '[data-details]'],
       ['painel', 'governadores', '.painel-open'],
