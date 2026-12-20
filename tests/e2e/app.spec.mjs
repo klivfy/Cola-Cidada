@@ -760,6 +760,10 @@ test.describe('fluxos', () => {
     const urls = [];
     await page.route('https://pncp.gov.br/**', (route) => {
       urls.push(route.request().url());
+      if (route.request().url().includes('/termos')) {
+        route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+        return;
+      }
       route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ data: contratos(12), totalRegistros: 12, totalPaginas: 1 }) });
     });
     await seed(page, { politicians: [] });

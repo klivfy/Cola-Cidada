@@ -299,8 +299,54 @@ export function toContract(c) {
     value: typeof c.valorGlobal === 'number' ? c.valorGlobal : null,
     kind: c.tipoContrato?.nome || '',
     emenda: Boolean(c.emendaParlamentar),
+    compra: c.numeroControlePncpCompra || null,
+    cnpj: c.orgaoEntidade?.cnpj || '',
+    ano: c.anoContrato ?? null,
+    sequencial: c.sequencialContrato ?? null,
     url: `https://pncp.gov.br/app/contratos/${c.orgaoEntidade?.cnpj}/${c.anoContrato}/${c.sequencialContrato}`,
   };
+}
+
+const PNCP_TERMOS = 'https://pncp.gov.br/api/pncp/v1';
+
+/** Termos do contrato original. 204 é lista vazia; falha fica como não consultado, não como ausência. */
+export async function termosDoContrato(c) {
+  if (!c?.cnpj || c.ano == null || c.sequencial == null) return { aditivos: null, aditivosConsultados: false };
+  const url = `${PNCP_TERMOS}/orgaos/${c.cnpj}/contratos/${c.ano}/${c.sequencial}/termos`;
+  try {
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (res.status === 204) return { aditivos: [], aditivosConsultados: true };
+    if (!res.ok) return { aditivos: null, aditivosConsultados: false };
+    const body = await res.json();
+    if (!Array.isArray(body)) return { aditivos: null, aditivosConsultados: false };
+    const rows = body;
+    return {
+      aditivosConsultados: true,
+      aditivos: rows.map((t) => ({
+        sequencial: t.sequencialTermoContrato ?? null,
+        numero: t.numeroTermoContrato || null,
+        objeto: (t.objetoTermoContrato || '').trim() || null,
+        valorAcrescido: typeof t.valorAcrescido === 'number' ? t.valorAcrescido : null,
+        contrato: c.id || null,
+      })),
+    };
+  } catch {
+    return { aditivos: null, aditivosConsultados: false };
+  }
+}
+
+async function comAditivos(contracts) {
+  const unique = [];
+  const seen = new Set();
+  for (const c of contracts) {
+    if (!c?.id || seen.has(c.id)) continue;
+    seen.add(c.id);
+    unique.push(c);
+  }
+  const loaded = await Promise.all(unique.map(async (c) => [c.id, await termosDoContrato(c)]));
+  const byId = new Map(loaded);
+  const apply = (c) => ({ ...c, ...(byId.get(c.id) || { aditivos: null, aditivosConsultados: false }) });
+  return contracts.map(apply);
 }
 
 const MAX_PAGES = 10;
@@ -366,6 +412,11 @@ export async function recentContracts(cnpj, { days = 30, keep = 5, size = 50, no
     biggest: [...all].filter((c) => c.value != null).sort((a, b) => b.value - a.value).slice(0, keep),
     items: [...all].sort((a, b) => b.date.localeCompare(a.date)).slice(0, keep),
   };
+  // Só os contratos mostrados: o aditivo fica ligado ao contrato original e não entra de novo na soma.
+  const shown = await comAditivos([...out.biggest, ...out.items]);
+  const shownById = new Map(shown.map((c) => [c.id, c]));
+  out.biggest = out.biggest.map((c) => shownById.get(c.id) || c);
+  out.items = out.items.map((c) => shownById.get(c.id) || c);
   contractCache.set(key, { data: out, at: Date.now() });
   return out;
 }

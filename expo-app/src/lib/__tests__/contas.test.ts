@@ -80,6 +80,7 @@ describe('contas', () => {
     const urls: string[] = [];
     fetchMock.mockImplementation(async (url: string) => {
       urls.push(url);
+      if (url.includes('/termos')) return { ok: true, status: 204, json: async () => [] };
       const page = Number(new URL(url).searchParams.get('pagina'));
       return ok({ data: pages[page - 1], totalRegistros: 5, totalPaginas: 2 });
     });
@@ -96,6 +97,7 @@ describe('contas', () => {
     const raw = (n: number, date: string, kind = 'Contrato', value: number | null = n * 1000) => ({ numeroControlePNCP: `d${n}`, dataPublicacaoPncp: `${date}T10:00:00`, objetoContrato: `Obra ${n}`, nomeRazaoSocialFornecedor: `E${n}`, valorGlobal: value, tipoContrato: { nome: kind }, orgaoEntidade: { cnpj: '2' }, anoContrato: 2026, sequencialContrato: n, emendaParlamentar: null });
     const pages = [[raw(1, '2026-09-20'), raw(2, '2026-09-21')], [raw(2, '2026-09-21'), raw(3, '2026-09-30', 'Empenho', 500), raw(4, '2026-10-02', 'Empenho', null)]];
     fetchMock.mockImplementation(async (url: string) => {
+      if (url.includes('/termos')) return { ok: true, status: 204, json: async () => [] };
       const page = Number(new URL(url).searchParams.get('pagina'));
       return ok({ data: pages[page - 1], totalRegistros: 5, totalPaginas: 2 });
     });

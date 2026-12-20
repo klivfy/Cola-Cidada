@@ -29,12 +29,28 @@ export function entesOfState(data, uf) {
   return data.entes.filter((e) => e.uf === uf).sort((a, b) => order[a.tipo] - order[b.tipo] || (a.nome).localeCompare(b.nome, 'pt-BR'));
 }
 
-/** Estados do mais para o menos pesado de um Poder (% da receita corrente líquida). Sem dados vão ao fim. */
+/** Período do RGF, ou nulo quando o relatório não traz ano e quadrimestre. */
+export function periodoRgf(p) {
+  return p?.ano && p?.periodo ? `${p.ano}-${p.periodo}` : null;
+}
+
+/** Verdadeiro só quando todos os períodos informados são o mesmo. Lista vazia não é comparação. */
+export function mesmoPeriodo(periodos) {
+  const seen = [...new Set((periodos || []).filter(Boolean))];
+  return seen.length === 1;
+}
+
+/** Estados do mais para o menos pesado de um Poder (% da receita corrente líquida). Sem dados vão ao fim.
+ * Períodos diferentes não entram na mesma ordem: a lista fica pelo nome. */
 export function rankStates(data, poder) {
-  return data.entes
+  const rows = data.entes
     .filter((e) => e.tipo === 'estado')
-    .map((e) => ({ ente: e, p: e.poderes[poder] || null }))
-    .sort((a, b) => (b.p?.pctRcl ?? -1) - (a.p?.pctRcl ?? -1));
+    .map((e) => ({ ente: e, p: e.poderes[poder] || null }));
+  const periodos = rows.map(({ p }) => periodoRgf(p)).filter(Boolean);
+  if (periodos.length && !mesmoPeriodo(periodos)) {
+    return rows.sort((a, b) => a.ente.nome.localeCompare(b.ente.nome, 'pt-BR'));
+  }
+  return rows.sort((a, b) => (b.p?.pctRcl ?? -1) - (a.p?.pctRcl ?? -1));
 }
 
 // Despesa liquidada por função de governo (DCA, Anexo I-E): o gasto total, não só pessoal. Função não é Poder: aposentadorias
@@ -55,8 +71,12 @@ export function functionRows(f) {
 
 /** Estados pela fatia da despesa total que vai a uma função, da maior para a menor. */
 export function rankFunction(data, key) {
-  return data.entes
+  const rows = data.entes
     .filter((e) => e.tipo === 'estado')
-    .map((e) => ({ ente: e, f: e.funcoes || null, valor: e.funcoes?.[key] ?? null, pct: e.funcoes?.total ? e.funcoes[key] / e.funcoes.total : null }))
-    .sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
+    .map((e) => ({ ente: e, f: e.funcoes || null, valor: e.funcoes?.[key] ?? null, pct: e.funcoes?.total ? e.funcoes[key] / e.funcoes.total : null }));
+  const anos = rows.map(({ f }) => (f?.ano ? String(f.ano) : null)).filter(Boolean);
+  if (anos.length && !mesmoPeriodo(anos)) {
+    return rows.sort((a, b) => a.ente.nome.localeCompare(b.ente.nome, 'pt-BR'));
+  }
+  return rows.sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
 }
