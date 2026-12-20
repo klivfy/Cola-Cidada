@@ -3,7 +3,7 @@
 import { store } from '../store.js';
 import { FEDERATION_UNITS, loadPoderes, loadOrcamentoEntes } from '../api.js';
 import { SICONFI_URL } from '../contas.js';
-import { POWERS, FUNCTIONS, STATE_LIMITS, status, kindLabel, entesOfState, rankStates, rankFunction, functionRows } from '../poderes.js';
+import { POWERS, FUNCTIONS, STATE_LIMITS, status, kindLabel, entesOfState, rankStates, rankFunction, functionRows, periodoRgf, mesmoPeriodo } from '../poderes.js';
 import { esc, fmtDate, skeleton, reveal, tablist, $ } from '../ui.js';
 import { PODERES_ORC, entesOrcamentoDaUf, competenciaEntes, fracaoDoAnoEntes, resumoPoder, pctTexto, dataBr } from '../orcamento.js';
 
@@ -101,8 +101,13 @@ function stateTab(data) {
   }
   const list = [...data.entes.filter((e) => e.tipo === 'uniao'), ...entesOfState(data, uf)];
   const name = FEDERATION_UNITS.find((u) => u.uf === uf)?.name || uf;
+  const mixed = POWERS.some((w) => {
+    const periodos = list.map((e) => periodoRgf(e.poderes?.[w.key])).filter(Boolean);
+    return periodos.length > 1 && !mesmoPeriodo(periodos);
+  });
   return `
     <p class="sm muted" role="status">União e ${esc(name)}${list.length > 2 ? ': governo estadual, capital e duas cidades-polo' : ''}. Valores em reais (R$). Fonte: Tesouro Nacional (Siconfi).</p>
+    ${mixed ? '<p class="sm muted" role="status">Os relatórios desta lista não são todos do mesmo período. Cada cartão traz o seu, e os valores não devem ser somados nem lidos como comparação do mesmo intervalo.</p>' : ''}
     <ul class="painel-grid painel-bodies" aria-label="Gastos por Poder">${list.map(enteCard).join('')}</ul>`;
 }
 
@@ -178,7 +183,7 @@ function compareTab(data) {
     const rows = rankFunction(data, key);
     const year = tablePeriod(rows.filter(({ f }) => f).map(({ f }) => f.ano || 'Ano não informado'));
     return `
-    <p class="sm muted">Os estados aparecem da maior para a menor parcela do gasto com ${esc(fn.hint)}.
+    <p class="sm muted">${year ? `Os estados aparecem da maior para a menor parcela do gasto com ${esc(fn.hint)}.` : 'Os anos não são os mesmos, então a lista fica em ordem alfabética e não é um ranking.'}
     Função não é Poder: uma aposentadoria, por exemplo, pode entrar em outra função.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Estados por parcela da função ${esc(fn.name)}">
       <table class="party-table">
@@ -197,7 +202,7 @@ function compareTab(data) {
   const limit = STATE_LIMITS[power.key];
   const commonPeriod = tablePeriod(rows.filter(({ p }) => p).map(({ p }) => period(p)));
   return `
-    <p class="sm muted">Os estados aparecem do maior para o menor percentual da receita corrente líquida usado com pessoal.
+    <p class="sm muted">${commonPeriod ? 'Os estados aparecem do maior para o menor percentual da receita corrente líquida usado com pessoal.' : 'Os períodos não são os mesmos, então a lista fica em ordem alfabética e não é um ranking.'}
     Para o ${power.name} estadual, a Lei de Responsabilidade Fiscal fixa o limite em <b>${limit}%</b> dessa receita.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Gasto com pessoal do ${power.name} por estado">
       <table class="party-table">

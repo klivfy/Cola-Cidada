@@ -157,7 +157,16 @@ function contractItem(c) {
   return `<li class="stack u-gap-2 sm u-bg-s2 u-p-8-12 u-br-r-sm">
     <div class="row between"><b>${c.value == null ? 'valor não informado' : brl(c.value)}</b><span class="xs muted">${fmtDay(c.date)}</span></div>
     <span>${esc(c.object.slice(0, 220))}${c.object.length > 220 ? '…' : ''}</span>
-    <span class="xs muted">${esc(c.supplier)}${c.kind ? ` · ${esc(c.kind)}` : ''}${c.emenda ? ' · <b>emenda parlamentar</b>' : ''}</span>
+    <span class="xs muted">${esc(c.supplier)}${c.kind ? ` · ${esc(c.kind)}` : ''}${c.emenda ? ' · <b>emenda parlamentar</b>' : ''}${c.compra ? ` · contratação ${esc(c.compra)}` : ''}</span>
+    ${
+      c.aditivosConsultados && c.aditivos?.length
+        ? `<span class="xs muted">Aditivos deste contrato: ${c.aditivos.map((a) => `${esc(a.numero || a.sequencial || 'sem número')}${a.valorAcrescido == null ? '' : ` (${brl(a.valorAcrescido)})`}`).join('; ')}. O valor do aditivo não entra de novo na soma.</span>`
+        : c.aditivosConsultados
+          ? '<span class="xs muted">Nenhum termo aditivo publicado para este contrato.</span>'
+          : c.aditivosConsultados === false
+            ? '<span class="xs muted">Os termos aditivos deste contrato não foram consultados.</span>'
+            : ''
+    }
     <span class="row">
       ${safeUrl(c.url) ? `<a class="xs" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">Ver no PNCP<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
       ${c.id ? `<button type="button" class="btn ghost sm" data-contract-save="${esc(c.id)}" aria-pressed="${Boolean(saved)}" aria-label="Guardar contrato para ler depois: ${esc(c.object.slice(0, 60))}">${saved ? 'Guardado' : 'Guardar'}</button>` : ''}

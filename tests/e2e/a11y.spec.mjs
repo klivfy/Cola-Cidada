@@ -49,9 +49,13 @@ for (const theme of ['light', 'dark']) {
       for (const v of violations) report.push(`painel stf+créditos: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
     // contratos da prefeitura (PNCP) abertos: a resposta é simulada, sem rede
-    await page.route('https://pncp.gov.br/**', (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ data: [{ numeroControlePNCP: '1', dataPublicacaoPncp: '2026-10-01T09:00:00', objetoContrato: 'Reforma da escola', nomeRazaoSocialFornecedor: 'CONSTRUTORA X', valorGlobal: 5000, tipoContrato: { nome: 'Contrato' }, orgaoEntidade: { cnpj: '1' }, anoContrato: 2026, sequencialContrato: 1 }], totalRegistros: 1, totalPaginas: 1 }) })
-    );
+    await page.route('https://pncp.gov.br/**', (route) => {
+      if (route.request().url().includes('/termos')) {
+        route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+        return;
+      }
+      route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ data: [{ numeroControlePNCP: '1', dataPublicacaoPncp: '2026-10-01T09:00:00', objetoContrato: 'Reforma da escola', nomeRazaoSocialFornecedor: 'CONSTRUTORA X', valorGlobal: 5000, tipoContrato: { nome: 'Contrato' }, orgaoEntidade: { cnpj: '1' }, anoContrato: 2026, sequencialContrato: 1 }], totalRegistros: 1, totalPaginas: 1 }) });
+    });
     await go(page, 'painel');
     await chooseSection(page, 'orgaos');
     await page.locator('[data-contracts]').first().focus(); // pelo teclado: as barras fixas do celular cobrem o botão no clique
