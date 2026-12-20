@@ -13,6 +13,7 @@ import {
 } from './api.js';
 import { COURT_SECTIONS } from './judiciario.js';
 import { defaultMandate } from './ui.js';
+import { officeMandate } from './legislature.js';
 
 export const SECTION_GROUPS = [
   { key: 'executivo', label: 'Executivo' },
@@ -94,7 +95,7 @@ export async function loadSection(key, uf = '') {
         uf: d.uf,
         photo: d.photo,
         roleKey: 'dep-federal',
-        mandate: defaultMandate('dep-federal'),
+        mandate: officeMandate('dep-federal'),
       }));
     }
     case 'governadores': {

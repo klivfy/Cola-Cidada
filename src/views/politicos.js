@@ -81,11 +81,16 @@ export function politicianCard(p, { heading = 3 } = {}) {
       </div>
       <div class="pol-head-text">
         <h${heading} class="h2 u-fs-16 u-fw-700">${esc(p.name)}</h${heading}>
-        ${p.rosterMissing ? '<span class="chip gold xs" title="Não aparece na lista de parlamentares em exercício publicada pela Câmara ou pelo Senado">Fora da lista oficial atual</span>' : ''}
+        ${p.rosterMissing ? '<span class="chip gold xs" title="O acompanhamento permanece nesta pessoa e não passa para quem ocupa o cargo agora">Fora da lista oficial atual</span>' : ''}
         <span class="sm muted u-d-block u-mt-2">
           ${ROLES[p.roleKey]?.label || 'Parlamentar'}${isMagistrate(p) ? '' : ` • ${esc(p.uf || 'UF não informada')}`}
           ${p.refreshedAt ? ` · ficha de ${esc(fmtDate(p.refreshedAt))}` : ''}
         </span>
+        ${
+          p.rosterMissing
+            ? '<p class="xs muted u-mt-2">O acompanhamento continua com esta pessoa. Ele não foi transferido para outra.</p>'
+            : ''
+        }
         ${
           p.mudancas?.length
             ? `<p class="xs muted u-mt-2">${esc(p.mudancas[0].campo)} atualizado em ${esc(fmtDate(p.mudancas[0].em))}: ${esc(p.mudancas[0].de)} → ${esc(p.mudancas[0].para)}</p>`
@@ -177,7 +182,9 @@ function officeHtml(p, magistrate) {
       <p class="xs muted">${
         magistrate
           ? esc(court?.indicatedNote || 'Magistrados dos tribunais superiores não são eleitos pelo voto popular.')
-          : 'Ocupante atual conferido com registros públicos; a ficha eleitoral do TSE é de quem venceu a eleição.'
+          : p.rosterMissing
+            ? 'Esta ficha continua com a pessoa acompanhada. O registro oficial atual não foi copiado para ela.'
+            : 'Ocupante atual conferido com registros públicos; a ficha eleitoral do TSE é de quem venceu a eleição.'
       }</p>
       ${
         magistrate && court
@@ -366,6 +373,7 @@ export async function openPoliticianDetails(p) {
               ${partyChip(p, 'green')}
             </div>
             <span class="sm muted">${ROLES[p.roleKey]?.label || ''}${isMagistrate(p) ? '' : ` • ${esc(p.city ? `${p.city}/${p.uf}` : p.uf || 'UF não informada')}`}</span>
+            ${p.rosterMissing ? '<p class="xs muted u-mt-2">Fora da lista oficial atual. O acompanhamento continua com esta pessoa e não foi transferido para outra.</p>' : ''}
             ${creditHtml(p)}
           </div>
         </div>
