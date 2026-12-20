@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nextVisit, summarizeSince, touchVisit, getVisit, VISIT_GAP_MS } from '../../src/visit.js';
+import { nextVisit, summarizeSince, touchVisit, getVisit, VISIT_GAP_MS, feedVoteEvents } from '../../src/visit.js';
 
 const T0 = Date.parse('2026-12-10T10:00:00Z');
 const memory = () => {
@@ -51,6 +51,39 @@ test('resumo conta só alertas rastreáveis depois da última visita, sem duplic
   assert.equal(sum.byPerson[0].count, 2);
   assert.ok(sum.byPerson.some((p) => p.name === 'Pessoa removida da lista'));
   assert.equal(sum.items[0].id, '4');
+});
+
+test('votação do feed entra no resumo e não duplica o alerta do mesmo voto', () => {
+  const previous = '2026-12-10T10:00:00.000Z';
+  const politicians = [{ id: 'camara-1', camaraId: 1, name: 'Ana', party: 'ABC', uf: 'SP' }];
+  const feed = feedVoteEvents({
+    camara: [{ id: '99', data: '2026-12-11', descricao: 'Votação nominal', byPol: { 'camara-1': 'Sim' } }],
+    politicians,
+    seenAt: '2026-12-12T09:00:00.000Z',
+  });
+  assert.equal(feed[0].id, 'camara:99:camara-1');
+  const onlyFeed = summarizeSince([], previous, politicians, feed);
+  assert.equal(onlyFeed.total, 1);
+  assert.equal(onlyFeed.byKind.votacao, 1);
+  const withAlert = summarizeSince(
+    [{ id: 'camara:99:camara-1', ts: '2026-12-11T00:00:00Z', seenAt: '2026-12-12T08:00:00Z', kind: 'votacao', politicianId: 'camara-1', text: 'Ana votou SIM', read: false }],
+    previous,
+    politicians,
+    feed
+  );
+  assert.equal(withAlert.total, 1);
+  const senate = feedVoteEvents({
+    senado: [{ key: '7788', matter: 'PL 1/2026', date: '2026-12-11', bySenator: { 'senado-2': 'Não' } }],
+    politicians: [{ id: 'senado-2', senadoId: 2, name: 'Bia', party: 'XYZ', uf: 'RJ' }],
+    seenAt: '2026-12-12T09:00:00.000Z',
+  });
+  assert.equal(senate[0].id, 'senado:7788:senado-2');
+  const semVoto = feedVoteEvents({
+    camara: [{ id: '100', data: '2026-12-11', byPol: { 'camara-1': null } }],
+    politicians,
+    seenAt: '2026-12-12T09:00:00.000Z',
+  });
+  assert.equal(semVoto.length, 0);
 });
 
 test('sem referência não há resumo; sem novidades o total é zero', () => {
