@@ -910,12 +910,23 @@ test.describe('fluxos', () => {
     for (const poder of ['Executivo', 'Legislativo', 'Judiciário', 'Ministério Público', 'Defensoria Pública']) await expect(sp.getByRole('heading', { name: poder })).toBeVisible();
     await expect(sp).toContainText('Autorizado no ano');
     await expect(sp).toContainText('Pago');
+    await expect(sp).toContainText('Do que foi pago:');
+    await expect(sp.getByText('Pago em anos anteriores')).toBeVisible();
     const osasco = page.locator('.poder-card').nth(3);
     await expect(osasco.getByRole('heading', { name: 'Judiciário' })).toHaveCount(0);
     await expect(osasco).toContainText('não tem Judiciário próprio');
-    await page.locator('#poderes-body details summary').click();
-    await expect(page.locator('#poderes-body details')).toContainText('Siconfi');
-    await expect(page.locator('#poderes-body details')).toContainText('Valores nominais');
+    const fonteDet = page.locator('#poderes-body details', { hasText: 'Fonte, cobertura e limitações' });
+    await fonteDet.locator('summary').click();
+    await expect(fonteDet).toContainText('Siconfi');
+    await expect(fonteDet).toContainText('Valores nominais');
+    // comparação entre estados com métrica relativa
+    await page.locator('#poderes-tabs [data-tab=comparar]').click();
+    await page.locator('#poderes-poder').selectOption('o:exec:E');
+    await expect(page.locator('tbody tr')).toHaveCount(27);
+    await expect(page.locator('#poderes-body')).toContainText('Execução baixa ou alta não indica problema');
+    await page.locator('#poderes-poder').selectOption('o:pessoal:J');
+    await expect(page.locator('#poderes-body')).toContainText('pessoal e encargos');
+    await page.locator('#poderes-tabs [data-tab=orcamento]').click();
     // ente sem relatório: aviso no lugar dos números
     await page.locator('#poderes-uf').selectOption('AP');
     await expect(page.locator('.poder-card', { hasText: 'Macapá' })).toContainText('Isso não significa gasto zero');

@@ -118,3 +118,18 @@ test('helpers de composição, série e comparação entre estados', () => {
   assert.deepEqual(rankEstadosOrc(dados, 'exec', 'E').map((r) => [r.ente.nome, r.valor]), [['A', 0.5], ['B', null], ['C', null]]);
   assert.deepEqual(rankEstadosOrc(dados, 'pessoal', 'E').map((r) => r.ente.nome), ['B', 'A', 'C']);
 });
+
+test('arquivo gerado: grupos somam o pago e a série é só dos estados, em anos fechados', () => {
+  for (const e of dados.entes) {
+    if (!e.poderes) continue;
+    for (const [k, p] of Object.entries(e.poderes)) {
+      const soma = Object.values(p.grupos).reduce((t, x) => t + x, 0);
+      assert.ok(Math.abs(soma - p.pago) <= Math.max(1, p.pago * 0.001), `${e.nome}/${k}: grupos ${soma} x pago ${p.pago}`);
+      if (e.tipo !== 'estado') assert.equal(p.serie, undefined, `${e.nome}: série só dos estados`);
+      for (const pt of p.serie || []) assert.ok(pt.ano < dados.ano && pt.ano >= dados.ano - ANOS_DA_SERIE, `${e.nome}/${k}: ano ${pt.ano}`);
+    }
+  }
+  const estados = dados.entes.filter((e) => e.tipo === 'estado' && e.poderes);
+  assert.equal(estados.length, 27);
+  assert.ok(estados.every((e) => e.poderes.E.serie?.length >= 2), 'todo estado tem ao menos 2 anos de série do Executivo');
+});
