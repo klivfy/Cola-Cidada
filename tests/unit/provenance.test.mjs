@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarizeExpenses, expenseSampleText, periodLabel } from '../../src/provenance.js';
+import { summarizeExpenses, expenseSampleText, periodLabel, voteSampleText } from '../../src/provenance.js';
 
 test('soma da amostra CEAP não converte valor ausente em zero e conta à parte', () => {
   const s = summarizeExpenses(
@@ -32,6 +32,31 @@ test('amostra que atinge o limite pedido é identificada como soma parcial', () 
   const s = summarizeExpenses(rows, { requested: 3 });
   assert.equal(s.partial, true);
   assert.match(expenseSampleText(s), /^Soma parcial dos 3 reembolsos mais recentes, de 01\/01\/2027 a 03\/01\/2027\.$/);
+});
+
+test('amostra de votações que atinge o limite não se apresenta como total da legislatura', () => {
+  const text = voteSampleText({
+    count: 14,
+    requested: 14,
+    dates: ['2026-09-01', '2026-08-20'],
+    consultedAt: '2026-12-20T16:00:00.000Z',
+  });
+  assert.match(text, /^Amostra das 14 votações nominais mais recentes, de 20\/08\/2026 a 01\/09\/2026/);
+  assert.match(text, /não é o total da legislatura/);
+  assert.match(text, /consultado em /);
+});
+
+test('lista de votações abaixo do limite declara o período e a consulta', () => {
+  const text = voteSampleText({
+    count: 1,
+    requested: 14,
+    dates: ['2026-09-01'],
+    consultedAt: '2026-12-20T16:00:00.000Z',
+    incomplete: true,
+  });
+  assert.match(text, /^1 votação nominal no período consultado, em 01\/09\/2026/);
+  assert.match(text, /algumas votações não carregaram/);
+  assert.doesNotMatch(text, /não é o total da legislatura/);
 });
 
 test('período sem datas é declarado, não omitido', () => {

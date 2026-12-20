@@ -7,6 +7,10 @@ import { openShareModal } from '../share.js';
 import { safeUrl } from '../urls.js';
 import { pageTitle } from '../brand.js';
 import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
+import { voteSampleText } from '../provenance.js';
+
+// O Comparador pede só as votações nominais mais recentes. O percentual e as listas valem para essa amostra.
+const VOTE_SAMPLE = 14;
 
 // Refresh de roster no boot não remonta o Comparador (evita segunda tempestade de API).
 export function onStore() {}
@@ -354,7 +358,7 @@ export async function render(root) {
       if (!total) {
         resEl.innerHTML = `
           <p>Nenhuma votação tem registro de voto dos dois. Isso não confirma ausência. Tente outra dupla.</p>
-          <p class="xs muted">Votações consultadas: ${votePeriod(rows)} · Fonte: Câmara dos Deputados</p>`;
+          <p class="xs muted">${esc(voteSampleText({ count: rows.length, requested: VOTE_SAMPLE, dates: rows.map((r) => r.data), consultedAt: $('#camara-list', root)?.dataset.consultedAt, incomplete: partial }))} Fonte: Câmara dos Deputados.</p>`;
         return;
       }
       const pct = Math.round((matches / total) * 100);
@@ -363,12 +367,21 @@ export async function render(root) {
         ? `<p class="xs muted">${excluded === 1 ? 'Uma votação ficou' : `${excluded} votações ficaram`} de fora por falta de registro de um ou dos dois deputados. Isso não confirma ausência.</p>`
         : '';
       const period = votePeriod(commonVotes);
+      const consultedAt = $('#camara-list', root)?.dataset.consultedAt;
+      const sample = voteSampleText({
+        count: rows.length,
+        requested: VOTE_SAMPLE,
+        dates: rows.map((r) => r.data),
+        consultedAt,
+        incomplete: partial,
+      });
 
       resEl.innerHTML = `
         <div class="row between">
           <div>
             <h3 class="h2">${pct}% de votos iguais</h3>
-            <p class="sm muted">Votaram da mesma forma em ${matches} de ${total} ${total === 1 ? 'votação' : 'votações'}.</p>
+            <p class="sm muted">Votaram da mesma forma em ${matches} de ${total} ${total === 1 ? 'votação' : 'votações'} com registro dos dois. O percentual vale só para essa amostra.</p>
+            <p class="xs muted" id="confronto-sample">${esc(sample)} Fonte: Câmara dos Deputados.</p>
           </div>
           <button class="btn outlined sm" id="btn-share-confronto"><span class="mi" aria-hidden="true">share</span>Compartilhar</button>
         </div>
@@ -519,13 +532,22 @@ export async function render(root) {
   // Câmara: todas as votações, abertas a qualquer pessoa
   const camaraList = $('#camara-list', root);
   let partial = false;
-  const camaraRows = loadComparison(politicians, 14, () => { partial = true; });
+  const camaraRows = loadComparison(politicians, VOTE_SAMPLE, () => { partial = true; });
   camaraRows
     .then((rows) => {
       if (isLiveAborted()) return;
       rowsByHouse.camara = rows;
+      const consultedAt = new Date().toISOString();
+      camaraList.dataset.consultedAt = consultedAt;
+      const sample = voteSampleText({
+        count: rows.length,
+        requested: VOTE_SAMPLE,
+        dates: rows.map((r) => r.data),
+        consultedAt,
+        incomplete: partial,
+      });
       camaraList.innerHTML = rows.length
-        ? `<p class="xs muted">Votações recentes · ${votePeriod(rows)} · Fonte: Câmara dos Deputados</p>` +
+        ? `<p class="xs muted" id="camara-sample">${esc(sample)} Fonte: Câmara dos Deputados.</p>` +
           rows.map((v, i) => camaraVotingCard(v, deputies, i)).join('')
         : '<div class="card empty"><p class="muted">Sem votações nominais recentes na Câmara.</p></div>';
       if (partial) camaraList.insertAdjacentHTML('afterbegin', '<p class="sm muted" role="status">Algumas votações da Câmara não carregaram. A lista e a comparação estão incompletas.</p>');
@@ -578,11 +600,18 @@ export async function render(root) {
   // Senado: todas as votações nominais do período, com o voto de cada senador presente
   const senadoList = $('#senado-list', root);
   try {
-    const rows = await loadSenatePublic(politicians, 14);
+    const rows = await loadSenatePublic(politicians, VOTE_SAMPLE);
     if (isLiveAborted()) return;
     rowsByHouse.senado = rows;
+    const consultedAt = new Date().toISOString();
+    const sample = voteSampleText({
+      count: rows.length,
+      requested: VOTE_SAMPLE,
+      dates: rows.map((r) => r.date),
+      consultedAt,
+    });
     senadoList.innerHTML = rows.length
-      ? `<p class="xs muted">Votações recentes · ${votePeriod(rows)} · Fonte: Senado Federal</p>` +
+      ? `<p class="xs muted" id="senado-sample">${esc(sample)} Fonte: Senado Federal.</p>` +
         rows.map((v, i) => senadoVotingCard(v, senators, i)).join('')
       : '<div class="card empty"><p class="muted">Sem votações nominais recentes no Senado.</p></div>';
     announce(root, rows.length ? `${rows.length} votações do Senado carregadas.` : 'Sem votações nominais recentes no Senado.');

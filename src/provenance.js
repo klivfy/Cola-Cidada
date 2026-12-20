@@ -49,6 +49,24 @@ export function periodLabel({ from, to }) {
   return `de ${fmtDay(from)} a ${fmtDay(to)}`;
 }
 
+/**
+ * Frase da amostra de votações do Comparador.
+ * Atingir o limite pedido significa que há votações mais antigas fora da conta.
+ */
+export function voteSampleText({ count, requested, dates = [], consultedAt, incomplete = false }) {
+  const days = dates.filter((d) => isDay(d)).map((d) => d.slice(0, 10)).sort();
+  const noun = count === 1 ? 'votação nominal' : 'votações nominais';
+  const capped = requested != null && count >= requested;
+  const head = capped
+    ? `Amostra das ${count} ${noun} mais recentes`
+    : `${count} ${noun} no período consultado`;
+  const parts = [`${head}, ${periodLabel({ from: days[0] || null, to: days[days.length - 1] || null })}`];
+  parts.push(`consultado em ${fmtQueried(consultedAt)}`);
+  if (incomplete) parts.push('algumas votações não carregaram');
+  if (capped) parts.push('não é o total da legislatura');
+  return `${parts.join('; ')}.`;
+}
+
 /** Frase de amostra: "Soma parcial dos 80 reembolsos mais recentes, de 01/02/2027 a 10/03/2027". */
 export function expenseSampleText(s) {
   const n = s.count;

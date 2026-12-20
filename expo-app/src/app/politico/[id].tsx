@@ -11,7 +11,8 @@ import { useSnackbar } from '@/components/ui/snackbar';
 import { Spacing } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import { useTheme } from '@/hooks/use-theme';
-import { deputyProfile, deputyPropositions } from '@/lib/api';
+import { deputyExpenses, deputyProfile, deputyPropositions } from '@/lib/api';
+import { EXPENSE_SAMPLE, expenseSampleText, fmtQueried, summarizeExpenses } from '@/lib/provenance';
 import { formatDate, mandateProgress, ROLES } from '@/lib/mandate';
 import { senatorCeaps } from '@/lib/ceaps';
 import { money } from '@/lib/contas';
@@ -146,6 +147,55 @@ function EmendasCard({ e, name }: { e: AuthorEmendas | null; name: string }) {
       ) : null}
       <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL('https://portaldatransparencia.gov.br/emendas')} accessibilityRole="link">
         Fonte: Portal da Transparência (CGU), resumo de {formatDate(e.geradoEm)}. O pago inclui restos a pagar de anos anteriores. O parlamentar é ligado pelo nome parlamentar. Toque para abrir o Portal.
+      </ThemedText>
+    </View>
+  );
+}
+
+// Cota parlamentar (CEAP) do deputado: a API devolve as notas mais recentes, não a legislatura inteira.
+function CeapCard({ camaraId }: { camaraId: number }) {
+  const theme = useTheme();
+  const expenses = useAsync(async () => {
+    const rows = await deputyExpenses(camaraId, EXPENSE_SAMPLE);
+    return { rows, consultedAt: new Date().toISOString() };
+  }, [camaraId]);
+  const card = [styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }];
+  if (expenses.loading) {
+    return (
+      <View style={card}>
+        <ThemedText type="smallBold" accessibilityRole="header">Cota parlamentar (CEAP)</ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">Consultando os reembolsos da Câmara…</ThemedText>
+      </View>
+    );
+  }
+  if (expenses.error || !expenses.data) {
+    return (
+      <View style={card}>
+        <ThemedText type="smallBold" accessibilityRole="header">Cota parlamentar (CEAP)</ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">Não foi possível consultar os reembolsos da Câmara.</ThemedText>
+        <Button label="Tentar de novo" variant="secondary" onPress={expenses.reload} />
+      </View>
+    );
+  }
+  const sum = summarizeExpenses(expenses.data.rows, EXPENSE_SAMPLE);
+  return (
+    <View style={card}>
+      <ThemedText type="smallBold" accessibilityRole="header">Cota parlamentar (CEAP)</ThemedText>
+      {sum.count === 0 ? (
+        <ThemedText type="small" themeColor="textSecondary">Nenhum reembolso da cota parlamentar registrado nesta legislatura.</ThemedText>
+      ) : (
+        <>
+          <ThemedText type="small" themeColor="textSecondary">
+            {sum.partial ? 'Soma parcial dos reembolsos consultados' : 'Soma dos reembolsos da legislatura'}
+          </ThemedText>
+          <ThemedText type="heading">{brl(sum.total)}</ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            {expenseSampleText(sum)}{sum.partial ? ' Não é o total da legislatura.' : ''}
+          </ThemedText>
+        </>
+      )}
+      <ThemedText type="small" themeColor="textSecondary">
+        Fonte: Câmara dos Deputados (cota parlamentar), consultado em {fmtQueried(expenses.data.consultedAt)}. Valor líquido reembolsado; um valor alto não indica irregularidade.
       </ThemedText>
     </View>
   );
@@ -384,6 +434,8 @@ export default function PoliticoScreen() {
           )}
         </View>
       ) : null}
+
+      {camaraId ? <CeapCard camaraId={camaraId} /> : null}
 
       {p.senadoId && senatorCeaps(p.senadoId) ? <CeapsCard c={senatorCeaps(p.senadoId)!} /> : null}
 
