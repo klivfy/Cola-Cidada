@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import { initialState, recoverStoredState, reduce, type Action } from './state';
 import type { Alert, SavedItem, AppState, Politician, Prefs } from './types';
 import { parseBackup } from './backup';
-import { nextVisit, VISIT_KEY } from './visit';
+import { FEED_KEY, mergeFeedEvents, nextVisit, parseFeedEvents, VISIT_KEY } from './visit';
 
 // Os dados ficam só no aparelho (LGPD), com a mesma chave e formato do PWA.
 export const STORAGE_KEY = 'monitor-cidadao:v1';
@@ -16,6 +16,10 @@ interface Store {
   storageError: 'read' | 'write' | null;
   /** início da visita anterior (null na primeira visita ou sem leitura do marco) */
   previousVisit: string | null;
+  /** votos que o Comparador já mostrou neste aparelho; fora do estado salvo e do backup */
+  feedEvents: Alert[];
+  /** guarda os votos recém-mostrados, sem duplicar o mesmo id */
+  rememberFeed: (events: Alert[]) => void;
   retryStorage: () => Promise<boolean>;
   add: (p: Politician) => boolean;
   /** remove e devolve uma função que desfaz, na mesma posição */
@@ -39,6 +43,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState<'read' | 'write' | null>(null);
   const [previousVisit, setPreviousVisit] = useState<string | null>(null);
+  const [feedEvents, setFeedEvents] = useState<Alert[]>([]);
+  const feedRef = useRef<Alert[]>([]);
   const stateRef = useRef(state);
   const readFailed = useRef(true);
   const pendingActions = useRef<Action[]>([]);
@@ -67,6 +73,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const visit = nextVisit(saved);
         if (alive) setPreviousVisit(visit.previous);
         return AsyncStorage.setItem(VISIT_KEY, JSON.stringify(visit));
+      })
+      .catch(() => {});
+    AsyncStorage.getItem(FEED_KEY)
+      .then((raw) => {
+        if (!alive) return;
+        const saved = parseFeedEvents(raw);
+        const next = mergeFeedEvents(saved, feedRef.current);
+        feedRef.current = next;
+        setFeedEvents(next);
       })
       .catch(() => {});
     AsyncStorage.getItem(STORAGE_KEY)
@@ -140,6 +155,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     };
   }, [applyAction]);
 
+  const rememberFeed = useCallback((events: Alert[]) => {
+    if (!events.length) return;
+    const next = mergeFeedEvents(feedRef.current, events);
+    if (next === feedRef.current) return;
+    feedRef.current = next;
+    setFeedEvents(next);
+    AsyncStorage.setItem(FEED_KEY, JSON.stringify(next)).catch(() => {});
+  }, []);
+
   const addAlerts = useCallback((alerts: Alert[]) => {
     const known = new Set(stateRef.current.alerts.map((a) => a.id));
     const count = alerts.filter((a) => !known.has(a.id)).length;
@@ -174,7 +198,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       await AsyncStorage.removeItem(STORAGE_KEY);
       await AsyncStorage.removeItem(VISIT_KEY).catch(() => {});
+      await AsyncStorage.removeItem(FEED_KEY).catch(() => {});
       setPreviousVisit(null);
+      feedRef.current = [];
+      setFeedEvents([]);
       readFailed.current = false;
       pendingActions.current = [];
       dispatch({ type: 'purge' });
@@ -186,7 +213,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, setPref, setDomicile, restore, purge }), [state, ready, storageError, previousVisit, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, setPref, setDomicile, restore, purge]);
+  const value = useMemo(() => ({ state, ready, storageError, previousVisit, feedEvents, rememberFeed, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, setPref, setDomicile, restore, purge }), [state, ready, storageError, previousVisit, feedEvents, rememberFeed, retryStorage, add, remove, addAlerts, toggleSaved, removeSaved, setPref, setDomicile, restore, purge]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

@@ -51,8 +51,11 @@ export default function AlertasScreen() {
   const router = useRouter();
   const theme = useTheme();
   const snackbar = useSnackbar();
-  const { state, addAlerts, setPref, previousVisit, toggleSaved, removeSaved } = useStore();
-  const since = useMemo(() => summarizeSince(state.alerts, previousVisit, state.politicians), [state.alerts, state.politicians, previousVisit]);
+  const { state, addAlerts, setPref, previousVisit, feedEvents, toggleSaved, removeSaved } = useStore();
+  const since = useMemo(
+    () => summarizeSince(state.alerts, previousVisit, state.politicians, feedEvents),
+    [state.alerts, state.politicians, previousVisit, feedEvents]
+  );
   const [checking, setChecking] = useState(false);
   const [filter, setFilter] = useState<'all' | AlertKind>('all');
   const card = [styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }];
@@ -103,7 +106,7 @@ export default function AlertasScreen() {
           {since.total ? (
             <>
               <ThemedText type="small">
-                {since.total} {since.total === 1 ? 'alerta encontrado' : 'alertas encontrados'}:{' '}
+                {since.total} {since.total === 1 ? 'novidade' : 'novidades'}:{' '}
                 {(Object.keys(since.byKind) as AlertKind[]).map((k) => `${since.byKind[k]} ${KIND_LABELS[k]}`).join(', ')}.
               </ThemedText>
               {since.byPerson.length ? (
@@ -113,10 +116,10 @@ export default function AlertasScreen() {
               ) : null}
             </>
           ) : (
-            <ThemedText type="small" themeColor="textSecondary">Nenhum alerta novo foi encontrado neste aparelho desde então.</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">Nenhuma novidade registrada desde então.</ThemedText>
           )}
           <ThemedText type="small" themeColor="textSecondary">
-            Só entram alertas já verificados aqui; o app não consulta o Congresso sozinho. Toque em “Verificar agora” para buscar novidades.
+            Conta os alertas já verificados neste aparelho e as votações que o Comparador mostrou e que ainda não viraram alerta. O app não consulta o Congresso sozinho. Toque em “Verificar agora” para buscar novidades.
           </ThemedText>
         </View>
       ) : null}
