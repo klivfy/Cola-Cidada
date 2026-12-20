@@ -177,7 +177,7 @@ export default function AlertasScreen() {
         </ThemedText>
         {!state.saved.length ? (
           <ThemedText type="small" themeColor="textSecondary">
-            Nada guardado ainda. Toque em “Guardar para ler depois” em um alerta. Os registros ficam só neste aparelho e entram no backup.
+            Nada guardado ainda. Toque em “Guardar para ler depois” em um alerta, em uma votação da Câmara ou em um contrato. Os registros ficam só neste aparelho e entram no backup.
           </ThemedText>
         ) : (
           state.saved.map((r) => (

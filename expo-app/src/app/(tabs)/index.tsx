@@ -14,6 +14,7 @@ import { Spacing } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import { useTheme } from '@/hooks/use-theme';
 import { budgetSummary, federalBodies, money, personnelSpending, recentContracts, SICONFI_URL, stateBodies, type Body, type Contract } from '@/lib/contas';
+import { contractRecord } from '@/lib/saved';
 import { CHECKED_AT, POLOS_CHECKED_AT, courtVacancy, loadSection, matches, placeOf, SECTIONS, UNITS, type SectionKey } from '@/lib/directory';
 import { COURT_SECTIONS, JUDICIARIO_TAB, courtByKey, isCourtSource, tabOf, tabSections } from '@/lib/judiciario';
 import { formatDate, ROLES } from '@/lib/mandate';
@@ -69,34 +70,46 @@ function Row({ p, followed, onPress }: { p: Politician; followed: boolean; onPre
 
 function ContractRow({ c }: { c: Contract }) {
   const theme = useTheme();
+  const { state, toggleSaved } = useStore();
+  const record = contractRecord(c);
+  const saved = !!record && state.saved.some((r) => r.id === record.id);
   return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel={`${c.value == null ? 'valor não informado' : money(c.value)}, ${c.object}. Abrir no PNCP`}
-      onPress={() => Linking.openURL(c.url)}
-      style={[styles.contract, { backgroundColor: theme.backgroundSelected }]}>
-      <ThemedText type="smallBold">
-        {c.value == null ? 'valor não informado' : money(c.value)} · {formatDate(c.date)}
-      </ThemedText>
-      <ThemedText type="small" numberOfLines={3}>
-        {c.object}
-      </ThemedText>
-      <ThemedText type="small" themeColor="textSecondary">
-        {c.supplier}
-        {c.kind ? ` · ${c.kind}` : ''}
-        {c.emenda ? ' · emenda parlamentar' : ''}
-        {c.compra ? ` · contratação ${c.compra}` : ''}
-      </ThemedText>
-      {c.aditivosConsultados && c.aditivos?.length ? (
-        <ThemedText type="small" themeColor="textSecondary">
-          Aditivos deste contrato: {c.aditivos.map((a) => a.numero || a.sequencial || 'sem número').join('; ')}. O valor do aditivo não entra de novo na soma.
+    <View style={[styles.contract, { backgroundColor: theme.backgroundSelected }]}>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={`${c.value == null ? 'valor não informado' : money(c.value)}, ${c.object}. Abrir no PNCP`}
+        onPress={() => Linking.openURL(c.url)}>
+        <ThemedText type="smallBold">
+          {c.value == null ? 'valor não informado' : money(c.value)} · {formatDate(c.date)}
         </ThemedText>
-      ) : c.aditivosConsultados ? (
-        <ThemedText type="small" themeColor="textSecondary">Nenhum termo aditivo publicado para este contrato.</ThemedText>
-      ) : c.aditivosConsultados === false ? (
-        <ThemedText type="small" themeColor="textSecondary">Os termos aditivos deste contrato não foram consultados.</ThemedText>
+        <ThemedText type="small" numberOfLines={3}>
+          {c.object}
+        </ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">
+          {c.supplier}
+          {c.kind ? ` · ${c.kind}` : ''}
+          {c.emenda ? ' · emenda parlamentar' : ''}
+          {c.compra ? ` · contratação ${c.compra}` : ''}
+        </ThemedText>
+        {c.aditivosConsultados && c.aditivos?.length ? (
+          <ThemedText type="small" themeColor="textSecondary">
+            Aditivos deste contrato: {c.aditivos.map((a) => a.numero || a.sequencial || 'sem número').join('; ')}. O valor do aditivo não entra de novo na soma.
+          </ThemedText>
+        ) : c.aditivosConsultados ? (
+          <ThemedText type="small" themeColor="textSecondary">Nenhum termo aditivo publicado para este contrato.</ThemedText>
+        ) : c.aditivosConsultados === false ? (
+          <ThemedText type="small" themeColor="textSecondary">Os termos aditivos deste contrato não foram consultados.</ThemedText>
+        ) : null}
+      </Pressable>
+      {record ? (
+        <Button
+          label={saved ? 'Guardado' : 'Guardar para ler depois'}
+          variant="secondary"
+          accessibilityLabel={`${saved ? 'Remover dos guardados' : 'Guardar contrato para ler depois'}: ${c.object.slice(0, 60)}`}
+          onPress={() => toggleSaved(record)}
+        />
       ) : null}
-    </Pressable>
+    </View>
   );
 }
 

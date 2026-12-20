@@ -13,6 +13,7 @@ import { useStore } from '@/lib/store';
 import type { CamaraVoting, CastVote, Category, Politician, SenateVoting } from '@/lib/types';
 import { CATEGORY_LABELS, confront, loadCamaraComparison, loadSenateVotings, partyBreakdown } from '@/lib/votes';
 import { feedVoteEvents } from '@/lib/visit';
+import { camaraVoteRecord } from '@/lib/saved';
 
 type House = 'camara' | 'senado' | 'confronto';
 const HOUSES: { key: House; label: string }[] = [
@@ -165,6 +166,9 @@ function AllVotes({ votes, who }: { votes: CastVote[]; who: 'deputado' | 'senado
 }
 
 function CamaraCard({ v, deputies }: { v: CamaraVoting; deputies: Politician[] }) {
+  const { state, toggleSaved } = useStore();
+  const record = camaraVoteRecord(v);
+  const saved = !!record && state.saved.some((r) => r.id === record.id);
   const total = v.tally.Sim + v.tally.Não + v.tally.Outros || 1;
   const pct = Math.round((v.tally.Sim / total) * 100);
   return (
@@ -181,6 +185,14 @@ function CamaraCard({ v, deputies }: { v: CamaraVoting; deputies: Politician[] }
       </ThemedText>
       <Followed members={deputies} votes={v.byPol} />
       <AllVotes votes={v.votes} who="deputado" />
+      {record ? (
+        <Button
+          label={saved ? 'Guardado' : 'Guardar para ler depois'}
+          variant="secondary"
+          accessibilityLabel={`${saved ? 'Remover dos guardados' : 'Guardar para ler depois'}: ${record.title.slice(0, 80)}`}
+          onPress={() => toggleSaved(record)}
+        />
+      ) : null}
     </Card>
   );
 }
