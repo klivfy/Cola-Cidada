@@ -1,5 +1,5 @@
 // Utilitários de UI e domínio.
-import { spring, project, rubberband, velocityFrom, prefersReducedMotion } from './motion.js';
+import { spring, spatialSpring, project, rubberband, velocityFrom, prefersReducedMotion } from './motion.js';
 import { partyName, partyFlag, stateFlag, birthplace, isMagistrate } from './simbolos.js';
 import { isVitalicioMagistrate, magistrateRoles } from './judiciario.js';
 import { safeUrl } from './urls.js';
@@ -135,8 +135,23 @@ export function buzz(ms = 10) {
   if (!prefersReducedMotion()) navigator.vibrate?.(ms);
 }
 
+const liveToasts = () => [...document.querySelectorAll('.toast:not(.leaving)')];
+
+function layoutToasts() {
+  const list = liveToasts();
+  list.forEach((toastEl, i) => {
+    const depth = list.length - 1 - i;
+    const stack = `${depth * -10}px`;
+    const scale = String(1 - Math.min(depth, 2) * 0.04);
+    toastEl.style.setProperty('--toast-stack', stack);
+    toastEl.style.setProperty('--toast-scale', scale);
+    if (!toastEl.style.transform.includes('translateX')) {
+      toastEl.style.transform = `translateY(${stack}) scale(${scale})`;
+    }
+  });
+}
+
 export function toast(msg, icon = 'check_circle', { action, duration } = {}) {
-  document.querySelectorAll('.toast').forEach((old) => old.remove());
   const t = document.createElement('div');
   t.className = 'toast';
   t.setAttribute('role', 'status');
@@ -146,8 +161,14 @@ export function toast(msg, icon = 'check_circle', { action, duration } = {}) {
   const dismiss = () => {
     clearTimeout(timer);
     t.classList.add('leaving');
-    t.addEventListener('animationend', () => t.remove(), { once: true });
-    setTimeout(() => t.remove(), 400);
+    t.addEventListener('animationend', () => {
+      t.remove();
+      layoutToasts();
+    }, { once: true });
+    setTimeout(() => {
+      t.remove();
+      layoutToasts();
+    }, 400);
   };
   if (action) {
     const b = document.createElement('button');
@@ -161,13 +182,28 @@ export function toast(msg, icon = 'check_circle', { action, duration } = {}) {
     t.append(b);
   }
   document.body.append(t);
+  const stack = liveToasts();
+  if (stack.length > 3) stack[0].querySelector('.toast-action')?.click() || stack[0].remove();
+  layoutToasts();
   const wait = duration || (action ? 6000 : 3200);
-  timer = setTimeout(dismiss, wait);
+  const arm = () => {
+    clearTimeout(timer);
+    timer = setTimeout(dismiss, wait);
+  };
+  arm();
   if (icon === 'delete') buzz(15);
+  const pause = () => clearTimeout(timer);
+  t.addEventListener('pointerenter', pause);
+  t.addEventListener('pointerleave', arm);
+  t.addEventListener('focusin', pause);
+  t.addEventListener('focusout', arm);
   enableToastSwipe(t, {
-    hold: () => clearTimeout(timer), // segurando o aviso, ele não some
-    resume: () => { timer = setTimeout(dismiss, wait); },
-    dismiss: () => t.remove(),
+    hold: pause, // segurando o aviso, ele não some
+    resume: arm,
+    dismiss: () => {
+      t.remove();
+      layoutToasts();
+    },
   });
 }
 
@@ -177,7 +213,9 @@ function enableToastSwipe(t, { hold, resume, dismiss }) {
   let startX = 0, offset = 0, dragging = false, samples = [], anim = null;
   const apply = (x) => {
     offset = x;
-    t.style.transform = x ? `translateX(${x}px)` : '';
+    const stack = t.style.getPropertyValue('--toast-stack') || '0px';
+    const scale = t.style.getPropertyValue('--toast-scale') || '1';
+    t.style.transform = `translateY(${stack}) translateX(${x}px) scale(${scale})`;
     t.style.opacity = String(Math.max(0, 1 - Math.abs(x) / (t.offsetWidth * 1.2)));
   };
   t.addEventListener('pointerdown', (e) => {
@@ -276,6 +314,7 @@ export function modal(html) {
       vv.removeEventListener('scroll', fit);
     }
     o.remove();
+    document.querySelector('.app-wrapper')?.classList.remove('sheet-behind');
     document.removeEventListener('keydown', onKey, true);
     if (--scrollLocks === 0) setBackgroundInert(false);
     const nothingFocused = !document.activeElement || document.activeElement === document.body;
@@ -438,6 +477,7 @@ function createSheet(o, m, { dismiss, reopen }) {
     enter() {
       if (!springs()) return;
       o.classList.add('sheet-mode');
+      if (!prefersReducedMotion()) document.querySelector('.app-wrapper')?.classList.add('sheet-behind');
       apply(m.offsetHeight);
       animateTo(0, 0, 0.32);
     },
@@ -473,6 +513,96 @@ export function skeleton(label, rows = 2) {
   return `<div class="skeleton" role="status" aria-live="polite"><p class="xs muted">${esc(label)}</p>${card.repeat(rows)}</div>`;
 }
 
+// Troca o esqueleto pelo conteúdo sem salto: a altura já estava reservada e o texto entra com opacidade curta.
+export function reveal(el, html) {
+  if (!el) return;
+  const hadSkeleton = Boolean(el.querySelector(':scope > .skeleton, :scope .skeleton'));
+  el.innerHTML = html;
+  if (!hadSkeleton || prefersReducedMotion()) return;
+  el.classList.remove('content-reveal');
+  void el.offsetWidth;
+  el.classList.add('content-reveal');
+}
+
+// Ação destrutiva: o toque ou a tecla precisam permanecer até o preenchimento terminar. Soltar antes cancela.
+export function holdToConfirm(button, { duration = 1100, onConfirm, live } = {}) {
+  const fill = button.querySelector('.hold-fill');
+  let holding = false;
+  let start = 0;
+  let raf = 0;
+  let progress = 0;
+  const say = (text) => {
+    if (live) live.textContent = text;
+  };
+  const paint = (value) => {
+    progress = value;
+    if (fill) fill.style.transform = `scaleX(${value})`;
+  };
+  const cancel = () => {
+    if (!holding) return;
+    holding = false;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    say('Ação cancelada.');
+    if (prefersReducedMotion()) {
+      paint(0);
+      return;
+    }
+    const from = progress;
+    const began = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - began) / 220);
+      paint(from * (1 - (1 - t) ** 3));
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  const tick = (now) => {
+    if (!holding) return;
+    const value = Math.min(1, (now - start) / duration);
+    paint(value);
+    if (value >= 1) {
+      holding = false;
+      raf = 0;
+      say('Ação confirmada.');
+      onConfirm?.();
+      paint(0);
+      return;
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  const begin = () => {
+    if (holding) return;
+    holding = true;
+    cancelAnimationFrame(raf);
+    start = performance.now();
+    say('Segure até o fim para confirmar.');
+    raf = requestAnimationFrame(tick);
+  };
+  button.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    button.setPointerCapture?.(event.pointerId);
+    begin();
+  });
+  button.addEventListener('pointerup', cancel);
+  button.addEventListener('pointerleave', cancel);
+  button.addEventListener('pointercancel', cancel);
+  button.addEventListener('keydown', (event) => {
+    if (event.repeat) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      begin();
+    }
+  });
+  button.addEventListener('keyup', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      cancel();
+    }
+  });
+  button.addEventListener('click', (event) => event.preventDefault());
+}
+
 export const VOTE_CLASS = { Sim: 'sim', Não: 'nao' };
 export function fmtDate(value) {
   if (!value) return '';
@@ -502,24 +632,59 @@ export function tablist(container, panelFor) {
     container.prepend(ind);
     container.classList.add('has-ind');
   }
-  // `instant`: reposicionamento por redimensionamento/fonte não anima; só a troca de aba desliza
-  const place = (instant = false) => {
-    if (!pill) return;
-    const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
-    if (!t || !t.offsetWidth) return; // contêiner ainda escondido: o ResizeObserver chama de novo ao aparecer
-    if (instant === true && ind.classList.contains('ready')) {
-      ind.classList.remove('ready');
-      requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('ready')));
-    }
+  let indX = 0;
+  let indW = 1;
+  let indY = 0;
+  let springX = null;
+  let springW = null;
+  const paintInd = () => {
+    ind.style.transform = `translate(${indX}px, ${indY}px) scaleX(${indW})`;
+  };
+  const measureInd = (t) => {
     // o traço mede o rótulo, não o botão (abas esticadas no Painel ficariam com um traço de meia tela)
     const range = document.createRange();
     range.selectNodeContents(t);
     const text = range.getBoundingClientRect();
     const box = t.getBoundingClientRect();
-    const left = t.offsetLeft + (text.width ? text.left - box.left : 0);
-    const width = Math.max(text.width || t.offsetWidth, 8);
-    const bottom = t.offsetTop + t.offsetHeight - (parseFloat(getComputedStyle(t).paddingBottom) || 0) + 3;
-    ind.style.transform = `translate(${left}px, ${bottom}px) scaleX(${width})`;
+    return {
+      left: t.offsetLeft + (text.width ? text.left - box.left : 0),
+      width: Math.max(text.width || t.offsetWidth, 8),
+      bottom: t.offsetTop + t.offsetHeight - (parseFloat(getComputedStyle(t).paddingBottom) || 0) + 3,
+    };
+  };
+  // `instant`: reposicionamento por redimensionamento/fonte não anima; só a troca de aba desliza
+  const place = (instant = false) => {
+    if (!pill) return;
+    const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
+    if (!t || !t.offsetWidth) return; // contêiner ainda escondido: o ResizeObserver chama de novo ao aparecer
+    const target = measureInd(t);
+    indY = target.bottom;
+    springX?.stop();
+    springW?.stop();
+    const snap = instant === true || prefersReducedMotion() || !ind.classList.contains('ready');
+    if (snap) {
+      indX = target.left;
+      indW = target.width;
+      paintInd();
+      return;
+    }
+    ind.classList.add('sprung');
+    springX = spatialSpring('default', {
+      from: indX,
+      to: target.left,
+      onUpdate: (value) => {
+        indX = value;
+        paintInd();
+      },
+    });
+    springW = spatialSpring('default', {
+      from: indW,
+      to: target.width,
+      onUpdate: (value) => {
+        indW = value;
+        paintInd();
+      },
+    });
   };
   // só anima depois da primeira posição, para o indicador não "voar" ao aparecer
   if (pill) {

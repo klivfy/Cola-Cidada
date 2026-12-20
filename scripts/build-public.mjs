@@ -28,8 +28,6 @@ const excludedMetadata = new Set([
   join('fonts', 'OFL-Archivo.txt'),
   join('fonts', 'icon-names.txt'),
 ]);
-// Laboratório de movimento: fica no repositório para desenvolvimento e não entra no pacote publicado.
-const unpublishedDirs = new Set([join('src', 'lib'), join('src', 'tactile-ui'), join('src', 'styles')]);
 let count = 0;
 let totalBytes = 0;
 
@@ -46,7 +44,6 @@ async function addFile(path) {
 async function addDirectory(path, extensions) {
   for (const entry of await readdir(path, { withFileTypes: true })) {
     const file = join(path, entry.name);
-    if (entry.isDirectory() && unpublishedDirs.has(file)) continue;
     if (entry.isDirectory()) await addDirectory(file, extensions);
     else if (entry.isFile() && extensions.has(extname(entry.name).toLowerCase())) await addFile(file);
     else if (!excludedMetadata.has(file)) throw new Error(`Arquivo inesperado no pacote público: ${relative('.', file)}`);

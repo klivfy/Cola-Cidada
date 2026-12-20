@@ -139,8 +139,10 @@ test('apagar dados locais remove também o marco da última visita', async ({ pa
   await seed(page);
   await go(page, 'perfil');
   expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:visit'))).not.toBeNull();
-  page.once('dialog', (d) => d.accept());
-  await page.locator('#purge').click();
+  await page.locator('#purge').hover();
+  await page.mouse.down();
+  await page.waitForTimeout(1300);
+  await page.mouse.up();
   await expect(page.locator('body')).toContainText('Dados locais apagados');
   expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:visit'))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:v1'))).toBeNull();

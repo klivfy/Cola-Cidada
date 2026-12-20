@@ -1,6 +1,6 @@
 import { store } from '../store.js';
 import { loadComparison, loadSenateComparison, voteDisplay } from '../votes.js';
-import { announce, esc, fmtDate, $, skeleton } from '../ui.js';
+import { announce, esc, fmtDate, $, skeleton, reveal } from '../ui.js';
 import { politicianCard, bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
 import { upcomingAgenda, clearLiveCache, isLiveAborted } from '../api.js';
@@ -191,9 +191,9 @@ export async function render(root) {
     if (isLiveAborted()) return;
 
     if (!items.length) {
-      feed.innerHTML = unavailable.length
+      reveal(feed, unavailable.length
         ? `<div class="card empty" role="status"><p>Não foi possível consultar ${esc(unavailable.join(' e '))} agora.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>`
-        : '<div class="card empty"><p class="muted">Sem votações nominais recentes registradas.</p></div>';
+        : '<div class="card empty"><p class="muted">Sem votações nominais recentes registradas.</p></div>');
       feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
       announce(root, unavailable.length ? `Não foi possível consultar ${unavailable.join(' e ')}.` : 'Sem votações nominais recentes.');
       return;
@@ -201,7 +201,7 @@ export async function render(root) {
 
     items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
-    feed.innerHTML =
+    reveal(feed,
       (unavailable.length
         ? `<div class="card soft" role="status"><p>Consulta parcial: ${esc(unavailable.join(' e '))} indisponível.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>`
         : '') +
@@ -225,7 +225,7 @@ export async function render(root) {
               </button>
             </article>`
         )
-        .join('');
+        .join(''));
 
     feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
     announce(root, items.length ? `${items.length} votações carregadas.` : 'Sem votações nominais recentes.');
@@ -244,8 +244,8 @@ export async function render(root) {
     });
   } catch (err) {
     if (isLiveAborted() || err?.aborted) return;
-    feed.innerHTML =
-      '<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span><p>Falha temporária ao carregar as votações do Congresso.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>';
+    reveal(feed,
+      '<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span><p>Falha temporária ao carregar as votações do Congresso.</p><button type="button" class="btn outlined sm" data-feed-retry>Tentar de novo</button></div>');
     announce(root, 'Não foi possível carregar as votações do Congresso.');
     feed.querySelector('[data-feed-retry]')?.addEventListener('click', () => render(root));
   }
@@ -262,10 +262,10 @@ async function loadAgenda(root) {
     const events = await upcomingAgenda(5);
     if (isLiveAborted()) return;
     if (!events.length) {
-      list.innerHTML = '<p class="muted sm">Nenhum evento oficial agendado para os próximos 7 dias.</p>';
+      reveal(list, '<p class="muted sm">Nenhum evento oficial agendado para os próximos 7 dias.</p>');
       return;
     }
-    list.innerHTML = events
+    reveal(list, events
       .map(
         (e) => `
       ${safeUrl(e.url) ? `<a class="card soft stack u-gap-4 u-p-10 u-text-decoration-none u-c-inherit" href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener noreferrer">` : '<div class="card soft stack u-gap-4 u-p-10">'}
@@ -277,10 +277,10 @@ async function loadAgenda(root) {
         <p class="xs muted">${esc(e.type)}${e.place ? ' · ' + esc(e.place) : ''}</p>
       ${safeUrl(e.url) ? '</a>' : '</div>'}`
       )
-      .join('');
+      .join(''));
   } catch {
-    list.innerHTML =
-      '<p class="muted sm" role="status">Não foi possível carregar a agenda oficial agora.</p><button type="button" class="btn outlined sm" data-agenda-retry>Tentar de novo</button>';
+    reveal(list,
+      '<p class="muted sm" role="status">Não foi possível carregar a agenda oficial agora.</p><button type="button" class="btn outlined sm" data-agenda-retry>Tentar de novo</button>');
     list.querySelector('[data-agenda-retry]')?.addEventListener('click', () => loadAgenda(root));
   }
 }

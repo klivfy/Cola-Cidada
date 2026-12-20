@@ -4,7 +4,7 @@ import { store } from '../store.js';
 import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs, loadOrcamentoUniao } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
-import { announce, esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
+import { announce, esc, avatar, partyChip, ROLES, skeleton, reveal, tablist, brl, $ } from '../ui.js';
 import { creditsHtml } from '../creditos.js';
 import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
@@ -513,10 +513,10 @@ async function renderPanel(panel) {
   // Sem UF inventada: seções estaduais pedem escolha explícita (ou domicílio no Perfil).
   if (section.requiresUf && !view.uf) {
     count.textContent = '';
-    results.innerHTML = `<div class="card empty directory-empty" role="status">
+    reveal(results, `<div class="card empty directory-empty" role="status">
       <p class="muted">Escolha o estado para ver ${esc(section.label.toLowerCase())}. O app não assume São Paulo nem outra UF por omissão.</p>
       <p class="sm muted">Ou defina o domicílio eleitoral em <a href="#/perfil">Perfil</a>.</p>
-    </div>`;
+    </div>`);
     return;
   }
 
@@ -527,10 +527,10 @@ async function renderPanel(panel) {
     count.textContent = filtered.length
       ? `${filtered.length} ${filtered.length === 1 ? 'resultado' : 'resultados'}${filtered.length > visible.length ? `, mostrando ${visible.length}` : ''}`
       : `Nenhum resultado em ${section.label}${view.q ? ` para “${view.q}”` : ''}.`;
-    results.innerHTML = `
+    reveal(results, `
       ${visible.length ? `<ul class="painel-grid mandate-list" aria-label="${esc(section.label)}">${visible.map(card).join('')}</ul>` : `<div class="empty directory-empty"><p>Tente outro nome ou mude o cargo.</p>${view.q ? '<button class="btn outlined" id="clear-search">Limpar busca</button>' : ''}</div>`}
       ${filtered.length > visible.length ? `<button class="btn outlined painel-more" id="painel-more">Mostrar mais ${Math.min(PAGE, filtered.length - visible.length)}</button>` : ''}
-      ${stfNote ? `<p class="sm muted">${esc(stfNote)}</p>` : ''}`;
+      ${stfNote ? `<p class="sm muted">${esc(stfNote)}</p>` : ''}`);
     $('#clear-search', results)?.addEventListener('click', () => {
       search.value = view.q = '';
       paint();
@@ -579,9 +579,9 @@ async function renderPanel(panel) {
     }
   } catch {
     count.textContent = '';
-    results.innerHTML = `<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span>
+    reveal(results, `<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span>
       <p class="muted">Não foi possível carregar agora. Verifique a conexão e tente de novo.</p>
-      <button class="btn outlined" id="painel-retry">Tentar de novo</button></div>`;
+      <button class="btn outlined" id="painel-retry">Tentar de novo</button></div>`);
     $('#painel-retry', results).onclick = () => renderPanel(panel);
     announce(panel, 'Não foi possível carregar a lista agora.');
     return;
@@ -615,10 +615,10 @@ async function renderBodies(results, count, ufSel) {
     };
   if (!view.uf) {
     count.textContent = '';
-    results.innerHTML = `<div class="card empty directory-empty" role="status">
+    reveal(results, `<div class="card empty directory-empty" role="status">
       <p class="muted">Escolha o estado para ver órgãos e contas regionais. Órgãos federais aparecem junto com o estado selecionado.</p>
       <p class="sm muted">Ou defina o domicílio em <a href="#/perfil">Perfil</a>.</p>
-    </div>`;
+    </div>`);
     return;
   }
   let entes, cidades, cnpjs;
@@ -626,7 +626,7 @@ async function renderBodies(results, count, ufSel) {
     [entes, { cidades }, cnpjs] = await Promise.all([loadEntes(), loadCidades(), loadCnpjs()]);
   } catch {
     count.textContent = '';
-    results.innerHTML = '<div class="card empty" role="status"><p class="muted">Não foi possível carregar a lista de órgãos ou cidades agora.</p><button class="btn outlined sm" data-retry>Tentar de novo</button></div>';
+    reveal(results, '<div class="card empty" role="status"><p class="muted">Não foi possível carregar a lista de órgãos ou cidades agora.</p><button class="btn outlined sm" data-retry>Tentar de novo</button></div>');
     results.querySelector('[data-retry]').onclick = () => renderBodies(results, count, ufSel);
     return;
   }
@@ -634,13 +634,13 @@ async function renderBodies(results, count, ufSel) {
   const uf = FEDERATION_UNITS.find((u) => u.uf === view.uf);
   const hasCities = cidades.some((c) => c.uf === view.uf && c.kind === 'polo');
   count.textContent = `${bodies.length} órgãos: federais, de ${uf?.name || view.uf}${hasCities ? ', da capital e das duas maiores cidades do estado' : ''}`;
-  results.innerHTML = `
+  reveal(results, `
     <a class="btn outlined sm" href="#/poderes"><span class="mi u-fs-18" aria-hidden="true">balance</span>Ver gastos por Poder</a>
     <p class="sm muted">Executivo, Legislativo e Judiciário · Tesouro Nacional</p>
     <ul class="painel-grid painel-bodies" aria-label="Órgãos e contas">${bodies.map(bodyCard).join('')}</ul>
     <p class="xs muted">As contas vêm dos relatórios que a União, os estados e os municípios entregam ao Tesouro Nacional por exigência da
     Lei de Responsabilidade Fiscal (RREO e RGF). O orçamento dos órgãos federais vem do SIOP, da Secretaria de Orçamento Federal.
-    Valores acumulados no período indicado em cada órgão.</p>`;
+    Valores acumulados no período indicado em cada órgão.</p>`);
 
   results.querySelectorAll('[data-contracts]').forEach((btn) => {
     btn.onclick = async () => {

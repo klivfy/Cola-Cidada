@@ -4,7 +4,7 @@ import { store } from '../store.js';
 import { FEDERATION_UNITS, loadPoderes, loadOrcamentoEntes } from '../api.js';
 import { SICONFI_URL } from '../contas.js';
 import { POWERS, FUNCTIONS, STATE_LIMITS, status, kindLabel, entesOfState, rankStates, rankFunction, functionRows } from '../poderes.js';
-import { esc, fmtDate, skeleton, tablist, $ } from '../ui.js';
+import { esc, fmtDate, skeleton, reveal, tablist, $ } from '../ui.js';
 import { PODERES_ORC, entesOrcamentoDaUf, competenciaEntes, fracaoDoAnoEntes, resumoPoder, pctTexto, dataBr } from '../orcamento.js';
 
 const view = { tab: 'estado', uf: '', measure: 'p:E' };
@@ -252,7 +252,7 @@ export async function render(root) {
   try {
     data = await loadPoderes();
   } catch {
-    panel.innerHTML = '<div class="card empty" role="status"><p class="muted">Não foi possível carregar os dados de gastos por Poder.</p><button class="btn outlined sm" data-retry>Tentar de novo</button></div>';
+    reveal(panel, '<div class="card empty" role="status"><p class="muted">Não foi possível carregar os dados de gastos por Poder.</p><button class="btn outlined sm" data-retry>Tentar de novo</button></div>');
     panel.querySelector('[data-retry]').onclick = () => render(root);
     return;
   }
@@ -270,7 +270,7 @@ export async function render(root) {
   function paint() {
     const isState = view.tab === 'estado';
     const isBudget = view.tab === 'orcamento';
-    panel.innerHTML = `
+    reveal(panel, `
       <div class="painel-filters">
         ${
           isState || isBudget
@@ -287,7 +287,7 @@ export async function render(root) {
         <summary>O que entra nesses valores?</summary>
         <p>O Relatório de Gestão Fiscal (RGF, anexo 01) mostra a despesa líquida com pessoal: servidores ativos, aposentados e pensionistas, com os descontos previstos em lei. Não inclui custeio nem investimentos. Acima de 100%, o gasto supera o limite informado no relatório.</p>
         <p>A Declaração de Contas Anuais (DCA, anexo I-E) reúne os gastos por função, não só os de pessoal.</p>
-      </details>`}`;
+      </details>`}`);
     $('#poderes-uf', panel)?.addEventListener('change', (ev) => {
       view.uf = ev.target.value;
       $('#poderes-body', panel).innerHTML = isBudget ? budgetBody() : stateTab(data);

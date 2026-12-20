@@ -105,8 +105,10 @@ test.describe('anúncios', () => {
     await page.locator('#ads-toggle').click();
     await expect(page.locator('#ads-status')).toHaveText('Anúncios permitidos.');
     expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:ads-consent'))).toBe('granted');
-    page.once('dialog', (d) => d.accept());
-    await page.locator('#purge').click();
+    await page.locator('#purge').hover();
+    await page.mouse.down();
+    await page.waitForTimeout(1300);
+    await page.mouse.up();
     expect(await page.evaluate(() => localStorage.getItem('monitor-cidadao:ads-consent'))).toBeNull();
   });
 

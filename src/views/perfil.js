@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { toast, esc, $ } from '../ui.js';
+import { toast, esc, $, holdToConfirm } from '../ui.js';
 import { FEDERATION_UNITS } from '../api.js';
 import { ADSENSE_CLIENT, ADSENSE_SLOTS, APP_NAME, PRIVACY_EMAIL } from '../brand.js';
 
@@ -109,9 +109,12 @@ export function render(root) {
       <section class="stack u-gap-10">
         <h2 class="h2">Exclusão de dados</h2>
         <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas, as preferências e o marco da última visita deste aparelho. Os arquivos públicos do app guardados para uso offline não contêm dados pessoais e permanecem.</p>
-        <button type="button" class="btn danger u-align-self-flex-start" id="purge" aria-describedby="purge-warning">
-          <span class="mi" aria-hidden="true">delete_forever</span>Apagar dados locais
+        <button type="button" class="btn danger hold-confirm u-align-self-flex-start" id="purge" aria-describedby="purge-warning purge-live">
+          <span class="hold-fill" aria-hidden="true"></span>
+          <span class="mi" aria-hidden="true">delete_forever</span>
+          <span class="hold-label">Segure para apagar dados locais</span>
         </button>
+        <p class="sr-only" id="purge-live" aria-live="polite"></p>
       </section>
     </div>`;
 
@@ -237,22 +240,21 @@ export function render(root) {
     toast('Dados restaurados com sucesso!');
   };
 
-  $('#purge', root).onclick = () => {
-    const ok = confirm(
-      'Atenção (LGPD): Esta ação apagará permanentemente a lista de quem você acompanha, alertas, preferências e o marco da última visita salvos neste aparelho. Deseja prosseguir?'
-    );
-    if (!ok) return;
-    attempt++;
-    restore.removeAttribute('aria-busy');
-    error.hidden = true;
-    try {
-      store.purge();
-      syncProfile();
-      toast('Dados locais apagados.', 'delete');
-    } catch {
-      toast('Não foi possível apagar os dados locais.', 'error');
-    }
-  };
+  holdToConfirm($('#purge', root), {
+    live: $('#purge-live', root),
+    onConfirm: () => {
+      attempt++;
+      restore.removeAttribute('aria-busy');
+      error.hidden = true;
+      try {
+        store.purge();
+        syncProfile();
+        toast('Dados locais apagados.', 'delete');
+      } catch {
+        toast('Não foi possível apagar os dados locais.', 'error');
+      }
+    },
+  });
 }
 
 async function setupAds(root) {

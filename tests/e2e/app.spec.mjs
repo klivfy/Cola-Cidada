@@ -427,7 +427,7 @@ test.describe('abas e carregamento', () => {
     });
     expect(anim, 'painel novo entra com animação').toBe('tab-in');
     await expect.poll(() => gap(tabs.nth(1)), 'indicador chega na aba nova').toBeLessThanOrEqual(1);
-    expect(await ind.evaluate((i) => getComputedStyle(i).transitionProperty)).toContain('transform');
+    expect(await ind.evaluate((i) => getComputedStyle(i).transform)).toContain('matrix');
   });
 
   test('carregamento mostra a forma do conteúdo, com a legenda anunciada como status', async ({ page }) => {
@@ -461,7 +461,7 @@ test.describe('fluxos', () => {
     await go(page, 'meus-politicos');
     await page.locator('[data-remove]').first().click();
     await expect(page.locator('.pol-card')).toHaveCount(2);
-    await page.locator('.toast-action').click();
+    await page.locator('.toast:not(.leaving) .toast-action').click();
     await expect(page.locator('.pol-card')).toHaveCount(3);
     const ids = await page.evaluate(() => JSON.parse(localStorage.getItem('monitor-cidadao:v1')).politicians.map((p) => p.id));
     expect(ids[0]).toBe('camara-900001');
@@ -487,7 +487,7 @@ test.describe('fluxos', () => {
     };
     // curto e lento: volta ao lugar e continua ali
     await drag(30, 6, 30);
-    await expect.poll(() => toast.evaluate((t) => t.style.transform), 'volta ao lugar').toMatch(/^$|translateX\(0(px)?\)|translateX\(-?0\.\d+px\)/);
+    await expect.poll(() => toast.evaluate((t) => t.style.transform), 'volta ao lugar').toMatch(/translateX\(0(px)?\)|translateX\(-?0\.\d+px\)/);
     await expect(toast).toBeVisible();
     // longo: sai de cena e some, sem desfazer a remoção
     await drag(500, 6, 8);
@@ -503,13 +503,13 @@ test.describe('fluxos', () => {
     await seed(page);
     await go(page, 'meus-politicos');
     await page.locator('[data-remove]').first().click();
-    await page.locator('.toast-action').click();
+    await page.locator('.toast:not(.leaving) .toast-action').click();
     expect(await page.evaluate(() => window.__vib), 'remover (15) e desfazer (8)').toEqual([15, 8]);
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(() => { window.__vib = []; });
     await page.locator('[data-remove]').first().click();
-    await page.locator('.toast-action').click();
+    await page.locator('.toast:not(.leaving) .toast-action').click();
     expect(await page.evaluate(() => window.__vib), 'sem háptico com movimento reduzido').toEqual([]);
   });
 

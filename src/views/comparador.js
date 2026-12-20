@@ -1,7 +1,7 @@
 import { store } from '../store.js';
 import { isLiveAborted, normName, recentProvisionalMeasures } from '../api.js';
 import { loadComparison, loadSenatePublic, partyBreakdown, voteDisplay } from '../votes.js';
-import { announce, avatar, esc, fmtDate, tablist, $, skeleton } from '../ui.js';
+import { announce, avatar, esc, fmtDate, tablist, $, skeleton, reveal } from '../ui.js';
 import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
 import { safeUrl } from '../urls.js';
@@ -546,10 +546,10 @@ export async function render(root) {
         consultedAt,
         incomplete: partial,
       });
-      camaraList.innerHTML = rows.length
+      reveal(camaraList, rows.length
         ? `<p class="xs muted" id="camara-sample">${esc(sample)} Fonte: Câmara dos Deputados.</p>` +
           rows.map((v, i) => camaraVotingCard(v, deputies, i)).join('')
-        : '<div class="card empty"><p class="muted">Sem votações nominais recentes na Câmara.</p></div>';
+        : '<div class="card empty"><p class="muted">Sem votações nominais recentes na Câmara.</p></div>');
       if (partial) camaraList.insertAdjacentHTML('afterbegin', '<p class="sm muted" role="status">Algumas votações da Câmara não carregaram. A lista e a comparação estão incompletas.</p>');
       announce(root, rows.length ? `${rows.length} votações da Câmara carregadas.` : 'Sem votações nominais recentes na Câmara.');
       applyFilters();
@@ -557,8 +557,8 @@ export async function render(root) {
     })
     .catch((err) => {
       if (isLiveAborted() || err?.aborted) return;
-      camaraList.innerHTML =
-        '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar a Câmara dos Deputados.</p></div>';
+      reveal(camaraList,
+        '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar a Câmara dos Deputados.</p></div>');
       announce(root, 'Falha ao consultar a Câmara dos Deputados.');
       $('#confronto-form', confrontoPane).innerHTML = '<p class="muted">Sem as votações da Câmara não há o que comparar agora.</p>';
     });
@@ -610,16 +610,16 @@ export async function render(root) {
       dates: rows.map((r) => r.date),
       consultedAt,
     });
-    senadoList.innerHTML = rows.length
+    reveal(senadoList, rows.length
       ? `<p class="xs muted" id="senado-sample">${esc(sample)} Fonte: Senado Federal.</p>` +
         rows.map((v, i) => senadoVotingCard(v, senators, i)).join('')
-      : '<div class="card empty"><p class="muted">Sem votações nominais recentes no Senado.</p></div>';
+      : '<div class="card empty"><p class="muted">Sem votações nominais recentes no Senado.</p></div>');
     announce(root, rows.length ? `${rows.length} votações do Senado carregadas.` : 'Sem votações nominais recentes no Senado.');
     applyFilters();
   } catch (err) {
     if (!isLiveAborted() && !err?.aborted) {
-      senadoList.innerHTML =
-        '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar o Senado Federal.</p></div>';
+      reveal(senadoList,
+        '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar o Senado Federal.</p></div>');
       announce(root, 'Falha ao consultar o Senado Federal.');
     }
   }
