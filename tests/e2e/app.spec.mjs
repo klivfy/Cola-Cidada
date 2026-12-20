@@ -721,6 +721,36 @@ test.describe('fluxos', () => {
     await expect(page.locator('#tab-cota')).toContainText('Despesas a partir de');
   });
 
+  test('contas: órgãos federais mostram o orçamento do SIOP com fonte, competência e cobertura; os estaduais não têm o botão', async ({ page }) => {
+    const orc = JSON.parse((await import('node:fs')).readFileSync(new URL('../../src/data/orcamento-uniao.json', import.meta.url), 'utf8'));
+    const day = (iso) => iso.split('-').reverse().join('/');
+    await seed(page, { politicians: [] });
+    await go(page, 'painel');
+    await chooseSection(page, 'orgaos');
+    await page.waitForSelector('[data-accounts]');
+    await expect(page.locator('[data-orcamento]')).toHaveCount(9); // Presidência, Câmara, Senado, STF, STJ, TST, TSE, STM, CNJ
+    await expect(page.locator('.painel-card', { hasText: 'Governo do Estado' }).locator('[data-orcamento]')).toHaveCount(0);
+    const card = page.locator('.painel-card', { hasText: 'Tribunal Superior Eleitoral' });
+    const btn = card.locator('[data-orcamento]');
+    await expect(btn).toHaveAttribute('aria-expanded', 'false');
+    await btn.focus();
+    await page.keyboard.press('Enter');
+    await expect(btn).toHaveAttribute('aria-expanded', 'true');
+    const box = card.locator('[id^=orc-]');
+    await expect(box).toContainText('Autorizado no ano');
+    await expect(box).toContainText('Unidade orçamentária Tribunal Superior Eleitoral (14101)');
+    await expect(box).toContainText('Justiça Eleitoral inteira');
+    await expect(box).toContainText(`acumulado em ${orc.ano} até ${day(orc.atualizadoEm)}`);
+    await expect(box).toContainText(`resumo gerado em ${day(orc.geradoEm)}`);
+    await expect(box).toContainText('Valores nominais');
+    await expect(box).toContainText('do autorizado');
+    await expect(box.locator('a[href^="https://www1.siop.planejamento.gov.br/"]')).toHaveCount(1);
+    await expect(box.locator('.bar')).toHaveCount(1);
+    // fechar e reabrir não carrega de novo
+    await page.keyboard.press('Enter');
+    await expect(box).toBeHidden();
+  });
+
   test('contas: a prefeitura mostra os contratos mais recentes do PNCP; câmaras e governos não têm o botão', async ({ page }) => {
     const contratos = (n) => Array.from({ length: n }, (_, i) => ({
       numeroControlePNCP: `1-2-00${i}/2026`, dataPublicacaoPncp: `2026-10-${String(i + 1).padStart(2, '0')}T09:00:00`, objetoContrato: `Reforma da escola ${i}`,
@@ -867,6 +897,28 @@ test.describe('fluxos', () => {
     await expect(page.locator('tbody tr')).toHaveCount(27);
     await expect(page.locator('#poderes-body')).toContainText('% da despesa total');
     await expect(page.locator('#poderes-body')).toContainText('Função não é Poder');
+  });
+
+  test('orçamento por Poder: estado, capital e cidades-polo com fonte, competência e limitações', async ({ page }) => {
+    await seed(page);
+    await go(page, 'poderes');
+    await page.locator('#poderes-tabs [data-tab=orcamento]').click();
+    await page.locator('#poderes-uf').selectOption('SP');
+    await expect(page.locator('.poder-card .painel-name')).toHaveText(['São Paulo', 'São Paulo — SP', 'Guarulhos — SP', 'Osasco — SP']);
+    await expect(page.locator('#poderes-body')).toContainText('acumulado em 2026 até outubro');
+    const sp = page.locator('.poder-card').first();
+    for (const poder of ['Executivo', 'Legislativo', 'Judiciário', 'Ministério Público', 'Defensoria Pública']) await expect(sp.getByRole('heading', { name: poder })).toBeVisible();
+    await expect(sp).toContainText('Autorizado no ano');
+    await expect(sp).toContainText('Pago');
+    const osasco = page.locator('.poder-card').nth(3);
+    await expect(osasco.getByRole('heading', { name: 'Judiciário' })).toHaveCount(0);
+    await expect(osasco).toContainText('não tem Judiciário próprio');
+    await page.locator('#poderes-body details summary').click();
+    await expect(page.locator('#poderes-body details')).toContainText('Siconfi');
+    await expect(page.locator('#poderes-body details')).toContainText('Valores nominais');
+    // ente sem relatório: aviso no lugar dos números
+    await page.locator('#poderes-uf').selectOption('AP');
+    await expect(page.locator('.poder-card', { hasText: 'Macapá' })).toContainText('Isso não significa gasto zero');
   });
 
   test.describe('data do mandato no fuso de São Paulo', () => {

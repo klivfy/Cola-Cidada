@@ -185,7 +185,8 @@ export async function personnelSpending(ente, poder, match, opts = {}) {
 
 export const UNIAO = { kind: 'uniao', ibge: 1 };
 
-// Cada órgão sabe de onde vêm as contas dele e onde fica o portal oficial de transparência.
+// Cada órgão sabe de onde vêm as contas dele e onde fica o portal oficial de transparência. `orcamento` liga o órgão ao
+// resumo de dotação e execução do SIOP (src/data/orcamento-uniao.json, por src/orcamento.js).
 export function federalBodies() {
   const courts = COURT_SECTIONS.map((c) => ({
     key: c.key,
@@ -195,23 +196,24 @@ export function federalBodies() {
     poder: 'J',
     match: c.match,
     heavy: true,
+    orcamento: c.key,
     portal: c.transparency,
     portalLabel: c.transparencyLabel,
   }));
   return [
     {
       key: 'presidencia', name: 'Presidência da República (Governo Federal)', icon: 'account_balance',
-      ente: UNIAO, budget: true,
+      ente: UNIAO, budget: true, orcamento: 'presidencia',
       portal: 'https://portaldatransparencia.gov.br/', portalLabel: 'Portal da Transparência',
     },
     {
       key: 'camara', name: 'Câmara dos Deputados', icon: 'how_to_vote',
-      ente: UNIAO, poder: 'L', match: /^Câmara dos Deputados/i,
+      ente: UNIAO, poder: 'L', match: /^Câmara dos Deputados/i, orcamento: 'camara',
       portal: 'https://www2.camara.leg.br/transparencia', portalLabel: 'Transparência da Câmara',
     },
     {
       key: 'senado', name: 'Senado Federal', icon: 'groups',
-      ente: UNIAO, poder: 'L', match: /^Senado Federal/i,
+      ente: UNIAO, poder: 'L', match: /^Senado Federal/i, orcamento: 'senado',
       portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado',
     },
     ...courts,

@@ -1,12 +1,14 @@
 // Gastos por Poder: quanto cada ente monitorado gasta com pessoal no Executivo, no Legislativo e no Judiciário,
 // e quanto do limite da LRF isso representa. Dados abertos, sem cadastro; instantâneo do RGF (Siconfi).
 import { store } from '../store.js';
-import { FEDERATION_UNITS, loadPoderes } from '../api.js';
+import { FEDERATION_UNITS, loadPoderes, loadOrcamentoEntes } from '../api.js';
 import { SICONFI_URL } from '../contas.js';
 import { POWERS, FUNCTIONS, STATE_LIMITS, status, kindLabel, entesOfState, rankStates, rankFunction, functionRows } from '../poderes.js';
 import { esc, fmtDate, skeleton, tablist, $ } from '../ui.js';
+import { PODERES_ORC, entesOrcamentoDaUf, competenciaEntes, fracaoDoAnoEntes, resumoPoder, pctTexto, dataBr } from '../orcamento.js';
 
 const view = { tab: 'estado', uf: '', measure: 'p:E' };
+let orcamento = null; // src/data/orcamento-entes.json, carregado ao abrir a aba
 
 const compact = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', notation: 'compact', maximumFractionDigits: 1 });
 const money = (v) => (v == null ? 'não informado' : compact.format(v));
@@ -104,6 +106,66 @@ function stateTab(data) {
     <ul class="painel-grid painel-bodies" aria-label="Gastos por Poder">${list.map(enteCard).join('')}</ul>`;
 }
 
+function orcamentoPoder(w, p, dados) {
+  const r = resumoPoder(p);
+  const esperado = fracaoDoAnoEntes(dados);
+  const nota = w.nota ? ` <span class="xs muted">(${esc(w.nota)})</span>` : '';
+  const barra = r.pagoSobreAutorizado != null
+    ? `<div class="bar" aria-hidden="true"><i data-w="${Math.min(100, Math.round(r.pagoSobreAutorizado * 100))}"></i></div>
+       <p class="xs">Pago: <b>${pctTexto(r.pagoSobreAutorizado)}</b> do autorizado no ano. Até esse mês, ${pctTexto(esperado)} do ano já tinha passado.</p>`
+    : '<p class="xs muted">Dotação autorizada não confirmada no relatório bimestral (RREO): só a execução é mostrada.</p>';
+  return `
+  <div class="stack u-gap-8">
+    <h3 class="u-fw-600">${esc(w.nome)}${nota}</h3>
+    <dl class="painel-figures">
+      ${p.dotacaoAtualizada == null ? '' : `<div><dt>Autorizado no ano</dt><dd><b>${money(p.dotacaoAtualizada)}</b></dd></div>`}
+      <div><dt>Empenhado</dt><dd><b>${money(p.empenhado)}</b></dd></div>
+      <div><dt>Liquidado</dt><dd><b>${money(p.liquidado)}</b></dd></div>
+      <div><dt>Pago</dt><dd><b>${money(p.pago)}</b></dd></div>
+    </dl>
+    ${barra}
+  </div>`;
+}
+
+function orcamentoCard(e, dados) {
+  const isCity = e.tipo === 'capital' || e.tipo === 'polo';
+  const corpo = e.poderes
+    ? PODERES_ORC.filter((w) => w.key in e.poderes).map((w) => orcamentoPoder(w, e.poderes[w.key], dados)).join('<hr>') +
+      (isCity ? '<p class="xs muted">Município não tem Judiciário próprio: a Justiça local é do estado.</p>' : '')
+    : `<p class="sm muted">${esc(e.aviso)} Isso não significa gasto zero.</p>`;
+  return `
+  <li class="card painel-card poder-card">
+    <div class="painel-card-head">
+      <div class="painel-card-text">
+        <h2 class="painel-name">${esc(e.nome)}${e.uf && isCity ? ` — ${esc(e.uf)}` : ''}</h2>
+        <p class="sm muted">${kindLabel(e)}</p>
+      </div>
+    </div>
+    ${corpo}
+  </li>`;
+}
+
+function orcamentoTab(dados) {
+  const uf = view.uf;
+  if (!uf) {
+    return `<div class="card empty directory-empty" role="status">
+      <p class="muted">Escolha o estado para ver o orçamento por Poder. O app não assume São Paulo por omissão.</p>
+      <p class="sm muted">Ou defina o domicílio em <a href="#/perfil">Perfil</a>.</p>
+    </div>`;
+  }
+  const list = entesOrcamentoDaUf(dados, uf);
+  const f = dados.fonte;
+  return `
+    <p class="sm muted" role="status">Orçamento do ano por Poder, ${esc(competenciaEntes(dados))}. Valores em reais (R$), sem correção pela inflação.</p>
+    <ul class="painel-grid painel-bodies" aria-label="Orçamento por Poder">${list.map((e) => orcamentoCard(e, dados)).join('')}</ul>
+    <details class="sm muted">
+      <summary>Fonte, cobertura e limitações</summary>
+      <p>Fonte: <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.nome)}<span class="sr-only"> (abre em nova aba)</span></a>. Dados de ${esc(dataBr(dados.geradoEm))}.</p>
+      <p>${esc(f.cobertura)}</p>
+      <ul>${f.limitacoes.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+    </details>`;
+}
+
 const MEASURES = [
   ...POWERS.map((w) => ({ id: `p:${w.key}`, label: `${w.name}: gasto com pessoal` })),
   ...FUNCTIONS.slice(0, 3).map((f) => ({ id: `f:${f.key}`, label: `Função ${f.name}: parcela do gasto total` })),
@@ -167,6 +229,7 @@ export async function render(root) {
     </header>
     <div class="tabs painel-tabs" id="poderes-tabs" aria-label="Formas de ver">
       <button class="${view.tab === 'estado' ? 'on' : ''}" data-tab="estado"><span class="mi u-fs-18" aria-hidden="true">map</span>Por estado e cidades</button>
+      <button class="${view.tab === 'orcamento' ? 'on' : ''}" data-tab="orcamento"><span class="mi u-fs-18" aria-hidden="true">account_balance</span>Orçamento por Poder</button>
       <button class="${view.tab === 'comparar' ? 'on' : ''}" data-tab="comparar"><span class="mi u-fs-18" aria-hidden="true">leaderboard</span>Comparar estados</button>
     </div>
     <section id="poderes-panel" class="stack u-gap-14"></section>`;
@@ -180,7 +243,7 @@ export async function render(root) {
       panel.setAttribute('aria-labelledby', b.id);
       if (b.dataset.tab === view.tab) return;
       view.tab = b.dataset.tab;
-      if (data) paint();
+      if (data) loadTab().then(paint);
     })
   );
 
@@ -194,34 +257,51 @@ export async function render(root) {
     return;
   }
 
+  // A aba de orçamento carrega o próprio arquivo; falha dela não derruba as outras abas.
+  async function loadTab() {
+    if (view.tab !== 'orcamento' || orcamento) return;
+    try {
+      orcamento = await loadOrcamentoEntes();
+    } catch {
+      orcamento = null;
+    }
+  }
+
   function paint() {
     const isState = view.tab === 'estado';
+    const isBudget = view.tab === 'orcamento';
     panel.innerHTML = `
       <div class="painel-filters">
         ${
-          isState
+          isState || isBudget
             ? `<div class="painel-field"><label class="label" for="poderes-uf">Estado e cidades</label>
                <select class="input" id="poderes-uf"><option value="">Selecione o estado</option>${FEDERATION_UNITS.map((u) => `<option value="${u.uf}" ${u.uf === view.uf ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select></div>`
             : `<div class="painel-field"><label class="label" for="poderes-poder">O que comparar</label>
                <select class="input" id="poderes-poder">${MEASURES.map((m) => `<option value="${m.id}" ${m.id === view.measure ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}</select></div>`
         }
       </div>
-      <div id="poderes-body" class="stack u-gap-14">${isState ? stateTab(data) : compareTab(data)}</div>
-      <p class="xs muted">A falta de dados não significa gasto zero.
+      <div id="poderes-body" class="stack u-gap-14">${isBudget ? budgetBody() : isState ? stateTab(data) : compareTab(data)}</div>
+      ${isBudget ? '' : `<p class="xs muted">A falta de dados não significa gasto zero.
         Fonte: <a href="${SICONFI_URL}" target="_blank" rel="noopener noreferrer">Tesouro Nacional (Siconfi)<span class="sr-only"> (abre em nova aba)</span></a>, consultado em ${fmtDate(data.geradoEm)}.</p>
       <details class="sm muted">
         <summary>O que entra nesses valores?</summary>
         <p>O Relatório de Gestão Fiscal (RGF, anexo 01) mostra a despesa líquida com pessoal: servidores ativos, aposentados e pensionistas, com os descontos previstos em lei. Não inclui custeio nem investimentos. Acima de 100%, o gasto supera o limite informado no relatório.</p>
         <p>A Declaração de Contas Anuais (DCA, anexo I-E) reúne os gastos por função, não só os de pessoal.</p>
-      </details>`;
+      </details>`}`;
     $('#poderes-uf', panel)?.addEventListener('change', (ev) => {
       view.uf = ev.target.value;
-      $('#poderes-body', panel).innerHTML = stateTab(data);
+      $('#poderes-body', panel).innerHTML = isBudget ? budgetBody() : stateTab(data);
     });
     $('#poderes-poder', panel)?.addEventListener('change', (ev) => {
       view.measure = ev.target.value;
       $('#poderes-body', panel).innerHTML = compareTab(data);
     });
   }
+  function budgetBody() {
+    return orcamento
+      ? orcamentoTab(orcamento)
+      : '<div class="card empty" role="status"><p class="muted">Não foi possível carregar o orçamento por Poder. Isso não significa gasto zero.</p></div>';
+  }
+  await loadTab();
   paint();
 }

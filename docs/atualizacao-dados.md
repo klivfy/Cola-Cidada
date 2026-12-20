@@ -1,12 +1,13 @@
 # Atualização dos dados estáticos
 
-Resumos gerados em `src/data` (e copiados para `expo-app/src/data`): `ceaps.json` (Senado), `poderes.json` (Siconfi), `emendas.json` (CGU), `deputados.json` (Câmara) e `senadores.json` (Senado).
+Resumos gerados em `src/data` (e copiados para `expo-app/src/data`): `ceaps.json` (Senado), `poderes.json` (Siconfi), `emendas.json` (CGU), `deputados.json` (Câmara), `senadores.json` (Senado) e `orcamento-uniao.json` (SIOP: dotação e execução dos órgãos federais, por `scripts/build-orcamento-uniao.mjs`) e `orcamento-entes.json` (Siconfi: matriz orçamentária por Poder de estados, capitais e cidades-polo, por `scripts/build-orcamento-entes.mjs`; empenhado, liquidado e pago são conferidos com o RREO a 1%, e a dotação só aparece quando também confere).
 
 - **Cadência:** `atualizar-dados.yml` roda nos dias 1 e 15 e à mão. Sem diferença, nada é aberto.
 - **Validação:** `node scripts/validate-data.mjs --prev-ref=HEAD` confere formato, contagens mínimas, data de geração e queda de cobertura (mais de 20% de perda reprova) contra a versão do commit atual. Se falhar, o fluxo descarta os arquivos gerados, mantém os anteriores e abre uma issue.
 - **CI do PR gerado:** PRs abertos com `GITHUB_TOKEN` não acionam o CI, então o fluxo dispara `ci.yml` na branch (`workflow_dispatch`). Só mescle depois que passar.
 - **Atraso:** `verificar-atraso.yml` roda às segundas e abre uma issue se algum arquivo tiver mais de 45 dias (`--max-age-days=45`). Mantém-se uma issue aberta por vez.
 - **Competência x geração:** `geradoEm` é o dia em que o arquivo foi gerado, não a competência dos indicadores (cada arquivo traz seus próprios períodos).
+- **Orçamento da União:** o SIOP não manda CORS, então o app lê só o resumo gerado. A competência é `atualizadoEm` (a data da base do SIOP, `loa:dataUltimaAtualizacao`), não `geradoEm`. Valores acumulados no ano não podem cair mais de 5% entre gerações do mesmo ano, e `pago ≤ liquidado ≤ empenhado ≤ dotação atualizada`. Para gerar sem rede, `--respostas=arquivo.json` lê respostas gravadas antes com `--gravar-respostas=arquivo.json`.
 
 ## Fichas das pessoas acompanhadas (M13)
 

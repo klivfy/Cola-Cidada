@@ -8,6 +8,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Avatar } from '@/components/ui/avatar';
 import { PartyChip } from '@/components/party-chip';
 import { Button } from '@/components/ui/button';
+import { ProgressBar } from '@/components/ui/progress-bar';
 import { ScreenHeader, screenContent } from '@/components/ui/screen';
 import { Spacing } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
@@ -16,6 +17,7 @@ import { budgetSummary, federalBodies, money, personnelSpending, recentContracts
 import { CHECKED_AT, POLOS_CHECKED_AT, courtVacancy, loadSection, matches, placeOf, SECTIONS, UNITS, type SectionKey } from '@/lib/directory';
 import { COURT_SECTIONS, JUDICIARIO_TAB, courtByKey, isCourtSource, tabOf, tabSections } from '@/lib/judiciario';
 import { formatDate, ROLES } from '@/lib/mandate';
+import { dataBr, ORCAMENTO, orcamentoDe, pctTexto, resumoOrcamento } from '@/lib/orcamento';
 import { partyOrBirth } from '@/lib/simbolos';
 import { useStore } from '@/lib/store';
 import type { Politician } from '@/lib/types';
@@ -128,11 +130,81 @@ function ContractsPanel({ cnpj }: { cnpj: string }) {
   );
 }
 
+const moneyOrNa = (v: number | null) => (v == null ? 'não informado pela fonte' : money(v));
+
+/** Dotação x execução do órgão federal no ano (resumo do SIOP no app). Descreve, não qualifica. */
+function OrcamentoPanel({ chave }: { chave: string }) {
+  const o = orcamentoDe(chave);
+  if (!o) return <ThemedText type="small" themeColor="textSecondary">Este órgão não está no resumo do orçamento federal.</ThemedText>;
+  const v = o.valores;
+  const r = resumoOrcamento(o);
+  const share = (f: number | null) => (f == null ? undefined : `${pctTexto(f)} do autorizado`);
+  const rows: [string, string, string?][] = [
+    ['Autorizado no ano', moneyOrNa(v.dotacaoAtualizada), v.dotacaoInicial == null ? undefined : `${moneyOrNa(v.dotacaoInicial)} na lei aprovada`],
+    ['Empenhado', moneyOrNa(v.empenhado), share(r.empenhadoSobreAutorizado)],
+    ['Liquidado', moneyOrNa(v.liquidado), share(r.liquidadoSobreAutorizado)],
+    ['Pago', moneyOrNa(v.pago), share(r.pagoSobreAutorizado)],
+  ];
+  const f = ORCAMENTO.fonte;
+  return (
+    <View style={styles.bodyRows}>
+      <ThemedText type="small" themeColor="textSecondary">
+        {o.uo ? `Unidade orçamentária ${o.uo.nome} (${o.uo.codigo}), do órgão ${o.totalOrgao?.nome ?? o.nome} (${o.orgao}).` : `Órgão ${o.nome} (${o.orgao}) no orçamento federal.`}
+      </ThemedText>
+      {rows.map(([label, value, note]) => (
+        <View key={label} accessible accessibilityLabel={`${label}: ${value}${note ? `, ${note}` : ''}`}>
+          <ThemedText type="small" themeColor="textSecondary">
+            {label}
+          </ThemedText>
+          <ThemedText type="smallBold">{value}</ThemedText>
+          {note ? (
+            <ThemedText type="small" themeColor="textSecondary">
+              {note}
+            </ThemedText>
+          ) : null}
+        </View>
+      ))}
+      {r.pagoSobreAutorizado != null ? (
+        <>
+          <ProgressBar pct={r.pagoSobreAutorizado * 100} label={`${o.nome}: pago sobre o autorizado`} />
+          <ThemedText type="small">
+            Pagou {pctTexto(r.pagoSobreAutorizado)} do autorizado
+            {r.fracaoDoAno == null ? '' : r.fracaoDoAno >= 1 ? ' no exercício' : `; na data da base tinham passado ${pctTexto(r.fracaoDoAno)} do ano`}.
+          </ThemedText>
+        </>
+      ) : null}
+      <ThemedText type="small" themeColor="textSecondary">
+        Autorizado: dotação atualizada, a lei aprovada mais os créditos do ano. Empenhado: compromisso assumido. Liquidado: serviço ou bem entregue. Pago: dinheiro que saiu.
+      </ThemedText>
+      {o.nota ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          {o.nota}
+        </ThemedText>
+      ) : null}
+      {o.totalOrgao ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          {o.totalOrgao.nome} inteira, com {o.totalOrgao.unidades} unidades: {moneyOrNa(o.totalOrgao.valores.dotacaoAtualizada)} autorizados e {moneyOrNa(o.totalOrgao.valores.pago)} pagos. Esse total não entra nos números acima.
+        </ThemedText>
+      ) : null}
+      {o.unidades.length > 1 && o.unidades.length <= 5 ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          Unidades do órgão: {o.unidades.map((u) => `${u.nome} (${moneyOrNa(u.valores.pago)} pagos de ${moneyOrNa(u.valores.dotacaoAtualizada)})`).join('; ')}.
+        </ThemedText>
+      ) : null}
+      <ThemedText type="small" themeColor="textSecondary">
+        Fonte: {f.nome}. Valores {r.competencia}; resumo gerado em {dataBr(ORCAMENTO.geradoEm)}. {f.cobertura} {f.limitacoes.join(' ')}
+      </ThemedText>
+      <Button label="Abrir a fonte (SIOP)" variant="secondary" onPress={() => Linking.openURL(f.url)} />
+    </View>
+  );
+}
+
 /** Um órgão da aba Contas: abre as contas sob demanda, direto do Tesouro Nacional. */
 function BodyCard({ body }: { body: Body }) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [showContracts, setShowContracts] = useState(false);
+  const [showBudget, setShowBudget] = useState(false);
   const [tick, setTick] = useState(0);
   const res = useAsync(
     async () =>
@@ -175,6 +247,16 @@ function BodyCard({ body }: { body: Body }) {
         accessibilityState={{ expanded: open }}
         onPress={() => setOpen(!open)}
       />
+      {body.orcamento ? (
+        <Button
+          label={showBudget ? 'Ocultar orçamento' : 'Orçamento'}
+          accessibilityLabel={`${showBudget ? 'Ocultar orçamento' : 'Orçamento'} de ${body.name}`}
+          variant="secondary"
+          accessibilityState={{ expanded: showBudget }}
+          onPress={() => setShowBudget(!showBudget)}
+        />
+      ) : null}
+      {showBudget && body.orcamento ? <OrcamentoPanel chave={body.orcamento} /> : null}
       {body.cnpj ? (
         <Button
           label={showContracts ? 'Ocultar contratos' : 'Contratos recentes'}

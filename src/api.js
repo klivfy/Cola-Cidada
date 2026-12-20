@@ -591,6 +591,10 @@ export function getTseElectoralProfile(p) {
 
 // Despesa com pessoal por Poder de cada ente (RGF, Siconfi), gerada por scripts/build-poderes.mjs.
 export const loadPoderes = () => staticJson('/src/data/poderes.json');
+// Dotação e execução dos órgãos federais no ano (SIOP; scripts/build-orcamento-uniao.mjs).
+export const loadOrcamentoUniao = () => staticJson('/src/data/orcamento-uniao.json');
+// Orçamento por Poder de estados, capitais e cidades-polo (Siconfi MSC; scripts/build-orcamento-entes.mjs).
+export const loadOrcamentoEntes = () => staticJson('/src/data/orcamento-entes.json');
 
 /* ================= EMENDAS PARLAMENTARES ================= */
 
