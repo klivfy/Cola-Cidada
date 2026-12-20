@@ -172,6 +172,19 @@ function validateOrcamentoEntes(issues, next, prev, rule) {
       if (v.pago > v.liquidado * FOLGA) issues.push(`${rotulo}: pago maior que liquidado`);
       if (v.liquidado > v.empenhado * FOLGA) issues.push(`${rotulo}: liquidado maior que empenhado`);
       if (comDotacao && v.empenhado > v.dotacaoAtualizada * FOLGA) issues.push(`${rotulo}: empenhado maior que a dotação atualizada`);
+      if (v.grupos) {
+        const somaGrupos = Object.values(v.grupos).reduce((t, x) => t + (x || 0), 0);
+        if (Object.values(v.grupos).some((x) => typeof x !== 'number' || x < 0)) issues.push(`${rotulo}: grupo de despesa ausente ou negativo`);
+        else if (v.pago > 0 && Math.abs(somaGrupos - v.pago) / v.pago > 0.001) issues.push(`${rotulo}: grupos de despesa não somam o pago`);
+      }
+      if (v.serie) {
+        let anterior = 0;
+        for (const pt of v.serie) {
+          if (!Number.isInteger(pt?.ano) || pt.ano <= anterior || pt.ano >= next.ano) issues.push(`${rotulo}: série fora de ordem ou do ano corrente (${pt?.ano})`);
+          else if (typeof pt.pago !== 'number' || pt.pago < 0) issues.push(`${rotulo}: série ${pt.ano} sem valor`);
+          anterior = pt?.ano || anterior;
+        }
+      }
       soma.dotacaoAtualizada += v.dotacaoAtualizada || 0;
       soma.pago += v.pago || 0;
     }

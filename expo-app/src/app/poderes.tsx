@@ -14,7 +14,8 @@ import {
 } from '@/lib/poderes';
 import { formatDate } from '@/lib/mandate';
 import {
-  competenciaEntes, entesOrcamentoDaUf, fracaoDoAnoEntes, ORCAMENTO_ENTES, PODERES_ORC, resumoPoder, type EnteOrcamento, type ValoresPoder,
+  competenciaEntes, composicaoPago, entesOrcamentoDaUf, fracaoDoAnoEntes, ORCAMENTO_ENTES, PODERES_ORC, rankEstadosOrc, resumoPoder, serieDoEnte,
+  type EnteOrcamento, type PoderOrc, type ValoresPoder,
 } from '@/lib/orcamento-entes';
 import { pctTexto } from '@/lib/orcamento';
 import { useStore } from '@/lib/store';
@@ -120,6 +121,31 @@ function OrcamentoPoder({ nome, nota, p }: { nome: string; nota?: string; p: Val
       ) : (
         <ThemedText type="small" themeColor="textSecondary">Dotação autorizada não confirmada no relatório bimestral (RREO): só a execução é mostrada.</ThemedText>
       )}
+      {composicaoPago(p) ? (
+        <ThemedText type="small">
+          Do que foi pago: {composicaoPago(p)!.filter((g) => g.valor > 0).map((g) => `${g.nome} ${pctTexto(g.fracao)}`).join(' · ')}
+        </ThemedText>
+      ) : null}
+    </View>
+  );
+}
+
+function SerieBlock({ e }: { e: EnteOrcamento }) {
+  const s = serieDoEnte(e);
+  if (!s) return null;
+  return (
+    <View style={styles.block}>
+      <ThemedText type="smallBold" accessibilityRole="header">Pago em anos anteriores (valores nominais)</ThemedText>
+      {s.linhas.map((l) => (
+        <ThemedText
+          key={l.ano}
+          type="small"
+          accessible
+          accessibilityLabel={`${l.ano}: ${s.poderes.map((w, i) => `${w.nome} ${l.valores[i] == null ? 'não informado' : money(l.valores[i]!)}`).join(', ')}`}>
+          <ThemedText type="smallBold">{l.ano}</ThemedText> · {s.poderes.map((w, i) => `${w.nome} ${l.valores[i] == null ? 'não informado' : money(l.valores[i]!)}`).join(' · ')}
+        </ThemedText>
+      ))}
+      <ThemedText type="small" themeColor="textSecondary">Sem correção pela inflação. Anos em que a soma dos Poderes não bate com o RREO ficam de fora.</ThemedText>
     </View>
   );
 }
@@ -139,6 +165,7 @@ function OrcamentoCard({ e }: { e: EnteOrcamento }) {
             <OrcamentoPoder key={w.key} nome={w.nome} nota={w.nota} p={e.poderes![w.key]!} />
           ))}
           {city ? <ThemedText type="small" themeColor="textSecondary">Município não tem Judiciário próprio: a Justiça local é do estado.</ThemedText> : null}
+          <SerieBlock e={e} />
         </>
       ) : (
         <ThemedText type="small" themeColor="textSecondary">{e.aviso} Isso não significa gasto zero.</ThemedText>
@@ -172,7 +199,7 @@ export default function PoderesScreen() {
   const [tab, setTab] = useState<'estado' | 'orcamento' | 'comparar'>('estado');
   const [uf, setUf] = useState(home);
   const [measure, setMeasure] = useState<string>('p:E');
-  const [kind, key] = measure.split(':') as ['p' | 'f', string];
+  const [kind, key] = measure.split(':') as ['p' | 'f' | 'o', string];
   const poder = key as PowerKey;
   const power = POWERS.find((w) => w.key === poder);
   const fn = FUNCTIONS.find((f) => f.key === key);
@@ -220,11 +247,35 @@ export default function PoderesScreen() {
             {POWERS.map((w) => (
               <Chip key={w.key} label={`${w.name}: pessoal`} on={measure === `p:${w.key}`} onPress={() => setMeasure(`p:${w.key}`)} />
             ))}
+            {POWERS.map((w) => (
+              <Chip key={`oe${w.key}`} label={`${w.name}: pago/autorizado`} on={measure === `o:exec:${w.key}`} onPress={() => setMeasure(`o:exec:${w.key}`)} />
+            ))}
+            {POWERS.map((w) => (
+              <Chip key={`op${w.key}`} label={`${w.name}: pessoal no pago`} on={measure === `o:pessoal:${w.key}`} onPress={() => setMeasure(`o:pessoal:${w.key}`)} />
+            ))}
             {FUNCTIONS.slice(0, 3).map((f) => (
               <Chip key={f.key} label={`${f.name}: total`} on={measure === `f:${f.key}`} onPress={() => setMeasure(`f:${f.key}`)} />
             ))}
           </View>
-          {kind === 'p' && power ? (
+          {kind === 'o' ? (
+            <>
+              <ThemedText type="small" themeColor="textSecondary">
+                {measure.split(':')[1] === 'exec'
+                  ? `Quanto do autorizado para o ${POWERS.find((w) => w.key === measure.split(':')[2])?.name} já foi pago, ${competenciaEntes()}: nesse mês, ${pctTexto(fracaoDoAnoEntes())} do ano já tinha passado. Execução baixa ou alta não indica problema por si só.`
+                  : `Que parte do que o ${POWERS.find((w) => w.key === measure.split(':')[2])?.name} pagou foi com pessoal e encargos. Estados classificam inativos e pensionistas de formas diferentes.`}
+              </ThemedText>
+              {rankEstadosOrc(measure.split(':')[1] as 'exec' | 'pessoal', measure.split(':')[2] as PoderOrc).map(({ ente, p, valor }, i) => (
+                <View
+                  key={ente.chave}
+                  accessible
+                  accessibilityLabel={valor != null ? `${i + 1}º ${ente.nome}: ${pctTexto(valor)}, pago ${money(p!.pago)}` : `${ente.nome}: ${p ? 'dotação não confirmada' : ente.aviso || 'sem dados'}`}
+                  style={[styles.rankRow, { borderColor: theme.border }]}>
+                  <ThemedText type="smallBold" style={styles.flex}>{ente.nome}</ThemedText>
+                  <ThemedText type="small">{valor != null ? `${pctTexto(valor)} · pago ${money(p!.pago)}` : p ? 'dotação não confirmada no RREO' : 'sem dados'}</ThemedText>
+                </View>
+              ))}
+            </>
+          ) : kind === 'p' && power ? (
             <>
               <ThemedText type="small" themeColor="textSecondary">
                 Os 27 estados do que mais para o que menos pesa em {power.name} (despesa líquida com pessoal sobre a receita corrente líquida). O teto da LRF para este Poder nos estados é de {STATE_LIMITS[poder]}% da receita, somando todos os órgãos dele.
@@ -264,7 +315,7 @@ export default function PoderesScreen() {
         </>
       )}
 
-      {tab === 'orcamento' ? null : <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL(SICONFI_URL)} accessibilityRole="link">
+      {tab === 'orcamento' || (tab === 'comparar' && measure.startsWith('o:')) ? null : <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL(SICONFI_URL)} accessibilityRole="link">
         Dados que cada ente entrega ao Tesouro Nacional (Siconfi): Relatório de Gestão Fiscal (RGF, Anexo 01) para o pessoal de cada Poder e Declaração de Contas Anuais (DCA, Anexo I-E) para a despesa por função, consultados em {formatDate(PODERES_GERADO_EM)}. É a despesa líquida com pessoal (ativos, aposentados e pensionistas, descontadas as parcelas que a lei exclui), e não o gasto total do Poder: custeio e investimentos não entram. Cada ente informa o próprio limite; quando ele aparece acima de 100%, é o que consta no relatório entregue. Toque para abrir o Siconfi.
       </ThemedText>}
     </Screen>

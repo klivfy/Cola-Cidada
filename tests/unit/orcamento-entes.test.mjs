@@ -80,3 +80,41 @@ test('helpers de tela', () => {
   assert.equal(resumoPoder({ pago: 50, dotacaoAtualizada: null }).pagoSobreAutorizado, null);
   assert.equal(resumoPoder({ pago: 50, dotacaoAtualizada: 100 }).pagoSobreAutorizado, 0.5);
 });
+
+import { montarSerie, ANOS_DA_SERIE } from '../../scripts/build-orcamento-entes.mjs';
+import { composicaoPago, serieDoEnte, rankEstadosOrc } from '../../src/orcamento.js';
+
+test('reduzirMsc separa o pago por grupo de despesa e porPoder monta a composição', () => {
+  const it = (nat, v) => ({ conta_contabil: '622130400', poder_orgao: '10111', valor: v, natureza_conta: 'C', natureza_despesa: nat });
+  const r = reduzirMsc([it('31901100', 60), it('33903900', 30), it('44905200', 8), it('46909200', 1), it('', 1)]);
+  assert.equal(r['pag|10111'], 100);
+  const g = porPoder(r).poderes.E.grupos;
+  assert.deepEqual(g, { pessoal: 60, custeio: 30, investimento: 8, outros: 2 });
+});
+
+test('montarSerie só aceita ano que bate com o pago do RREO', () => {
+  const msc = (v) => ({ 'pag|10111': v, 'pag|20211': 10 });
+  const rreo = (v) => ({ dotacaoAtualizada: null, empenhado: null, liquidado: null, pago: v });
+  const s = montarSerie({ 2023: { msc: msc(90), rreo: rreo(100) }, 2024: { msc: msc(90), rreo: rreo(300) }, 2025: { msc: null, rreo: null }, 2022: { msc: msc(190), rreo: rreo(200) } });
+  assert.deepEqual(s.E, [{ ano: 2022, pago: 190 }, { ano: 2023, pago: 90 }]);
+  assert.equal(ANOS_DA_SERIE, 5);
+});
+
+test('helpers de composição, série e comparação entre estados', () => {
+  const comp = composicaoPago({ pago: 100, grupos: { pessoal: 70, custeio: 20, investimento: 5, outros: 5 } });
+  assert.equal(comp[0].fracao, 0.7);
+  assert.equal(composicaoPago({ pago: 0, grupos: {} }), null);
+  const e = { nome: 'X', poderes: { E: { serie: [{ ano: 2023, pago: 1 }] }, L: { serie: [{ ano: 2022, pago: 2 }, { ano: 2023, pago: 3 }] } } };
+  const s = serieDoEnte(e, 2026);
+  assert.deepEqual(s.linhas.map((l) => l.ano), [2022, 2023]);
+  assert.deepEqual(s.linhas[0].valores, [null, 2]);
+  assert.equal(serieDoEnte({ poderes: { E: {} } }, 2026), null);
+  const dados = { entes: [
+    { tipo: 'estado', nome: 'A', poderes: { E: { pago: 50, dotacaoAtualizada: 100, grupos: { pessoal: 25 } } } },
+    { tipo: 'estado', nome: 'B', poderes: { E: { pago: 80, dotacaoAtualizada: null, grupos: { pessoal: 60 } } } },
+    { tipo: 'estado', nome: 'C', poderes: null, aviso: 'x' },
+    { tipo: 'capital', nome: 'D', poderes: { E: { pago: 1, dotacaoAtualizada: 1 } } },
+  ] };
+  assert.deepEqual(rankEstadosOrc(dados, 'exec', 'E').map((r) => [r.ente.nome, r.valor]), [['A', 0.5], ['B', null], ['C', null]]);
+  assert.deepEqual(rankEstadosOrc(dados, 'pessoal', 'E').map((r) => r.ente.nome), ['B', 'A', 'C']);
+});
