@@ -1,9 +1,12 @@
-const CACHE_NAME = 'monitor-cidadao-v80';
+const CACHE_NAME = 'monitor-cidadao-v81';
 // Fotos/bandeiras em cache separado: não competem com o shell nem com JSON no limite de runtime.
 const PHOTOS_CACHE = 'monitor-cidadao-fotos-v69';
-// Além do app shell, guarda no máximo este número de arquivos do próprio site (o resto é descartado, o mais antigo primeiro).
-const MAX_RUNTIME_ENTRIES = 120;
+// Orçamento do cache extra, por tipo. Um tipo cheio não expulsa o outro; o app shell fica.
+const RUNTIME_LIMITS = { json: 40, codigo: 60, outro: 20 };
 const MAX_PHOTO_ENTRIES = 400;
+// JSON público mais velho que isto não é servido do cache: a tela pede de novo, ou diz que não carregou.
+const DATA_MAX_AGE_MS = 45 * 24 * 60 * 60 * 1000;
+const CACHED_AT = 'x-monitor-cached-at';
 // Shell mínimo para a rota padrão (Painel). Demais views/JSON pesados entram sob demanda.
 const APP_SHELL = [
   '/',
@@ -127,39 +130,67 @@ self.addEventListener('fetch', (e) => {
         const cached = await cache.match(cacheKey);
         if (cached) return cached;
         const networkRes = await fetch(e.request);
-        if (cacheable(e.request, networkRes)) await cache.put(cacheKey === '/' ? '/' : e.request, networkRes.clone());
+        if (cacheable(e.request, networkRes)) {
+          await cache.put(cacheKey === '/' ? '/' : e.request, networkRes.clone());
+          await trimRuntime(cache);
+        }
         return networkRes;
       })
     );
     return;
   }
 
-  // JSON e demais arquivos do site: Stale-While-Revalidate
+  // JSON e demais arquivos do site: Stale-While-Revalidate, com validade para o JSON.
   e.respondWith(
     caches.match(cacheKey).then((cached) => {
+      const usable = cached && dataStillFresh(cached, url.pathname) ? cached : null;
       const fetchPromise = fetch(e.request)
-        .then((networkRes) => {
+        .then(async (networkRes) => {
           if (cacheable(e.request, networkRes)) {
-            const clone = networkRes.clone();
-            caches.open(CACHE_NAME).then(async (cache) => {
-              await cache.put(e.request, clone);
-              await trimRuntime(cache);
-            });
+            const stored = await stampCacheTime(networkRes.clone());
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(e.request, stored);
+            await trimRuntime(cache);
           }
           return networkRes;
         })
-        .catch(() => cached);
-      return cached || fetchPromise;
+        .catch(() => usable);
+      return usable || fetchPromise;
     })
   );
 });
 
-/** Mantém o cache limitado: o app shell fica; arquivos extras mais antigos saem quando passam do limite. */
+function runtimeKind(pathname) {
+  if (pathname.startsWith('/src/data/') || pathname.endsWith('.json')) return 'json';
+  if (pathname.endsWith('.js') || pathname.endsWith('.css')) return 'codigo';
+  return 'outro';
+}
+
+function dataStillFresh(cached, pathname) {
+  if (runtimeKind(pathname) !== 'json') return true;
+  const at = Number(cached.headers?.get?.(CACHED_AT));
+  if (!at) return true;
+  return Date.now() - at < DATA_MAX_AGE_MS;
+}
+
+async function stampCacheTime(res) {
+  if (!res?.headers || typeof Response !== 'function') return res;
+  const headers = new Headers(res.headers);
+  headers.set(CACHED_AT, String(Date.now()));
+  const body = await res.blob();
+  return new Response(body, { status: res.status, statusText: res.statusText, headers });
+}
+
+/** Mantém o cache limitado por tipo: o app shell fica; o extra mais antigo de cada tipo sai quando passa do limite. */
 async function trimRuntime(cache) {
   const shell = new Set(APP_SHELL);
-  const extras = (await cache.keys()).filter((r) => !shell.has(new URL(r.url).pathname));
-  const excess = extras.length - MAX_RUNTIME_ENTRIES;
-  if (excess > 0) await Promise.all(extras.slice(0, excess).map((r) => cache.delete(r)));
+  const pathOf = (url) => new URL(url, self.location.origin).pathname;
+  const extras = (await cache.keys()).filter((r) => !shell.has(pathOf(r.url)));
+  for (const [kind, limit] of Object.entries(RUNTIME_LIMITS)) {
+    const group = extras.filter((r) => runtimeKind(pathOf(r.url)) === kind);
+    const excess = group.length - limit;
+    if (excess > 0) await Promise.all(group.slice(0, excess).map((r) => cache.delete(r)));
+  }
 }
 
 async function trimPhotoCache(cache) {
