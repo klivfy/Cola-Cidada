@@ -259,7 +259,13 @@ export interface Contract {
   value: number | null;
   kind: string;
   emenda: boolean;
+  compra: string | null;
+  cnpj: string;
+  ano: number | null;
+  sequencial: number | null;
   url: string;
+  aditivos?: { sequencial: number | null; numero: string | null; objeto: string | null; valorAcrescido: number | null; contrato: string | null }[] | null;
+  aditivosConsultados?: boolean;
 }
 export interface Contracts {
   days: number;
@@ -307,8 +313,35 @@ export function toContract(c: any): Contract {
     value: typeof c.valorGlobal === 'number' ? c.valorGlobal : null,
     kind: c.tipoContrato?.nome || '',
     emenda: Boolean(c.emendaParlamentar),
+    compra: c.numeroControlePncpCompra || null,
+    cnpj: c.orgaoEntidade?.cnpj || '',
+    ano: c.anoContrato ?? null,
+    sequencial: c.sequencialContrato ?? null,
     url: `https://pncp.gov.br/app/contratos/${c.orgaoEntidade?.cnpj}/${c.anoContrato}/${c.sequencialContrato}`,
   };
+}
+
+async function termosDoContrato(c: Contract): Promise<Pick<Contract, 'aditivos' | 'aditivosConsultados'>> {
+  if (!c.cnpj || c.ano == null || c.sequencial == null) return { aditivos: null, aditivosConsultados: false };
+  try {
+    const res = await fetch(`https://pncp.gov.br/api/pncp/v1/orgaos/${c.cnpj}/contratos/${c.ano}/${c.sequencial}/termos`, { headers: { Accept: 'application/json' } });
+    if (res.status === 204) return { aditivos: [], aditivosConsultados: true };
+    if (!res.ok) return { aditivos: null, aditivosConsultados: false };
+    const body = await res.json();
+    if (!Array.isArray(body)) return { aditivos: null, aditivosConsultados: false };
+    return {
+      aditivosConsultados: true,
+      aditivos: body.map((t: { sequencialTermoContrato?: number; numeroTermoContrato?: string; objetoTermoContrato?: string; valorAcrescido?: number }) => ({
+        sequencial: t.sequencialTermoContrato ?? null,
+        numero: t.numeroTermoContrato || null,
+        objeto: (t.objetoTermoContrato || '').trim() || null,
+        valorAcrescido: typeof t.valorAcrescido === 'number' ? t.valorAcrescido : null,
+        contrato: c.id || null,
+      })),
+    };
+  } catch {
+    return { aditivos: null, aditivosConsultados: false };
+  }
 }
 
 /** Contratos publicados nos últimos `days` dias: o total, a soma dos valores informados, os maiores e os mais recentes. */
@@ -364,6 +397,16 @@ export async function recentContracts(cnpj: string, opts: { days?: number; keep?
     biggest: all.filter((c) => c.value != null).sort((a, b) => (b.value as number) - (a.value as number)).slice(0, keep),
     items: [...all].sort((a, b) => b.date.localeCompare(a.date)).slice(0, keep),
   };
+  const shown = [...out.biggest, ...out.items];
+  const loaded = new Map<string, Pick<Contract, 'aditivos' | 'aditivosConsultados'>>();
+  await Promise.all(
+    [...new Map(shown.map((c) => [c.id, c])).values()].map(async (c) => {
+      loaded.set(c.id, await termosDoContrato(c));
+    })
+  );
+  const apply = (c: Contract) => ({ ...c, ...(loaded.get(c.id) || { aditivos: null, aditivosConsultados: false }) });
+  out.biggest = out.biggest.map(apply);
+  out.items = out.items.map(apply);
   contractCache.set(key, out);
   return out;
 }

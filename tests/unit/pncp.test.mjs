@@ -25,17 +25,22 @@ const raw = (n, date, extra = {}) => ({
 
 let real;
 let urls;
-beforeEach(() => { real = globalThis.fetch; urls = []; });
+beforeEach(() => { real = globalThis.fetch; urls = []; clearAccountsCache(); });
 afterEach(() => { globalThis.fetch = real; });
-const respond = (pages) => async (url) => {
+const respond = (pages, termos = {}) => async (url) => {
   urls.push(url);
+  if (String(url).includes('/termos')) {
+    const body = termos[url];
+    if (body === 204 || body == null) return { ok: true, status: 204, json: async () => [] };
+    return { ok: true, status: 200, json: async () => body };
+  }
   const page = Number(new URL(url).searchParams.get('pagina'));
   return { ok: true, status: 200, json: async () => ({ data: pages[page - 1] ?? [], totalRegistros: pages.flat().length, totalPaginas: pages.length }) };
 };
 
 test('contrato do PNCP vira o resumo da tela, com link e marca de emenda', () => {
   const c = toContract(raw(7, '2026-10-01', { emendaParlamentar: { numero: 1 } }));
-  assert.deepEqual(c, { id: '46523171000104-2-000007/2026', date: '2026-10-01', object: 'Obra 7', supplier: 'EMPRESA 7', value: 7000, kind: 'Contrato', emenda: true, url: 'https://pncp.gov.br/app/contratos/46523171000104/2026/7' });
+  assert.deepEqual(c, { id: '46523171000104-2-000007/2026', date: '2026-10-01', object: 'Obra 7', supplier: 'EMPRESA 7', value: 7000, kind: 'Contrato', emenda: true, compra: null, cnpj: '46523171000104', ano: 2026, sequencial: 7, url: 'https://pncp.gov.br/app/contratos/46523171000104/2026/7' });
   assert.equal(toContract(raw(1, '2026-10-01', { valorGlobal: null })).value, null);
 });
 
@@ -54,7 +59,7 @@ test('lê da última página para trás e separa os maiores contratos dos mais r
   assert.equal(r.sum, (1 + 9 + 3 + 4 + 5) * 1000);
   assert.deepEqual(r.biggest.map((c) => c.value), [9000, 5000]);
   assert.deepEqual(r.items.map((c) => c.date), ['2026-10-02', '2026-10-01']);
-  assert.deepEqual(urls.map((u) => new URL(u).searchParams.get('pagina')).sort(), ['1', '2']);
+  assert.deepEqual(urls.filter((u) => u.includes('/contratos?')).map((u) => new URL(u).searchParams.get('pagina')).sort(), ['1', '2']);
   const q = new URL(urls[0]).searchParams;
   assert.equal(q.get('dataInicial'), '20260915');
   assert.equal(q.get('dataFinal'), '20261015');
@@ -67,7 +72,7 @@ test('com mais de 500 contratos lê só as 10 últimas páginas e avisa que é p
   const r = await recentContracts('11111111000111', { now: new Date('2026-10-15T12:00:00Z') });
   assert.equal(r.total, 12);
   assert.equal(r.partial, true);
-  assert.equal(urls.length, 11, 'a primeira página e as 10 últimas (a primeira não é lida de novo se estiver entre elas)');
+  assert.equal(urls.filter((u) => u.includes('/contratos?')).length, 11, 'a primeira página e as 10 últimas (a primeira não é lida de novo se estiver entre elas)');
   globalThis.fetch = respond([]);
   const none = await recentContracts('22222222000122', { now: new Date('2026-10-15T12:00:00Z') });
   assert.deepEqual({ ...none, consultedAt: undefined }, { days: 30, consultedAt: undefined, total: 0, sampled: 0, sampleFrom: null, sampleTo: null, duplicates: 0, withoutValue: 0, byKind: [], partial: false, sum: 0, biggest: [], items: [] });
@@ -92,6 +97,29 @@ test('registro repetido entre páginas conta uma vez e a amostra informa tamanho
     { kind: 'Contrato', count: 2, sum: 3000 },
     { kind: 'Empenho', count: 2, sum: 500 },
   ]);
+});
+
+test('aditivo fica ligado ao contrato original e não entra de novo na soma', async () => {
+  const contrato = raw(1, '2026-10-01', { tipoContrato: { nome: 'Contrato (termo inicial)' }, numeroControlePncpCompra: '46523171000104-1-000010/2026' });
+  const termosUrl = 'https://pncp.gov.br/api/pncp/v1/orgaos/46523171000104/contratos/2026/1/termos';
+  globalThis.fetch = respond([[contrato]], {
+    [termosUrl]: [{ sequencialTermoContrato: 2, numeroTermoContrato: '2/2026', objetoTermoContrato: 'Acréscimo de prazo', valorAcrescido: 1500 }],
+  });
+  const r = await recentContracts('77777777000177', { now: new Date('2026-10-15T12:00:00Z') });
+  assert.equal(r.sum, 1000);
+  assert.equal(r.items[0].compra, '46523171000104-1-000010/2026');
+  assert.equal(r.items[0].aditivosConsultados, true);
+  assert.deepEqual(r.items[0].aditivos, [{ sequencial: 2, numero: '2/2026', objeto: 'Acréscimo de prazo', valorAcrescido: 1500, contrato: contrato.numeroControlePNCP }]);
+});
+
+test('falha ao consultar termos não vira ausência de aditivo', async () => {
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('/termos')) return { ok: false, status: 503 };
+    return { ok: true, status: 200, json: async () => ({ data: [raw(1, '2026-10-01')], totalRegistros: 1, totalPaginas: 1 }) };
+  };
+  const r = await recentContracts('88888888000188', { now: new Date('2026-10-15T12:00:00Z') });
+  assert.equal(r.items[0].aditivosConsultados, false);
+  assert.equal(r.items[0].aditivos, null);
 });
 
 test('falha do PNCP tenta de novo uma vez e depois avisa', async () => {

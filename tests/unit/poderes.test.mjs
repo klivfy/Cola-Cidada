@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { recentPeriods, readOrgao, sumPoder, summarizePoder, summarizeFuncoes } from '../../scripts/build-poderes.mjs';
-import { status, rankStates, rankFunction, functionRows, entesOfState, POWERS } from '../../src/poderes.js';
+import { status, rankStates, rankFunction, functionRows, entesOfState, POWERS, mesmoPeriodo } from '../../src/poderes.js';
 
 const linhas = (instituicao, { liquida, limite, rcl, coluna = 'Valor' }) => [
   { instituicao, cod_conta: 'DespesaComPessoalBruta', coluna: 'TOTAL (ÚLTIMOS 12 MESES) (a)', valor: liquida * 1.2 },
@@ -110,4 +110,17 @@ test('poderes.json gerado: todo ente traz a despesa por função, e as funções
   assert.equal(rank.length, 27);
   const pcts = rank.map((r) => r.pct);
   assert.deepEqual(pcts, [...pcts].sort((a, b) => b - a));
+});
+
+test('períodos diferentes do Siconfi não entram no mesmo ranking', () => {
+  assert.equal(mesmoPeriodo(['2026-2', '2026-2']), true);
+  assert.equal(mesmoPeriodo(['2026-2', '2026-1']), false);
+  const data = {
+    entes: [
+      { tipo: 'estado', nome: 'Acre', poderes: { E: { ano: 2026, periodo: 2, pctRcl: 0.4 } }, funcoes: { ano: 2025, total: 10, legislativa: 1 } },
+      { tipo: 'estado', nome: 'Bahia', poderes: { E: { ano: 2026, periodo: 1, pctRcl: 0.5 } }, funcoes: { ano: 2024, total: 10, legislativa: 4 } },
+    ],
+  };
+  assert.deepEqual(rankStates(data, 'E').map((r) => r.ente.nome), ['Acre', 'Bahia']);
+  assert.deepEqual(rankFunction(data, 'legislativa').map((r) => r.ente.nome), ['Acre', 'Bahia']);
 });

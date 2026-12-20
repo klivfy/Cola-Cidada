@@ -85,7 +85,17 @@ function ContractRow({ c }: { c: Contract }) {
         {c.supplier}
         {c.kind ? ` · ${c.kind}` : ''}
         {c.emenda ? ' · emenda parlamentar' : ''}
+        {c.compra ? ` · contratação ${c.compra}` : ''}
       </ThemedText>
+      {c.aditivosConsultados && c.aditivos?.length ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          Aditivos deste contrato: {c.aditivos.map((a) => a.numero || a.sequencial || 'sem número').join('; ')}. O valor do aditivo não entra de novo na soma.
+        </ThemedText>
+      ) : c.aditivosConsultados ? (
+        <ThemedText type="small" themeColor="textSecondary">Nenhum termo aditivo publicado para este contrato.</ThemedText>
+      ) : c.aditivosConsultados === false ? (
+        <ThemedText type="small" themeColor="textSecondary">Os termos aditivos deste contrato não foram consultados.</ThemedText>
+      ) : null}
     </Pressable>
   );
 }
