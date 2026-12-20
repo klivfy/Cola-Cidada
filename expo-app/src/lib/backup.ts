@@ -60,6 +60,49 @@ export function parseBackup(json: string): AppState {
   };
 }
 
+export const BACKUP_PARTS = ['politicians', 'alerts', 'saved', 'queries', 'prefs', 'domicile'] as const;
+export type BackupPart = (typeof BACKUP_PARTS)[number];
+
+export const BACKUP_PART_LABELS: Record<BackupPart, string> = {
+  politicians: 'Acompanhados',
+  alerts: 'Alertas',
+  saved: 'Guardados',
+  queries: 'Consultas salvas',
+  prefs: 'Preferências',
+  domicile: 'Domicílio',
+};
+
+const domicileLabel = (d: AppState['domicile']) => (d.state ? `${d.city || '—'} - ${d.state}` : 'não definido');
+
+/** Diferença entre o que está no aparelho e o que a cópia traria, por categoria. */
+export function backupDiff(current: AppState, incoming: AppState): { part: BackupPart; text: string }[] {
+  const count = (part: BackupPart, now: number, next: number) =>
+    now === next ? `${BACKUP_PART_LABELS[part]}: ${now}, igual à cópia.` : `${BACKUP_PART_LABELS[part]}: ${now} agora, ${next} na cópia.`;
+  const prefsSame = (Object.keys(incoming.prefs) as (keyof AppState['prefs'])[]).every((k) => current.prefs[k] === incoming.prefs[k]);
+  const placeSame = current.domicile.state === incoming.domicile.state && current.domicile.city === incoming.domicile.city;
+  return [
+    { part: 'politicians', text: count('politicians', current.politicians.length, incoming.politicians.length) },
+    { part: 'alerts', text: count('alerts', current.alerts.length, incoming.alerts.length) },
+    { part: 'saved', text: count('saved', current.saved.length, incoming.saved.length) },
+    { part: 'queries', text: count('queries', current.queries.length, incoming.queries.length) },
+    { part: 'prefs', text: prefsSame ? 'Preferências: iguais às da cópia.' : 'Preferências: a cópia traz escolhas diferentes.' },
+    { part: 'domicile', text: placeSame ? `Domicílio: ${domicileLabel(current.domicile)}, igual ao da cópia.` : `Domicílio: ${domicileLabel(current.domicile)} agora, ${domicileLabel(incoming.domicile)} na cópia.` },
+  ];
+}
+
+/** Substitui só as categorias marcadas. As outras permanecem como estão neste aparelho. */
+export function applyBackupParts(current: AppState, incoming: AppState, parts: BackupPart[]): AppState {
+  const take = new Set(parts);
+  return {
+    politicians: take.has('politicians') ? incoming.politicians : current.politicians,
+    alerts: take.has('alerts') ? incoming.alerts : current.alerts,
+    saved: take.has('saved') ? incoming.saved : current.saved,
+    queries: take.has('queries') ? incoming.queries : current.queries,
+    prefs: take.has('prefs') ? incoming.prefs : current.prefs,
+    domicile: take.has('domicile') ? incoming.domicile : current.domicile,
+  };
+}
+
 export function previewBackup(json: string): { politicians: number; alerts: number; saved: number; queries: number; domicile: string } | null {
   try {
     const s = parseBackup(json);

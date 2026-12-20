@@ -1,4 +1,4 @@
-import { exportBackup, parseBackup, previewBackup } from '../backup';
+import { applyBackupParts, backupDiff, exportBackup, parseBackup, previewBackup } from '../backup';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from '../backup-crypto';
 import { initialState, reduce } from '../state';
 import type { Politician } from '../types';
@@ -53,6 +53,24 @@ describe('backup', () => {
     expect(isEncryptedBackup(packed)).toBe(true);
     expect(parseBackup(await decryptBackup(packed, 'senha-forte')).politicians).toEqual([p]);
     await expect(decryptBackup(packed, 'outra-senha')).rejects.toThrow('Senha incorreta');
+  });
+
+  it('a prévia compara o aparelho com a cópia e a restauração pode ficar numa categoria', () => {
+    const current = { ...initialState(), politicians: [p], domicile: { state: 'SP', city: 'São Paulo' } };
+    const incoming = parseBackup(JSON.stringify({
+      schemaVersion: 1,
+      politicians: [],
+      alerts: [{ id: 'a1', ts: '2026-12-01', text: 'Voto' }],
+      domicile: { state: 'PA', city: 'Belém' },
+    }));
+    const diff = backupDiff(current, incoming);
+    expect(diff.find((d) => d.part === 'politicians')?.text).toContain('1 agora, 0 na cópia');
+    expect(diff.find((d) => d.part === 'alerts')?.text).toContain('0 agora, 1 na cópia');
+    expect(diff.find((d) => d.part === 'domicile')?.text).toContain('Belém - PA');
+    const onlyAlerts = applyBackupParts(current, incoming, ['alerts']);
+    expect(onlyAlerts.politicians).toEqual([p]);
+    expect(onlyAlerts.alerts).toHaveLength(1);
+    expect(onlyAlerts.domicile.city).toBe('São Paulo');
   });
 
   it('restaurar substitui tudo e trocar de cidade só muda o domicílio', () => {

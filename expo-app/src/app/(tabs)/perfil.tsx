@@ -7,7 +7,9 @@ import { Screen } from '@/components/ui/screen';
 import { useSnackbar } from '@/components/ui/snackbar';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { exportBackup, previewBackup } from '@/lib/backup';
+import { BACKUP_PART_LABELS, BACKUP_PARTS, backupDiff, exportBackup, parseBackup, previewBackup, type BackupPart } from '@/lib/backup';
+import * as DocumentPicker from 'expo-document-picker';
+import { File } from 'expo-file-system';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from '@/lib/backup-crypto';
 import { credits, type Credit } from '@/lib/creditos';
 import { UNITS } from '@/lib/directory';
@@ -78,6 +80,9 @@ export default function PerfilScreen() {
   const [backupPass, setBackupPass] = useState('');
   const [opened, setOpened] = useState('');
   const preview = opened.trim() ? previewBackup(opened) : null;
+  const [parts, setParts] = useState<BackupPart[]>([...BACKUP_PARTS]);
+  const incoming = preview ? parseBackup(opened) : null;
+  const diff = incoming ? backupDiff(state, incoming) : [];
   const openCopy = (text: string, password: string) => {
     const raw = text.trim();
     if (!raw) {
@@ -187,6 +192,26 @@ export default function PerfilScreen() {
         />
         {restoring ? (
           <View style={styles.list}>
+            <Button
+              label="Escolher arquivo"
+              variant="secondary"
+              onPress={async () => {
+                try {
+                  const picked = await DocumentPicker.getDocumentAsync({ type: ['application/json', 'text/plain'], copyToCacheDirectory: true });
+                  if (picked.canceled || !picked.assets?.[0]) return;
+                  const asset = picked.assets[0];
+                  if (asset.size != null && asset.size > 5_000_000) {
+                    snackbar.show('O arquivo excede o limite de 5 MB.');
+                    return;
+                  }
+                  const text = asset.file ? await asset.file.text() : await new File(asset.uri).text();
+                  setPasted(text);
+                  openCopy(text, backupPass);
+                } catch {
+                  snackbar.show('Não foi possível ler o arquivo.');
+                }
+              }}
+            />
             <TextInput
               accessibilityLabel="Cole aqui o texto da cópia de segurança"
               placeholder="Cole aqui o texto da cópia"
@@ -201,26 +226,48 @@ export default function PerfilScreen() {
             />
             {pasted.trim() ? (
               preview ? (
-                <ThemedText type="small" accessibilityLiveRegion="polite">
-                  Esta cópia tem {preview.politicians} acompanhados, {preview.alerts} alertas, {preview.saved} registros guardados, {preview.queries} consultas salvas e domicílio {preview.domicile}. Restaurar substitui os dados atuais deste aparelho.
-                </ThemedText>
+                <View style={styles.list}>
+                  <ThemedText type="small" accessibilityLiveRegion="polite">
+                    Esta cópia tem {preview.politicians} acompanhados, {preview.alerts} alertas, {preview.saved} registros guardados, {preview.queries} consultas salvas e domicílio {preview.domicile}. Marque o que deve substituir. O que ficar desmarcado permanece como está neste aparelho.
+                  </ThemedText>
+                  {diff.map((line) => (
+                    <ThemedText key={line.part} type="small" themeColor="textSecondary">
+                      {line.text}
+                    </ThemedText>
+                  ))}
+                  {BACKUP_PARTS.map((part) => {
+                    const on = parts.includes(part);
+                    return (
+                      <Pressable
+                        key={part}
+                        accessibilityRole="checkbox"
+                        accessibilityState={{ checked: on }}
+                        accessibilityLabel={BACKUP_PART_LABELS[part]}
+                        onPress={() => setParts((cur) => (cur.includes(part) ? cur.filter((p) => p !== part) : [...cur, part]))}
+                        style={styles.check}>
+                        <ThemedText type="small">{on ? '☑' : '☐'} {BACKUP_PART_LABELS[part]}</ThemedText>
+                      </Pressable>
+                    );
+                  })}
+                </View>
               ) : (
                 <ThemedText type="small" accessibilityRole="alert">{isEncryptedBackup(pasted) ? 'Cópia cifrada: informe a senha correta.' : 'Esse texto não é uma cópia válida. Nada foi alterado.'}</ThemedText>
               )
             ) : null}
             <View style={styles.row}>
-              <Button label="Cancelar" variant="secondary" onPress={() => { setRestoring(false); setPasted(''); setOpened(''); }} />
+              <Button label="Cancelar" variant="secondary" onPress={() => { setRestoring(false); setPasted(''); setOpened(''); setParts([...BACKUP_PARTS]); }} />
               <Button
-                label="Restaurar e substituir"
+                label="Restaurar o que está marcado"
                 variant="danger"
-                disabled={!preview}
+                disabled={!preview || !parts.length}
                 onPress={() => {
-                  const r = restore(opened);
+                  const r = restore(opened, parts);
                   if (r.ok) {
                     setRestoring(false);
                     setPasted('');
                     setOpened('');
-                    setCity(previewBackupCity(opened));
+                    setParts([...BACKUP_PARTS]);
+                    if (parts.includes('domicile')) setCity(previewBackupCity(opened));
                     snackbar.show('Cópia restaurada.');
                   } else snackbar.show(r.error);
                 }}
@@ -228,7 +275,7 @@ export default function PerfilScreen() {
             </View>
           </View>
         ) : (
-          <Button label="Restaurar de uma cópia" variant="secondary" onPress={() => setRestoring(true)} />
+          <Button label="Restaurar de uma cópia" variant="secondary" onPress={() => { setParts([...BACKUP_PARTS]); setRestoring(true); }} />
         )}
       </View>
 
@@ -285,4 +332,5 @@ const styles = StyleSheet.create({
   chip: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 1, paddingHorizontal: Spacing.two },
   input: { borderWidth: 1, borderRadius: 12, minHeight: 44, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, fontSize: 16 },
   paste: { minHeight: 120, textAlignVertical: 'top' },
+  check: { minHeight: 44, justifyContent: 'center' },
 });
