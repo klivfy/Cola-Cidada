@@ -108,7 +108,7 @@ export function render(root) {
 
       <section class="stack u-gap-10">
         <h2 class="h2">Exclusão de dados</h2>
-        <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas, as preferências e o marco da última visita deste aparelho. Os arquivos públicos do app guardados para uso offline não contêm dados pessoais e permanecem.</p>
+        <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas, as preferências e o marco da última visita deste aparelho. Os arquivos públicos do app guardados para uso offline não contêm dados pessoais e permanecem. O cache extra guarda no máximo 40 arquivos de dados, 60 de código e 20 de outros tipos; JSON com mais de 45 dias sai e é pedido de novo.</p>
         <button type="button" class="btn danger u-align-self-flex-start" id="purge" aria-describedby="purge-warning">
           <span class="mi" aria-hidden="true">delete_forever</span>Apagar dados locais
         </button>

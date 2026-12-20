@@ -14,7 +14,7 @@ const typeOf = (url, spa) => {
   return 'text/html; charset=utf-8';
 };
 
-function loadSw({ spa = false } = {}) {
+function loadSw({ spa = false, failFetch = false } = {}) {
   const listeners = {};
   const stores = new Map();
   const cacheOf = (name) => {
@@ -36,6 +36,10 @@ function loadSw({ spa = false } = {}) {
     URL,
     Set,
     Promise,
+    Date,
+    Headers,
+    Response,
+    Blob,
     self: { location: { origin: 'https://x.test' }, addEventListener: (t, fn) => { listeners[t] = fn; }, skipWaiting() {}, clients: { claim() {} } },
     caches: {
       open: async (n) => cacheOf(n),
@@ -45,8 +49,9 @@ function loadSw({ spa = false } = {}) {
     },
     fetch: async (r) => {
       fetchCalls.push(r.url);
+      if (failFetch) throw new Error('offline');
       const type = typeOf(r.url, spa);
-      return { ok: true, headers: { get: (h) => (h.toLowerCase() === 'content-type' ? type : null) }, clone() { return this; } };
+      return new Response('{}', { status: 200, headers: { 'content-type': type } });
     },
   };
   vm.runInNewContext(readFileSync(new URL('../../sw.js', import.meta.url), 'utf8'), sandbox);
@@ -54,8 +59,9 @@ function loadSw({ spa = false } = {}) {
   const fire = async (req) => {
     let p;
     listeners.fetch({ request: req, respondWith: (x) => { p = x; } });
-    await p;
+    const res = await p;
     await new Promise((r) => setTimeout(r, 20));
+    return res;
   };
   return { stores, fire, request, fetchCalls, listeners };
 }
@@ -87,9 +93,40 @@ test('arquivos do próprio site entram, mas o cache extra respeita o limite e ma
   const shellSize = shell.size;
   assert.ok(shellSize > 20, 'app shell instalado');
   for (let i = 0; i < 150; i += 1) await sw.fire(sw.request(`https://x.test/src/data/extra-${i}.json`));
-  assert.equal(shell.size, shellSize + 120);
-  assert.ok(!shell.has('https://x.test/src/data/extra-0.json'), 'o mais antigo saiu');
-  assert.ok(shell.has('https://x.test/src/data/extra-149.json'), 'o mais novo ficou');
+  assert.equal(shell.size, shellSize + 40);
+  assert.ok(!shell.has('https://x.test/src/data/extra-0.json'), 'o JSON mais antigo saiu');
+  assert.ok(shell.has('https://x.test/src/data/extra-149.json'), 'o JSON mais novo ficou');
+  for (let i = 0; i < 70; i += 1) await sw.fire(sw.request(`https://x.test/src/views/extra-${i}.js`));
+  const code = [...shell.keys()].filter((url) => url.includes('/src/views/extra-'));
+  const json = [...shell.keys()].filter((url) => url.includes('/src/data/extra-'));
+  assert.equal(code.length, 60, 'o código extra respeita o próprio limite');
+  assert.equal(json.length, 40, 'o JSON não foi expulso pelo código');
+});
+
+test('JSON guardado registra a data e, vencido, não volta do cache quando a rede falha', async () => {
+  const sw = loadSw();
+  await sw.listeners.install({ waitUntil: (p) => p });
+  await new Promise((r) => setTimeout(r, 10));
+  await sw.fire(sw.request('https://x.test/src/data/velho.json'));
+  const shell = sw.stores.get(cacheName());
+  const cached = shell.get('https://x.test/src/data/velho.json');
+  assert.ok(cached?.headers?.get('x-monitor-cached-at'), 'o JSON guardado registra quando entrou');
+
+  const expired = loadSw({ failFetch: true });
+  const old = new Response('{"geradoEm":"2026-01-01"}', {
+    status: 200,
+    headers: { 'content-type': 'application/json', 'x-monitor-cached-at': String(Date.now() - 46 * 24 * 60 * 60 * 1000) },
+  });
+  expired.stores.set(cacheName(), new Map([['https://x.test/src/data/velho.json', old]]));
+  assert.equal(await expired.fire(expired.request('https://x.test/src/data/velho.json')), null);
+
+  const fresh = loadSw({ failFetch: true });
+  const recent = new Response('{"geradoEm":"2026-12-20"}', {
+    status: 200,
+    headers: { 'content-type': 'application/json', 'x-monitor-cached-at': String(Date.now()) },
+  });
+  fresh.stores.set(cacheName(), new Map([['https://x.test/src/data/novo.json', recent]]));
+  await fresh.fire(fresh.request('https://x.test/src/data/novo.json'));
 });
 
 test('fotos e bandeiras usam cache próprio e não expulsam o shell', async () => {
