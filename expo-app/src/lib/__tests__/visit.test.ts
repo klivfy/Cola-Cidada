@@ -1,5 +1,5 @@
-import { nextVisit, summarizeSince, VISIT_GAP_MS } from '../visit';
-import type { Alert, Politician } from '../types';
+import { feedVoteEvents, mergeFeedEvents, nextVisit, parseFeedEvents, summarizeSince, VISIT_GAP_MS } from '../visit';
+import type { Alert, CamaraVoting, Politician, SenateVoting } from '../types';
 
 const T0 = Date.parse('2027-03-10T12:00:00Z');
 const people = [{ id: 'a', name: 'Ana' } as Politician];
@@ -33,5 +33,47 @@ describe('visita', () => {
 
   it('sem visita anterior não há resumo', () => {
     expect(summarizeSince([], null)).toBeNull();
+  });
+
+  it('votação mostrada no Comparador entra no resumo e não duplica o alerta do mesmo voto', () => {
+    const ana = { id: 'camara-1', camaraId: 1, name: 'Ana', party: 'ABC', uf: 'SP' } as Politician;
+    const camara = [{ id: '99', data: '2027-03-11', descricao: 'Votação nominal', byPol: { 'camara-1': 'Sim' } }] as unknown as CamaraVoting[];
+    const feed = feedVoteEvents({ camara, politicians: [ana], seenAt: '2027-03-12T09:00:00Z' });
+    expect(feed[0].id).toBe('camara:99:camara-1');
+    const onlyFeed = summarizeSince([], '2027-03-05T00:00:00Z', [ana], feed)!;
+    expect(onlyFeed.total).toBe(1);
+    expect(onlyFeed.byKind.votacao).toBe(1);
+    const withAlert = summarizeSince(
+      [alert('camara:99:camara-1', '2027-03-12T08:00:00Z', { kind: 'votacao', politicianId: 'camara-1' })],
+      '2027-03-05T00:00:00Z',
+      [ana],
+      feed
+    )!;
+    expect(withAlert.total).toBe(1);
+    const senado = feedVoteEvents({
+      senado: [{ key: '7788', matter: 'PL 1/2026', date: '2027-03-11', bySenator: { 'senado-2': 'Não' } }] as unknown as SenateVoting[],
+      politicians: [{ id: 'senado-2', senadoId: 2, name: 'Bia', party: 'XYZ', uf: 'RJ' } as Politician],
+      seenAt: '2027-03-12T09:00:00Z',
+    });
+    expect(senado[0].id).toBe('senado:7788:senado-2');
+    expect(feedVoteEvents({ camara: [{ id: '100', data: '2027-03-11', byPol: { 'camara-1': null } }] as unknown as CamaraVoting[], politicians: [ana] })).toHaveLength(0);
+  });
+
+  it('guarda o voto uma vez e descarta registro ilegível', () => {
+    const first = feedVoteEvents({
+      camara: [{ id: '99', data: '2027-03-11', byPol: { 'camara-1': 'Sim' } }] as unknown as CamaraVoting[],
+      politicians: [{ id: 'camara-1', camaraId: 1, name: 'Ana', party: 'ABC', uf: 'SP' } as Politician],
+      seenAt: '2027-03-12T09:00:00Z',
+    });
+    const again = feedVoteEvents({
+      camara: [{ id: '99', data: '2027-03-11', byPol: { 'camara-1': 'Sim' } }] as unknown as CamaraVoting[],
+      politicians: [{ id: 'camara-1', camaraId: 1, name: 'Ana', party: 'ABC', uf: 'SP' } as Politician],
+      seenAt: '2027-03-13T09:00:00Z',
+    });
+    const kept = mergeFeedEvents(first, again);
+    expect(kept).toBe(first);
+    expect(kept[0].seenAt).toBe('2027-03-12T09:00:00Z');
+    expect(parseFeedEvents('{não é json')).toEqual([]);
+    expect(parseFeedEvents(JSON.stringify([{ text: 'sem id' }, first[0]]))).toEqual([first[0]]);
   });
 });

@@ -254,7 +254,7 @@ export default function PerfilScreen() {
           Apagar meus dados
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          Remove a lista de políticos, os alertas, a cidade escolhida, as preferências e o marco da última visita deste aparelho. Não dá para desfazer.
+          Remove a lista de políticos, os alertas, a cidade escolhida, as preferências, o marco da última visita e as votações que o Comparador já mostrou neste aparelho. Não dá para desfazer.
         </ThemedText>
         {confirming ? (
           <View style={styles.row}>

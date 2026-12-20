@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -12,6 +12,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { useStore } from '@/lib/store';
 import type { CamaraVoting, CastVote, Category, Politician, SenateVoting } from '@/lib/types';
 import { CATEGORY_LABELS, confront, loadCamaraComparison, loadSenateVotings, partyBreakdown } from '@/lib/votes';
+import { feedVoteEvents } from '@/lib/visit';
 
 type House = 'camara' | 'senado' | 'confronto';
 const HOUSES: { key: House; label: string }[] = [
@@ -234,8 +235,12 @@ function Filters({ query, setQuery, category, setCategory }: { query: string; se
 }
 
 function CamaraList({ deputies, all, query, category }: { deputies: Politician[]; all: Politician[]; query: string; category: Category }) {
+  const { rememberFeed } = useStore();
   const ids = deputies.map((d) => d.camaraId).join(',');
   const res = useAsync(() => loadCamaraComparison(all, 12), [ids]);
+  useEffect(() => {
+    if (res.data) rememberFeed(feedVoteEvents({ camara: res.data, politicians: all }));
+  }, [res.data, all, rememberFeed]);
   const q = fold(query).trim();
   const rows = (res.data ?? []).filter((v) => (!q || fold(v.descricao).includes(q)) && (category === 'geral' || v.category === category));
   return (
@@ -248,8 +253,12 @@ function CamaraList({ deputies, all, query, category }: { deputies: Politician[]
 }
 
 function SenateList({ senators, all, query, category }: { senators: Politician[]; all: Politician[]; query: string; category: Category }) {
+  const { rememberFeed } = useStore();
   const ids = senators.map((s) => s.senadoId).join(',');
   const res = useAsync(() => loadSenateVotings(all, 12), [ids]);
+  useEffect(() => {
+    if (res.data) rememberFeed(feedVoteEvents({ senado: res.data, politicians: all }));
+  }, [res.data, all, rememberFeed]);
   const q = fold(query).trim();
   const rows = (res.data ?? []).filter((v) => (!q || fold(`${v.matter} ${v.summary}`).includes(q)) && (category === 'geral' || v.category === category));
   return (
@@ -304,7 +313,14 @@ function DeputyPicker({ title, options, value, onChange }: { title: string; opti
 
 function Confronto({ followed }: { followed: Politician[] }) {
   const theme = useTheme();
+  const { rememberFeed } = useStore();
+  const followedIds = followed.map((d) => d.id).join(',');
   const res = useAsync(() => loadCamaraComparison(followed, 16), [followed.map((d) => d.camaraId).join(',')]);
+  useEffect(() => {
+    if (res.data) rememberFeed(feedVoteEvents({ camara: res.data, politicians: followed }));
+    // `followed` é recriado a cada render; o efeito acompanha os ids
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [res.data, followedIds, rememberFeed]);
   const [picks, setPicks] = useState<{ a?: number; b?: number }>({});
 
   const everyone = useMemo(() => {
