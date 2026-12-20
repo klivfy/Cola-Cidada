@@ -1,5 +1,6 @@
 import { money, type Contract } from './contas';
-import type { CamaraVoting, SavedItem } from './types';
+import type { SenatorVote } from './api';
+import type { CamaraVoting, Politician, Proposition, SavedItem } from './types';
 
 /** Mesmo id e formato da web, para o registro atravessar o backup. */
 export function contractRecord(c: Contract): SavedItem | null {
@@ -23,5 +24,29 @@ export function camaraVoteRecord(v: CamaraVoting): SavedItem | null {
     title: v.descricao || 'Votação nominal no Plenário',
     url: null,
     source: 'Câmara dos Deputados',
+  };
+}
+
+/** Mesmo id da ficha web. */
+export function projectRecord(item: Proposition): SavedItem | null {
+  if (!item.id) return null;
+  return {
+    id: `proposicao:${item.id}`,
+    kind: 'projeto',
+    title: `${item.type} ${item.number}/${item.year}: ${item.summary}`,
+    url: item.url,
+    source: 'Câmara dos Deputados',
+  };
+}
+
+/** Mesmo id da ficha web: senado-voto:{senadoId}:{code}. */
+export function senateVoteRecord(p: Politician, v: SenatorVote): SavedItem | null {
+  if (!p.senadoId || v.code == null) return null;
+  return {
+    id: `senado-voto:${p.senadoId}:${v.code}`,
+    kind: 'votacao',
+    title: `${p.name} votou "${v.vote}" em ${v.matter}${v.summary ? `: ${v.summary}` : ''}`,
+    url: null,
+    source: 'Senado Federal',
   };
 }
