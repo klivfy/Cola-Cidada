@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Linking, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SavedQueries } from '@/components/saved-queries';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Avatar } from '@/components/ui/avatar';
@@ -420,6 +421,18 @@ export default function PainelScreen() {
           ))}
         </ScrollView>
       ) : null}
+      <SavedQueries
+        scope="painel"
+        read={() => ({ section, uf, city, q: query })}
+        apply={(f) => {
+          const next = SECTIONS.find((s) => s.key === f.section);
+          if (!next) return;
+          setSection(next.key);
+          setPickedUf(f.uf || '');
+          setPickedCity(next.key === 'vereadores' ? f.city || '' : '');
+          setQuery(next.key === 'orgaos' ? '' : f.q || '');
+        }}
+      />
       {section === 'orgaos' ? (
         <>
           <ThemedText type="smallBold" accessibilityLiveRegion="polite">

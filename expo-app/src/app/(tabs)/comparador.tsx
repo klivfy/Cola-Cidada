@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
+import { SavedQueries } from '@/components/saved-queries';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { ProgressBar } from '@/components/ui/progress-bar';
@@ -14,6 +15,7 @@ import type { CamaraVoting, CastVote, Category, Politician, SenateVoting } from 
 import { CATEGORY_LABELS, confront, loadCamaraComparison, loadSenateVotings, partyBreakdown } from '@/lib/votes';
 import { feedVoteEvents } from '@/lib/visit';
 import { camaraVoteRecord } from '@/lib/saved';
+import { categoryOf, themeOf } from '@/lib/queries';
 
 type House = 'camara' | 'senado' | 'confronto';
 const HOUSES: { key: House; label: string }[] = [
@@ -422,6 +424,16 @@ export default function ComparadorScreen() {
         ))}
       </View>
       {house !== 'confronto' ? <Filters query={query} setQuery={setQuery} category={category} setCategory={setCategory} /> : null}
+      <SavedQueries
+        scope="comparador"
+        read={() => ({ house, theme: themeOf(category), q: query })}
+        apply={(f) => {
+          if (f.house === 'camara' || f.house === 'senado' || f.house === 'confronto') setHouse(f.house);
+          setQuery(f.q || '');
+          const next = categoryOf(f.theme);
+          if (next in CATEGORY_LABELS) setCategory(next as Category);
+        }}
+      />
       {house === 'camara' ? <CamaraList deputies={deputies} all={all} query={query} category={category} /> : null}
       {house === 'senado' ? <SenateList senators={senators} all={all} query={query} category={category} /> : null}
       {house === 'confronto' ? <Confronto followed={deputies} /> : null}

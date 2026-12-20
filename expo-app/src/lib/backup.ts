@@ -1,4 +1,4 @@
-import type { Alert, AppState, Politician, SavedItem } from './types';
+import type { Alert, AppState, Politician, SavedItem, SavedQuery } from './types';
 import { defaultPrefs } from './state';
 
 // Mesmo formato do backup da web (schemaVersion 1): os mesmos dados pessoais vão e voltam entre os dois apps.
@@ -54,7 +54,7 @@ export function parseBackup(json: string): AppState {
     politicians: value.politicians as unknown as Politician[],
     alerts: alerts as unknown as Alert[],
     saved: saved as unknown as SavedItem[],
-    queries,
+    queries: queries as SavedQuery[],
     prefs: { ...defaultPrefs(), ...((value.prefs as object | undefined) ?? {}) },
     domicile: d ? { state: String(d.state), city: String(d.city) } : { state: 'SP', city: 'São Paulo' },
   };
