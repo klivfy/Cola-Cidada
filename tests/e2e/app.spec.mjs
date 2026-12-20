@@ -746,6 +746,9 @@ test.describe('fluxos', () => {
     await expect(box).toContainText('do autorizado');
     await expect(box.locator('a[href^="https://www1.siop.planejamento.gov.br/"]')).toHaveCount(1);
     await expect(box.locator('.bar')).toHaveCount(1);
+    await expect(box).toContainText('Justiça em Números: TSE');
+    await expect(box).toContainText('relatório do CNJ publicado em 2026');
+    await expect(box.locator('a[href^="https://www.cnj.jus.br/"]')).toHaveCount(1);
     // fechar e reabrir não carrega de novo
     await page.keyboard.press('Enter');
     await expect(box).toBeHidden();
@@ -911,6 +914,9 @@ test.describe('fluxos', () => {
     await expect(sp).toContainText('Autorizado no ano');
     await expect(sp).toContainText('Pago');
     await expect(sp).toContainText('Do que foi pago:');
+    await expect(sp).toContainText('Justiça em Números: TJSP');
+    await expect(sp).toContainText('Despesa por habitante');
+    await expect(page.locator('.poder-card').nth(1)).not.toContainText('Justiça em Números');
     await expect(sp.getByText('Pago em anos anteriores')).toBeVisible();
     const osasco = page.locator('.poder-card').nth(3);
     await expect(osasco.getByRole('heading', { name: 'Judiciário' })).toHaveCount(0);

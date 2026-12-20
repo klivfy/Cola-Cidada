@@ -21,6 +21,7 @@ export const DATASETS = {
   senadores: { path: 'src/data/senadores.json', minSenadores: 70 },
   orcamento: { path: 'src/data/orcamento-uniao.json', minOrgaos: 10 },
   orcamentoEntes: { path: 'src/data/orcamento-entes.json', minEntes: 84 },
+  justicaNumeros: { path: 'src/data/justica-numeros.json', minTribunais: 80 },
 };
 
 /** Valores acumulados no ano não caem de uma geração para outra; acima disto é estorno grande ou consulta errada. */
@@ -95,6 +96,8 @@ export function validateDataset(name, next, prev, { today = new Date().toISOStri
     validateOrcamento(issues, next, prev, rule);
   } else if (name === 'orcamentoEntes') {
     validateOrcamentoEntes(issues, next, prev, rule);
+  } else if (name === 'justicaNumeros') {
+    validateJusticaNumeros(issues, next, prev, rule);
   }
   return issues;
 }
@@ -201,6 +204,29 @@ function validateOrcamentoEntes(issues, next, prev, rule) {
   }
   if (prev?.competencia && next.competencia && next.competencia < prev.competencia) issues.push(`competência voltou de ${prev.competencia} para ${next.competencia}`);
   for (const p of prev?.entes || []) if (p?.chave && !chaves.has(p.chave)) issues.push(`${p.nome || p.chave} sumiu do resumo`);
+}
+
+function validateJusticaNumeros(issues, next, prev, rule) {
+  const lista = Array.isArray(next.tribunais) ? next.tribunais : [];
+  if (lista.length < rule.minTribunais) issues.push(`só ${lista.length} tribunais (mínimo ${rule.minTribunais})`);
+  if (!Number.isInteger(next.anoBase) || next.anoBase < 2020) issues.push('ano-base ausente ou antigo demais');
+  if (isDate(next.geradoEm) && Number.isInteger(next.anoBase) && next.anoBase > Number(next.geradoEm.slice(0, 4))) issues.push('ano-base no futuro');
+  if (!next.fonte?.url || !next.fonte?.nome || !Array.isArray(next.fonte?.limitacoes)) issues.push('fonte sem nome, endereço ou limitações');
+  const siglas = new Set();
+  for (const t of lista) {
+    const nome = t?.sigla || '?';
+    if (!t?.sigla || !t?.ramo) issues.push(`${nome}: sem sigla ou ramo`);
+    if (siglas.has(t?.sigla)) issues.push(`${nome}: sigla repetida`);
+    siglas.add(t?.sigla);
+    if (!(t?.despesaTotal > 0)) issues.push(`${nome}: despesa total ausente ou não positiva`);
+    for (const c of ['pessoalEncargos', 'pessoalAtivo', 'pessoalInativo', 'despesaPorHabitante', 'magistrados', 'servidores', 'casosNovos']) {
+      if (t?.[c] != null && (typeof t[c] !== 'number' || t[c] < 0)) issues.push(`${nome}: ${c} negativo ou inválido`);
+    }
+    if (t?.pessoalEncargos != null && t.pessoalEncargos > t.despesaTotal * FOLGA) issues.push(`${nome}: pessoal maior que a despesa total`);
+    if (!Array.isArray(t?.serie) || !t.serie.length || t.serie.at(-1)?.ano !== t.anoBase || t.serie.at(-1)?.despesaTotal !== t.despesaTotal) issues.push(`${nome}: série não termina no ano-base`);
+  }
+  if (prev?.anoBase && next.anoBase && next.anoBase < prev.anoBase) issues.push(`ano-base voltou de ${prev.anoBase} para ${next.anoBase}`);
+  for (const p of prev?.tribunais || []) if (p?.sigla && !siglas.has(p.sigla)) issues.push(`${p.sigla} sumiu da base`);
 }
 
 function readPrev(ref, path) {
