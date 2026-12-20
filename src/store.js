@@ -6,7 +6,7 @@ const BACKUP_VERSION = 1;
 const defaults = () => ({
   theme: 'system', // 'system' | 'light' | 'dark'
   politicians: [], // {id, source:'camara'|'manual', camaraId?, name, party, uf, role, photo?, mandateEnd}
-  prefs: { plenario: true, rollcall: true, expenses: true, bills: true },
+  prefs: { plenario: true, rollcall: true, expenses: true, bills: true, orcamento: true },
   alerts: [], // {id, ts, politicianId, text}
   saved: [], // registros guardados para ler depois: {id, kind, title, url, source, savedAt}
   queries: [], // consultas salvas da Central de Alertas: {id, name, filters:{kind, text, person, from, to}}
