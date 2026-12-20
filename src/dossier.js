@@ -5,14 +5,17 @@ import {
   deputyPropositions,
   senatorVotes,
   getTseElectoralProfile,
+  authorEmendas,
+  loadOrcamentoUniao,
 } from './api.js';
 import { deputyPlenaryStats, senatorPlenaryStats } from './plenary.js';
 import { birthplace, isMagistrate, partyName } from './simbolos.js';
 import { plenaryPanelHtml } from './views/plenaryPanel.js';
 import { currentLegislatureLabel } from './legislature.js';
 import { APP_NAME } from './brand.js';
-import { buildReportData, sealReport } from './dossier-canon.js';
+import { buildReportData, sealReport, verifySeal, secaoEmendas, secaoOrgao } from './dossier-canon.js';
 import { summarizeExpenses, expenseSampleText, fmtQueried } from './provenance.js';
+import { competencia } from './orcamento.js';
 
 export async function openDossierModal(p) {
   const m = mandateProgress(p);
@@ -43,6 +46,8 @@ export async function openDossierModal(p) {
     let propositions = [];
     let votes = [];
     let plenary = null;
+    let emendas = undefined;
+    let orgao = null;
     // Consulta que falha não pode parecer "sem registros": fica listada no relatório como indisponível.
     const unavailable = [];
     const attempt = (label, promise, fallback) =>
@@ -51,17 +56,22 @@ export async function openDossierModal(p) {
         return fallback;
       });
 
+    const orgaoDaCasa = p.source === 'camara' ? 'camara' : p.source === 'senado' ? 'senado' : null;
     if (p.source === 'camara') {
-      [profile, expenses, propositions, plenary] = await Promise.all([
+      [profile, expenses, propositions, plenary, emendas, orgao] = await Promise.all([
         attempt('perfil civil', deputyProfile(p.camaraId), null),
         attempt('despesas da cota parlamentar (CEAP)', deputyExpenses(p.camaraId, 80), []),
         attempt('projetos autorais', deputyPropositions(p.camaraId, 10), []),
         attempt('presença em Plenário', deputyPlenaryStats(p.camaraId), null),
+        attempt('emendas parlamentares', authorEmendas(p.name), undefined),
+        attempt('orçamento do órgão', loadOrcamentoUniao(), null),
       ]);
     } else if (p.source === 'senado') {
-      [votes, plenary] = await Promise.all([
+      [votes, plenary, emendas, orgao] = await Promise.all([
         attempt('deliberações nominais do Senado', senatorVotes(p.senadoId, 15), []),
         attempt('presença em Plenário', senatorPlenaryStats(p.senadoId), null),
+        attempt('emendas parlamentares', authorEmendas(p.name), undefined),
+        attempt('orçamento do órgão', loadOrcamentoUniao(), null),
       ]);
     }
 
@@ -112,6 +122,12 @@ export async function openDossierModal(p) {
         consultadoEm: consultedAt,
         itens: votes.slice(0, 5).map((v) => ({ materia: v.matter, voto: v.vote })),
       };
+    }
+    if (emendas !== undefined) sections.emendas = secaoEmendas(emendas, { consultadoEm: consultedAt });
+    if (orgaoDaCasa && orgao) {
+      const secao = secaoOrgao(orgao, orgaoDaCasa, competencia(orgao));
+      if (secao) sections.orgao = secao;
+      else unavailable.push('orçamento do órgão');
     }
     const sealed = await sealReport(
       buildReportData({
@@ -277,6 +293,33 @@ export async function openDossierModal(p) {
         }
 
         ${
+          sections.emendas
+            ? `
+        <div class="stack u-gap-8 u-bt-1-solid-line u-pt-12">
+          <h4 class="u-fs-14 u-tt-uppercase u-fw-700 u-c-text">Emendas parlamentares</h4>
+          ${
+            sections.emendas.encontrado
+              ? `<p class="sm">${sections.emendas.emendas ?? 'quantidade não informada'} emendas desde ${esc(sections.emendas.periodo.de || 'o início do resumo')}. Empenhado: <b>${sections.emendas.empenhado == null ? 'não informado' : brl(sections.emendas.empenhado)}</b>${sections.emendas.empenhadoParcial ? ' (soma parcial)' : ''}. Pago: <b>${sections.emendas.pago == null ? 'não informado' : brl(sections.emendas.pago)}</b>${sections.emendas.pagoParcial ? ' (soma parcial)' : ''}.</p>
+          ${srcLine(`Fonte: ${sections.emendas.fonte}, resumo de ${sections.emendas.geradoEm || 'data não informada'}. A ligação é pelo nome parlamentar.`)}`
+              : `<p class="sm">Nenhuma emenda individual encontrada com este nome parlamentar. A ligação é feita pelo nome: se o Portal da Transparência usa outro nome, ela não aparece aqui.</p>
+          ${srcLine(`Fonte: ${sections.emendas.fonte}.`)}`
+          }
+        </div>`
+            : ''
+        }
+
+        ${
+          sections.orgao
+            ? `
+        <div class="stack u-gap-8 u-bt-1-solid-line u-pt-12">
+          <h4 class="u-fs-14 u-tt-uppercase u-fw-700 u-c-text">Orçamento do órgão · ${esc(sections.orgao.orgao || '')}</h4>
+          <p class="sm">${esc(sections.orgao.competencia || 'período não informado')}. Dotação atualizada: <b>${sections.orgao.dotacaoAtualizada == null ? 'não informado pela fonte' : brl(sections.orgao.dotacaoAtualizada)}</b>. Pago: <b>${sections.orgao.pago == null ? 'não informado pela fonte' : brl(sections.orgao.pago)}</b>.</p>
+          ${srcLine(`Fonte: ${sections.orgao.fonte}, resumo de ${sections.orgao.geradoEm || 'data não informada'}. Execução baixa ou alta não indica, sozinha, problema.`)}
+        </div>`
+            : ''
+        }
+
+        ${
           typeof p.source === 'string' && /^(al|cm)-/.test(p.source)
             ? `
         <div class="stack u-gap-8 u-bt-1-solid-line u-pt-12">
@@ -306,6 +349,8 @@ export async function openDossierModal(p) {
           </div>
           <code class="sm u-d-block u-mt-4 u-word-break-break-all u-fs-13 u-c-muted u-bg-s2 u-p-6 u-br-6" id="dossier-sha">${sealed.sha256}</code>
           <p class="xs muted u-mt-4">O código só mostra que o conteúdo abaixo não foi alterado depois de gerado: mudar qualquer valor muda o código. Não certifica a origem nem a exatidão dos dados. Para conferir, calcule o SHA-256 do texto exato abaixo (por exemplo com <code>sha256sum</code>).</p>
+          <button type="button" class="btn outlined sm no-print u-mt-6" id="btn-verify-dossier">Conferir o código neste aparelho</button>
+          <p class="xs u-mt-4" id="dossier-verify" role="status" aria-live="polite"></p>
           <details class="u-mt-4">
             <summary class="sm">Ver o conteúdo verificável (JSON)</summary>
             <pre class="xs u-fs-13 u-p-6 u-bg-s2 u-br-6 u-word-break-break-all u-ws-pre-wrap" id="dossier-json">${esc(sealed.json)}</pre>
@@ -315,6 +360,16 @@ export async function openDossierModal(p) {
     `;
 
     btnPrint.onclick = () => window.print();
+    const verifyBtn = dossierContent.querySelector('#btn-verify-dossier');
+    const verifyOut = dossierContent.querySelector('#dossier-verify');
+    verifyBtn.onclick = async () => {
+      const json = dossierContent.querySelector('#dossier-json').textContent;
+      const shown = dossierContent.querySelector('#dossier-sha').textContent;
+      const result = await verifySeal(json, shown);
+      verifyOut.textContent = result.ok
+        ? 'O código confere com o JSON exibido. Isso não certifica a origem nem a exatidão dos dados.'
+        : 'O código não confere com o JSON exibido.';
+    };
   } catch (err) {
     dossierContent.innerHTML = `<p class="muted">Falha ao gerar relatório: ${esc(err.message)}</p>`;
   }

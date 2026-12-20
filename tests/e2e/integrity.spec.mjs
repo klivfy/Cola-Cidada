@@ -271,6 +271,12 @@ test('código do relatório é o SHA-256 do JSON exibido, com fonte e período p
   expect(ok).toBe(true);
   const data = JSON.parse(json);
   expect(data.secoes.ceap).toMatchObject({ amostra: 80, somaParcial: true, somaDaAmostra: 800, periodo: { de: '2027-03-01', ate: '2027-03-28' } });
+  expect(data.secoes.emendas).toMatchObject({ encontrado: false, ligacao: 'nome parlamentar' });
+  expect(data.secoes.orgao).toMatchObject({ chave: 'camara', orgao: 'Câmara dos Deputados' });
+  expect(typeof data.secoes.orgao.pago).toBe('number');
   expect(data.formato).toBe('monitor-cidadao-consulta/1');
   expect(data.aviso).toContain('não é documento do órgão público');
+  await page.locator('#btn-verify-dossier').click();
+  await expect(page.locator('#dossier-verify')).toContainText('O código confere com o JSON exibido');
+  await expect(page.locator('#dossier-verify')).toContainText('não certifica a origem');
 });
