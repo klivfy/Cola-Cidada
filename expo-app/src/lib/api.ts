@@ -243,3 +243,40 @@ export async function senateNominalVotings(since: string, until: string): Promis
   const list = await getJson(`${SENADO_BASE}/votacao?dataInicio=${since}&dataFim=${until}`);
   return Array.isArray(list) ? list : [];
 }
+
+export interface SenatorVote {
+  code: number;
+  matter: string;
+  summary: string;
+  date: string;
+  result: string;
+  secret: boolean;
+  vote: string;
+}
+
+const SENATE_RESULT: Record<string, string> = { A: 'Aprovado', R: 'Rejeitado' };
+
+/** Votações nominais recentes de um senador. Voto ausente (NA) não entra. */
+export async function senatorVotes(senadoId: number, limit = 10): Promise<SenatorVote[]> {
+  const { since, until } = senateWindow();
+  const votings = await senateNominalVotings(since, until);
+  const id = Number(senadoId);
+  return votings
+    .map((v) => {
+      const mine = (v.votos || []).find((x: any) => x.codigoParlamentar === id);
+      if (!mine || mine.siglaVotoParlamentar === 'NA' || v.codigoSessaoVotacao == null) return null;
+      const secret = v.votacaoSecreta === 'S';
+      return {
+        code: Number(v.codigoSessaoVotacao),
+        matter: v.identificacao || 'Matéria',
+        summary: v.ementa || v.descricaoVotacao || '',
+        date: v.dataSessao || '',
+        result: SENATE_RESULT[v.resultadoVotacao] || v.resultadoVotacao || '',
+        secret,
+        vote: secret && mine.siglaVotoParlamentar === 'Votou' ? 'Voto secreto' : mine.descricaoVotoParlamentar || mine.siglaVotoParlamentar,
+      };
+    })
+    .filter((v): v is SenatorVote => v !== null)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .slice(0, limit);
+}
