@@ -1,6 +1,7 @@
 name: Atualizar dados públicos
 
-# Refaz os resumos gerados de dados abertos (cota dos senadores, gastos por Poder e emendas) e abre um PR com a diferença.
+# Refaz os resumos gerados de dados abertos (cota dos senadores, gastos por Poder, emendas e orçamento dos órgãos federais)
+# e abre um PR com a diferença.
 # Rode também à mão: Actions > Atualizar dados públicos > Run workflow.
 on:
   schedule:
@@ -13,7 +14,7 @@ permissions:
 
 jobs:
   atualizar:
-    name: Atualizar ceaps.json, poderes.json e emendas.json
+    name: Atualizar ceaps.json, poderes.json, emendas.json e orcamento-uniao.json
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -31,6 +32,7 @@ jobs:
       - run: node scripts/build-poderes.mjs
       - run: node scripts/build-emendas.mjs
       - run: node scripts/build-congresso.mjs
+      - run: node scripts/build-orcamento-uniao.mjs
       - name: Validar os arquivos gerados contra a versão anterior
         run: node scripts/validate-data.mjs --prev-ref=HEAD | tee /tmp/validacao.txt
       - run: node expo-app/scripts/sync-data.mjs
@@ -61,10 +63,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add src/data expo-app/src/data
-          git commit -m "Atualiza cota dos senadores, gastos por Poder e emendas ($(date -u +%Y-%m-%d))"
+          git commit -m "Atualiza cota dos senadores, gastos por Poder, emendas e orçamento federal ($(date -u +%Y-%m-%d))"
           git push -u origin "$branch"
           # PRs abertos com o GITHUB_TOKEN não disparam o CI: dispara-se o fluxo de CI na branch.
           gh pr create --base main --head "$branch" \
-            --title "Atualiza cota dos senadores, gastos por Poder e emendas ($(date -u +%Y-%m-%d))" \
-            --body "Atualização automática dos resumos gerados (CEAPS, RGF por Poder e emendas). Confira a diferença em src/data. Os testes unitários passaram neste fluxo; o CI completo foi disparado na branch; só mescle depois que ele passar."
+            --title "Atualiza cota dos senadores, gastos por Poder, emendas e orçamento federal ($(date -u +%Y-%m-%d))" \
+            --body "Atualização automática dos resumos gerados (CEAPS, RGF por Poder, emendas e orçamento federal do SIOP). Confira a diferença em src/data. Os testes unitários passaram neste fluxo; o CI completo foi disparado na branch; só mescle depois que ele passar."
           gh workflow run ci.yml --ref "$branch"

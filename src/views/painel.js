@@ -1,7 +1,7 @@
 // Painel público: todos os cargos abertos para consulta, sem cadastro. Acompanhar alguém é opcional
 // e só acontece dentro do perfil, depois de a pessoa ver os dados.
 import { store } from '../store.js';
-import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs } from '../api.js';
+import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs, loadOrcamentoUniao } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { announce, esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
@@ -9,6 +9,7 @@ import { creditsHtml } from '../creditos.js';
 import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
 import { COURT_SECTIONS } from '../judiciario.js';
+import { orcamentoDe, resumoOrcamento, pctTexto, dataBr } from '../orcamento.js';
 
 // Ficha/dossiê/share/plenário ficam fora do caminho crítico do Painel.
 const openPoliticianDetails = async (p) => {
@@ -116,6 +117,11 @@ function bodyCard(b, i) {
         Ver contas<span class="sr-only"> de ${esc(b.name)}</span>
       </button>
       ${
+        b.orcamento
+          ? `<button class="btn outlined sm" data-orcamento="${i}" aria-expanded="false" aria-controls="orc-${i}">Orçamento<span class="sr-only"> de ${esc(b.name)}</span></button>`
+          : ''
+      }
+      ${
         b.cnpj
           ? `<button class="btn outlined sm" data-contracts="${i}" aria-expanded="false" aria-controls="ct-${i}">Contratos recentes<span class="sr-only"> de ${esc(b.name)}</span></button>`
           : ''
@@ -127,6 +133,7 @@ function bodyCard(b, i) {
       }
     </div>
     <div id="acc-${i}" class="painel-accounts" hidden></div>
+    ${b.orcamento ? `<div id="orc-${i}" class="painel-accounts" hidden></div>` : ''}
     ${b.cnpj ? `<div id="ct-${i}" class="painel-accounts" hidden></div>` : ''}
   </li>`;
 }
@@ -176,6 +183,49 @@ function contractsHtml(b, data) {
     <ul class="stack u-gap-8">${data.items.map(contractItem).join('')}</ul>
     <p class="xs muted">Fonte: <a href="https://pncp.gov.br/app/contratos" target="_blank" rel="noopener noreferrer">Portal Nacional de Contratações Públicas (PNCP)<span class="sr-only"> (abre em nova aba)</span></a>, consultado em ${esc(queriedAt(data.consultedAt))}.
     Só o que a prefeitura publicou lá; a Câmara Municipal e outras entidades da cidade têm CNPJ próprio.</p>`;
+}
+
+const moneyOrNa = (v) => (v == null ? 'não informado pela fonte' : compact.format(v));
+
+// Dotação x execução do órgão no ano (SIOP). Descreve, não qualifica: a fração do ano decorrida dá a escala.
+function orcamentoHtml(b, dados) {
+  const o = orcamentoDe(dados, b.orcamento);
+  if (!o) return '<p class="sm muted">Este órgão não está no resumo do orçamento federal.</p>';
+  const v = o.valores;
+  const r = resumoOrcamento(o, dados);
+  const share = (f) => (f == null ? '' : `${pctTexto(f)} do autorizado`);
+  const rows = [
+    ['Autorizado no ano', moneyOrNa(v.dotacaoAtualizada), v.dotacaoInicial == null ? '' : `${moneyOrNa(v.dotacaoInicial)} na lei aprovada`],
+    ['Empenhado', moneyOrNa(v.empenhado), share(r.empenhadoSobreAutorizado)],
+    ['Liquidado', moneyOrNa(v.liquidado), share(r.liquidadoSobreAutorizado)],
+    ['Pago', moneyOrNa(v.pago), share(r.pagoSobreAutorizado)],
+  ];
+  const unidade = o.uo ? `Unidade orçamentária ${esc(o.uo.nome)} (${esc(o.uo.codigo)}), do órgão ${esc(o.totalOrgao?.nome || o.nome)} (${esc(o.orgao)}).` : `Órgão ${esc(o.nome)} (${esc(o.orgao)}) no orçamento federal.`;
+  const total = o.totalOrgao
+    ? `<p class="xs muted">${esc(o.totalOrgao.nome)} inteira, com ${o.totalOrgao.unidades} unidades: ${moneyOrNa(o.totalOrgao.valores.dotacaoAtualizada)} autorizados e ${moneyOrNa(o.totalOrgao.valores.pago)} pagos. Esse total não entra nos números acima.</p>`
+    : '';
+  const outras = o.unidades?.length > 1 && o.unidades.length <= 5
+    ? `<p class="xs muted">Unidades do órgão: ${o.unidades.map((u) => `${esc(u.nome)} (${moneyOrNa(u.valores.pago)} pagos de ${moneyOrNa(u.valores.dotacaoAtualizada)})`).join('; ')}.</p>`
+    : '';
+  const ritmo = r.pagoSobreAutorizado == null
+    ? ''
+    : `<div class="bar" aria-hidden="true"><i data-w="${Math.min(100, Math.round(r.pagoSobreAutorizado * 100))}"></i></div>
+       <p class="xs">Pagou <b>${pctTexto(r.pagoSobreAutorizado)}</b> do autorizado${r.fracaoDoAno == null ? '' : r.fracaoDoAno >= 1 ? ' no exercício' : `; na data da base tinham passado ${pctTexto(r.fracaoDoAno)} do ano`}.</p>`;
+  return `
+  <div class="stack u-gap-8">
+    <p class="xs muted">${unidade}</p>
+    <dl class="painel-figures">
+      ${rows.map(([k, val, note]) => `<div><dt>${k}</dt><dd><b>${val}</b>${note ? `<span class="xs muted">${note}</span>` : ''}</dd></div>`).join('')}
+    </dl>
+    ${ritmo}
+    <p class="xs muted">Autorizado: dotação atualizada, a lei aprovada mais os créditos do ano. Empenhado: compromisso assumido. Liquidado: serviço ou bem entregue. Pago: dinheiro que saiu.</p>
+    ${o.nota ? `<p class="xs muted">${esc(o.nota)}</p>` : ''}
+    ${total}
+    ${outras}
+    <p class="xs muted">Fonte: <a href="${esc(safeUrl(dados.fonte?.url) || '')}" target="_blank" rel="noopener noreferrer">${esc(dados.fonte?.nome || 'SIOP')}<span class="sr-only"> (abre em nova aba)</span></a>.
+    Valores ${esc(r.competencia)}; resumo gerado em ${esc(dataBr(dados.geradoEm))}.</p>
+    <p class="xs muted">${esc(dados.fonte?.cobertura || '')} ${(dados.fonte?.limitacoes || []).map(esc).join(' ')}</p>
+  </div>`;
 }
 
 function accountsHtml(b, data) {
@@ -589,7 +639,8 @@ async function renderBodies(results, count, ufSel) {
     <p class="sm muted">Executivo, Legislativo e Judiciário · Tesouro Nacional</p>
     <ul class="painel-grid painel-bodies" aria-label="Órgãos e contas">${bodies.map(bodyCard).join('')}</ul>
     <p class="xs muted">As contas vêm dos relatórios que a União, os estados e os municípios entregam ao Tesouro Nacional por exigência da
-    Lei de Responsabilidade Fiscal (RREO e RGF). Valores acumulados no período indicado em cada órgão.</p>`;
+    Lei de Responsabilidade Fiscal (RREO e RGF). O orçamento dos órgãos federais vem do SIOP, da Secretaria de Orçamento Federal.
+    Valores acumulados no período indicado em cada órgão.</p>`;
 
   results.querySelectorAll('[data-contracts]').forEach((btn) => {
     btn.onclick = async () => {
@@ -629,6 +680,34 @@ async function renderBodies(results, count, ufSel) {
       // O aviso global de armazenamento já explica a falha.
     }
   };
+
+  results.querySelectorAll('[data-orcamento]').forEach((btn) => {
+    btn.onclick = async () => {
+      const b = bodies[Number(btn.dataset.orcamento)];
+      const box = $(`#orc-${btn.dataset.orcamento}`, results);
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      box.hidden = open;
+      if (open || box.dataset.loaded) return;
+      const load = async (retrying) => {
+        box.innerHTML = skeleton('Carregando o orçamento…', 1);
+        try {
+          box.innerHTML = orcamentoHtml(b, await loadOrcamentoUniao());
+          box.dataset.loaded = '1';
+          if (retrying) {
+            box.tabIndex = -1;
+            box.focus();
+          }
+        } catch {
+          box.innerHTML = `<p class="sm muted" role="status">Não foi possível carregar o resumo do orçamento.</p>
+            <button class="btn outlined sm" data-retry>Tentar de novo<span class="sr-only"> (orçamento de ${esc(b.name)})</span></button>`;
+          box.querySelector('[data-retry]').onclick = () => load(true);
+          if (retrying) box.querySelector('[data-retry]').focus();
+        }
+      };
+      load(false);
+    };
+  });
 
   results.querySelectorAll('[data-accounts]').forEach((btn) => {
     btn.onclick = async () => {

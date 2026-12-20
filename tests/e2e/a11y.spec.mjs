@@ -25,6 +25,17 @@ for (const theme of ['light', 'dark']) {
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       for (const v of violations) report.push(`painel contas: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     }
+    // orçamento de um órgão federal (resumo estático do SIOP) aberto, com barra de execução e fonte
+    {
+      const card = page.locator('.painel-card', { hasText: 'Supremo Tribunal Federal' });
+      await card.locator('[data-orcamento]').focus(); // pelo teclado: as barras fixas do celular cobrem o botão no clique
+      await page.keyboard.press('Enter');
+      await card.locator('[id^=orc-] .painel-figures').waitFor();
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(300);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+      for (const v of violations) report.push(`painel orçamento: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
+    }
     // STF com o estado de nascimento no lugar do partido, e os créditos das imagens abertos
     await go(page, 'painel');
     await chooseSection(page, 'stf');

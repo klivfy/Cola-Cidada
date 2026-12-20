@@ -721,6 +721,36 @@ test.describe('fluxos', () => {
     await expect(page.locator('#tab-cota')).toContainText('Despesas a partir de');
   });
 
+  test('contas: órgãos federais mostram o orçamento do SIOP com fonte, competência e cobertura; os estaduais não têm o botão', async ({ page }) => {
+    const orc = JSON.parse((await import('node:fs')).readFileSync(new URL('../../src/data/orcamento-uniao.json', import.meta.url), 'utf8'));
+    const day = (iso) => iso.split('-').reverse().join('/');
+    await seed(page, { politicians: [] });
+    await go(page, 'painel');
+    await chooseSection(page, 'orgaos');
+    await page.waitForSelector('[data-accounts]');
+    await expect(page.locator('[data-orcamento]')).toHaveCount(9); // Presidência, Câmara, Senado, STF, STJ, TST, TSE, STM, CNJ
+    await expect(page.locator('.painel-card', { hasText: 'Governo do Estado' }).locator('[data-orcamento]')).toHaveCount(0);
+    const card = page.locator('.painel-card', { hasText: 'Tribunal Superior Eleitoral' });
+    const btn = card.locator('[data-orcamento]');
+    await expect(btn).toHaveAttribute('aria-expanded', 'false');
+    await btn.focus();
+    await page.keyboard.press('Enter');
+    await expect(btn).toHaveAttribute('aria-expanded', 'true');
+    const box = card.locator('[id^=orc-]');
+    await expect(box).toContainText('Autorizado no ano');
+    await expect(box).toContainText('Unidade orçamentária Tribunal Superior Eleitoral (14101)');
+    await expect(box).toContainText('Justiça Eleitoral inteira');
+    await expect(box).toContainText(`acumulado em ${orc.ano} até ${day(orc.atualizadoEm)}`);
+    await expect(box).toContainText(`resumo gerado em ${day(orc.geradoEm)}`);
+    await expect(box).toContainText('Valores nominais');
+    await expect(box).toContainText('do autorizado');
+    await expect(box.locator('a[href^="https://www1.siop.planejamento.gov.br/"]')).toHaveCount(1);
+    await expect(box.locator('.bar')).toHaveCount(1);
+    // fechar e reabrir não carrega de novo
+    await page.keyboard.press('Enter');
+    await expect(box).toBeHidden();
+  });
+
   test('contas: a prefeitura mostra os contratos mais recentes do PNCP; câmaras e governos não têm o botão', async ({ page }) => {
     const contratos = (n) => Array.from({ length: n }, (_, i) => ({
       numeroControlePNCP: `1-2-00${i}/2026`, dataPublicacaoPncp: `2026-10-${String(i + 1).padStart(2, '0')}T09:00:00`, objetoContrato: `Reforma da escola ${i}`,

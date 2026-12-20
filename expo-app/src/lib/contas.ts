@@ -188,6 +188,8 @@ export interface Body {
   note?: string;
   /** CNPJ da prefeitura (Siconfi): liga o órgão aos contratos do PNCP */
   cnpj?: string;
+  /** chave do órgão no resumo do orçamento federal (SIOP, src/data/orcamento-uniao.json) */
+  orcamento?: string;
 }
 
 const cnpjOf = (ibge: number) => (cnpjs as Record<string, string>)[String(ibge)];
@@ -195,9 +197,9 @@ const cnpjOf = (ibge: number) => (cnpjs as Record<string, string>)[String(ibge)]
 export const UNIAO: Ente = { kind: 'uniao', ibge: 1 };
 
 export const federalBodies = (): Body[] => [
-  { key: 'presidencia', name: 'Presidência da República (Governo Federal)', ente: UNIAO, budget: true, portal: 'https://portaldatransparencia.gov.br/', portalLabel: 'Portal da Transparência' },
-  { key: 'camara', name: 'Câmara dos Deputados', ente: UNIAO, poder: 'L', match: /^Câmara dos Deputados/i, portal: 'https://www2.camara.leg.br/transparencia', portalLabel: 'Transparência da Câmara' },
-  { key: 'senado', name: 'Senado Federal', ente: UNIAO, poder: 'L', match: /^Senado Federal/i, portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado' },
+  { key: 'presidencia', name: 'Presidência da República (Governo Federal)', ente: UNIAO, budget: true, orcamento: 'presidencia', portal: 'https://portaldatransparencia.gov.br/', portalLabel: 'Portal da Transparência' },
+  { key: 'camara', name: 'Câmara dos Deputados', ente: UNIAO, poder: 'L', match: /^Câmara dos Deputados/i, orcamento: 'camara', portal: 'https://www2.camara.leg.br/transparencia', portalLabel: 'Transparência da Câmara' },
+  { key: 'senado', name: 'Senado Federal', ente: UNIAO, poder: 'L', match: /^Senado Federal/i, orcamento: 'senado', portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado' },
   ...COURT_SECTIONS.map((c) => ({
     key: c.key,
     name: c.house,
@@ -205,6 +207,7 @@ export const federalBodies = (): Body[] => [
     poder: 'J',
     match: c.match,
     heavy: true,
+    orcamento: c.key,
     portal: c.transparency,
     portalLabel: c.transparencyLabel,
   })),

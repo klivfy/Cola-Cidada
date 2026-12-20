@@ -1,4 +1,4 @@
-// Valida os resumos gerados (ceaps, poderes, emendas) antes de substituírem os anteriores e avisa quando ficam velhos.
+// Valida os resumos gerados (ceaps, poderes, emendas, orçamento da União) antes de substituírem os anteriores e avisa quando ficam velhos.
 // Uso: node scripts/validate-data.mjs [--prev-ref=HEAD] [--max-age-days=45]
 //   --prev-ref   compara cada arquivo do disco com a versão desse commit (quedas bruscas de cobertura reprovam)
 //   --max-age-days   reprova arquivos cuja geração (geradoEm) é mais antiga que N dias
@@ -19,7 +19,13 @@ export const DATASETS = {
   emendas: { path: 'src/data/emendas.json', minAutores: 300, minCidades: 30 },
   deputados: { path: 'src/data/deputados.json', minDeputados: 500 },
   senadores: { path: 'src/data/senadores.json', minSenadores: 70 },
+  orcamento: { path: 'src/data/orcamento-uniao.json', minOrgaos: 10 },
 };
+
+/** Valores acumulados no ano não caem de uma geração para outra; acima disto é estorno grande ou consulta errada. */
+export const MAX_RECUO_ORCAMENTO = 0.05;
+/** Folga para arredondamento entre os estágios da despesa (pago ≤ liquidado ≤ empenhado ≤ dotação atualizada). */
+const FOLGA = 1.001;
 
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
 const count = (o) => (Array.isArray(o) ? o.length : o && typeof o === 'object' ? Object.keys(o).length : 0);
@@ -30,7 +36,7 @@ function checkDrop(issues, label, next, prev) {
 }
 
 /**
- * @param {'ceaps'|'poderes'|'emendas'} name
+ * @param {'ceaps'|'poderes'|'emendas'|'deputados'|'senadores'|'orcamento'} name
  * @param {any} next conteúdo gerado
  * @param {any} [prev] versão anterior (opcional)
  * @param {{ today?: string, maxAgeDays?: number }} [opts]
@@ -84,8 +90,46 @@ export function validateDataset(name, next, prev, { today = new Date().toISOStri
     const ruins = (next.senadores || []).filter((s) => !s?.senadoId || !s?.name || !s?.uf);
     if (ruins.length) issues.push(`${ruins.length} senadores sem id, nome ou UF`);
     checkDrop(issues, 'senadores', n, count(prev?.senadores));
+  } else if (name === 'orcamento') {
+    validateOrcamento(issues, next, prev, rule);
   }
   return issues;
+}
+
+function validateOrcamento(issues, next, prev, rule) {
+  const orgaos = Array.isArray(next.orgaos) ? next.orgaos : [];
+  if (orgaos.length < rule.minOrgaos) issues.push(`só ${orgaos.length} órgãos (mínimo ${rule.minOrgaos})`);
+  if (!Number.isInteger(next.ano)) issues.push('ano ausente');
+  if (!isDate(next.atualizadoEm)) issues.push('atualizadoEm ausente ou inválido');
+  else {
+    if (Number.isInteger(next.ano) && Number(next.atualizadoEm.slice(0, 4)) < next.ano) issues.push(`atualizadoEm (${next.atualizadoEm}) é anterior ao ano ${next.ano}`);
+    if (isDate(next.geradoEm) && next.atualizadoEm > next.geradoEm) issues.push('atualizadoEm posterior à geração');
+  }
+  if (!next.fonte?.url || !next.fonte?.nome) issues.push('fonte sem nome ou endereço');
+  const chaves = new Set();
+  for (const o of orgaos) {
+    const nome = o?.nome || o?.chave || '?';
+    if (!o?.chave || !o?.orgao || !o?.nome || !['E', 'L', 'J'].includes(o?.poder)) issues.push(`${nome}: sem chave, código, nome ou Poder`);
+    if (chaves.has(o?.chave)) issues.push(`${nome}: chave repetida`);
+    chaves.add(o?.chave);
+    const v = o?.valores || {};
+    // null é "não informado pela fonte"; zero e número negativo na dotação do cartão indicam consulta quebrada
+    if (!(v.dotacaoAtualizada > 0)) issues.push(`${nome}: sem dotação atualizada`);
+    for (const c of ['dotacaoInicial', 'empenhado', 'liquidado', 'pago']) {
+      if (v[c] != null && (typeof v[c] !== 'number' || v[c] < 0)) issues.push(`${nome}: ${c} inválido`);
+    }
+    if (v.pago != null && v.liquidado != null && v.pago > v.liquidado * FOLGA) issues.push(`${nome}: pago maior que liquidado`);
+    if (v.liquidado != null && v.empenhado != null && v.liquidado > v.empenhado * FOLGA) issues.push(`${nome}: liquidado maior que empenhado`);
+    if (v.empenhado != null && v.dotacaoAtualizada > 0 && v.empenhado > v.dotacaoAtualizada * FOLGA) issues.push(`${nome}: empenhado maior que a dotação atualizada`);
+    const antes = prev?.ano === next.ano ? (prev.orgaos || []).find((p) => p.chave === o?.chave)?.valores : null;
+    for (const c of ['empenhado', 'pago']) {
+      if (antes?.[c] > 0 && v[c] != null && v[c] < antes[c] * (1 - MAX_RECUO_ORCAMENTO)) {
+        issues.push(`${nome}: ${c} caiu de ${antes[c]} para ${v[c]} no mesmo ano`);
+      }
+    }
+  }
+  if (prev && Number.isInteger(prev.ano) && Number.isInteger(next.ano) && next.ano < prev.ano) issues.push(`ano voltou de ${prev.ano} para ${next.ano}`);
+  for (const p of prev?.orgaos || []) if (p?.chave && !chaves.has(p.chave)) issues.push(`${p.nome || p.chave} sumiu do resumo`);
 }
 
 function readPrev(ref, path) {

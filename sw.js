@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monitor-cidadao-v74';
+const CACHE_NAME = 'monitor-cidadao-v75';
 // Fotos/bandeiras em cache separado: não competem com o shell nem com JSON no limite de runtime.
 const PHOTOS_CACHE = 'monitor-cidadao-fotos-v69';
 // Além do app shell, guarda no máximo este número de arquivos do próprio site (o resto é descartado, o mais antigo primeiro).
@@ -39,6 +39,7 @@ const APP_SHELL = [
   '/src/data/entes.json',
   '/src/directory.js',
   '/src/contas.js',
+  '/src/orcamento.js',
   '/src/alerts.js',
   '/src/votes.js',
   '/src/views/painel.js',
