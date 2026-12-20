@@ -25,6 +25,82 @@ test('falha das fontes aparece como indisponibilidade e oferece nova tentativa',
   await expect(page.locator('#agenda-list')).toContainText('Tentar de novo');
 });
 
+test('transição de 2027 não transfere o acompanhamento para outra pessoa no mesmo cargo', async ({ page }) => {
+  await seed(page, {
+    politicians: [
+      {
+        id: 'exe-gov-rn',
+        source: 'executivo',
+        roleKey: 'governador',
+        state: 'RN',
+        uf: 'RN',
+        name: 'Gov. Fátima Bezerra',
+        fullName: 'Maria de Fatima Bezerra',
+        party: 'PT',
+        mandate: ['2023-01-01', '2027-01-05'],
+      },
+    ],
+  });
+  await go(page, 'meus-politicos');
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const { store } = await import('/src/store.js');
+          const p = store.get().politicians.find((x) => x.id === 'exe-gov-rn');
+          return p ? { id: p.id, name: p.name, fullName: p.fullName, missing: p.rosterMissing === true } : null;
+        }),
+      { timeout: 15_000 }
+    )
+    .toEqual({
+      id: 'exe-gov-rn',
+      name: 'Gov. Fátima Bezerra',
+      fullName: 'Maria de Fatima Bezerra',
+      missing: true,
+    });
+  const card = page.locator('.pol-card');
+  await expect(card).toContainText('Fora da lista oficial atual');
+  await expect(card).toContainText('não foi transferido');
+  await expect(card).not.toContainText('Cadu');
+});
+
+test('governador reeleito mantém o mandato em exercício até a posse', async ({ page }) => {
+  await seed(page, {
+    politicians: [
+      {
+        id: 'exe-gov-ba',
+        source: 'executivo',
+        roleKey: 'governador',
+        state: 'BA',
+        uf: 'BA',
+        name: 'Gov. Jerônimo Rodrigues',
+        fullName: 'Jerônimo Rodrigues Souza',
+        party: 'PT',
+        mandate: ['2023-01-01', '2027-01-05'],
+      },
+    ],
+  });
+  await go(page, 'meus-politicos');
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const { store } = await import('/src/store.js');
+          const p = store.get().politicians.find((x) => x.id === 'exe-gov-ba');
+          return p
+            ? { id: p.id, missing: p.rosterMissing === true, mandate: p.mandate, same: /jeronimo rodrigues souza/i.test(p.fullName || '') }
+            : null;
+        }),
+      { timeout: 15_000 }
+    )
+    .toEqual({
+      id: 'exe-gov-ba',
+      missing: false,
+      mandate: ['2023-01-01', '2027-01-05'],
+      same: true,
+    });
+});
+
 test('backup inválido e falha de gravação preservam os dados atuais', async ({ page }) => {
   await seed(page);
   await go(page, 'perfil');
