@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import { initialState, recoverStoredState, reduce, type Action } from './state';
 import type { Alert, SavedItem, AppState, Politician, Prefs } from './types';
 import { upsertQuery } from './queries';
-import { parseBackup } from './backup';
+import { applyBackupParts, parseBackup, type BackupPart } from './backup';
 import { FEED_KEY, mergeFeedEvents, nextVisit, parseFeedEvents, VISIT_KEY } from './visit';
 
 // Os dados ficam só no aparelho (LGPD), com a mesma chave e formato do PWA.
@@ -36,7 +36,7 @@ interface Store {
   setPref: (key: keyof Prefs, value: boolean) => void;
   setDomicile: (state: string, city: string) => void;
   /** valida o backup e substitui os dados atuais; devolve o motivo em caso de recusa */
-  restore: (json: string) => { ok: true } | { ok: false; error: string };
+  restore: (json: string, parts?: BackupPart[]) => { ok: true } | { ok: false; error: string };
   purge: () => Promise<boolean>;
 }
 
@@ -196,9 +196,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const setDomicile = useCallback((uf: string, city: string) => applyAction({ type: 'setDomicile', state: uf, city }), [applyAction]);
 
-  const restore = useCallback((json: string) => {
+  const restore = useCallback((json: string, parts?: BackupPart[]) => {
     try {
-      applyAction({ type: 'replaceAll', state: parseBackup(json) });
+      const incoming = parseBackup(json);
+      const state = parts ? applyBackupParts(stateRef.current, incoming, parts) : incoming;
+      applyAction({ type: 'replaceAll', state });
       return { ok: true } as const;
     } catch (e) {
       return { ok: false, error: e instanceof Error ? e.message : 'Backup inválido' } as const;
