@@ -972,7 +972,11 @@ test.describe('fluxos', () => {
     await page.locator('#job-tabs [data-job=confronto]').click();
     await page.locator('#sel-pol-a').selectOption('1');
     await page.locator('#sel-pol-b').selectOption('3');
+    await expect(page.locator('#camara-sample')).toContainText('1 votação nominal no período consultado, em 01/09/2026');
+    await expect(page.locator('#camara-sample')).toContainText('Fonte: Câmara dos Deputados');
     await expect(page.locator('#confronto-results')).toContainText('100% de votos iguais');
+    await expect(page.locator('#confronto-results')).toContainText('O percentual vale só para essa amostra');
+    await expect(page.locator('#confronto-sample')).toContainText('1 votação nominal no período consultado');
     await expect(page.locator('#confronto-results caption')).toContainText('Fonte: Câmara dos Deputados');
   });
 
