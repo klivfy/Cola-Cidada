@@ -94,17 +94,31 @@ export const ROLES = {
 // Senadores eleitos em 2026: 1/fev/2027–31/jan/2035 (API do Senado sobrescreve por pessoa;
 // a classe de 2022 segue até 31/jan/2031).
 // Vereadores/prefeitos eleitos em 2024: 1/jan/2025–31/dez/2028.
-export function defaultMandate(role, uf) {
-  const dates = {
+export function defaultMandate(role, uf, date = new Date()) {
+  void uf;
+  const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const current = {
+    presidente: ['2023-01-01', '2027-01-05'],
+    governador: ['2023-01-01', '2027-01-05'],
+    'dep-federal': ['2023-02-01', '2027-01-31'],
+    'dep-estadual': ['2023-02-01', '2027-01-31'],
+  };
+  const next = {
     presidente: ['2027-01-06', '2031-01-05'],
     governador: ['2027-01-06', '2031-01-05'],
     'dep-federal': ['2027-02-01', '2031-01-31'],
     'dep-estadual': ['2027-02-01', '2031-01-31'],
     senador: ['2027-02-01', '2035-01-31'],
+  };
+  if (current[role]) {
+    const starts = next[role][0];
+    return day < starts ? current[role] : next[role];
+  }
+  const dates = {
+    senador: next.senador,
     vereador: ['2025-01-01', '2028-12-31'],
     prefeito: ['2025-01-01', '2028-12-31'],
   };
-  void uf;
   return dates[role];
 }
 
@@ -117,6 +131,17 @@ export function mandateProgress(p) {
   // Ministros vitalícios (STF, STJ, TST, STM) não têm mandato com fim; TSE tem biênio.
   if (!start) return { pct: 0, label: isVitalicioMagistrate(p) ? 'Cargo vitalício (até os 75 anos)' : '—', open: true };
   const s = new Date(start), e = new Date(end), now = new Date();
+  if (now < s) {
+    const until = Math.ceil((s - now) / 864e5);
+    return {
+      pct: 0,
+      label: until > 0 ? `Posse prevista em ${fmtDate(start)} · ainda não começou` : 'Mandato ainda não começou',
+      end: fmtDate(end),
+      start: fmtDate(start),
+      pending: true,
+      ended: false,
+    };
+  }
   const pct = Math.max(0, Math.min(100, ((now - s) / (e - s)) * 100));
   const left = Math.ceil((e - now) / 864e5);
   return {

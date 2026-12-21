@@ -9,7 +9,7 @@ const record = (v: unknown): v is Record<string, unknown> => Boolean(v) && typeo
 const httpUrl = (v: unknown) => {
   if (typeof v !== 'string') return false;
   try {
-    return ['https:', 'http:'].includes(new URL(v).protocol);
+    return new URL(v).protocol === 'https:';
   } catch {
     return false;
   }

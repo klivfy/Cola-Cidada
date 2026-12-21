@@ -104,7 +104,7 @@ Os testes de navegador bloqueiam as APIs públicas, então rodam offline e não 
   - Matriz de alinhamento entre dois parlamentares quaisquer monitorados.
   - Cálculo automático da taxa de convergência (% de votos coincidentes), matérias onde concordaram vs onde divergiram e geração de card de confronto.
 - **Deputados Estaduais/Distritais e Vereadores de Capitais (dados reais do TSE):**
-  - Os 27 rosters de assembleias (1.059 eleitos em 2022) e as 26 câmaras de capitais (eleitos em 2024) vêm dos dados abertos do TSE (`consulta_cand` e `bem_candidato`), gerados por `scripts/build-regional-data.mjs`.
+  - Até a posse de 2027, as 27 assembleias mostram quem foi eleito em 2022 (mandato até 31/01/2027). Os eleitos de 2026 ficam em `src/data/eleitos/states/` e aparecem no Painel como posse ainda futura. As 26 câmaras de capitais (eleitos em 2024) vêm dos dados abertos do TSE (`consulta_cand` e `bem_candidato`), gerados por `scripts/build-regional-data.mjs`.
   - Cada parlamentar traz número de urna, resultado, coligação/federação, patrimônio declarado e link para a ficha no DivulgaCandContas.
   - Limitações: o roster reflete **quem foi eleito**, não o exercício atual (suplentes que assumiram, cassações e afastamentos não aparecem); não há foto, e-mail ou telefone, pois o TSE não os publica.
   - Dados particionados por UF (`/src/data/states/{uf}.json`, `/src/data/capitais/{uf}.json`) e carregados sob demanda.

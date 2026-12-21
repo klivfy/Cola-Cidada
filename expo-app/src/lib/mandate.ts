@@ -17,17 +17,28 @@ export const ROLES: Record<RoleKey, { label: string; term: number }> = {
  * (Legislativo). Senadores eleitos em 2026 vão até 31/jan/2035 (a API sobrescreve; a classe de 2022
  * segue até 2031). Vereadores/prefeitos eleitos em 2024: 1/jan/2025 a 31/dez/2028.
  */
-export function defaultMandate(role: RoleKey, uf?: string): [string, string] | undefined {
-  const dates: Partial<Record<RoleKey, [string, string]>> = {
+export function defaultMandate(role: RoleKey, uf?: string, date = new Date()): [string, string] | undefined {
+  void uf;
+  const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const current: Partial<Record<RoleKey, [string, string]>> = {
+    presidente: ['2023-01-01', '2027-01-05'],
+    governador: ['2023-01-01', '2027-01-05'],
+    'dep-federal': ['2023-02-01', '2027-01-31'],
+    'dep-estadual': ['2023-02-01', '2027-01-31'],
+  };
+  const next: Partial<Record<RoleKey, [string, string]>> = {
     presidente: ['2027-01-06', '2031-01-05'],
     governador: ['2027-01-06', '2031-01-05'],
-    prefeito: ['2025-01-01', '2028-12-31'],
     'dep-federal': ['2027-02-01', '2031-01-31'],
     'dep-estadual': ['2027-02-01', '2031-01-31'],
     senador: ['2027-02-01', '2035-01-31'],
+  };
+  if (current[role] && next[role]) return day < next[role]![0] ? current[role] : next[role];
+  const dates: Partial<Record<RoleKey, [string, string]>> = {
+    prefeito: ['2025-01-01', '2028-12-31'],
+    senador: ['2027-02-01', '2035-01-31'],
     vereador: ['2025-01-01', '2028-12-31'],
   };
-  void uf;
   return dates[role];
 }
 

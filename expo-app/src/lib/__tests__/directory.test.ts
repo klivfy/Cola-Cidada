@@ -22,9 +22,9 @@ describe('Painel público', () => {
     const govs = await loadSection('governadores');
     expect(govs).toHaveLength(27);
     expect(new Set(govs.map((g) => g.uf)).size).toBe(27);
-    // ciclo 2027: governadores = eleitos TSE 2026 (sem sucessão mid-term)
-    expect(govs.filter((g) => g.eleitoPeloTse)).toHaveLength(0);
-    expect(govs.every((g) => g.tse?.year === 2026)).toBe(true);
+    // até a posse de 2027: quem está no cargo, inclusive quem substituiu o eleito de 2022
+    expect(govs.some((g) => g.eleitoPeloTse)).toBe(true);
+    expect(govs.every((g) => g.mandate?.[1] === '2027-01-05')).toBe(true);
     const prefeitos = await loadSection('prefeitos');
     const swappedPref = prefeitos.filter((p) => p.eleitoPeloTse);
     expect(swappedPref.length).toBeGreaterThan(0);

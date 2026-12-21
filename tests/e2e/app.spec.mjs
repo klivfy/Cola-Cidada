@@ -626,7 +626,7 @@ test.describe('fluxos', () => {
     await expect(follow).toHaveAttribute('aria-pressed', 'true');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('monitor-cidadao:v1')).politicians[0]);
     expect(saved.uf).toBe('MG');
-    expect(saved.mandate).toEqual(['2027-02-01', '2031-01-31']);
+    expect(saved.mandate).toEqual(['2023-02-01', '2027-01-31']);
     expect(saved.tse?.ballotNumber).toBeTruthy();
     // a lista atrás do diálogo não foi remontada: o selo aparece no cartão e a busca continua lá
     await page.keyboard.press('Escape');
@@ -829,7 +829,7 @@ test.describe('fluxos', () => {
     await expect(page.locator('.painel-card')).toHaveCount(24); // a lista mostra 24 de cada vez
     await expect(page.locator('.painel-card img.flag[src^="/partidos/"]').first()).toBeVisible();
     await expect(page.locator('.painel-card .chip', { hasText: 'Natural de' })).toHaveCount(0);
-    await expect.poll(() => page.locator('.painel-card img.avatar[src^="/fotos/tse/2026/"]').count()).toBeGreaterThan(15);
+    await expect.poll(() => page.locator('.painel-card img.avatar[src^="/fotos/tse/2022/"]').count()).toBeGreaterThan(15);
     await expect.poll(() => loaded(page.locator('.painel-card img.avatar'))).toBe(true);
   });
 
@@ -876,7 +876,7 @@ test.describe('fluxos', () => {
     await seed(page);
     await go(page, 'painel');
     await chooseSection(page, 'orgaos');
-    await page.locator('a[href="#/poderes"]').click();
+    await page.getByRole('link', { name: 'Ver gastos por Poder' }).click();
     await expect(page.locator('h1')).toHaveText('Gastos por Poder');
     await page.locator('#poderes-uf').selectOption('SP');
     await expect(page.locator('.poder-card .painel-name')).toHaveText(['União (Governo Federal)', 'São Paulo', 'São Paulo — SP', 'Guarulhos — SP', 'Osasco — SP']);
@@ -931,7 +931,7 @@ test.describe('fluxos', () => {
     test('cadastro antigo com data da ALESP exibe o mandato correto', async ({ page }) => {
       await seed(page);
       await go(page, 'meus-politicos');
-      await expect(page.locator('.pol-card').nth(2)).toContainText('31/01/2031');
+      await expect(page.locator('.pol-card').nth(2)).toContainText('31/01/2027');
     });
   });
 

@@ -10,6 +10,8 @@ import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
 import { COURT_SECTIONS } from '../judiciario.js';
 import { orcamentoDe, resumoOrcamento, pctTexto, dataBr } from '../orcamento.js';
+import { officeStatusLabel, beforeInauguration } from '../legislature.js';
+import { loadElectedExecutive, electedStateDeputies, transitionNote } from '../api.js';
 
 // Ficha/dossiê/share/plenário ficam fora do caminho crítico do Painel.
 const openPoliticianDetails = async (p) => {
@@ -81,6 +83,7 @@ function card(p) {
     <div class="painel-card-text">
       <h2 class="painel-name">${esc(p.name)}</h2>
       <p class="sm muted">${esc(role)} · ${esc(placeOf(p))}</p>
+      <p class="sm">${esc(officeStatusLabel(p))}</p>
       ${showVice && vice ? `<p class="sm">Vice: ${esc(vice)}</p>` : ''}
       ${elected ? `<p class="sm">Eleito(a) em ${esc(elected.year)}: ${esc(elected.name)} (${esc(elected.party)})</p>` : ''}
       ${p.condicao ? `<span class="sm">${esc(p.condicao)}</span>` : ''}
@@ -452,6 +455,55 @@ export async function render(root) {
   return () => observer.disconnect();
 }
 
+async function paintElected(panel, section, token) {
+  const role = { presidencia: 'presidente', governadores: 'governador', assembleias: 'dep-estadual' }[section.key];
+  const boxId = 'painel-eleitos';
+  panel.querySelector(`#${boxId}`)?.remove();
+  if (!role || !beforeInauguration(role)) return;
+  if (section.key === 'assembleias' && !view.uf) return;
+  let people = [];
+  try {
+    if (section.key === 'assembleias') {
+      people = (await electedStateDeputies(view.uf)).map((d) => ({
+        ...d,
+        uf: d.state || view.uf,
+        roleKey: 'dep-estadual',
+      }));
+    } else {
+      const elected = await loadElectedExecutive();
+      const rows = section.key === 'presidencia' ? elected?.presidente || [] : elected?.governadores || [];
+      people = rows
+        .filter((p) => !view.uf || p.state === view.uf)
+        .map((p) => ({ ...p, uf: p.state }));
+    }
+  } catch {
+    return;
+  }
+  if (token !== panelToken || !panel.isConnected || !people.length) return;
+  const note = transitionNote(role);
+  const box = document.createElement('details');
+  box.id = boxId;
+  box.className = 'card soft stack u-gap-8 u-mt-14';
+  box.innerHTML = `<summary class="sm painel-eleitos-summary"><b>Eleitos de 2026</b> · ${people.length} ${people.length === 1 ? 'pessoa' : 'pessoas'} · ainda não tomaram posse</summary>
+    <p class="xs muted">${esc(note)} A lista acima é de quem exerce o cargo. Abrir a ficha do eleito não troca o ocupante atual.</p>
+    <ul class="stack u-gap-8 u-list-none u-p-0">${people
+      .slice(0, 40)
+      .map(
+        (p) => `<li class="row between"><span><b>${esc(p.name)}</b> <span class="xs muted">${esc(p.party || '')}${p.uf ? ` · ${esc(p.uf)}` : ''}</span></span>
+        <button type="button" class="btn ghost sm" data-elected="${esc(p.id)}">Ver ficha<span class="sr-only"> de ${esc(p.name)}</span></button></li>`
+      )
+      .join('')}</ul>
+    ${people.length > 40 ? `<p class="xs muted">Mostrando 40 de ${people.length}. Use a busca da lista em exercício ou a busca geral para achar outro nome.</p>` : ''}`;
+  panel.appendChild(box);
+  const byId = new Map(people.map((p) => [p.id, p]));
+  box.querySelectorAll('[data-elected]').forEach((btn) => {
+    btn.onclick = () => {
+      const person = byId.get(btn.dataset.elected);
+      if (person) openPoliticianDetails(person);
+    };
+  });
+}
+
 let panelToken = 0;
 
 async function renderPanel(panel) {
@@ -644,6 +696,7 @@ async function renderPanel(panel) {
   }
   loaded = true;
   paint();
+  await paintElected(panel, section, token);
   announce(panel, `${list.length} ${list.length === 1 ? 'pessoa carregada' : 'pessoas carregadas'} em ${section.label}.`);
 }
 
@@ -678,6 +731,7 @@ async function renderBodies(results, count, ufSel) {
   reveal(results, `
     <a class="btn outlined sm" href="#/poderes"><span class="mi u-fs-18" aria-hidden="true">balance</span>Ver gastos por Poder</a>
     <p class="sm muted">Executivo, Legislativo e Judiciário · Tesouro Nacional</p>
+    <p class="row"><a class="btn outlined sm" href="#/poderes">Gastos por Poder</a> <a class="btn outlined sm" href="#/contratos">Contratos da prefeitura</a> <a class="btn outlined sm" href="#/busca">Busca geral</a></p>
     <ul class="painel-grid painel-bodies" aria-label="Órgãos e contas">${bodies.map(bodyCard).join('')}</ul>
     <p class="xs muted">As contas vêm dos relatórios que a União, os estados e os municípios entregam ao Tesouro Nacional por exigência da
     Lei de Responsabilidade Fiscal (RREO e RGF). O orçamento dos órgãos federais vem do SIOP, da Secretaria de Orçamento Federal.

@@ -1,6 +1,6 @@
 [
  {
-  "id": "am-40002537627",
+  "id": "am-40001609183",
   "name": "Dep. Abdala Fraxe",
   "fullName": "Abdala Habib Fraxe Junior",
   "party": "AVANTE",
@@ -8,20 +8,24 @@
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002537627",
+   "year": 2022,
+   "sq": "40001609183",
    "ballotNumber": "70000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 554165.18,
+   "declaredAssets": 950000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002537627",
-  "photo": "/fotos/tse/2026/40002537627.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001609183",
+  "photo": "/fotos/tse/2022/40001609183.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002541745",
+  "id": "am-40001618467",
   "name": "Dep. Adjuto Afonso",
   "fullName": "Adjuto Rodrigues Afonso",
   "party": "UNIÃO",
@@ -29,20 +33,49 @@
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002541745",
+   "year": 2022,
+   "sq": "40001618467",
    "ballotNumber": "44111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 10543969.52,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 7136535.15,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002541745",
-  "photo": "/fotos/tse/2026/40002541745.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618467",
+  "photo": "/fotos/tse/2022/40001618467.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002542968",
+  "id": "am-40001618658",
+  "name": "Dep. Alessandra Campelo",
+  "fullName": "Alessandra Campelo da Silva",
+  "party": "PSC",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001618658",
+   "ballotNumber": "20123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 998255.35,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618658",
+  "photo": "/fotos/tse/2022/40001618658.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001633325",
   "name": "Dep. Cabo Maciel",
   "fullName": "Alcimar Maciel Pereira",
   "party": "PL",
@@ -50,457 +83,520 @@
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002542968",
+   "year": 2022,
+   "sq": "40001633325",
    "ballotNumber": "22333",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1948505.65,
+   "declaredAssets": 1495377.38,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002542968",
-  "photo": "/fotos/tse/2026/40002542968.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001633325",
+  "photo": "/fotos/tse/2022/40001633325.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002542661",
-  "name": "Dep. Carlinhos Bessa",
+  "id": "am-40001633257",
+  "name": "Dep. Carlinhos Bessa ",
   "fullName": "Carlos Eduardo Bessa de Sa",
-  "party": "UNIÃO",
+  "party": "PV",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002542661",
-   "ballotNumber": "44433",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1397132.48,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002542661",
-  "photo": "/fotos/tse/2026/40002542661.jpg"
- },
- {
-  "id": "am-40002545606",
-  "name": "Dep. Clóvis Curubão",
-  "fullName": "Clovis Moreira Saldanha",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002545606",
-   "ballotNumber": "13333",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 300000,
+   "year": 2022,
+   "sq": "40001633257",
+   "ballotNumber": "43433",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 217946.38,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002545606",
-  "photo": "/fotos/tse/2026/40002545606.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001633257",
+  "photo": "/fotos/tse/2022/40001633257.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002532734",
+  "id": "am-40001618661",
+  "name": "Dep. Comandante Dan",
+  "fullName": "Dan Câmara",
+  "party": "PSC",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001618661",
+   "ballotNumber": "20022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1280000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618661",
+  "photo": "/fotos/tse/2022/40001618661.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001612909",
   "name": "Dep. Cristiano Dangelo",
-  "fullName": "Cristiano da Silva D Angelo",
+  "fullName": "Cristiano da Silva Dangelo",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002532734",
+   "year": 2022,
+   "sq": "40001612909",
    "ballotNumber": "15222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2363917.36,
+   "declaredAssets": 3762832.37,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002532734",
-  "photo": "/fotos/tse/2026/40002532734.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001612909",
+  "photo": "/fotos/tse/2022/40001612909.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002532751",
-  "name": "Dep. David Bemerguy",
-  "fullName": "David Nunes Bemerguy",
-  "party": "MDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002532751",
-   "ballotNumber": "15333",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1376625.56,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002532751",
-  "photo": "/fotos/tse/2026/40002532751.jpg"
- },
- {
-  "id": "am-40002537353",
-  "name": "Dep. David Reis",
-  "fullName": "David Valente Reis",
+  "id": "am-40001609193",
+  "name": "Dep. Daniel Almeida",
+  "fullName": "Daniel Djudá Pereira de Almeida",
   "party": "AVANTE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002537353",
-   "ballotNumber": "70123",
+   "year": 2022,
+   "sq": "40001609193",
+   "ballotNumber": "70070",
    "coalition": "PARTIDO ISOLADO",
    "declaredAssets": 100000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002537353",
-  "photo": "/fotos/tse/2026/40002537353.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001609193",
+  "photo": "/fotos/tse/2022/40001609193.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002542971",
-  "name": "Dep. Débora Menezes",
+  "id": "am-40001633336",
+  "name": "Dep. Debora Menezes",
   "fullName": "Debora Salgueiro de Menezes",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002542971",
+   "year": 2022,
+   "sq": "40001633336",
    "ballotNumber": "22122",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 171221.87,
+   "declaredAssets": 984572.56,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002542971",
-  "photo": "/fotos/tse/2026/40002542971.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001633336",
+  "photo": "/fotos/tse/2022/40001633336.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002542965",
-  "name": "Dep. Delegado Péricles",
+  "id": "am-40001633341",
+  "name": "Dep. Delegado Pericles",
   "fullName": "Pericles Rodrigues do Nascimento",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002542965",
-   "ballotNumber": "22222",
+   "year": 2022,
+   "sq": "40001633341",
+   "ballotNumber": "22777",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1843760.13,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 1026260.84,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002542965",
-  "photo": "/fotos/tse/2026/40002542965.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001633341",
+  "photo": "/fotos/tse/2022/40001633341.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002541749",
-  "name": "Dep. Dr. George Lins",
+  "id": "am-40001618475",
+  "name": "Dep. Dr George Lins",
   "fullName": "George Augusto Monteiro Lins de Albuquerque",
   "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002541749",
+   "year": 2022,
+   "sq": "40001618475",
    "ballotNumber": "44666",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1993656.86,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1044766.62,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002541749",
-  "photo": "/fotos/tse/2026/40002541749.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618475",
+  "photo": "/fotos/tse/2022/40001618475.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002537615",
-  "name": "Dep. Eduardo Alfaia",
-  "fullName": "Eduardo Assuncao Alfaia",
-  "party": "AVANTE",
+  "id": "am-40001618664",
+  "name": "Dep. Dr Gomes",
+  "fullName": "Francisco do Nascimento Gomes",
+  "party": "PSC",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002537615",
-   "ballotNumber": "70789",
+   "year": 2022,
+   "sq": "40001618664",
+   "ballotNumber": "20777",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1375295.43,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002537615",
-  "photo": "/fotos/tse/2026/40002537615.jpg"
- },
- {
-  "id": "am-40002541594",
-  "name": "Dep. Eraldo Cb",
-  "fullName": "Eraldo Trindade da Silva",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002541594",
-   "ballotNumber": "20222",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": null,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002541594",
-  "photo": "/fotos/tse/2026/40002541594.jpg"
- },
- {
-  "id": "am-40002532771",
-  "name": "Dep. Eurico Tavares",
-  "fullName": "Eurico de Angelo Tavares",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002532771",
-   "ballotNumber": "55123",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 915862.24,
+   "declaredAssets": 458000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002532771",
-  "photo": "/fotos/tse/2026/40002532771.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618664",
+  "photo": "/fotos/tse/2022/40001618664.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002541593",
-  "name": "Dep. Felipe Souza",
-  "fullName": "Luis Felipe Silva de Souza",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002541593",
-   "ballotNumber": "20000",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3393364.95,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002541593",
-  "photo": "/fotos/tse/2026/40002541593.jpg"
- },
- {
-  "id": "am-40002536496",
-  "name": "Dep. Marcelo Palhano",
-  "fullName": "Marcelo Palhano Sanches",
-  "party": "AGIR",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002536496",
-   "ballotNumber": "36999",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2203258.11,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002536496",
-  "photo": "/fotos/tse/2026/40002536496.jpg"
- },
- {
-  "id": "am-40002542667",
-  "name": "Dep. Mário César Filho",
-  "fullName": "Mario Cesar Rodrigues Balduino",
-  "party": "UNIÃO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002542667",
-   "ballotNumber": "44777",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 891745.82,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002542667",
-  "photo": "/fotos/tse/2026/40002542667.jpg"
- },
- {
-  "id": "am-40002532782",
-  "name": "Dep. Mayra Dias",
-  "fullName": "Mayra Benita Alves Dias Garcia",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002532782",
-   "ballotNumber": "55125",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 336160.29,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002532782",
-  "photo": "/fotos/tse/2026/40002532782.jpg"
- },
- {
-  "id": "am-40002534377",
-  "name": "Dep. Rodrigo Guedes",
-  "fullName": "Rodrigo Guedes Oliveira de Araujo",
+  "id": "am-40001609310",
+  "name": "Dep. Dra Mayara",
+  "fullName": "Mayara Monique Figueiredo Pinheiro Reis",
   "party": "REPUBLICANOS",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002534377",
-   "ballotNumber": "10007",
+   "year": 2022,
+   "sq": "40001609310",
+   "ballotNumber": "10000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3091617.64,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 1978245.08,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002534377",
-  "photo": "/fotos/tse/2026/40002534377.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001609310",
+  "photo": "/fotos/tse/2022/40001609310.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002532791",
-  "name": "Dep. Rozenha",
-  "fullName": "Ednailson Leite Rozenha",
-  "party": "PSD",
+  "id": "am-40001620692",
+  "name": "Dep. Felipe Souza",
+  "fullName": "Luis Felipe Silva de Souza",
+  "party": "PATRIOTA",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002532791",
-   "ballotNumber": "55007",
+   "year": 2022,
+   "sq": "40001620692",
+   "ballotNumber": "51000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4865378.82,
+   "declaredAssets": 1646393.39,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002532791",
-  "photo": "/fotos/tse/2026/40002532791.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001620692",
+  "photo": "/fotos/tse/2022/40001620692.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002532736",
-  "name": "Dep. Thiago Abrahim",
-  "fullName": "Jorge Thiago Carvalho Abrahim",
-  "party": "MDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
-  "source": "al-am",
-  "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "40002532736",
-   "ballotNumber": "15789",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 950008.44,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002532736",
-  "photo": "/fotos/tse/2026/40002532736.jpg"
- },
- {
-  "id": "am-40002541747",
-  "name": "Dep. Wanderley Monteiro",
-  "fullName": "Wanderley Caldeira Monteiro",
+  "id": "am-40001618459",
+  "name": "Dep. Joana Darc",
+  "fullName": "Joana Darc Cordeiro de Lima",
   "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002541747",
-   "ballotNumber": "44789",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 2926172.37,
+   "year": 2022,
+   "sq": "40001618459",
+   "ballotNumber": "44123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 241862.78,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002541747",
-  "photo": "/fotos/tse/2026/40002541747.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618459",
+  "photo": "/fotos/tse/2022/40001618459.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002532767",
-  "name": "Dep. Wilker Barreto",
-  "fullName": "Mauricio Wilker de Azevedo Barreto",
-  "party": "PSD",
+  "id": "am-40001609324",
+  "name": "Dep. João Luiz",
+  "fullName": "João Luiz Almeida da Silva",
+  "party": "REPUBLICANOS",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002532767",
-   "ballotNumber": "55055",
+   "year": 2022,
+   "sq": "40001609324",
+   "ballotNumber": "10123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2404011.55,
+   "declaredAssets": 203034.48,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002532767",
-  "photo": "/fotos/tse/2026/40002532767.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001609324",
+  "photo": "/fotos/tse/2022/40001609324.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "am-40002545613",
-  "name": "Dep. Zé Ricardo",
-  "fullName": "Jose Ricardo Wendling",
+  "id": "am-40001618455",
+  "name": "Dep. Mário César Filho",
+  "fullName": "Mário César Rodrigues Balduino",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001618455",
+   "ballotNumber": "44777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 240000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618455",
+  "photo": "/fotos/tse/2022/40001618455.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001609186",
+  "name": "Dep. Mayra Dias",
+  "fullName": "Mayra Benita Alves Dias",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001609186",
+   "ballotNumber": "70125",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 136878.98,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001609186",
+  "photo": "/fotos/tse/2022/40001609186.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001633265",
+  "name": "Dep. Professor Sinésio",
+  "fullName": "Sinésio da Silva Campos",
   "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
   "source": "al-am",
   "state": "AM",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "40002545613",
-   "ballotNumber": "13610",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1543595,
+   "year": 2022,
+   "sq": "40001633265",
+   "ballotNumber": "13633",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1416142.15,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AM/40002545613",
-  "photo": "/fotos/tse/2026/40002545613.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001633265",
+  "photo": "/fotos/tse/2022/40001633265.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001618472",
+  "name": "Dep. Roberto Cidade",
+  "fullName": "Roberto Maia Cidade Filho",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001618472",
+   "ballotNumber": "44555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2945151.29,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618472",
+  "photo": "/fotos/tse/2022/40001618472.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001600310",
+  "name": "Dep. Rozenha",
+  "fullName": "Ednailson Leite Rozenha",
+  "party": "PMB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001600310",
+   "ballotNumber": "35007",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 500000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001600310",
+  "photo": "/fotos/tse/2022/40001600310.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001618468",
+  "name": "Dep. Thiago Abrahim",
+  "fullName": "Jorge Thiago Carvalho Abrahim",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001618468",
+   "ballotNumber": "44789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001618468",
+  "photo": "/fotos/tse/2022/40001618468.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001609189",
+  "name": "Dep. Wanderley Monteiro",
+  "fullName": "Wanderley Caldeira Monteiro",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001609189",
+   "ballotNumber": "70456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 230000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001609189",
+  "photo": "/fotos/tse/2022/40001609189.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "am-40001650506",
+  "name": "Dep. Wilker Barreto",
+  "fullName": "Mauricio Wilker de Azevedo Barreto",
+  "party": "CIDADANIA",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amazonas (ALEAM)",
+  "source": "al-am",
+  "state": "AM",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "40001650506",
+   "ballotNumber": "23111",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 792315.7,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AM/40001650506",
+  "photo": "/fotos/tse/2022/40001650506.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

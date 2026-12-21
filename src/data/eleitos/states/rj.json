@@ -1,0 +1,1822 @@
+[
+ {
+  "id": "rj-190002543322",
+  "name": "Dep. Adilson Pires",
+  "fullName": "Adilson Nogueira Pires",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543322",
+   "ballotNumber": "13620",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 2449095,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543322",
+  "photo": "/fotos/tse/2026/190002543322.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533704",
+  "name": "Dep. Alan Lopes",
+  "fullName": "Alan Lopes Santana",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533704",
+   "ballotNumber": "22377",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 225000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533704",
+  "photo": "/fotos/tse/2026/190002533704.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533688",
+  "name": "Dep. Alexandre Isquierdo Malafaia",
+  "fullName": "Alexandre Isquierdo Moreira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533688",
+   "ballotNumber": "22077",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1069000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533688",
+  "photo": "/fotos/tse/2026/190002533688.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543310",
+  "name": "Dep. Allyson Elias",
+  "fullName": "Allyson da Silva Elias",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543310",
+   "ballotNumber": "13650",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 6564972,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543310",
+  "photo": "/fotos/tse/2026/190002543310.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538053",
+  "name": "Dep. Ana Paula Mendes",
+  "fullName": "Ana Paula Gomes Mendes Gabri",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538053",
+   "ballotNumber": "55500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 455570.43,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538053",
+  "photo": "/fotos/tse/2026/190002538053.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533433",
+  "name": "Dep. Anderson Moraes",
+  "fullName": "Anderson Luis de Moraes",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533433",
+   "ballotNumber": "22120",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1953122.93,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533433",
+  "photo": "/fotos/tse/2026/190002533433.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543309",
+  "name": "Dep. André Ceciliano",
+  "fullName": "Andre Luiz Ceciliano",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543309",
+   "ballotNumber": "13567",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 3158124,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543309",
+  "photo": "/fotos/tse/2026/190002543309.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538043",
+  "name": "Dep. André Correa",
+  "fullName": "André Gustavo Pereira Corrêa da Silva",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538043",
+   "ballotNumber": "55321",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 998485.14,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538043",
+  "photo": "/fotos/tse/2026/190002538043.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002534083",
+  "name": "Dep. Arthur Monteiro",
+  "fullName": "Arthur Carvalho Monteiro",
+  "party": "SOLIDARIEDADE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002534083",
+   "ballotNumber": "77222",
+   "coalition": "25-PRD/77-SOLIDARIEDADE",
+   "declaredAssets": 1990187.35,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002534083",
+  "photo": "/fotos/tse/2026/190002534083.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541637",
+  "name": "Dep. Bruno Dauaire",
+  "fullName": "Bruno Felgueira Dauaire",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541637",
+   "ballotNumber": "44888",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2832357.32,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541637",
+  "photo": "/fotos/tse/2026/190002541637.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538018",
+  "name": "Dep. Carla Machado",
+  "fullName": "Carla Maria Machado dos Santos",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538018",
+   "ballotNumber": "55088",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1351288.7,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538018",
+  "photo": "/fotos/tse/2026/190002538018.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541679",
+  "name": "Dep. Carlinhos Bnh",
+  "fullName": "Carlos Alberto Ribeiro da Silva",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541679",
+   "ballotNumber": "11777",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2608074.05,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541679",
+  "photo": "/fotos/tse/2026/190002541679.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002548279",
+  "name": "Dep. Carlos Russo",
+  "fullName": "Carlos Alberto Siqueira da Silva",
+  "party": "DC",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002548279",
+   "ballotNumber": "27777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002548279",
+  "photo": "/fotos/tse/2026/190002548279.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533425",
+  "name": "Dep. Chico Machado",
+  "fullName": "Francisco Alves Machado Neto",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533425",
+   "ballotNumber": "22611",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 48026625,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533425",
+  "photo": "/fotos/tse/2026/190002533425.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538029",
+  "name": "Dep. Claudio Caiado",
+  "fullName": "Claudio Sobral de Caiado Castro Junior",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538029",
+   "ballotNumber": "55622",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 15904616.17,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538029",
+  "photo": "/fotos/tse/2026/190002538029.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533699",
+  "name": "Dep. Coronel Menezes",
+  "fullName": "Marcelo de Menezes Nogueira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533699",
+   "ballotNumber": "22001",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1848000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533699",
+  "photo": "/fotos/tse/2026/190002533699.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002534708",
+  "name": "Dep. Costenaro",
+  "fullName": "Gabriel Costenaro de Sousa",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002534708",
+   "ballotNumber": "30333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002534708",
+  "photo": "/fotos/tse/2026/190002534708.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543580",
+  "name": "Dep. Dani Balbi",
+  "fullName": "Danieli Christovão Balbi",
+  "party": "PCDOB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543580",
+   "ballotNumber": "65123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 25000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543580",
+  "photo": "/fotos/tse/2026/190002543580.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002536103",
+  "name": "Dep. Dani Monteiro",
+  "fullName": "Daniella Monteiro da Silva",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002536103",
+   "ballotNumber": "50050",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 30000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002536103",
+  "photo": "/fotos/tse/2026/190002536103.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533421",
+  "name": "Dep. Daniel Marques",
+  "fullName": "Daniel Marques Frederico",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533421",
+   "ballotNumber": "22002",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 471650.63,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533421",
+  "photo": "/fotos/tse/2026/190002533421.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541675",
+  "name": "Dep. Delegado Bernardo Leal",
+  "fullName": "Bernardo Leal Annes Dias",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541675",
+   "ballotNumber": "11222",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 4362512.99,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541675",
+  "photo": "/fotos/tse/2026/190002541675.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533674",
+  "name": "Dep. Delegado Carlos Augusto",
+  "fullName": "Carlos Augusto Nogueira Pinto",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533674",
+   "ballotNumber": "22045",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1167566.08,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533674",
+  "photo": "/fotos/tse/2026/190002533674.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533711",
+  "name": "Dep. Dr. Pedro Ricardo",
+  "fullName": "Pedro Ricardo de Carvalho Oliveira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533711",
+   "ballotNumber": "22000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1180904.77,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533711",
+  "photo": "/fotos/tse/2026/190002533711.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533422",
+  "name": "Dep. Dra. Gabriela",
+  "fullName": "Gabriela Maria Gonçalves Azevedo",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533422",
+   "ballotNumber": "22122",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 252581.97,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533422",
+  "photo": "/fotos/tse/2026/190002533422.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543582",
+  "name": "Dep. Elika Takimoto",
+  "fullName": "Elika Takimoto",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543582",
+   "ballotNumber": "13021",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 653086,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543582",
+  "photo": "/fotos/tse/2026/190002543582.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541635",
+  "name": "Dep. Felipe Pampolha",
+  "fullName": "Felipe Mendes Gonçalves de Oliveira",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541635",
+   "ballotNumber": "11123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 4807984.16,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541635",
+  "photo": "/fotos/tse/2026/190002541635.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541653",
+  "name": "Dep. Felipinho Ravis",
+  "fullName": "Felipe Rangel Garcia",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541653",
+   "ballotNumber": "11500",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1501701.09,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541653",
+  "photo": "/fotos/tse/2026/190002541653.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541803",
+  "name": "Dep. Fernanda Neves",
+  "fullName": "Fernanda Sixel Barreto",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541803",
+   "ballotNumber": "12000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 700000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541803",
+  "photo": "/fotos/tse/2026/190002541803.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002536110",
+  "name": "Dep. Flavio Serafini",
+  "fullName": "Flavio Alves Serafini",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002536110",
+   "ballotNumber": "50123",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 688500,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002536110",
+  "photo": "/fotos/tse/2026/190002536110.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538863",
+  "name": "Dep. Giovani Ratinho",
+  "fullName": "Giovani Leite de Abreu",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538863",
+   "ballotNumber": "15000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1840385,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538863",
+  "photo": "/fotos/tse/2026/190002538863.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533429",
+  "name": "Dep. Giselle Monteiro",
+  "fullName": "Giselle Louise Monteiro de Oliveira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533429",
+   "ballotNumber": "22500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 149246.72,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533429",
+  "photo": "/fotos/tse/2026/190002533429.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533706",
+  "name": "Dep. Guilherme Delaroli",
+  "fullName": "Guilherme Jandre Delaroli",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533706",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1581060,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533706",
+  "photo": "/fotos/tse/2026/190002533706.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538030",
+  "name": "Dep. Guilherme Schleder",
+  "fullName": "Guilherme Nogueira Schleder",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538030",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 472308.83,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538030",
+  "photo": "/fotos/tse/2026/190002538030.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541672",
+  "name": "Dep. Gustavo Tutuca",
+  "fullName": "Gustavo Reis Ferreira",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541672",
+   "ballotNumber": "11212",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 783185.94,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541672",
+  "photo": "/fotos/tse/2026/190002541672.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533418",
+  "name": "Dep. Índia Armelau",
+  "fullName": "Amanda Brandão Paes Armelau",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533418",
+   "ballotNumber": "22322",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 989302.63,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533418",
+  "photo": "/fotos/tse/2026/190002533418.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533424",
+  "name": "Dep. Jair Bittencourt",
+  "fullName": "Jair de Siqueira Bittencourt Junior",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533424",
+   "ballotNumber": "22300",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2601092.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533424",
+  "photo": "/fotos/tse/2026/190002533424.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002537796",
+  "name": "Dep. Jari",
+  "fullName": "Jari Simao de Oliveira Junior",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002537796",
+   "ballotNumber": "40100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 312389,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002537796",
+  "photo": "/fotos/tse/2026/190002537796.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538031",
+  "name": "Dep. João Pires",
+  "fullName": "João Vitor Pires Nascimento",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538031",
+   "ballotNumber": "55021",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 600000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538031",
+  "photo": "/fotos/tse/2026/190002538031.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533686",
+  "name": "Dep. Jorge Felippe Neto",
+  "fullName": "Jorge Miguel Felippe Poyares Bethlem",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533686",
+   "ballotNumber": "22800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 690484,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533686",
+  "photo": "/fotos/tse/2026/190002533686.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538000",
+  "name": "Dep. Joyce Trindade",
+  "fullName": "Joyce Trindade de Faria Gama",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538000",
+   "ballotNumber": "55557",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 187242.43,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538000",
+  "photo": "/fotos/tse/2026/190002538000.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002537129",
+  "name": "Dep. Julio Rocha",
+  "fullName": "Julio Cesar Alves da Rocha",
+  "party": "AGIR",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002537129",
+   "ballotNumber": "36036",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 644431.23,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002537129",
+  "photo": "/fotos/tse/2026/190002537129.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543040",
+  "name": "Dep. Leandro",
+  "fullName": "Leandro Farias Lira",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543040",
+   "ballotNumber": "10456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 467423.12,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543040",
+  "photo": "/fotos/tse/2026/190002543040.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002550038",
+  "name": "Dep. Léo Vieira Filho",
+  "fullName": "Leonardo Braga Vieira Mendes",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002550038",
+   "ballotNumber": "45456",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 376000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002550038",
+  "photo": "/fotos/tse/2026/190002550038.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543327",
+  "name": "Dep. Leonel de Esquerda",
+  "fullName": "Leonel Querino da Silva Neto",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543327",
+   "ballotNumber": "13013",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 196000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543327",
+  "photo": "/fotos/tse/2026/190002543327.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002542973",
+  "name": "Dep. Librelon",
+  "fullName": "Danniel Librelon Dias de Castro",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002542973",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002542973",
+  "photo": "/fotos/tse/2026/190002542973.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002536108",
+  "name": "Dep. Luciana Boiteux",
+  "fullName": "Luciana Boiteux de Figueiredo Rodrigues",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002536108",
+   "ballotNumber": "50180",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 1695333.33,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002536108",
+  "photo": "/fotos/tse/2026/190002536108.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002550277",
+  "name": "Dep. Luiz Martins",
+  "fullName": "Luiz Antonio Martins",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002550277",
+   "ballotNumber": "45200",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 814773.78,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002550277",
+  "photo": "/fotos/tse/2026/190002550277.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538037",
+  "name": "Dep. Luiz Paulo",
+  "fullName": "Luiz Paulo Corrêa da Rocha",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538037",
+   "ballotNumber": "55678",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2663675.89,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538037",
+  "photo": "/fotos/tse/2026/190002538037.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533710",
+  "name": "Dep. Marcelo Dino",
+  "fullName": "Marcelo Ferreira Ribeiro",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533710",
+   "ballotNumber": "22190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 726000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533710",
+  "photo": "/fotos/tse/2026/190002533710.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541682",
+  "name": "Dep. Márcio Canella",
+  "fullName": "Márcio Correia de Oliveira",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541682",
+   "ballotNumber": "44444",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 4515384.63,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541682",
+  "photo": "/fotos/tse/2026/190002541682.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533420",
+  "name": "Dep. Márcio Gualberto",
+  "fullName": "Marcio Gualberto dos Santos",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533420",
+   "ballotNumber": "22070",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 17904.57,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533420",
+  "photo": "/fotos/tse/2026/190002533420.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543298",
+  "name": "Dep. Marina do Mst",
+  "fullName": "Lucia Marina dos Santos",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543298",
+   "ballotNumber": "13713",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 118300,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543298",
+  "photo": "/fotos/tse/2026/190002543298.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002534113",
+  "name": "Dep. Munir Neto",
+  "fullName": "Munir Francisco",
+  "party": "SOLIDARIEDADE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002534113",
+   "ballotNumber": "77777",
+   "coalition": "25-PRD/77-SOLIDARIEDADE",
+   "declaredAssets": 737738,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002534113",
+  "photo": "/fotos/tse/2026/190002534113.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533707",
+  "name": "Dep. Nelsinho Ruas",
+  "fullName": "Nelson Ruas dos Santos Filho",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533707",
+   "ballotNumber": "22022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 543337.15,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533707",
+  "photo": "/fotos/tse/2026/190002533707.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533709",
+  "name": "Dep. Poubel Filho",
+  "fullName": "Kauan de Abreu Medeiros Poubel",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533709",
+   "ballotNumber": "22622",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 319480.73,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533709",
+  "photo": "/fotos/tse/2026/190002533709.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541640",
+  "name": "Dep. Rafael Nobre",
+  "fullName": "Rafael Pereira Nobre",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541640",
+   "ballotNumber": "44000",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2088085.42,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541640",
+  "photo": "/fotos/tse/2026/190002541640.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541658",
+  "name": "Dep. Rafael Picciani",
+  "fullName": "Rafael Carneiro Monteiro Picciani",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541658",
+   "ballotNumber": "44333",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 20885976.57,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541658",
+  "photo": "/fotos/tse/2026/190002541658.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543585",
+  "name": "Dep. Raone Ferreira",
+  "fullName": "Raone Cassin Maia Ferreira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543585",
+   "ballotNumber": "13000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 34152,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543585",
+  "photo": "/fotos/tse/2026/190002543585.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002536120",
+  "name": "Dep. Renata Souza",
+  "fullName": "Renata da Silva Souza",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002536120",
+   "ballotNumber": "50007",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 843000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002536120",
+  "photo": "/fotos/tse/2026/190002536120.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533695",
+  "name": "Dep. Renato Miranda",
+  "fullName": "Sergio Renato Ferreira Miranda",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533695",
+   "ballotNumber": "22345",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 887875.01,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533695",
+  "photo": "/fotos/tse/2026/190002533695.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002533703",
+  "name": "Dep. Rodrigo Medeiros",
+  "fullName": "Rodrigo da Costa Medeiros",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002533703",
+   "ballotNumber": "22333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 173109.54,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002533703",
+  "photo": "/fotos/tse/2026/190002533703.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538819",
+  "name": "Dep. Rosenverg Reis",
+  "fullName": "Rosenverg Reis de Oliveira",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538819",
+   "ballotNumber": "15016",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 104597.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538819",
+  "photo": "/fotos/tse/2026/190002538819.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002541802",
+  "name": "Dep. Serginho",
+  "fullName": "Sergio Alberto Correa da Rocha",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002541802",
+   "ballotNumber": "12123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 424000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002541802",
+  "photo": "/fotos/tse/2026/190002541802.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002534075",
+  "name": "Dep. Soldado Tobias",
+  "fullName": "Fabio Tobias de Araujo",
+  "party": "PRD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002534075",
+   "ballotNumber": "25190",
+   "coalition": "25-PRD/77-SOLIDARIEDADE",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002534075",
+  "photo": "/fotos/tse/2026/190002534075.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543037",
+  "name": "Dep. Tia Ju",
+  "fullName": "Jucelia Oliveira Freitas",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543037",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 248551.46,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543037",
+  "photo": "/fotos/tse/2026/190002543037.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002537737",
+  "name": "Dep. Vantoil Martins",
+  "fullName": "Vantoil Medeiros Martins",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002537737",
+   "ballotNumber": "40999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1280000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002537737",
+  "photo": "/fotos/tse/2026/190002537737.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543583",
+  "name": "Dep. Verônica Lima",
+  "fullName": "Veronica dos Santos Lima",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543583",
+   "ballotNumber": "13580",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1407369,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543583",
+  "photo": "/fotos/tse/2026/190002543583.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002538014",
+  "name": "Dep. Vinícius Cozzolino",
+  "fullName": "Vinicius Cozzolino Abrahão",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002538014",
+   "ballotNumber": "55123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 610818.55,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002538014",
+  "photo": "/fotos/tse/2026/190002538014.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002536132",
+  "name": "Dep. Yuri Moura",
+  "fullName": "Yuri Lucas Carius de Moura Almeida",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002536132",
+   "ballotNumber": "50700",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 27000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002536132",
+  "photo": "/fotos/tse/2026/190002536132.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rj-190002543329",
+  "name": "Dep. Zeidan",
+  "fullName": "Rosangela de Oliveira Zeidan",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio de Janeiro (ALERJ)",
+  "source": "al-rj",
+  "state": "RJ",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "190002543329",
+   "ballotNumber": "13103",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 2032611,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RJ/190002543329",
+  "photo": "/fotos/tse/2026/190002543329.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

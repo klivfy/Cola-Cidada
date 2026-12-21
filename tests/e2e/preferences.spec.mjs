@@ -25,13 +25,16 @@ test('perfil: o domicílio em edição e o foco sobrevivem à atualização do r
   const city = page.getByLabel('Município', { exact: true });
   const save = page.locator('#btn-save-domicile');
   await expect(save).toBeDisabled();
-  await city.fill('Santos');
+  await page.locator('#dom-state').selectOption('SP');
+  await city.selectOption('__outro__');
+  const other = page.getByLabel('Outro município');
+  await other.fill('Santos');
   await page.evaluate(async () => {
     const { store } = await import('/src/store.js');
     store.addAlerts([{ id: '1', text: 'Teste' }]);
   });
-  await expect(city).toBeFocused();
-  await expect(city).toHaveValue('Santos');
+  await expect(other).toBeFocused();
+  await expect(other).toHaveValue('Santos');
   await expect(page.locator('#local-summary')).toContainText('1 alerta');
   await save.press('Enter');
   await expect(save).toBeFocused();

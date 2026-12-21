@@ -32,7 +32,8 @@ function row(p) {
   const followed = store.get().politicians.some((x) => x.id === p.id);
   return `<li class="row between settings-section" data-person-id="${esc(p.id)}">
     <span class="row u-gap-10">${avatar(p, 'sm')}<span class="stack u-gap-2"><b>${esc(p.name)}</b><span class="sm muted">${partyChip(p) || ''}${esc(p.house || p.role || '')}</span></span></span>
-    <button type="button" class="btn ${followed ? 'outlined' : 'ghost'} sm" data-follow="${esc(p.id)}" aria-pressed="${followed}" aria-label="${followed ? 'Deixar de acompanhar' : 'Acompanhar'} ${esc(p.name)}">${followed ? 'Acompanhando' : 'Acompanhar'}</button>
+    <button type="button" class="btn outlined sm" data-open-person="${esc(p.id)}">Ver ficha<span class="sr-only"> de ${esc(p.name)}</span></button>
+    ${followed ? '<span class="xs muted">Acompanhando</span>' : ''}
   </li>`;
 }
 
@@ -64,6 +65,8 @@ export function render(root) {
       </form>
       <div class="stack u-gap-24" id="region-results"></div>
       <p class="sm muted">Fontes: Câmara dos Deputados, Senado Federal, TSE, IBGE e assembleias legislativas, nos mesmos dados das demais telas. Cobertura municipal: capitais e as duas maiores cidades de cada estado por PIB.</p>
+      <p class="row"><a class="btn outlined sm" href="#/contratos">Contratos da prefeitura</a> <a class="btn outlined sm" href="#/poderes">Gastos por Poder</a> <button type="button" class="btn ghost sm" id="region-offline">Guardar esta região para uso offline</button></p>
+      <p class="xs muted" id="region-offline-status" role="status"></p>
     </div>`;
 
   const ufSel = $('#region-uf', root);
@@ -145,28 +148,42 @@ export function render(root) {
     load();
   };
   $('#region-form', root).onsubmit = (event) => event.preventDefault();
-
-  results.onclick = (event) => {
-    const btn = event.target.closest('[data-follow]');
-    if (!btn) return;
-    const id = btn.dataset.follow;
-    const person = btn.closest('[data-person-id]');
-    try {
-      if (store.get().politicians.some((x) => x.id === id)) {
-        store.removePolitician(id);
-      } else {
-        const found = person && personCache.get(id);
-        if (found) store.addPolitician(found);
-      }
-    } catch {
+  $('#region-offline', root).onclick = async () => {
+    const status = $('#region-offline-status', root);
+    const uf = ufSel.value;
+    if (!uf) {
+      status.textContent = 'Escolha o estado antes de guardar a região.';
       return;
     }
-    const nowFollowed = store.get().politicians.some((x) => x.id === id);
-    btn.setAttribute('aria-pressed', String(nowFollowed));
-    btn.textContent = nowFollowed ? 'Acompanhando' : 'Acompanhar';
-    btn.setAttribute('aria-label', `${nowFollowed ? 'Deixar de acompanhar' : 'Acompanhar'} ${personCache.get(id)?.name || ''}`);
-    btn.classList.toggle('outlined', nowFollowed);
-    btn.classList.toggle('ghost', !nowFollowed);
+    status.textContent = 'Guardando os arquivos públicos desta região…';
+    const paths = [
+      '/src/data/executivo.json',
+      '/src/data/cidades.json',
+      `/src/data/states/${uf.toLowerCase()}.json`,
+      `/src/data/capitais/${uf.toLowerCase()}.json`,
+      `/src/data/cidades/${uf.toLowerCase()}.json`,
+    ];
+    let ok = 0;
+    for (const path of paths) {
+      try {
+        const res = await fetch(path);
+        if (res.ok) ok++;
+      } catch {
+        // um arquivo que falha não impede os outros
+      }
+    }
+    status.textContent = ok
+      ? `${ok} arquivos públicos desta região ficaram no cache do aparelho. Não inclui a lista de quem você acompanha.`
+      : 'Não foi possível guardar os arquivos agora.';
+  };
+
+  results.onclick = async (event) => {
+    const btn = event.target.closest('[data-open-person]');
+    if (!btn) return;
+    const found = personCache.get(btn.dataset.openPerson);
+    if (!found) return;
+    const { openPoliticianDetails } = await import('./politicos.js');
+    openPoliticianDetails(found);
   };
 }
 

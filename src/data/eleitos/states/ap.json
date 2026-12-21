@@ -1,0 +1,626 @@
+[
+ {
+  "id": "ap-30002533721",
+  "name": "Dep. Aldilene Souza",
+  "fullName": "Aldilene Matos de Souza",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002533721",
+   "ballotNumber": "12456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 143798,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002533721",
+  "photo": "/fotos/tse/2026/30002533721.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002538135",
+  "name": "Dep. Alex",
+  "fullName": "Alex de Almeida Pereira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002538135",
+   "ballotNumber": "22123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 81141.69,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002538135",
+  "photo": "/fotos/tse/2026/30002538135.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002539110",
+  "name": "Dep. Aparecida Salomão",
+  "fullName": "Maria Aparecida dos Santos Salomao",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002539110",
+   "ballotNumber": "44700",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 550000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002539110",
+  "photo": "/fotos/tse/2026/30002539110.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002539120",
+  "name": "Dep. Bia Pombo",
+  "fullName": "Ana Beatriz Moreira Pombo",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002539120",
+   "ballotNumber": "44123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 160000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002539120",
+  "photo": "/fotos/tse/2026/30002539120.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002549896",
+  "name": "Dep. Coronel Flexa",
+  "fullName": "Arnóbio Flexa Nascimento",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002549896",
+   "ballotNumber": "10500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1683432.97,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002549896",
+  "photo": "/fotos/tse/2026/30002549896.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002549865",
+  "name": "Dep. Diogo Senior",
+  "fullName": "Diogo Wenceslau Vilhena Senior",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002549865",
+   "ballotNumber": "15123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002549865",
+  "photo": "/fotos/tse/2026/30002549865.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002533021",
+  "name": "Dep. Dr. Victor Amoras",
+  "fullName": "Victor André de Freitas Amoras",
+  "party": "REDE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002533021",
+   "ballotNumber": "18001",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002533021",
+  "photo": "/fotos/tse/2026/30002533021.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002533034",
+  "name": "Dep. Fabricio Furlan",
+  "fullName": "Fabricio Bevilacqua Furlan",
+  "party": "REDE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002533034",
+   "ballotNumber": "18000",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 1000847.75,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002533034",
+  "photo": "/fotos/tse/2026/30002533034.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002531192",
+  "name": "Dep. Franco",
+  "fullName": "Franco Aurélio Brito de Souza",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002531192",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 531442.08,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002531192",
+  "photo": "/fotos/tse/2026/30002531192.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002549884",
+  "name": "Dep. Hildegard Gurgel",
+  "fullName": "Hildegard de Azevedo Gurgel",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002549884",
+   "ballotNumber": "10800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002549884",
+  "photo": "/fotos/tse/2026/30002549884.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002533720",
+  "name": "Dep. Jack Jk",
+  "fullName": "Jack Houat Harb",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002533720",
+   "ballotNumber": "12222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 276898.58,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002533720",
+  "photo": "/fotos/tse/2026/30002533720.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002549877",
+  "name": "Dep. Jaime Perez",
+  "fullName": "Jaime da Silva Perez",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002549877",
+   "ballotNumber": "10789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1026813,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002549877",
+  "photo": "/fotos/tse/2026/30002549877.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002532034",
+  "name": "Dep. João Mendonça",
+  "fullName": "João Marco Dy Sá Y Mendonça",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002532034",
+   "ballotNumber": "20800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002532034",
+  "photo": "/fotos/tse/2026/30002532034.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002533718",
+  "name": "Dep. João Pedro",
+  "fullName": "João Pedro Brito Xavier Góes",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002533718",
+   "ballotNumber": "12123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 88870.07,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002533718",
+  "photo": "/fotos/tse/2026/30002533718.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002539122",
+  "name": "Dep. Jorge Amanajas",
+  "fullName": "Jorge Emanoel Amanajas Cardoso",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002539122",
+   "ballotNumber": "44222",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 450000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002539122",
+  "photo": "/fotos/tse/2026/30002539122.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002539109",
+  "name": "Dep. Joselyo Mais Saúde",
+  "fullName": "Joselyo de Aguiar Soares",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002539109",
+   "ballotNumber": "11700",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1580000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002539109",
+  "photo": "/fotos/tse/2026/30002539109.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002549864",
+  "name": "Dep. Junior Favacho",
+  "fullName": "Amiraldo da Silva Favacho Junior",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002549864",
+   "ballotNumber": "15699",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1020000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002549864",
+  "photo": "/fotos/tse/2026/30002549864.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002549880",
+  "name": "Dep. Kinovak",
+  "fullName": "Kinovak Marques Tourinho",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002549880",
+   "ballotNumber": "10999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1328913.5,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002549880",
+  "photo": "/fotos/tse/2026/30002549880.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002531189",
+  "name": "Dep. Lorran Barreto",
+  "fullName": "Lorran Damasceno Barreto",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002531189",
+   "ballotNumber": "55055",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1328680.78,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002531189",
+  "photo": "/fotos/tse/2026/30002531189.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002532038",
+  "name": "Dep. R Nelson",
+  "fullName": "Errinelson Vieira Pimentel",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002532038",
+   "ballotNumber": "20193",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 150689.75,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002532038",
+  "photo": "/fotos/tse/2026/30002532038.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002539124",
+  "name": "Dep. Roberto Góes",
+  "fullName": "Antonio Roberto Rodrigues Goes da Silva",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002539124",
+   "ballotNumber": "44111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2000000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002539124",
+  "photo": "/fotos/tse/2026/30002539124.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002539119",
+  "name": "Dep. Rodolfo Vale",
+  "fullName": "Rodolfo Sousa Folha do Vale",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002539119",
+   "ballotNumber": "44044",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 597623,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002539119",
+  "photo": "/fotos/tse/2026/30002539119.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002533112",
+  "name": "Dep. Socorro Nogueira",
+  "fullName": "Antônia do Socorro Nogueira de Souza",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002533112",
+   "ballotNumber": "13123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 575000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002533112",
+  "photo": "/fotos/tse/2026/30002533112.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ap-30002549894",
+  "name": "Dep. Telma Nery",
+  "fullName": "Telma Adriana Nery Paiva",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Amapá (ALAP)",
+  "source": "al-ap",
+  "state": "AP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "30002549894",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AP/30002549894",
+  "photo": "/fotos/tse/2026/30002549894.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

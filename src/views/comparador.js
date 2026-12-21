@@ -1,6 +1,7 @@
 import { store } from '../store.js';
 import { isLiveAborted, normName, recentProvisionalMeasures } from '../api.js';
-import { loadComparison, loadSenatePublic, partyBreakdown, voteDisplay } from '../votes.js';
+import { loadComparison, loadSenatePublic, loadSenateComparison, partyBreakdown, voteDisplay } from '../votes.js';
+import { allSenators } from '../api.js';
 import { announce, avatar, esc, fmtDate, tablist, $, skeleton, reveal } from '../ui.js';
 import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
@@ -254,6 +255,18 @@ export async function render(root) {
     <div id="confronto-pane" class="stack hidden">
       <h2 class="h2 u-fs-16">Como votaram os dois deputados?</h2>
       <p class="sm muted">Escolha dois deputados federais. A comparação considera apenas as votações recentes em que há registro de voto dos dois.</p>
+      <div class="card soft stack u-gap-8 u-p-12" id="senado-confronto">
+        <h3 class="h3">Confrontar dois senadores</h3>
+        <p class="xs muted">Usa as votações nominais recentes do Senado em que os dois têm registro. Voto secreto ou falta de registro não conta como discordância.</p>
+        <div class="row">
+          <label class="label" for="sen-a">Senador A</label>
+          <select class="input" id="sen-a"></select>
+          <label class="label" for="sen-b">Senador B</label>
+          <select class="input" id="sen-b"></select>
+          <button type="button" class="btn outlined sm" id="sen-compare">Comparar</button>
+        </div>
+        <p class="sm" id="sen-compare-out" role="status"></p>
+      </div>
       <div id="confronto-form" class="stack u-gap-14">${skeleton('Carregando a lista de deputados das votações recentes…', 1)}</div>
     </div>
 
@@ -624,4 +637,52 @@ export async function render(root) {
     }
   }
   await camaraRows.catch(() => {});
+
+  const senA = $('#sen-a', root);
+  const senB = $('#sen-b', root);
+  const senOut = $('#sen-compare-out', root);
+  if (senA && senB) {
+    try {
+      const all = await allSenators();
+      const opts = all.map((s) => `<option value="${esc(s.senadoId)}">${esc(s.name)} (${esc(s.party)}/${esc(s.uf)})</option>`).join('');
+      senA.innerHTML = opts;
+      senB.innerHTML = opts;
+      if (all[1]) senB.selectedIndex = 1;
+    } catch {
+      senOut.textContent = 'Não foi possível carregar a lista de senadores agora.';
+    }
+    $('#sen-compare', root).onclick = async () => {
+      if (senA.value === senB.value) {
+        senOut.textContent = 'Escolha dois senadores diferentes.';
+        return;
+      }
+      senOut.textContent = 'Comparando…';
+      const picked = [senA, senB].map((sel) => {
+        const option = sel.selectedOptions[0];
+        return { id: sel.value, senadoId: sel.value, name: option?.textContent || sel.value };
+      });
+      try {
+        const rows = await loadSenateComparison(picked, 14);
+        let same = 0;
+        let diff = 0;
+        let skip = 0;
+        for (const v of rows) {
+          const a = v.bySenator[picked[0].id];
+          const b = v.bySenator[picked[1].id];
+          if (!a || !b || v.secret) {
+            skip++;
+            continue;
+          }
+          if (String(a).toUpperCase() === String(b).toUpperCase()) same++;
+          else diff++;
+        }
+        const measured = same + diff;
+        senOut.textContent = measured
+          ? `Nas ${measured} votações com registro dos dois: ${same} iguais e ${diff} diferentes. ${skip} ficaram de fora por falta de registro ou sigilo. A amostra é das votações recentes, não do mandato inteiro.`
+          : 'Não há votação recente com registro dos dois senadores nesta amostra.';
+      } catch {
+        senOut.textContent = 'Não foi possível comparar agora.';
+      }
+    };
+  }
 }
