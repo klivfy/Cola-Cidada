@@ -94,9 +94,12 @@ test.describe('Minha região', () => {
     await expect(page.locator('#region-coverage')).toContainText('código IBGE 3550308');
     await expect(page.locator('#reg-body-governadores')).toContainText('Gov. Teste');
     await expect(page.locator('#reg-body-prefeitos')).toContainText('Pref. Teste');
-    await page.getByRole('button', { name: 'Acompanhar Pref. Teste' }).click();
-    await expect(page.getByRole('button', { name: 'Deixar de acompanhar Pref. Teste' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Ver ficha de Pref. Teste' }).click();
+    await expect(page.locator('.overlay .modal')).toContainText('Pref. Teste');
+    await page.locator('#follow-btn').click();
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('monitor-cidadao:v1')).politicians.map((p) => p.id))).toEqual(['exe-pref-sp']);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.overlay')).toHaveCount(0);
     await page.locator('#region-city').selectOption('outro');
     await expect(page.locator('#region-coverage')).toContainText('Sem cobertura municipal');
     await expect(page.locator('#reg-prefeitos')).toHaveCount(0);

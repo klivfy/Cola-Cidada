@@ -111,9 +111,9 @@ test('fotos dos eleitos: cada photo aponta para um arquivo do app, pequeno, JPEG
     assert.equal(readFileSync(abs).subarray(0, 3).toString('hex'), 'ffd8ff', `${p.id} não é JPEG`);
   }
   assert.ok(comFoto.length / comFicha.length > 0.97, `só ${comFoto.length} de ${comFicha.length} com foto`);
-  // quem entrou no lugar de um eleito (prefeituras de capital, ciclo 2024) não herda a ficha do TSE
+  // quem entrou no lugar de um eleito (governos no ciclo 2022 e prefeituras no ciclo 2024) não herda a ficha do TSE
   const substitutos = people.filter((p) => p.eleitoPeloTse);
-  assert.ok(substitutos.length >= 10 && substitutos.length <= 26, `${substitutos.length} substitutos`);
+  assert.ok(substitutos.length >= 10 && substitutos.length <= 40, `${substitutos.length} substitutos`);
   assert.ok(substitutos.filter((p) => p.photo).length >= Math.floor(substitutos.length * 0.5), 'a maioria dos substitutos tem foto de candidatura');
   for (const p of substitutos.filter((p) => p.photo)) {
     assert.match(p.photo, /^\/fotos\/tse\/(2022|2024|2026)\/\d+\.jpg$/, p.id);

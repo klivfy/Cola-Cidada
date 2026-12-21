@@ -1,6 +1,6 @@
 [
  {
-  "id": "sc-240002543410",
+  "id": "sc-240001644767",
   "name": "Dep. Altair Silva",
   "fullName": "Altair da Silva",
   "party": "PP",
@@ -8,20 +8,24 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002543410",
+   "year": 2022,
+   "sq": "240001644767",
    "ballotNumber": "11130",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 4622894.03,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2256548.25,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002543410",
-  "photo": "/fotos/tse/2026/240002543410.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001644767",
+  "photo": "/fotos/tse/2022/240001644767.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539977",
+  "id": "sc-240001614348",
   "name": "Dep. Ana Campagnolo",
   "fullName": "Ana Caroline Campagnolo Galvao",
   "party": "PL",
@@ -29,83 +33,99 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539977",
-   "ballotNumber": "22222",
+   "year": 2022,
+   "sq": "240001614348",
+   "ballotNumber": "22822",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3333551.37,
+   "declaredAssets": 1082020.98,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539977",
-  "photo": "/fotos/tse/2026/240002539977.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614348",
+  "photo": "/fotos/tse/2022/240001614348.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002537919",
-  "name": "Dep. Anna Carolina",
-  "fullName": "Anna Carolina Cristofolini Martins",
-  "party": "REPUBLICANOS",
+  "id": "sc-240001605916",
+  "name": "Dep. Antídio Lunelli",
+  "fullName": "Antidio Aleixo Lunelli",
+  "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002537919",
-   "ballotNumber": "10200",
+   "year": 2022,
+   "sq": "240001605916",
+   "ballotNumber": "15222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 444284.13,
+   "declaredAssets": 390033568.89,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002537919",
-  "photo": "/fotos/tse/2026/240002537919.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001605916",
+  "photo": "/fotos/tse/2022/240001605916.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539973",
-  "name": "Dep. Bruno Souza",
-  "fullName": "Bruno André de Souza",
+  "id": "sc-240001614335",
+  "name": "Dep. Berlanda",
+  "fullName": "Nilso Jose Berlanda",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539973",
-   "ballotNumber": "22722",
+   "year": 2022,
+   "sq": "240001614335",
+   "ballotNumber": "22022",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 7299430.21,
+   "declaredAssets": 46612300.31,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539973",
-  "photo": "/fotos/tse/2026/240002539973.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614335",
+  "photo": "/fotos/tse/2022/240001614335.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539983",
+  "id": "sc-240001610835",
   "name": "Dep. Camilo Martins",
   "fullName": "Camilo Nazareno Pagani Martins",
-  "party": "PL",
+  "party": "PODE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539983",
-   "ballotNumber": "22369",
+   "year": 2022,
+   "sq": "240001610835",
+   "ballotNumber": "19369",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 138877.53,
+   "declaredAssets": 1445467.6,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539983",
-  "photo": "/fotos/tse/2026/240002539983.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001610835",
+  "photo": "/fotos/tse/2022/240001610835.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539964",
+  "id": "sc-240001614337",
   "name": "Dep. Carlos Humberto",
   "fullName": "Carlos Humberto Metzner Silva",
   "party": "PL",
@@ -113,104 +133,74 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539964",
+   "year": 2022,
+   "sq": "240001614337",
    "ballotNumber": "22444",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 18229500,
+   "declaredAssets": 8525356.31,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539964",
-  "photo": "/fotos/tse/2026/240002539964.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614337",
+  "photo": "/fotos/tse/2022/240001614337.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539987",
-  "name": "Dep. Chica do Eskudlark",
-  "fullName": "Solange Aparecida Bitencourt Schlichting",
-  "party": "PL",
+  "id": "sc-240001614282",
+  "name": "Dep. Delegado Egidio Ferrari",
+  "fullName": "Egidio Maciel Ferrari",
+  "party": "PTB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539987",
-   "ballotNumber": "22822",
+   "year": 2022,
+   "sq": "240001614282",
+   "ballotNumber": "14181",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 515922.34,
+   "declaredAssets": 212376.68,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539987",
-  "photo": "/fotos/tse/2026/240002539987.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614282",
+  "photo": "/fotos/tse/2022/240001614282.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002551467",
-  "name": "Dep. Clesio Salvaro",
-  "fullName": "Clesio Salvaro",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
-  "source": "al-sc",
-  "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "240002551467",
-   "ballotNumber": "55111",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2165873.27,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002551467",
-  "photo": "/fotos/tse/2026/240002551467.jpg"
- },
- {
-  "id": "sc-240002539990",
-  "name": "Dep. Delegado Ulisses Gabriel",
-  "fullName": "Ulisses Gabriel",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
-  "source": "al-sc",
-  "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "240002539990",
-   "ballotNumber": "22111",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1783885.54,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539990",
-  "photo": "/fotos/tse/2026/240002539990.jpg"
- },
- {
-  "id": "sc-240002543392",
+  "id": "sc-240001612510",
   "name": "Dep. Dr. Vicente",
   "fullName": "Vicente Augusto Caropreso",
-  "party": "UNIÃO",
+  "party": "PSDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002543392",
-   "ballotNumber": "44000",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 4997264.85,
+   "year": 2022,
+   "sq": "240001612510",
+   "ballotNumber": "45999",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 3436170.28,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002543392",
-  "photo": "/fotos/tse/2026/240002543392.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001612510",
+  "photo": "/fotos/tse/2022/240001612510.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002540084",
+  "id": "sc-240001679627",
   "name": "Dep. Fabiano da Luz",
   "fullName": "Fabiano da Luz",
   "party": "PT",
@@ -218,41 +208,24 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002540084",
+   "year": 2022,
+   "sq": "240001679627",
    "ballotNumber": "13500",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 2124379.91,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 617789.4,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002540084",
-  "photo": "/fotos/tse/2026/240002540084.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001679627",
+  "photo": "/fotos/tse/2022/240001679627.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539561",
-  "name": "Dep. Fabio Botelho",
-  "fullName": "Fabio Murilo Botelho",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
-  "source": "al-sc",
-  "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "240002539561",
-   "ballotNumber": "20020",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 688746.59,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539561",
-  "photo": "/fotos/tse/2026/240002539561.jpg"
- },
- {
-  "id": "sc-240002541382",
+  "id": "sc-240001605919",
   "name": "Dep. Fernando Krelling",
   "fullName": "Fernando Krelling",
   "party": "MDB",
@@ -260,62 +233,74 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002541382",
+   "year": 2022,
+   "sq": "240001605919",
    "ballotNumber": "15655",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 5607152.03,
+   "declaredAssets": 1983286.4,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002541382",
-  "photo": "/fotos/tse/2026/240002541382.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001605919",
+  "photo": "/fotos/tse/2022/240001605919.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539972",
-  "name": "Dep. Guilherme Colombo",
-  "fullName": "Guilherme Horacio Colombo",
+  "id": "sc-240001614356",
+  "name": "Dep. Ivan Naatz",
+  "fullName": "Ivan Naatz",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539972",
-   "ballotNumber": "22333",
+   "year": 2022,
+   "sq": "240001614356",
+   "ballotNumber": "22555",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1356195.92,
+   "declaredAssets": 4398950.29,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539972",
-  "photo": "/fotos/tse/2026/240002539972.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614356",
+  "photo": "/fotos/tse/2022/240001614356.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002540080",
-  "name": "Dep. Jean Volpato",
-  "fullName": "Jean Volpato",
-  "party": "PT",
+  "id": "sc-240001616203",
+  "name": "Dep. Jair Miotto",
+  "fullName": "Jair Antonio Miotto",
+  "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002540080",
-   "ballotNumber": "13313",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 570000,
+   "year": 2022,
+   "sq": "240001616203",
+   "ballotNumber": "44104",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2301812.52,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002540080",
-  "photo": "/fotos/tse/2026/240002540080.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001616203",
+  "photo": "/fotos/tse/2022/240001616203.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002541379",
+  "id": "sc-240001605920",
   "name": "Dep. Jerry Comper",
   "fullName": "Jerry Edson Comper",
   "party": "MDB",
@@ -323,83 +308,99 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002541379",
+   "year": 2022,
+   "sq": "240001605920",
    "ballotNumber": "15010",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1767992.48,
+   "declaredAssets": 1093856.25,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002541379",
-  "photo": "/fotos/tse/2026/240002541379.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001605920",
+  "photo": "/fotos/tse/2022/240001605920.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539971",
+  "id": "sc-240001614350",
   "name": "Dep. Jessé Lopes",
-  "fullName": "Jesse de Faria Lopes",
+  "fullName": "Jessé de Faria Lopes",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539971",
-   "ballotNumber": "22022",
+   "year": 2022,
+   "sq": "240001614350",
+   "ballotNumber": "22456",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1394799.69,
+   "declaredAssets": 770771.59,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539971",
-  "photo": "/fotos/tse/2026/240002539971.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614350",
+  "photo": "/fotos/tse/2022/240001614350.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539969",
-  "name": "Dep. Juliana Maciel",
-  "fullName": "Juliana Maciel Hoppe",
-  "party": "PL",
+  "id": "sc-240001614390",
+  "name": "Dep. Julio Garcia",
+  "fullName": "Julio César Garcia",
+  "party": "PSD",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539969",
-   "ballotNumber": "22200",
+   "year": 2022,
+   "sq": "240001614390",
+   "ballotNumber": "55111",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 232394.13,
+   "declaredAssets": 57635.2,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539969",
-  "photo": "/fotos/tse/2026/240002539969.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614390",
+  "photo": "/fotos/tse/2022/240001614390.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002537915",
+  "id": "sc-240001610819",
   "name": "Dep. Lucas Neves",
   "fullName": "Lucas Felipe Melo Neves",
-  "party": "REPUBLICANOS",
+  "party": "PODE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002537915",
-   "ballotNumber": "10282",
+   "year": 2022,
+   "sq": "240001610819",
+   "ballotNumber": "19282",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1364632.44,
-   "status": "ELEITO POR QP"
+   "declaredAssets": null,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002537915",
-  "photo": "/fotos/tse/2026/240002537915.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001610819",
+  "photo": "/fotos/tse/2022/240001610819.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002540083",
+  "id": "sc-240001679643",
   "name": "Dep. Luciane Carminatti",
   "fullName": "Luciane Maria Carminatti",
   "party": "PT",
@@ -407,20 +408,24 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002540083",
+   "year": 2022,
+   "sq": "240001679643",
    "ballotNumber": "13601",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1412596.99,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 749266.13,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002540083",
-  "photo": "/fotos/tse/2026/240002540083.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001679643",
+  "photo": "/fotos/tse/2022/240001679643.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539963",
+  "id": "sc-240001614339",
   "name": "Dep. Marcius Machado",
   "fullName": "Marcius da Silva Machado",
   "party": "PL",
@@ -428,83 +433,124 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539963",
+   "year": 2022,
+   "sq": "240001614339",
    "ballotNumber": "22123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1360266.66,
-   "status": "ELEITO POR MÉDIA"
+   "declaredAssets": 529124.75,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539963",
-  "photo": "/fotos/tse/2026/240002539963.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614339",
+  "photo": "/fotos/tse/2022/240001614339.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539981",
+  "id": "sc-240001616186",
   "name": "Dep. Marcos da Rosa",
   "fullName": "Marcos da Rosa",
-  "party": "PL",
+  "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539981",
-   "ballotNumber": "22077",
+   "year": 2022,
+   "sq": "240001616186",
+   "ballotNumber": "44022",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1641850.06,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 461470,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539981",
-  "photo": "/fotos/tse/2026/240002539981.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001616186",
+  "photo": "/fotos/tse/2022/240001616186.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002551477",
-  "name": "Dep. Mário Motta",
+  "id": "sc-240001612502",
+  "name": "Dep. Marcos Vieira",
+  "fullName": "Marcos Luiz Vieira",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
+  "source": "al-sc",
+  "state": "SC",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "240001612502",
+   "ballotNumber": "45699",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 2545430.42,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001612502",
+  "photo": "/fotos/tse/2022/240001612502.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "sc-240001614375",
+  "name": "Dep. Mario Motta",
   "fullName": "Mario Pinto da Motta Junior",
   "party": "PSD",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002551477",
+   "year": 2022,
+   "sq": "240001614375",
    "ballotNumber": "55555",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 700540,
+   "declaredAssets": 1031943.14,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002551477",
-  "photo": "/fotos/tse/2026/240002551477.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614375",
+  "photo": "/fotos/tse/2022/240001614375.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002537811",
-  "name": "Dep. Marquito",
+  "id": "sc-240001610066",
+  "name": "Dep. Marquito Marcos José Abreu",
   "fullName": "Marcos José de Abreu",
   "party": "PSOL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002537811",
+   "year": 2022,
+   "sq": "240001610066",
    "ballotNumber": "50150",
-   "coalition": "50-PSOL/18-REDE",
-   "declaredAssets": 967000,
-   "status": "ELEITO POR QP"
+   "coalition": "PSOL/REDE",
+   "declaredAssets": 218553.62,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002537811",
-  "photo": "/fotos/tse/2026/240002537811.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001610066",
+  "photo": "/fotos/tse/2022/240001610066.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539970",
+  "id": "sc-240001614342",
   "name": "Dep. Massocco",
   "fullName": "Edilson Massocco",
   "party": "PL",
@@ -512,41 +558,74 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539970",
+   "year": 2022,
+   "sq": "240001614342",
    "ballotNumber": "22150",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 7963275.74,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 2958496.65,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539970",
-  "photo": "/fotos/tse/2026/240002539970.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614342",
+  "photo": "/fotos/tse/2022/240001614342.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539976",
-  "name": "Dep. Maurício Peixer",
-  "fullName": "Mauricio Fernando Peixer",
+  "id": "sc-240001597559",
+  "name": "Dep. Matheus Cadorin",
+  "fullName": "Matheus Andreis Cadorin",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
+  "source": "al-sc",
+  "state": "SC",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "240001597559",
+   "ballotNumber": "30001",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 416000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001597559",
+  "photo": "/fotos/tse/2022/240001597559.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "sc-240001614331",
+  "name": "Dep. Mauricio Eskudlark",
+  "fullName": "Mauricio Jose Eskudlark",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539976",
-   "ballotNumber": "22122",
+   "year": 2022,
+   "sq": "240001614331",
+   "ballotNumber": "22222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1400664.03,
+   "declaredAssets": 1570672.25,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539976",
-  "photo": "/fotos/tse/2026/240002539976.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614331",
+  "photo": "/fotos/tse/2022/240001614331.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002541377",
+  "id": "sc-240001605913",
   "name": "Dep. Mauro de Nadal",
   "fullName": "Mauro de Nadal",
   "party": "MDB",
@@ -554,20 +633,24 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002541377",
+   "year": 2022,
+   "sq": "240001605913",
    "ballotNumber": "15220",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3745849.15,
+   "declaredAssets": 2420506.29,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002541377",
-  "photo": "/fotos/tse/2026/240002541377.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001605913",
+  "photo": "/fotos/tse/2022/240001605913.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002551461",
+  "id": "sc-240001614384",
   "name": "Dep. Napoleão Bernardes",
   "fullName": "Napoleão Bernardes Neto",
   "party": "PSD",
@@ -575,20 +658,24 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002551461",
+   "year": 2022,
+   "sq": "240001614384",
    "ballotNumber": "55777",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 238532.08,
+   "declaredAssets": 819274.96,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002551461",
-  "photo": "/fotos/tse/2026/240002551461.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614384",
+  "photo": "/fotos/tse/2022/240001614384.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002540094",
+  "id": "sc-240001679646",
   "name": "Dep. Neodi Saretta",
   "fullName": "Neodi Saretta",
   "party": "PT",
@@ -596,41 +683,24 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002540094",
+   "year": 2022,
+   "sq": "240001679646",
    "ballotNumber": "13120",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 2895761.71,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1957309.84,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002540094",
-  "photo": "/fotos/tse/2026/240002540094.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001679646",
+  "photo": "/fotos/tse/2022/240001679646.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002535452",
-  "name": "Dep. Odair Tramontin",
-  "fullName": "Odair Tramontin",
-  "party": "NOVO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
-  "source": "al-sc",
-  "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "240002535452",
-   "ballotNumber": "30300",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 14681572.65,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002535452",
-  "photo": "/fotos/tse/2026/240002535452.jpg"
- },
- {
-  "id": "sc-240002539988",
+  "id": "sc-240001614346",
   "name": "Dep. Oscar Gutz",
   "fullName": "Oscar Gutz",
   "party": "PL",
@@ -638,41 +708,24 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539988",
+   "year": 2022,
+   "sq": "240001614346",
    "ballotNumber": "22470",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3441330.63,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 1959230.13,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539988",
-  "photo": "/fotos/tse/2026/240002539988.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614346",
+  "photo": "/fotos/tse/2022/240001614346.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539565",
-  "name": "Dep. Osmar Teixeira",
-  "fullName": "Osmar Anibal Teixeira Junior",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
-  "source": "al-sc",
-  "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "240002539565",
-   "ballotNumber": "20106",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 50137.77,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539565",
-  "photo": "/fotos/tse/2026/240002539565.jpg"
- },
- {
-  "id": "sc-240002540082",
+  "id": "sc-240001679648",
   "name": "Dep. Padre Pedro",
   "fullName": "Pedro Baldissera",
   "party": "PT",
@@ -680,41 +733,99 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002540082",
+   "year": 2022,
+   "sq": "240001679648",
    "ballotNumber": "13987",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 2248299.97,
-   "status": "ELEITO POR MÉDIA"
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1864116.69,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002540082",
-  "photo": "/fotos/tse/2026/240002540082.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001679648",
+  "photo": "/fotos/tse/2022/240001679648.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002543418",
+  "id": "sc-240001610824",
+  "name": "Dep. Paulinha",
+  "fullName": "Ana Paula da Silva",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
+  "source": "al-sc",
+  "state": "SC",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "240001610824",
+   "ballotNumber": "19010",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001610824",
+  "photo": "/fotos/tse/2022/240001610824.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "sc-240001644772",
   "name": "Dep. Pepê Collaço",
-  "fullName": "Felippe Luiz Collaco",
+  "fullName": "Felippe Luiz Collaço",
   "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002543418",
+   "year": 2022,
+   "sq": "240001644772",
    "ballotNumber": "11223",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 2942284.85,
-   "status": "ELEITO POR QP"
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1847643.59,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002543418",
-  "photo": "/fotos/tse/2026/240002543418.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001644772",
+  "photo": "/fotos/tse/2022/240001644772.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002533283",
+  "id": "sc-240001616196",
+  "name": "Dep. Repórter Sérgio Guimarães",
+  "fullName": "Sergio da Rosa Guimaraes",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
+  "source": "al-sc",
+  "state": "SC",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "240001616196",
+   "ballotNumber": "44500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 681000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001616196",
+  "photo": "/fotos/tse/2022/240001616196.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "sc-240001644398",
   "name": "Dep. Rodrigo Minotto",
   "fullName": "Rodrigo Minotto",
   "party": "PDT",
@@ -722,83 +833,99 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002533283",
+   "year": 2022,
+   "sq": "240001644398",
    "ballotNumber": "12345",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2448119.43,
+   "declaredAssets": 523686.56,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002533283",
-  "photo": "/fotos/tse/2026/240002533283.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001644398",
+  "photo": "/fotos/tse/2022/240001644398.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002543409",
-  "name": "Dep. Sérgio Guimarães",
-  "fullName": "Sergio da Rosa Guimaraes",
-  "party": "UNIÃO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
-  "source": "al-sc",
-  "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "240002543409",
-   "ballotNumber": "44500",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 763258.68,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002543409",
-  "photo": "/fotos/tse/2026/240002543409.jpg"
- },
- {
-  "id": "sc-240002537938",
-  "name": "Dep. Sergio Motta",
-  "fullName": "Sérgio Motta Ribeiro",
-  "party": "REPUBLICANOS",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
-  "source": "al-sc",
-  "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "240002537938",
-   "ballotNumber": "10123",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4372652.29,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002537938",
-  "photo": "/fotos/tse/2026/240002537938.jpg"
- },
- {
-  "id": "sc-240002539991",
-  "name": "Dep. Sorgatto",
-  "fullName": "Leandro Sorgato",
+  "id": "sc-240001614329",
+  "name": "Dep. Sargento Lima",
+  "fullName": "Carlos Henrique de Lima",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539991",
-   "ballotNumber": "22234",
+   "year": 2022,
+   "sq": "240001614329",
+   "ballotNumber": "22122",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3556890.82,
+   "declaredAssets": 393000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539991",
-  "photo": "/fotos/tse/2026/240002539991.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614329",
+  "photo": "/fotos/tse/2022/240001614329.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002541393",
+  "id": "sc-240001610226",
+  "name": "Dep. Sergio Motta",
+  "fullName": "Sergio Motta Ribeiro",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
+  "source": "al-sc",
+  "state": "SC",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "240001610226",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1259273.54,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001610226",
+  "photo": "/fotos/tse/2022/240001610226.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "sc-240001614334",
+  "name": "Dep. Soratto",
+  "fullName": "Estener Soratto da Silva Junior",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
+  "source": "al-sc",
+  "state": "SC",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "240001614334",
+   "ballotNumber": "22500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1597489.54,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001614334",
+  "photo": "/fotos/tse/2022/240001614334.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "sc-240001605911",
   "name": "Dep. Tiago Zilli",
   "fullName": "Tiago Zilli",
   "party": "MDB",
@@ -806,37 +933,70 @@
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002541393",
+   "year": 2022,
+   "sq": "240001605911",
    "ballotNumber": "15789",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 249595.76,
+   "declaredAssets": 356123.64,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002541393",
-  "photo": "/fotos/tse/2026/240002541393.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001605911",
+  "photo": "/fotos/tse/2022/240001605911.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "sc-240002539960",
-  "name": "Dep. Wilian Tonezi",
-  "fullName": "Wilian Martini Tonezi",
-  "party": "PL",
+  "id": "sc-240001605921",
+  "name": "Dep. Volnei Weber",
+  "fullName": "Volnei Weber",
+  "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
   "source": "al-sc",
   "state": "SC",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "240002539960",
-   "ballotNumber": "22001",
+   "year": 2022,
+   "sq": "240001605921",
+   "ballotNumber": "15000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 967239.66,
+   "declaredAssets": 6165702.45,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SC/240002539960",
-  "photo": "/fotos/tse/2026/240002539960.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001605921",
+  "photo": "/fotos/tse/2022/240001605921.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "sc-240001644756",
+  "name": "Dep. Zé Milton",
+  "fullName": "José Milton Scheffer",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Santa Catarina (ALESC)",
+  "source": "al-sc",
+  "state": "SC",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "240001644756",
+   "ballotNumber": "11234",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1657424.07,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/SC/240001644756",
+  "photo": "/fotos/tse/2022/240001644756.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

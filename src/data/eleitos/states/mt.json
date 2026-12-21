@@ -1,0 +1,626 @@
+[
+ {
+  "id": "mt-110002542646",
+  "name": "Dep. Adelcino Lopo",
+  "fullName": "Adelcino Francisco Lopo",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002542646",
+   "ballotNumber": "20500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3366523.6,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002542646",
+  "photo": "/fotos/tse/2026/110002542646.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002539005",
+  "name": "Dep. Alcino Barcelos",
+  "fullName": "Alcino Pereira Barcelos",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002539005",
+   "ballotNumber": "22123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 19230000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002539005",
+  "photo": "/fotos/tse/2026/110002539005.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002542642",
+  "name": "Dep. Alessandra Ferreira",
+  "fullName": "Alessandra Ferreira Cróco de Souza",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002542642",
+   "ballotNumber": "20100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 128131,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002542642",
+  "photo": "/fotos/tse/2026/110002542642.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002542649",
+  "name": "Dep. Beto Dois A Um",
+  "fullName": "Alberto Machado",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002542649",
+   "ballotNumber": "20321",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 569000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002542649",
+  "photo": "/fotos/tse/2026/110002542649.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002541772",
+  "name": "Dep. Carlos Avallone",
+  "fullName": "Carlos Avalone Junior",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002541772",
+   "ballotNumber": "45500",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 33244313,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002541772",
+  "photo": "/fotos/tse/2026/110002541772.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002541763",
+  "name": "Dep. Chico Guarnieri",
+  "fullName": "Francisco Guarnieri de Lima",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002541763",
+   "ballotNumber": "45678",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 7344848.71,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002541763",
+  "photo": "/fotos/tse/2026/110002541763.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002547799",
+  "name": "Dep. Diego Guimarães",
+  "fullName": "Diego Arruda Vaz Guimaraes",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002547799",
+   "ballotNumber": "10444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1649210.78,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002547799",
+  "photo": "/fotos/tse/2026/110002547799.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002550706",
+  "name": "Dep. Dilmar Dal Bosco",
+  "fullName": "Dilmar Dal Bosco",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002550706",
+   "ballotNumber": "44125",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 26072919.9,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002550706",
+  "photo": "/fotos/tse/2026/110002550706.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002547793",
+  "name": "Dep. Dr. Eugênio",
+  "fullName": "José Eugênio de Paiva",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002547793",
+   "ballotNumber": "10111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3488783.83,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002547793",
+  "photo": "/fotos/tse/2026/110002547793.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002550850",
+  "name": "Dep. Dr. João",
+  "fullName": "Joao Jose de Matos",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002550850",
+   "ballotNumber": "15678",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 753067.48,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002550850",
+  "photo": "/fotos/tse/2026/110002550850.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002550704",
+  "name": "Dep. Eng. Sebastião Machado Rezende",
+  "fullName": "Sebastiao Machado Rezende",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002550704",
+   "ballotNumber": "44044",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1029196.03,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002550704",
+  "photo": "/fotos/tse/2026/110002550704.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002542638",
+  "name": "Dep. Fabinho Tardin",
+  "fullName": "Fabio Jose Tardin",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002542638",
+   "ballotNumber": "20222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1924923.96,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002542638",
+  "photo": "/fotos/tse/2026/110002542638.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002539237",
+  "name": "Dep. Faissal",
+  "fullName": "Faissal Jorge Calil Filho",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002539237",
+   "ballotNumber": "22444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 10195208.28,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002539237",
+  "photo": "/fotos/tse/2026/110002539237.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002539234",
+  "name": "Dep. Gilberto Cattani",
+  "fullName": "Gilberto Moacir Cattani",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002539234",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1020243.21,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002539234",
+  "photo": "/fotos/tse/2026/110002539234.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002550859",
+  "name": "Dep. Leo Bortolin",
+  "fullName": "Leonardo Tadeu Bortolin",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002550859",
+   "ballotNumber": "15115",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2183844.46,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002550859",
+  "photo": "/fotos/tse/2026/110002550859.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002543192",
+  "name": "Dep. Lúdio Cabral",
+  "fullName": "Ludio Frank Mendes Cabral",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002543192",
+   "ballotNumber": "13130",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1613660.93,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002543192",
+  "photo": "/fotos/tse/2026/110002543192.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002542640",
+  "name": "Dep. Max Russi",
+  "fullName": "Max Joel Russi",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002542640",
+   "ballotNumber": "20000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5772757,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002542640",
+  "photo": "/fotos/tse/2026/110002542640.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002547809",
+  "name": "Dep. Nininho",
+  "fullName": "Ondanir Bortolini",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002547809",
+   "ballotNumber": "10789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 6036239.26,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002547809",
+  "photo": "/fotos/tse/2026/110002547809.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002539240",
+  "name": "Dep. Samantha do Abilio",
+  "fullName": "Samantha Iris Belarmino Cristovao Brunini Moumer",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002539240",
+   "ballotNumber": "22300",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 70000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002539240",
+  "photo": "/fotos/tse/2026/110002539240.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002550849",
+  "name": "Dep. Thiago Silva",
+  "fullName": "Thiago Alexandre Rodrigues da Silva",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002550849",
+   "ballotNumber": "15152",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1942280.87,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002550849",
+  "photo": "/fotos/tse/2026/110002550849.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002542636",
+  "name": "Dep. Ulysses Moraes",
+  "fullName": "Ulysses Lacerda Moraes",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002542636",
+   "ballotNumber": "20022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1911673.12,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002542636",
+  "photo": "/fotos/tse/2026/110002542636.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002543208",
+  "name": "Dep. Valdir Barranco",
+  "fullName": "Valdir Mendes Barranco",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002543208",
+   "ballotNumber": "13123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 395937.51,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002543208",
+  "photo": "/fotos/tse/2026/110002543208.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002547808",
+  "name": "Dep. Valmir Moretto",
+  "fullName": "Valmir Luiz Moretto",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002547808",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 8371574.48,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002547808",
+  "photo": "/fotos/tse/2026/110002547808.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mt-110002549739",
+  "name": "Dep. Wilson Santos",
+  "fullName": "Wilson Pereira dos Santos",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Mato Grosso (ALMT)",
+  "source": "al-mt",
+  "state": "MT",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "110002549739",
+   "ballotNumber": "55100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 262146.71,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MT/110002549739",
+  "photo": "/fotos/tse/2026/110002549739.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

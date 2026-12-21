@@ -34,6 +34,10 @@ const viewLoaders = {
   perfil: () => import('./views/perfil.js'),
   'minha-regiao': () => import('./views/regiao.js'),
   cookies: () => import('./views/cookies.js'),
+  busca: () => import('./views/busca.js'),
+  agenda: () => import('./views/agenda.js'),
+  contratos: () => import('./views/contratos.js'),
+  pessoa: () => import('./views/pessoa.js'),
 };
 
 async function loadView(key) {
@@ -70,11 +74,15 @@ const routes = {
   perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
   'minha-regiao': { label: 'Minha região', parent: 'perfil', nav: false },
   cookies: { label: 'Política de Cookies', parent: 'perfil', nav: false },
+  busca: { icon: 'explore', label: 'Busca geral', short: 'Busca' },
+  agenda: { label: 'Agenda legislativa', parent: 'inicio', nav: false },
+  contratos: { label: 'Contratos', parent: 'painel', nav: false },
+  pessoa: { label: 'Ficha', parent: 'painel', nav: false },
 };
 
 const routeKeys = Object.keys(routes);
 const routeOf = () => {
-  const k = location.hash.replace('#/', '') || 'painel';
+  const k = (location.hash.replace(/^#\/?/, '') || 'painel').split(/[/?]/)[0];
   // Só rotas próprias: "#/__proto__" ou "#/constructor" achariam o protótipo e travariam a tela em "Carregando…".
   return Object.hasOwn(routes, k) ? k : 'painel';
 };
@@ -100,6 +108,9 @@ function shell() {
           </a>
         </div>
 
+        <a class="btn ghost header-following" href="#/busca">
+          <span class="mi" aria-hidden="true">explore</span>Busca
+        </a>
         <a class="btn ghost header-following" href="#/meus-politicos">
           <span class="mi" aria-hidden="true">bookmark_added</span>Quem acompanho
         </a>

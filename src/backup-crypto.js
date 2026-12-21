@@ -1,5 +1,6 @@
 // Backup cifrado: AES-GCM com chave derivada da senha (PBKDF2). O arquivo em claro continua válido na restauração.
-const ITERATIONS = 310_000;
+const ITERATIONS = 600_000;
+const MIN_ITERATIONS = 310_000;
 const te = new TextEncoder();
 const td = new TextDecoder();
 
@@ -17,10 +18,10 @@ function fromB64(text) {
   return out;
 }
 
-async function keyFrom(password, salt) {
+async function keyFrom(password, salt, iterations = ITERATIONS) {
   const base = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ITERATIONS },
+    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations },
     base,
     { name: 'AES-GCM', length: 256 },
     false,
@@ -59,7 +60,8 @@ export async function decryptBackup(text, password) {
   const v = JSON.parse(text);
   if (!v?.encrypted) return text;
   if (typeof password !== 'string' || !password) throw new Error('Informe a senha do backup');
-  const key = await keyFrom(password, fromB64(v.salt));
+  const iterations = Number.isSafeInteger(v.iterations) && v.iterations >= MIN_ITERATIONS ? v.iterations : ITERATIONS;
+  const key = await keyFrom(password, fromB64(v.salt), iterations);
   try {
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(v.iv) }, key, fromB64(v.ciphertext));
     return td.decode(plain);

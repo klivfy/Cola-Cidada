@@ -1,0 +1,2446 @@
+[
+ {
+  "id": "sp-250002536367",
+  "name": "Dep. Alex Madureira",
+  "fullName": "Alexander Muniz de Oliveira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536367",
+   "ballotNumber": "22777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1301433.19,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536367",
+  "photo": "/fotos/tse/2026/250002536367.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002548910",
+  "name": "Dep. Ana Carolina Serra",
+  "fullName": "Ana Carolina Rossi Barreto Serra",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002548910",
+   "ballotNumber": "45045",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 2394020.49,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002548910",
+  "photo": "/fotos/tse/2026/250002548910.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536245",
+  "name": "Dep. Ana Perugini",
+  "fullName": "Ana Lucia Lippaus Perugini",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536245",
+   "ballotNumber": "13121",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 148582.67,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536245",
+  "photo": "/fotos/tse/2026/250002536245.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540584",
+  "name": "Dep. Analice Fernandes",
+  "fullName": "Analice Fernandes",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540584",
+   "ballotNumber": "55455",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2077421.17,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540584",
+  "photo": "/fotos/tse/2026/250002540584.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002534178",
+  "name": "Dep. Atila Jacomussi",
+  "fullName": "Atila Cesar Monteiro Jacomussi",
+  "party": "PRD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002534178",
+   "ballotNumber": "25000",
+   "coalition": "25-PRD/77-SOLIDARIEDADE",
+   "declaredAssets": 1051478.1,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002534178",
+  "photo": "/fotos/tse/2026/250002534178.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536240",
+  "name": "Dep. Barba",
+  "fullName": "Teonilio Monteiro da Costa",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536240",
+   "ballotNumber": "13110",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 718178.87,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536240",
+  "photo": "/fotos/tse/2026/250002536240.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540580",
+  "name": "Dep. Barros Munhoz",
+  "fullName": "Jose Antonio Barros Munhoz",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540580",
+   "ballotNumber": "55855",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 7000823.42,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540580",
+  "photo": "/fotos/tse/2026/250002540580.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002541870",
+  "name": "Dep. Bruna Furlan",
+  "fullName": "Bruna Dias Furlan Vicente",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002541870",
+   "ballotNumber": "10010",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 9986769.04,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002541870",
+  "photo": "/fotos/tse/2026/250002541870.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536419",
+  "name": "Dep. Bruno Zambelli",
+  "fullName": "Bruno Zambelli Salgado",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536419",
+   "ballotNumber": "22100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 925571.73,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536419",
+  "photo": "/fotos/tse/2026/250002536419.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002539294",
+  "name": "Dep. Caio França",
+  "fullName": "Caio Franca de Gouvea Gomes",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002539294",
+   "ballotNumber": "40640",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1039676.99,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002539294",
+  "photo": "/fotos/tse/2026/250002539294.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533748",
+  "name": "Dep. Camila Godoi",
+  "fullName": "Camila Godoi da Silva Rodrigues",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533748",
+   "ballotNumber": "44123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 756220.85,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533748",
+  "photo": "/fotos/tse/2026/250002533748.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536344",
+  "name": "Dep. Capitão Mosart",
+  "fullName": "Mosart Aragão Pereira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536344",
+   "ballotNumber": "22022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5161015.19,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536344",
+  "photo": "/fotos/tse/2026/250002536344.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540562",
+  "name": "Dep. Carla Morando",
+  "fullName": "Carla Sardano Morando",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540562",
+   "ballotNumber": "55155",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 7545793.96,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540562",
+  "photo": "/fotos/tse/2026/250002540562.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002539947",
+  "name": "Dep. Carlos Giannazi",
+  "fullName": "Carlos Alberto Giannasi",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002539947",
+   "ballotNumber": "50789",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 1017691.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002539947",
+  "photo": "/fotos/tse/2026/250002539947.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002534242",
+  "name": "Dep. Caruso",
+  "fullName": "Jorge Luis Caruso",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002534242",
+   "ballotNumber": "15000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5018199.52,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002534242",
+  "photo": "/fotos/tse/2026/250002534242.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536407",
+  "name": "Dep. Conte Lopes",
+  "fullName": "Roberval Conte Lopes Lima",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536407",
+   "ballotNumber": "22138",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1324461.88,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536407",
+  "photo": "/fotos/tse/2026/250002536407.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536415",
+  "name": "Dep. Coronel Paganotto",
+  "fullName": "Fabio Paganotto Carvalho",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536415",
+   "ballotNumber": "22190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 758673.56,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536415",
+  "photo": "/fotos/tse/2026/250002536415.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536358",
+  "name": "Dep. Dani Alonso",
+  "fullName": "Daniele Mazuqueli Alonso Rosa",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536358",
+   "ballotNumber": "22322",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 983371.91,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536358",
+  "photo": "/fotos/tse/2026/250002536358.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536429",
+  "name": "Dep. Danilo Balas",
+  "fullName": "Danilo Mascarenhas de Balas",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536429",
+   "ballotNumber": "22007",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1590069.47,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536429",
+  "photo": "/fotos/tse/2026/250002536429.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002541861",
+  "name": "Dep. Danilo Campetti",
+  "fullName": "Danilo Cesar Campetti",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002541861",
+   "ballotNumber": "10222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1060784.03,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002541861",
+  "photo": "/fotos/tse/2026/250002541861.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533740",
+  "name": "Dep. Danilo Joan",
+  "fullName": "Danilo Barbosa Machado",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533740",
+   "ballotNumber": "11111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2900000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533740",
+  "photo": "/fotos/tse/2026/250002533740.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002539937",
+  "name": "Dep. Débora Camilo",
+  "fullName": "Debora Alves Camilo",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002539937",
+   "ballotNumber": "50500",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 722.57,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002539937",
+  "photo": "/fotos/tse/2026/250002539937.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536366",
+  "name": "Dep. Delegada Graciela",
+  "fullName": "Graciela de Lourdes David Ambrosio",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536366",
+   "ballotNumber": "22888",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1130512.31,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536366",
+  "photo": "/fotos/tse/2026/250002536366.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533768",
+  "name": "Dep. Delegado Mesquita",
+  "fullName": "Gustavo Mesquita Galvão Bueno",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533768",
+   "ballotNumber": "11000",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 782228.96,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533768",
+  "photo": "/fotos/tse/2026/250002533768.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533776",
+  "name": "Dep. Delegado Olim",
+  "fullName": "Antônio Assunção de Olim",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533776",
+   "ballotNumber": "11777",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 18550.54,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533776",
+  "photo": "/fotos/tse/2026/250002533776.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536846",
+  "name": "Dep. Donato",
+  "fullName": "Antonio Donato Madormo",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536846",
+   "ballotNumber": "13700",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 5195543.89,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536846",
+  "photo": "/fotos/tse/2026/250002536846.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533809",
+  "name": "Dep. Douglas Garcia",
+  "fullName": "Douglas Garcia Bispo dos Santos",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533809",
+   "ballotNumber": "44555",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533809",
+  "photo": "/fotos/tse/2026/250002533809.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002545145",
+  "name": "Dep. Dr. Edson da Paiol",
+  "fullName": "Edson Rodrigues",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002545145",
+   "ballotNumber": "20007",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 51000000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002545145",
+  "photo": "/fotos/tse/2026/250002545145.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536833",
+  "name": "Dep. Duda Hidalgo",
+  "fullName": "Maria Eduarda Alencar Hidalgo",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536833",
+   "ballotNumber": "13180",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 70426.08,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536833",
+  "photo": "/fotos/tse/2026/250002536833.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002538904",
+  "name": "Dep. Ediane Maria",
+  "fullName": "Ediane Maria do Nascimento",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002538904",
+   "ballotNumber": "50110",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 20393.73,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002538904",
+  "photo": "/fotos/tse/2026/250002538904.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536384",
+  "name": "Dep. Eduarda Campopiano",
+  "fullName": "Maria Eduarda Campopiano Monteiro",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536384",
+   "ballotNumber": "22011",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536384",
+  "photo": "/fotos/tse/2026/250002536384.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536851",
+  "name": "Dep. Eduardo Suplicy",
+  "fullName": "Eduardo Matarazzo Suplicy",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536851",
+   "ballotNumber": "13133",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 3461904.22,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536851",
+  "photo": "/fotos/tse/2026/250002536851.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002541857",
+  "name": "Dep. Ely Santos",
+  "fullName": "Eliane de Sousa Alves Machado",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002541857",
+   "ballotNumber": "10023",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 546490.84,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002541857",
+  "photo": "/fotos/tse/2026/250002541857.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536831",
+  "name": "Dep. Emídio",
+  "fullName": "Emidio Pereira de Souza",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536831",
+   "ballotNumber": "13131",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 799008,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536831",
+  "photo": "/fotos/tse/2026/250002536831.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536268",
+  "name": "Dep. Enio Tatto",
+  "fullName": "Enio Francisco Tatto",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536268",
+   "ballotNumber": "13114",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 6071587.16,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536268",
+  "photo": "/fotos/tse/2026/250002536268.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536380",
+  "name": "Dep. Fabiana Bolsonaro",
+  "fullName": "Fabiana de Lima Barroso Souza",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536380",
+   "ballotNumber": "22051",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 21582,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536380",
+  "photo": "/fotos/tse/2026/250002536380.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002545207",
+  "name": "Dep. Fabio Faria de Sá",
+  "fullName": "Fabio Faria de Sa",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002545207",
+   "ballotNumber": "20520",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2867707.32,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002545207",
+  "photo": "/fotos/tse/2026/250002545207.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536413",
+  "name": "Dep. Felipe Sertanejo",
+  "fullName": "Felipe Medeiros Arantes",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536413",
+   "ballotNumber": "22110",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5138.57,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536413",
+  "photo": "/fotos/tse/2026/250002536413.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536377",
+  "name": "Dep. Franco Sardelli",
+  "fullName": "Franco Ravera Sardelli",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536377",
+   "ballotNumber": "22001",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2557561,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536377",
+  "photo": "/fotos/tse/2026/250002536377.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002541902",
+  "name": "Dep. Gilmaci Santos",
+  "fullName": "Gilmaci dos Santos Barbosa",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002541902",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 175000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002541902",
+  "photo": "/fotos/tse/2026/250002541902.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536388",
+  "name": "Dep. Giovanni Sanches",
+  "fullName": "Giovanni Giudice Calderon",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536388",
+   "ballotNumber": "22800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 949289.98,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536388",
+  "photo": "/fotos/tse/2026/250002536388.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002530239",
+  "name": "Dep. Henrique Krigner",
+  "fullName": "Henrique Krigner Laino",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002530239",
+   "ballotNumber": "30123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002530239",
+  "photo": "/fotos/tse/2026/250002530239.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536375",
+  "name": "Dep. Isaac Antunes",
+  "fullName": "Isaac Dal Col Antunes",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536375",
+   "ballotNumber": "22122",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 295678.07,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536375",
+  "photo": "/fotos/tse/2026/250002536375.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002534232",
+  "name": "Dep. Itamar Borges",
+  "fullName": "Itamar Francisco Machado Borges",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002534232",
+   "ballotNumber": "15300",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 6588140.76,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002534232",
+  "photo": "/fotos/tse/2026/250002534232.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536356",
+  "name": "Dep. João Paulo",
+  "fullName": "João Paulo de Souza",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536356",
+   "ballotNumber": "22345",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1006963.46,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536356",
+  "photo": "/fotos/tse/2026/250002536356.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536840",
+  "name": "Dep. João Paulo Rillo",
+  "fullName": "Joao Paulo Rillo",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536840",
+   "ballotNumber": "13622",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1017844.75,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536840",
+  "photo": "/fotos/tse/2026/250002536840.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002545172",
+  "name": "Dep. Kaka do Autismo",
+  "fullName": "Alvaro Costa Vieira",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002545172",
+   "ballotNumber": "20777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 256.31,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002545172",
+  "photo": "/fotos/tse/2026/250002545172.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002538908",
+  "name": "Dep. Keit Lima",
+  "fullName": "Keitchele Lima da Silva",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002538908",
+   "ballotNumber": "50300",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 149442.88,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002538908",
+  "photo": "/fotos/tse/2026/250002538908.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002545147",
+  "name": "Dep. Leandro Basson",
+  "fullName": "Leandro Jeronimo Basson",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002545147",
+   "ballotNumber": "20000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 6741223.02,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002545147",
+  "photo": "/fotos/tse/2026/250002545147.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002534220",
+  "name": "Dep. Léo Oliveira",
+  "fullName": "Ocimar Donizeti Leo Oliveira",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002534220",
+   "ballotNumber": "15123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2489938.64,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002534220",
+  "photo": "/fotos/tse/2026/250002534220.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536841",
+  "name": "Dep. Leonardo Grandini",
+  "fullName": "Leonardo dos Reis Adorno Becker Grandini",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536841",
+   "ballotNumber": "13633",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536841",
+  "photo": "/fotos/tse/2026/250002536841.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536404",
+  "name": "Dep. Leticia Aguiar",
+  "fullName": "Leticia Aguiar de Brito Resende",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536404",
+   "ballotNumber": "22522",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1866272.84,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536404",
+  "photo": "/fotos/tse/2026/250002536404.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536387",
+  "name": "Dep. Lisboa",
+  "fullName": "Fernando Lisboa da Conceicao",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536387",
+   "ballotNumber": "22300",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 270000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536387",
+  "photo": "/fotos/tse/2026/250002536387.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536410",
+  "name": "Dep. Lucas Bove",
+  "fullName": "Lucas Diez Bove",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536410",
+   "ballotNumber": "22500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1257272.11,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536410",
+  "photo": "/fotos/tse/2026/250002536410.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536270",
+  "name": "Dep. Luiz Fernando",
+  "fullName": "Luiz Fernando Teixeira Ferreira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536270",
+   "ballotNumber": "13134",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 7223757.8,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536270",
+  "photo": "/fotos/tse/2026/250002536270.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002539934",
+  "name": "Dep. Luiza Erundina",
+  "fullName": "Luiza Erundina de Sousa",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002539934",
+   "ballotNumber": "50555",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 1414541.07,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002539934",
+  "photo": "/fotos/tse/2026/250002539934.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536263",
+  "name": "Dep. Marcolino",
+  "fullName": "Luiz Claudio Marcolino",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536263",
+   "ballotNumber": "13310",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1416363.94,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536263",
+  "photo": "/fotos/tse/2026/250002536263.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536406",
+  "name": "Dep. Marcos Damasio",
+  "fullName": "Marcos Roberto Damasio da Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536406",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2865450,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536406",
+  "photo": "/fotos/tse/2026/250002536406.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002538929",
+  "name": "Dep. Mariana Conti",
+  "fullName": "Mariana Conti Takahashi",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002538929",
+   "ballotNumber": "50100",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 76999.36,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002538929",
+  "photo": "/fotos/tse/2026/250002538929.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002539299",
+  "name": "Dep. Marina Bragante",
+  "fullName": "Marina Amadeu Batista Bragante",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002539299",
+   "ballotNumber": "40444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 342020.31,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002539299",
+  "photo": "/fotos/tse/2026/250002539299.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540878",
+  "name": "Dep. Marta Costa",
+  "fullName": "Marta Maria Freire da Costa",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540878",
+   "ballotNumber": "55400",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3743718.01,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540878",
+  "photo": "/fotos/tse/2026/250002540878.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540875",
+  "name": "Dep. Mauro Bragato",
+  "fullName": "Mauro Bragato",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540875",
+   "ballotNumber": "55125",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 253423.04,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540875",
+  "photo": "/fotos/tse/2026/250002540875.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002538918",
+  "name": "Dep. Monica das Pretas",
+  "fullName": "Monica Cristina Seixas Bonfim",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002538918",
+   "ballotNumber": "50900",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 370014.23,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002538918",
+  "photo": "/fotos/tse/2026/250002538918.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540890",
+  "name": "Dep. Pardini",
+  "fullName": "Mario Eduardo Pardini Affonseca",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540890",
+   "ballotNumber": "55014",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1170875.03,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540890",
+  "photo": "/fotos/tse/2026/250002540890.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002539952",
+  "name": "Dep. Paula da Bancada Feminista",
+  "fullName": "Paula Nunes dos Santos",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002539952",
+   "ballotNumber": "50000",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 42123.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002539952",
+  "photo": "/fotos/tse/2026/250002539952.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536273",
+  "name": "Dep. Paulo Fiorilo",
+  "fullName": "Paulo Roberto Fiorilo",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536273",
+   "ballotNumber": "13613",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1705113.9,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536273",
+  "photo": "/fotos/tse/2026/250002536273.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536393",
+  "name": "Dep. Paulo Mansur",
+  "fullName": "Paulo Jorge Mansur Neto",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536393",
+   "ballotNumber": "22422",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 8364917.35,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536393",
+  "photo": "/fotos/tse/2026/250002536393.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536260",
+  "name": "Dep. Professora Bebel",
+  "fullName": "Maria Izabel Azevedo Noronha",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536260",
+   "ballotNumber": "13123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 2955086.81,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536260",
+  "photo": "/fotos/tse/2026/250002536260.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002545037",
+  "name": "Dep. Rafa Minato",
+  "fullName": "Rafael Francisco Ferraz Minatogawa",
+  "party": "MISSÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002545037",
+   "ballotNumber": "14014",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 729832.24,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002545037",
+  "photo": "/fotos/tse/2026/250002545037.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533758",
+  "name": "Dep. Rafael Saraiva",
+  "fullName": "Rafael Saraiva Gaia",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533758",
+   "ballotNumber": "44077",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 4989447.64,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533758",
+  "photo": "/fotos/tse/2026/250002533758.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540897",
+  "name": "Dep. Rafael Silva Jr",
+  "fullName": "Rafael Antonio da Silva Junior",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540897",
+   "ballotNumber": "55055",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2207578.97,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540897",
+  "photo": "/fotos/tse/2026/250002540897.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002534251",
+  "name": "Dep. Regina Nunes",
+  "fullName": "Regina Carnovale Nunes",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002534251",
+   "ballotNumber": "15115",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2163769.98,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002534251",
+  "photo": "/fotos/tse/2026/250002534251.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002534269",
+  "name": "Dep. Reinaldo Alguz",
+  "fullName": "Reinaldo de Souza Alguz",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002534269",
+   "ballotNumber": "15363",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4732595.57,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002534269",
+  "photo": "/fotos/tse/2026/250002534269.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002541864",
+  "name": "Dep. Renata Sene",
+  "fullName": "Renata Torres de Sene",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002541864",
+   "ballotNumber": "10100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 405592.78,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002541864",
+  "photo": "/fotos/tse/2026/250002541864.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002545142",
+  "name": "Dep. Ricardo França",
+  "fullName": "Ricardo Longatti França",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002545142",
+   "ballotNumber": "20100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 855875.36,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002545142",
+  "photo": "/fotos/tse/2026/250002545142.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536389",
+  "name": "Dep. Ricardo Madalena",
+  "fullName": "Ricardo Rossi Madalena",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536389",
+   "ballotNumber": "22123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1601130.51,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536389",
+  "photo": "/fotos/tse/2026/250002536389.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536361",
+  "name": "Dep. Rodrigo Ashiuchi",
+  "fullName": "Rodrigo Kenji de Souza Ashiuchi",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536361",
+   "ballotNumber": "22000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2187379.53,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536361",
+  "photo": "/fotos/tse/2026/250002536361.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536845",
+  "name": "Dep. Rodrigo Mar",
+  "fullName": "Rodrigo Francisco Silva",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536845",
+   "ballotNumber": "13644",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 270423.02,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536845",
+  "photo": "/fotos/tse/2026/250002536845.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536352",
+  "name": "Dep. Rodrigo Moraes",
+  "fullName": "Rodrigo Augusto Moraes",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536352",
+   "ballotNumber": "22411",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2075766.57,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536352",
+  "photo": "/fotos/tse/2026/250002536352.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536405",
+  "name": "Dep. Rogério Franco",
+  "fullName": "Rogério Cardoso Franco",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536405",
+   "ballotNumber": "22999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4419566.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536405",
+  "photo": "/fotos/tse/2026/250002536405.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002545156",
+  "name": "Dep. Rogerio Lins",
+  "fullName": "Rogerio Lins Wanderley",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002545156",
+   "ballotNumber": "20200",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2618052.63,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002545156",
+  "photo": "/fotos/tse/2026/250002545156.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540880",
+  "name": "Dep. Rogerio Nogueira",
+  "fullName": "Rogerio Nogueira Lopes Cruz",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540880",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 17841161.33,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540880",
+  "photo": "/fotos/tse/2026/250002540880.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536836",
+  "name": "Dep. Rômulo",
+  "fullName": "Romulo Cesar Fernandes",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536836",
+   "ballotNumber": "13789",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 499788,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536836",
+  "photo": "/fotos/tse/2026/250002536836.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533778",
+  "name": "Dep. Sargento Castro",
+  "fullName": "Nilson Castro Silva",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533778",
+   "ballotNumber": "11911",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 540000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533778",
+  "photo": "/fotos/tse/2026/250002533778.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002541873",
+  "name": "Dep. Sebastião Santos",
+  "fullName": "Sebastião dos Santos Filho",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002541873",
+   "ballotNumber": "10321",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 143026.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002541873",
+  "photo": "/fotos/tse/2026/250002541873.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002538926",
+  "name": "Dep. Sofia Favero",
+  "fullName": "Sofia Favero",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002538926",
+   "ballotNumber": "50700",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 1984.74,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002538926",
+  "photo": "/fotos/tse/2026/250002538926.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533798",
+  "name": "Dep. Solange Freitas",
+  "fullName": "Solange Cristina de Freitas",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533798",
+   "ballotNumber": "44044",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 486652.26,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533798",
+  "photo": "/fotos/tse/2026/250002533798.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002533757",
+  "name": "Dep. Telhadinha - Capitão Telhada",
+  "fullName": "Rafael Henrique Cano Telhada",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002533757",
+   "ballotNumber": "11190",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1904059.35,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002533757",
+  "photo": "/fotos/tse/2026/250002533757.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536395",
+  "name": "Dep. Tenente Coimbra",
+  "fullName": "Matheus Coimbra Martins de Aguiar",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536395",
+   "ballotNumber": "22444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 888696.7,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536395",
+  "photo": "/fotos/tse/2026/250002536395.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536814",
+  "name": "Dep. Thainara Faria",
+  "fullName": "Thainara Karoline Faria",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536814",
+   "ballotNumber": "13016",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 345236.66,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536814",
+  "photo": "/fotos/tse/2026/250002536814.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002540911",
+  "name": "Dep. Thammy Miranda",
+  "fullName": "Thammy Brito de Miranda e Silva",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002540911",
+   "ballotNumber": "55000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 6181702.14,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002540911",
+  "photo": "/fotos/tse/2026/250002540911.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536423",
+  "name": "Dep. Thiago Auricchio",
+  "fullName": "Thiago Reis Auricchio",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536423",
+   "ballotNumber": "22343",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5684784.72,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536423",
+  "photo": "/fotos/tse/2026/250002536423.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002536353",
+  "name": "Dep. Thomaz Henrique",
+  "fullName": "Thomaz Henrique Barbosa da Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002536353",
+   "ballotNumber": "22111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 16368.05,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002536353",
+  "photo": "/fotos/tse/2026/250002536353.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "sp-250002539298",
+  "name": "Dep. Valdomiro Lopes",
+  "fullName": "Valdomiro Lopes da Silva Junior",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de São Paulo (ALESP)",
+  "source": "al-sp",
+  "state": "SP",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "250002539298",
+   "ballotNumber": "40211",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3310654.01,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SP/250002539298",
+  "photo": "/fotos/tse/2026/250002539298.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

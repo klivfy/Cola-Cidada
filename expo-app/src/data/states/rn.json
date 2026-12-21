@@ -1,216 +1,156 @@
 [
  {
-  "id": "rn-200002534419",
+  "id": "rn-200001653268",
   "name": "Dep. Adjuto Dias",
-  "fullName": "Adjuto Dias Araujo Neto",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002534419",
-   "ballotNumber": "22111",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1141198.96,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002534419",
-  "photo": "/fotos/tse/2026/200002534419.jpg"
- },
- {
-  "id": "rn-200002534370",
-  "name": "Dep. Bibiano",
-  "fullName": "Josivan Bibiano de Azevedo",
+  "fullName": "Adjuto Dias de Araujo Neto",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002534370",
-   "ballotNumber": "15555",
+   "year": 2022,
+   "sq": "200001653268",
+   "ballotNumber": "15222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 286162.17,
+   "declaredAssets": 1432326.79,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002534370",
-  "photo": "/fotos/tse/2026/200002534370.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001653268",
+  "photo": "/fotos/tse/2022/200001653268.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002534421",
-  "name": "Dep. Camila Araújo",
-  "fullName": "Camila Rouse de Araujo Cabral",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002534421",
-   "ballotNumber": "22777",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 80000,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002534421",
-  "photo": "/fotos/tse/2026/200002534421.jpg"
- },
- {
-  "id": "rn-200002535730",
-  "name": "Dep. Cinthia de Allyson",
-  "fullName": "Cinthia Raquel Pinheiro da Silva",
-  "party": "UNIÃO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002535730",
-   "ballotNumber": "44444",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 75000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002535730",
-  "photo": "/fotos/tse/2026/200002535730.jpg"
- },
- {
-  "id": "rn-200002533888",
+  "id": "rn-200001604696",
   "name": "Dep. Coronel Azevedo",
-  "fullName": "Andre Luiz Vieira de Azevedo",
+  "fullName": "André Luiz Vieira de Azevedo",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002533888",
+   "year": 2022,
+   "sq": "200001604696",
    "ballotNumber": "22222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2799786.37,
+   "declaredAssets": 1163745.7,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533888",
-  "photo": "/fotos/tse/2026/200002533888.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001604696",
+  "photo": "/fotos/tse/2022/200001604696.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002538228",
+  "id": "rn-200001604203",
   "name": "Dep. Cristiane Dantas",
   "fullName": "Cristiane Bezerra de Souza Dantas",
-  "party": "PSDB",
+  "party": "SOLIDARIEDADE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002538228",
-   "ballotNumber": "45555",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 2220060.18,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002538228",
-  "photo": "/fotos/tse/2026/200002538228.jpg"
- },
- {
-  "id": "rn-200002533849",
-  "name": "Dep. Daniel Valença",
-  "fullName": "Daniel Araujo Valenca",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002533849",
-   "ballotNumber": "13111",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 861696.84,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533849",
-  "photo": "/fotos/tse/2026/200002533849.jpg"
- },
- {
-  "id": "rn-200002533863",
-  "name": "Dep. Divaneide Basílio",
-  "fullName": "Maria Divaneide Basilio",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002533863",
-   "ballotNumber": "13613",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 85596.45,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533863",
-  "photo": "/fotos/tse/2026/200002533863.jpg"
- },
- {
-  "id": "rn-200002538244",
-  "name": "Dep. Dr Gustavo Soares",
-  "fullName": "Gustavo Montenegro Soares",
-  "party": "PSDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002538244",
-   "ballotNumber": "45123",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 3409386.32,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002538244",
-  "photo": "/fotos/tse/2026/200002538244.jpg"
- },
- {
-  "id": "rn-200002534427",
-  "name": "Dep. Dr. Kerginaldo",
-  "fullName": "Kerginaldo Jácome da Costa",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002534427",
-   "ballotNumber": "22100",
+   "year": 2022,
+   "sq": "200001604203",
+   "ballotNumber": "77777",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1576596.32,
+   "declaredAssets": 804360.34,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002534427",
-  "photo": "/fotos/tse/2026/200002534427.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001604203",
+  "photo": "/fotos/tse/2022/200001604203.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002533854",
+  "id": "rn-200001603631",
+  "name": "Dep. Divaneide",
+  "fullName": "Maria Divaneide Basílio",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001603631",
+   "ballotNumber": "13613",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001603631",
+  "photo": "/fotos/tse/2022/200001603631.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001605989",
+  "name": "Dep. Dr Bernardo Amorim",
+  "fullName": "Bernardo César Carlos Belarmino de Amorim",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001605989",
+   "ballotNumber": "45000",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001605989",
+  "photo": "/fotos/tse/2022/200001605989.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001605992",
+  "name": "Dep. Dr Keginaldo Jacome",
+  "fullName": "Kerginaldo Jacome da Costa",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001605992",
+   "ballotNumber": "45100",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 1215870.64,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001605992",
+  "photo": "/fotos/tse/2022/200001605992.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001603634",
   "name": "Dep. Eudiane Macedo",
   "fullName": "Eudiane Janaina de Macedo Silva",
   "party": "PV",
@@ -218,41 +158,49 @@
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002533854",
+   "year": 2022,
+   "sq": "200001603634",
    "ballotNumber": "43666",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 2250343.05,
-   "status": "ELEITO POR QP"
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 811389.22,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533854",
-  "photo": "/fotos/tse/2026/200002533854.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001603634",
+  "photo": "/fotos/tse/2022/200001603634.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002538230",
-  "name": "Dep. Ezequiel",
-  "fullName": "Ezequiel Galvao Ferreira de Souza",
+  "id": "rn-200001606006",
+  "name": "Dep. Ezequiel Ferreira",
+  "fullName": "Ezequiel Galvão Ferreira de Souza",
   "party": "PSDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002538230",
+   "year": 2022,
+   "sq": "200001606006",
    "ballotNumber": "45678",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 4123494,
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 2901949.8,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002538230",
-  "photo": "/fotos/tse/2026/200002538230.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001606006",
+  "photo": "/fotos/tse/2022/200001606006.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002533860",
+  "id": "rn-200001603618",
   "name": "Dep. Francisco do Pt",
   "fullName": "Francisco Assis de Medeiros",
   "party": "PT",
@@ -260,41 +208,124 @@
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002533860",
+   "year": 2022,
+   "sq": "200001603618",
    "ballotNumber": "13222",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 795281.37,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 287650.68,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533860",
-  "photo": "/fotos/tse/2026/200002533860.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001603618",
+  "photo": "/fotos/tse/2022/200001603618.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002534423",
-  "name": "Dep. Gustavo Carvalho",
-  "fullName": "Gustavo Henrique Lima de Carvalho",
-  "party": "PL",
+  "id": "rn-200001605995",
+  "name": "Dep. Galeno Torquato",
+  "fullName": "José Galeno Diógenes Torquato",
+  "party": "PSDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002534423",
-   "ballotNumber": "22888",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3274093.84,
-   "status": "ELEITO POR QP"
+   "year": 2022,
+   "sq": "200001605995",
+   "ballotNumber": "45444",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 8027179.88,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002534423",
-  "photo": "/fotos/tse/2026/200002534423.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001605995",
+  "photo": "/fotos/tse/2022/200001605995.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002533862",
+  "id": "rn-200001603616",
+  "name": "Dep. George Soares",
+  "fullName": "George Montenegro Soares",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001603616",
+   "ballotNumber": "43333",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1096310.17,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001603616",
+  "photo": "/fotos/tse/2022/200001603616.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001606002",
+  "name": "Dep. Gustavo Carvalho",
+  "fullName": "Gustavo Henrique Lima de Carvalho",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001606002",
+   "ballotNumber": "45888",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 1653737.47,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001606002",
+  "photo": "/fotos/tse/2022/200001606002.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001603625",
+  "name": "Dep. Hermano Morais",
+  "fullName": "Hermano da Costa Moraes",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001603625",
+   "ballotNumber": "43100",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1045367.01,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001603625",
+  "photo": "/fotos/tse/2022/200001603625.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001603626",
   "name": "Dep. Isolda Dantas",
   "fullName": "Maria Isolda Dantas de Moura",
   "party": "PT",
@@ -302,205 +333,270 @@
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002533862",
+   "year": 2022,
+   "sq": "200001603626",
    "ballotNumber": "13123",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1021386.89,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 247350.52,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533862",
-  "photo": "/fotos/tse/2026/200002533862.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001603626",
+  "photo": "/fotos/tse/2022/200001603626.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002533853",
+  "id": "rn-200001652910",
   "name": "Dep. Ivanilson Oliveira",
-  "fullName": "Jose Ivanilson Alves de Oliveira",
-  "party": "PV",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002533853",
-   "ballotNumber": "43333",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1678957.57,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533853",
-  "photo": "/fotos/tse/2026/200002533853.jpg"
- },
- {
-  "id": "rn-200002535726",
-  "name": "Dep. Julio Cesar",
-  "fullName": "Julio Cesar Soares Camara",
-  "party": "PP",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002535726",
-   "ballotNumber": "11555",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1566581.2,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002535726",
-  "photo": "/fotos/tse/2026/200002535726.jpg"
- },
- {
-  "id": "rn-200002533861",
-  "name": "Dep. Kaline de Dr. Bernardo",
-  "fullName": "Kaline Cristiane Ferreira de Andrade Amorim",
-  "party": "PV",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002533861",
-   "ballotNumber": "43000",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 875000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533861",
-  "photo": "/fotos/tse/2026/200002533861.jpg"
- },
- {
-  "id": "rn-200002535736",
-  "name": "Dep. Kleber Rodrigues",
-  "fullName": "Kleber Geverson de Oliveira Rodrigues",
-  "party": "PP",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002535736",
-   "ballotNumber": "11999",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 4816965.47,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002535736",
-  "photo": "/fotos/tse/2026/200002535736.jpg"
- },
- {
-  "id": "rn-200002533885",
-  "name": "Dep. Luíz Eduardo",
-  "fullName": "Luiz Eduardo Bento da Silva",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002533885",
-   "ballotNumber": "22555",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1343782.02,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002533885",
-  "photo": "/fotos/tse/2026/200002533885.jpg"
- },
- {
-  "id": "rn-200002535725",
-  "name": "Dep. Neilton Diógenes",
-  "fullName": "Neilton Carlos Diogenes Magalhaes",
-  "party": "PP",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002535725",
-   "ballotNumber": "11111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 4799911.41,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002535725",
-  "photo": "/fotos/tse/2026/200002535725.jpg"
- },
- {
-  "id": "rn-200002535728",
-  "name": "Dep. Nelter Queiroz",
-  "fullName": "Nelter Lula de Queiroz Santos",
-  "party": "PP",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
-  "source": "al-rn",
-  "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "200002535728",
-   "ballotNumber": "11222",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1723166.47,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002535728",
-  "photo": "/fotos/tse/2026/200002535728.jpg"
- },
- {
-  "id": "rn-200002535734",
-  "name": "Dep. Robson Carvalho",
-  "fullName": "Robson Ricardo Machado Lima de Carvalho",
+  "fullName": "José Ivanilson Alves de Oliveira",
   "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002535734",
-   "ballotNumber": "44555",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 220000,
+   "year": 2022,
+   "sq": "200001652910",
+   "ballotNumber": "44444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1370451.9,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002535734",
-  "photo": "/fotos/tse/2026/200002535734.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001652910",
+  "photo": "/fotos/tse/2022/200001652910.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rn-200002534425",
-  "name": "Dep. Tomba Farias",
-  "fullName": "Luiz Antonio Lourenco de Farias",
+  "id": "rn-200001605999",
+  "name": "Dep. José Dias",
+  "fullName": "José Dias de Souza Martins",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001605999",
+   "ballotNumber": "45555",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 53184090.37,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001605999",
+  "photo": "/fotos/tse/2022/200001605999.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001605996",
+  "name": "Dep. Kleber Rodrigues",
+  "fullName": "Kleber Geverson de Oliveira Rodrigues",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001605996",
+   "ballotNumber": "45999",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 2043618.54,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001605996",
+  "photo": "/fotos/tse/2022/200001605996.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001604192",
+  "name": "Dep. Luiz Eduardo",
+  "fullName": "Luis Eduardo Bento da Silva",
+  "party": "SOLIDARIEDADE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001604192",
+   "ballotNumber": "77123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 845742.04,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001604192",
+  "photo": "/fotos/tse/2022/200001604192.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001604708",
+  "name": "Dep. Neilton",
+  "fullName": "Neilton Carlos Diogenes Magalhaes",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
   "source": "al-rn",
   "state": "RN",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "200002534425",
-   "ballotNumber": "22333",
+   "year": 2022,
+   "sq": "200001604708",
+   "ballotNumber": "22111",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4859921.22,
+   "declaredAssets": 1241014.33,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RN/200002534425",
-  "photo": "/fotos/tse/2026/200002534425.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001604708",
+  "photo": "/fotos/tse/2022/200001604708.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001606001",
+  "name": "Dep. Nelter Queiroz",
+  "fullName": "Nelter Lula de Queiroz Santos",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001606001",
+   "ballotNumber": "45122",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 970237.46,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001606001",
+  "photo": "/fotos/tse/2022/200001606001.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001652912",
+  "name": "Dep. Taveira Jr",
+  "fullName": "Rosano Taveira da Cunha Junior",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001652912",
+   "ballotNumber": "44100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 70000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001652912",
+  "photo": "/fotos/tse/2022/200001652912.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001604694",
+  "name": "Dep. Terezinha Maia",
+  "fullName": "Terezinha Maia de Medeiros",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001604694",
+   "ballotNumber": "22123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 276704.55,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001604694",
+  "photo": "/fotos/tse/2022/200001604694.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001605998",
+  "name": "Dep. Tomba Farias",
+  "fullName": "Luiz Antônio Lourenço de Farias",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001605998",
+   "ballotNumber": "45123",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 3132716.85,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001605998",
+  "photo": "/fotos/tse/2022/200001605998.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rn-200001605990",
+  "name": "Dep. Ubaldo Fernandes",
+  "fullName": "Ubaldo Fernandes da Silva",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Norte (ALRN)",
+  "source": "al-rn",
+  "state": "RN",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "200001605990",
+   "ballotNumber": "45222",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 388635.38,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RN/200001605990",
+  "photo": "/fotos/tse/2022/200001605990.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

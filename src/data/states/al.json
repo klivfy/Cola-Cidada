@@ -1,48 +1,131 @@
 [
  {
-  "id": "al-20002548094",
+  "id": "al-20001653517",
   "name": "Dep. Alexandre Ayres",
-  "fullName": "Cláudio Alexandre Ayres da Costa",
+  "fullName": "Claudio Alexandre Ayres da Costa",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548094",
+   "year": 2022,
+   "sq": "20001653517",
    "ballotNumber": "15151",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 5183359.54,
+   "declaredAssets": 1049333.5,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548094",
-  "photo": "/fotos/tse/2026/20002548094.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653517",
+  "photo": "/fotos/tse/2022/20001653517.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548324",
-  "name": "Dep. Antonio Albuquerque",
-  "fullName": "Antonio Ribeiro de Albuquerque",
-  "party": "UNIÃO",
+  "id": "al-20001652535",
+  "name": "Dep. Andre Silva",
+  "fullName": "Andre Luiz Pereira da Silva Filho",
+  "party": "REPUBLICANOS",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548324",
-   "ballotNumber": "44000",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 425984.22,
+   "year": 2022,
+   "sq": "20001652535",
+   "ballotNumber": "10456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 251200,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548324",
-  "photo": "/fotos/tse/2026/20002548324.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001652535",
+  "photo": "/fotos/tse/2022/20001652535.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002550917",
+  "id": "al-20001652534",
+  "name": "Dep. Antonio Albuquerque",
+  "fullName": "Antonio Ribeiro de Albuquerque",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
+  "source": "al-al",
+  "state": "AL",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "20001652534",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 728488.39,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001652534",
+  "photo": "/fotos/tse/2022/20001652534.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "al-20001653531",
+  "name": "Dep. Breno Albuquerque",
+  "fullName": "Breno Couto de Albuquerque Melo",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
+  "source": "al-al",
+  "state": "AL",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "20001653531",
+   "ballotNumber": "15777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653531",
+  "photo": "/fotos/tse/2022/20001653531.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "al-20001653525",
+  "name": "Dep. Bruno Toledo",
+  "fullName": "Bruno Albuquerque Toledo",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
+  "source": "al-al",
+  "state": "AL",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "20001653525",
+   "ballotNumber": "15155",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3718591.45,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653525",
+  "photo": "/fotos/tse/2022/20001653525.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "al-20001620174",
   "name": "Dep. Cabo Bebeto",
   "fullName": "Luiz Alberto Alves Teixeira",
   "party": "PL",
@@ -50,62 +133,74 @@
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002550917",
+   "year": 2022,
+   "sq": "20001620174",
    "ballotNumber": "22222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 362938.06,
+   "declaredAssets": 1008453.02,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002550917",
-  "photo": "/fotos/tse/2026/20002550917.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001620174",
+  "photo": "/fotos/tse/2022/20001620174.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548089",
-  "name": "Dep. Cibele Moura",
-  "fullName": "Cibele Corado de Moura Ferraz",
+  "id": "al-20001653515",
+  "name": "Dep. Carla Dantas",
+  "fullName": "Carla Dantas Lima e Silva",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548089",
+   "year": 2022,
+   "sq": "20001653515",
+   "ballotNumber": "15100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 790000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653515",
+  "photo": "/fotos/tse/2022/20001653515.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "al-20001653516",
+  "name": "Dep. Cibele Moura",
+  "fullName": "Cibele Corado de Moura",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
+  "source": "al-al",
+  "state": "AL",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "20001653516",
    "ballotNumber": "15000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1884671.75,
+   "declaredAssets": 1252982.35,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548089",
-  "photo": "/fotos/tse/2026/20002548089.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653516",
+  "photo": "/fotos/tse/2022/20001653516.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548106",
-  "name": "Dep. Cícero Cavalcante",
-  "fullName": "Cicero Cavalcanti de Araujo",
-  "party": "MDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
-  "source": "al-al",
-  "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "20002548106",
-   "ballotNumber": "15555",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 659552.99,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548106",
-  "photo": "/fotos/tse/2026/20002548106.jpg"
- },
- {
-  "id": "al-20002548326",
+  "id": "al-20001612381",
   "name": "Dep. Delegado Leonam",
   "fullName": "Leonam Pinheiro Rodrigues",
   "party": "UNIÃO",
@@ -113,62 +208,99 @@
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548326",
+   "year": 2022,
+   "sq": "20001612381",
    "ballotNumber": "44444",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1303303.88,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 870844.88,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548326",
-  "photo": "/fotos/tse/2026/20002548326.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001612381",
+  "photo": "/fotos/tse/2022/20001612381.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548095",
-  "name": "Dep. Dudu Ronalsa",
-  "fullName": "Joao Eduardo Ronalsa Martins Coelho da Paz",
+  "id": "al-20001653521",
+  "name": "Dep. Dr Wanderley",
+  "fullName": "José Wanderley Neto",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548095",
+   "year": 2022,
+   "sq": "20001653521",
+   "ballotNumber": "15678",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2814306.87,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653521",
+  "photo": "/fotos/tse/2022/20001653521.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "al-20001653527",
+  "name": "Dep. Dudu Ronalsa",
+  "fullName": "João Eduardo Martins Coelho da Paz",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
+  "source": "al-al",
+  "state": "AL",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "20001653527",
    "ballotNumber": "15333",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 620835,
+   "declaredAssets": 5979.21,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548095",
-  "photo": "/fotos/tse/2026/20002548095.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653527",
+  "photo": "/fotos/tse/2022/20001653527.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548102",
+  "id": "al-20001653514",
   "name": "Dep. Fátima Canuto",
-  "fullName": "Maria de Fatima Moreira Canuto Rocha",
+  "fullName": "Maria de Fátima Moreira Canuto Rocha",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548102",
+   "year": 2022,
+   "sq": "20001653514",
    "ballotNumber": "15500",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 376888.64,
+   "declaredAssets": 697374.64,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548102",
-  "photo": "/fotos/tse/2026/20002548102.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653514",
+  "photo": "/fotos/tse/2022/20001653514.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548338",
+  "id": "al-20001636064",
   "name": "Dep. Fernando Pereira",
   "fullName": "Fernando Soares Pereira",
   "party": "PP",
@@ -176,167 +308,174 @@
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548338",
+   "year": 2022,
+   "sq": "20001636064",
    "ballotNumber": "11000",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1350562.62,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1012340.85,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548338",
-  "photo": "/fotos/tse/2026/20002548338.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001636064",
+  "photo": "/fotos/tse/2022/20001636064.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548101",
-  "name": "Dep. Gabi Gonçalves",
-  "fullName": "Gabriela Cristina Gonçalves da Silva Cordeiro",
+  "id": "al-20001653535",
+  "name": "Dep. Flávia Cavalcante",
+  "fullName": "Flávia Maria Silva Cavalcante de Oliveira",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548101",
-   "ballotNumber": "15777",
+   "year": 2022,
+   "sq": "20001653535",
+   "ballotNumber": "15555",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 448113.78,
+   "declaredAssets": 295838.67,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548101",
-  "photo": "/fotos/tse/2026/20002548101.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653535",
+  "photo": "/fotos/tse/2022/20001653535.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548105",
-  "name": "Dep. Guilherme Lopes",
-  "fullName": "Guilherme Ressurreição Lopes",
-  "party": "MDB",
+  "id": "al-20001636046",
+  "name": "Dep. Francisco Tenorio",
+  "fullName": "Jose Francisco Cerqueira Tenorio",
+  "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548105",
-   "ballotNumber": "15888",
+   "year": 2022,
+   "sq": "20001636046",
+   "ballotNumber": "11333",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 829292.11,
+   "declaredAssets": 2820507.67,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001636046",
+  "photo": "/fotos/tse/2022/20001636046.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "al-20001636056",
+  "name": "Dep. Gabi Goncalves",
+  "fullName": "Gabriela Cristina Goncalves da Silva Cordeiro",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
+  "source": "al-al",
+  "state": "AL",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "20001636056",
+   "ballotNumber": "11789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 95759.97,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548105",
-  "photo": "/fotos/tse/2026/20002548105.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001636056",
+  "photo": "/fotos/tse/2022/20001636056.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548092",
-  "name": "Dep. Henrique Chicão",
-  "fullName": "Henrique de Carvalho Beltrão",
+  "id": "al-20001653519",
+  "name": "Dep. Gilvan Filho",
+  "fullName": "Gilvan Gomes Barros Filho",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548092",
-   "ballotNumber": "15150",
+   "year": 2022,
+   "sq": "20001653519",
+   "ballotNumber": "15222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1092594.6,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 3839420.94,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548092",
-  "photo": "/fotos/tse/2026/20002548092.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653519",
+  "photo": "/fotos/tse/2022/20001653519.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548100",
-  "name": "Dep. Hugo Wanderley",
-  "fullName": "Hugo Wanderley Caju",
+  "id": "al-20001653526",
+  "name": "Dep. Inácio Loiola",
+  "fullName": "Inácio Loiola Damasceno Freitas",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548100",
-   "ballotNumber": "15678",
+   "year": 2022,
+   "sq": "20001653526",
+   "ballotNumber": "15345",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 58265.51,
+   "declaredAssets": 215477.37,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548100",
-  "photo": "/fotos/tse/2026/20002548100.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653526",
+  "photo": "/fotos/tse/2022/20001653526.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548090",
+  "id": "al-20001612366",
   "name": "Dep. Lelo Maia",
   "fullName": "George Raposo Maia Neto",
-  "party": "MDB",
+  "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548090",
-   "ballotNumber": "15123",
+   "year": 2022,
+   "sq": "20001612366",
+   "ballotNumber": "44123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 592164.39,
+   "declaredAssets": 743286.55,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548090",
-  "photo": "/fotos/tse/2026/20002548090.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001612366",
+  "photo": "/fotos/tse/2022/20001612366.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002550946",
-  "name": "Dep. Leonardo Dias",
-  "fullName": "Leonardo da Fonseca Dias",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
-  "source": "al-al",
-  "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "20002550946",
-   "ballotNumber": "22123",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 559626.5,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002550946",
-  "photo": "/fotos/tse/2026/20002550946.jpg"
- },
- {
-  "id": "al-20002553253",
-  "name": "Dep. Lucas Barbosa",
-  "fullName": "Lucas Barbosa de Almeida Silva",
-  "party": "PSDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
-  "source": "al-al",
-  "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "20002553253",
-   "ballotNumber": "45888",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 2470449.26,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002553253",
-  "photo": "/fotos/tse/2026/20002553253.jpg"
- },
- {
-  "id": "al-20002548099",
+  "id": "al-20001653508",
   "name": "Dep. Marcelo Victor",
   "fullName": "Marcelo Victor Correia dos Santos",
   "party": "MDB",
@@ -344,104 +483,74 @@
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548099",
+   "year": 2022,
+   "sq": "20001653508",
    "ballotNumber": "15789",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 705000,
+   "declaredAssets": 454000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548099",
-  "photo": "/fotos/tse/2026/20002548099.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653508",
+  "photo": "/fotos/tse/2022/20001653508.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002540108",
+  "id": "al-20001638575",
   "name": "Dep. Marcos Barbosa",
   "fullName": "Marcos Antonio de Oliveira Barbosa",
-  "party": "PT",
+  "party": "AVANTE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002540108",
-   "ballotNumber": "13333",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1033619.85,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002540108",
-  "photo": "/fotos/tse/2026/20002540108.jpg"
- },
- {
-  "id": "al-20002548110",
-  "name": "Dep. Marcos Beltrão",
-  "fullName": "Marcos Beltrão Siqueira",
-  "party": "MDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
-  "source": "al-al",
-  "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "20002548110",
-   "ballotNumber": "15999",
+   "year": 2022,
+   "sq": "20001638575",
+   "ballotNumber": "70000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2605086.44,
+   "declaredAssets": 133872.47,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548110",
-  "photo": "/fotos/tse/2026/20002548110.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001638575",
+  "photo": "/fotos/tse/2022/20001638575.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548325",
+  "id": "al-20001612369",
   "name": "Dep. Mesaque Padilha",
   "fullName": "Mesaque da Silva Padilha",
-  "party": "PP",
+  "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548325",
-   "ballotNumber": "11444",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 321151.87,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548325",
-  "photo": "/fotos/tse/2026/20002548325.jpg"
- },
- {
-  "id": "al-20002548107",
-  "name": "Dep. Paulinho Mendonça",
-  "fullName": "Paulo Roberto Esequiel de Mendonca",
-  "party": "MDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
-  "source": "al-al",
-  "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "20002548107",
-   "ballotNumber": "15100",
+   "year": 2022,
+   "sq": "20001612369",
+   "ballotNumber": "44555",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3809206.17,
+   "declaredAssets": 191907.06,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548107",
-  "photo": "/fotos/tse/2026/20002548107.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001612369",
+  "photo": "/fotos/tse/2022/20001612369.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548091",
+  "id": "al-20001653528",
   "name": "Dep. Remi Calheiros",
   "fullName": "Remi Vasconcelos Calheiros",
   "party": "MDB",
@@ -449,20 +558,24 @@
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548091",
+   "year": 2022,
+   "sq": "20001653528",
    "ballotNumber": "15456",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2641650.96,
+   "declaredAssets": 176333.91,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548091",
-  "photo": "/fotos/tse/2026/20002548091.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653528",
+  "photo": "/fotos/tse/2022/20001653528.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548097",
+  "id": "al-20001653512",
   "name": "Dep. Ricardo Nezinho",
   "fullName": "Ricardo Pereira Melo",
   "party": "MDB",
@@ -470,41 +583,49 @@
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548097",
+   "year": 2022,
+   "sq": "20001653512",
    "ballotNumber": "15111",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4408825.84,
+   "declaredAssets": 1640716.77,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548097",
-  "photo": "/fotos/tse/2026/20002548097.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001653512",
+  "photo": "/fotos/tse/2022/20001653512.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002540121",
+  "id": "al-20001612343",
   "name": "Dep. Ronaldo Medeiros",
-  "fullName": "Jose Ronaldo Medeiros",
+  "fullName": "José Ronaldo Medeiros",
   "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002540121",
+   "year": 2022,
+   "sq": "20001612343",
    "ballotNumber": "13000",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 3522290.88,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1118729.51,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002540121",
-  "photo": "/fotos/tse/2026/20002540121.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001612343",
+  "photo": "/fotos/tse/2022/20001612343.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002548335",
+  "id": "al-20001636052",
   "name": "Dep. Rose Davino",
   "fullName": "Rosemary Miranda Davino",
   "party": "PP",
@@ -512,58 +633,45 @@
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002548335",
+   "year": 2022,
+   "sq": "20001636052",
    "ballotNumber": "11222",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 446367.66,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 351367.66,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002548335",
-  "photo": "/fotos/tse/2026/20002548335.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001636052",
+  "photo": "/fotos/tse/2022/20001636052.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "al-20002540105",
-  "name": "Dep. Teca Nelma",
-  "fullName": "Tereza Nelma Porto Viana Soares",
-  "party": "PT",
+  "id": "al-20001612347",
+  "name": "Dep. Silvio Camelo",
+  "fullName": "Silvio Rogerio Dias Camelo",
+  "party": "PV",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
   "source": "al-al",
   "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "20002540105",
-   "ballotNumber": "13444",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 444335.07,
-   "status": "ELEITO POR QP"
+   "year": 2022,
+   "sq": "20001612347",
+   "ballotNumber": "43123",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 237518.75,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002540105",
-  "photo": "/fotos/tse/2026/20002540105.jpg"
- },
- {
-  "id": "al-20002553262",
-  "name": "Dep. Tenorinho Malta",
-  "fullName": "Luiz Celso Malta Brandão Filho",
-  "party": "PSDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
-  "source": "al-al",
-  "state": "AL",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "20002553262",
-   "ballotNumber": "45123",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 590000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AL/20002553262",
-  "photo": "/fotos/tse/2026/20002553262.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/AL/20001612347",
+  "photo": "/fotos/tse/2022/20001612347.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

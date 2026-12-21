@@ -2,16 +2,18 @@ import { defaultMandate, formatDate, mandateProgress, ROLES } from '../mandate';
 
 describe('defaultMandate', () => {
   it('usa as datas oficiais de cada cargo (ciclo 2027–2031)', () => {
-    expect(defaultMandate('dep-federal')).toEqual(['2027-02-01', '2031-01-31']);
+    const before = new Date(2026, 11, 21);
+    expect(defaultMandate('dep-federal', undefined, before)).toEqual(['2023-02-01', '2027-01-31']);
     expect(defaultMandate('senador')).toEqual(['2027-02-01', '2035-01-31']);
     expect(defaultMandate('vereador')).toEqual(['2025-01-01', '2028-12-31']);
-    expect(defaultMandate('governador')).toEqual(['2027-01-06', '2031-01-05']);
+    expect(defaultMandate('governador', undefined, before)).toEqual(['2023-01-01', '2027-01-05']);
   });
 
   it('deputado estadual: posse em 1/fev/2027 em todas as UFs (inclusive SP)', () => {
-    expect(defaultMandate('dep-estadual', 'SP')).toEqual(['2027-02-01', '2031-01-31']);
-    expect(defaultMandate('dep-estadual', 'sp')?.[0]).toBe('2027-02-01');
-    expect(defaultMandate('dep-estadual', 'MG')).toEqual(['2027-02-01', '2031-01-31']);
+    const before = new Date(2026, 11, 21);
+    expect(defaultMandate('dep-estadual', 'SP', before)).toEqual(['2023-02-01', '2027-01-31']);
+    expect(defaultMandate('dep-estadual', 'sp', before)?.[0]).toBe('2023-02-01');
+    expect(defaultMandate('dep-estadual', 'MG', before)).toEqual(['2023-02-01', '2027-01-31']);
   });
 
   it('todo cargo tem rótulo; magistrados não têm mandato padrão (TSE traz biênio no JSON)', () => {

@@ -165,7 +165,7 @@ export async function loadSection(key: SectionKey, uf = ''): Promise<Politician[
       const load = STATES[uf.toLowerCase()];
       if (!load) return [];
       return remember(
-        load().map((d: any) => ({ ...d, uf: d.state || uf, roleKey: 'dep-estadual', mandate: defaultMandate('dep-estadual', d.state || uf) }))
+        load().map((d: any) => ({ ...d, uf: d.state || uf, roleKey: 'dep-estadual', mandate: d.mandate ?? defaultMandate('dep-estadual', d.state || uf) }))
       );
     }
     case 'orgaos':

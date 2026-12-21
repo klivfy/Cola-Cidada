@@ -1,0 +1,626 @@
+[
+ {
+  "id": "ac-10002544540",
+  "name": "Dep. Adailton Cruz",
+  "fullName": "Jose Adailton Cruz Pereira",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544540",
+   "ballotNumber": "44222",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 310723.45,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544540",
+  "photo": "/fotos/tse/2026/10002544540.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544522",
+  "name": "Dep. Afonso Fernandes",
+  "fullName": "Jose Afonso Vasconcelos Fernandes",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544522",
+   "ballotNumber": "44123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 508753.29,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544522",
+  "photo": "/fotos/tse/2026/10002544522.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544524",
+  "name": "Dep. André da Droga Vale",
+  "fullName": "Andre Roberto Rogerio Vale dos Santos",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544524",
+   "ballotNumber": "11444",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 850000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544524",
+  "photo": "/fotos/tse/2026/10002544524.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002534775",
+  "name": "Dep. Antonio Pedro",
+  "fullName": "Antonio Pedro Mendonça",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002534775",
+   "ballotNumber": "55456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1000000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002534775",
+  "photo": "/fotos/tse/2026/10002534775.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002545646",
+  "name": "Dep. Arlenilson Cunha",
+  "fullName": "Arlenilson Barbosa Cunha",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002545646",
+   "ballotNumber": "22333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 982244,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002545646",
+  "photo": "/fotos/tse/2026/10002545646.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002545649",
+  "name": "Dep. Chiquinho do Duda",
+  "fullName": "Francisco Umberto Prado Couto",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002545649",
+   "ballotNumber": "22133",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 42202498.53,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002545649",
+  "photo": "/fotos/tse/2026/10002545649.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544542",
+  "name": "Dep. Clodoaldo Rodrigues",
+  "fullName": "Francisco Clodoaldo de Souza Rodrigues",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544542",
+   "ballotNumber": "11555",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544542",
+  "photo": "/fotos/tse/2026/10002544542.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002536340",
+  "name": "Dep. Eduardo Ribeiro",
+  "fullName": "Eduardo Ambros Ribeiro",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002536340",
+   "ballotNumber": "10888",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3391840.2,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002536340",
+  "photo": "/fotos/tse/2026/10002536340.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544042",
+  "name": "Dep. Edvaldo Magalhães",
+  "fullName": "Edvaldo Soares de Magalhaes",
+  "party": "PCDOB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544042",
+   "ballotNumber": "65123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1991567.97,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544042",
+  "photo": "/fotos/tse/2026/10002544042.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002533980",
+  "name": "Dep. Emerson Jarude",
+  "fullName": "Emerson Oliveira Jarude Thomaz",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002533980",
+   "ballotNumber": "30000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 813206.56,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002533980",
+  "photo": "/fotos/tse/2026/10002533980.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544534",
+  "name": "Dep. Fagner Calegario",
+  "fullName": "Fagner Calegario do Nascimento",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544534",
+   "ballotNumber": "44777",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2156068.14,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544534",
+  "photo": "/fotos/tse/2026/10002544534.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002536331",
+  "name": "Dep. Gene Diniz",
+  "fullName": "Gene Glenn Diniz Andrade",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002536331",
+   "ballotNumber": "10111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 219173.77,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002536331",
+  "photo": "/fotos/tse/2026/10002536331.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002545660",
+  "name": "Dep. Gláucio Pedrosa",
+  "fullName": "Glaucio Coelho Pedrosa",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002545660",
+   "ballotNumber": "22344",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 200000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002545660",
+  "photo": "/fotos/tse/2026/10002545660.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002534784",
+  "name": "Dep. Jailson Amorim",
+  "fullName": "Jailson Pontes de Amorim",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002534784",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 800000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002534784",
+  "photo": "/fotos/tse/2026/10002534784.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544024",
+  "name": "Dep. Leôncio Castro",
+  "fullName": "Leoncio Temoteo de Castro",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544024",
+   "ballotNumber": "45444",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 470000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544024",
+  "photo": "/fotos/tse/2026/10002544024.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544532",
+  "name": "Dep. Manoel Moraes",
+  "fullName": "Manoel Moraes de Sales",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544532",
+   "ballotNumber": "11234",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1525000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544532",
+  "photo": "/fotos/tse/2026/10002544532.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002532447",
+  "name": "Dep. Marcus Alexandre",
+  "fullName": "Marcus Alexandre Medici Aguiar Viana da Silva",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002532447",
+   "ballotNumber": "15777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1038000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002532447",
+  "photo": "/fotos/tse/2026/10002532447.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544541",
+  "name": "Dep. Nicolau Júnior",
+  "fullName": "Nicolau Candido da Silva Junior",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544541",
+   "ballotNumber": "11122",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 4036578.31,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544541",
+  "photo": "/fotos/tse/2026/10002544541.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002545655",
+  "name": "Dep. Raimundo Neném",
+  "fullName": "Raimundo Nonato Ferreira da Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002545655",
+   "ballotNumber": "22555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002545655",
+  "photo": "/fotos/tse/2026/10002545655.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544519",
+  "name": "Dep. Samir Bestene",
+  "fullName": "Samir Figueiredo Bestene",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544519",
+   "ballotNumber": "11106",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 906875.44,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544519",
+  "photo": "/fotos/tse/2026/10002544519.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002536323",
+  "name": "Dep. Tadeu Hassem",
+  "fullName": "Licurgo Tadeu de Souza Hassem",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002536323",
+   "ballotNumber": "10456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 970019.58,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002536323",
+  "photo": "/fotos/tse/2026/10002536323.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002532442",
+  "name": "Dep. Tanizio Sá",
+  "fullName": "José Altanizio Taumaturgo Sá",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002532442",
+   "ballotNumber": "15555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4037791.5,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002532442",
+  "photo": "/fotos/tse/2026/10002532442.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002550669",
+  "name": "Dep. Tchê",
+  "fullName": "Jose Luis Schafer",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002550669",
+   "ballotNumber": "12123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002550669",
+  "photo": "/fotos/tse/2026/10002550669.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ac-10002544526",
+  "name": "Dep. Tio Pablo Bregense",
+  "fullName": "Pablo Thyago Bregense de Souza",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Acre (ALEAC)",
+  "source": "al-ac",
+  "state": "AC",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "10002544526",
+   "ballotNumber": "44333",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 427445.66,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/AC/10002544526",
+  "photo": "/fotos/tse/2026/10002544526.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

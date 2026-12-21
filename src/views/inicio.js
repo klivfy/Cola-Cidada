@@ -70,6 +70,7 @@ export async function render(root) {
       <div class="row page-actions">
         <button class="btn primary" id="btn-refresh"><span class="mi" aria-hidden="true">sync</span>Atualizar atividade</button>
         <a class="btn outlined" href="#/meus-politicos"><span class="mi" aria-hidden="true">bookmark_added</span>Quem acompanho</a>
+        <a class="btn outlined" href="#/agenda"><span class="mi" aria-hidden="true">calendar_month</span>Agenda</a>
       </div>
     </div>
 
@@ -149,7 +150,7 @@ export async function render(root) {
               const shown = voteDisplay(v.byPol[p.id]);
               return `
                 <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-13 u-gap-8">
-                  <b>${esc(p.name.split(' ')[0])}</b>
+                  <b>${esc(p.name)}</b>
                   <span class="xs muted">(${esc(p.party)}/${esc(p.uf)})</span>
                   <span class="vote ${shown.css}">${esc(shown.label)}</span>
                 </div>
@@ -177,7 +178,7 @@ export async function render(root) {
               const shown = voteDisplay(v.bySenator[s.id]);
               return `
                 <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-13 u-gap-8">
-                  <b>${esc(s.name.split(' ')[0])}</b>
+                  <b>${esc(s.name)}</b>
                   <span class="xs muted">(${esc(s.party)}/${esc(s.uf)})</span>
                   <span class="vote ${shown.css}">${esc(shown.label)}</span>
                 </div>
