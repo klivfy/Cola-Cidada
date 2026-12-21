@@ -69,6 +69,22 @@ export interface BudgetSummary {
   committed: number | null;
   liquidated: number | null;
   paid: number | null;
+  origem: { label: string; valor: number }[];
+  destino: { label: string; valor: number }[];
+}
+
+export interface DebtSummary {
+  periodLabel: string;
+  institution: string;
+  consolidadaAnterior: number | null;
+  consolidada: number | null;
+  liquidaAnterior: number | null;
+  liquida: number | null;
+  pctRcl: number | null;
+  pctLabel: string | null;
+  limite: number | null;
+  serie: { rotulo: string; consolidada: number | null; liquida: number | null }[];
+  composicao: { label: string; valor: number }[];
 }
 
 /** Balanço orçamentário (RREO, anexo 1): receita realizada e despesa empenhada, liquidada e paga no ano. */
@@ -87,6 +103,100 @@ export async function budgetSummary(ente: Ente): Promise<BudgetSummary | null> {
       committed: pick(items, 'TotalDespesas', 'DESPESAS EMPENHADAS ATÉ'),
       liquidated: pick(items, 'TotalDespesas', 'DESPESAS LIQUIDADAS ATÉ'),
       paid: pick(items, 'TotalDespesas', 'DESPESAS PAGAS ATÉ'),
+      origem: flowLines(items, ORIGEM, 'Até o Bimestre'),
+      destino: flowLines(items, DESTINO, 'DESPESAS PAGAS ATÉ'),
+    };
+  }
+  return null;
+}
+
+const ORIGEM: [string, string][] = [
+  ['ReceitaTributaria', 'Impostos, taxas e contribuições de melhoria'],
+  ['ReceitaDeContribuicoes', 'Contribuições'],
+  ['ReceitaPatrimonial', 'Receita patrimonial'],
+  ['ReceitaAgropecuaria', 'Receita agropecuária'],
+  ['ReceitaIndustrial', 'Receita industrial'],
+  ['ReceitaDeServicos', 'Receita de serviços'],
+  ['TransferenciasCorrentes', 'Transferências correntes recebidas'],
+  ['TransferenciasCorrentesDaUniaoEDeSuasEntidades', 'Das quais, transferências da União'],
+  ['TransferenciasCorrentesDosEstadosEDoDistritoFederalEDeSuasEntidades', 'Das quais, transferências dos estados e do Distrito Federal'],
+  ['OutrasReceitasCorrentes', 'Outras receitas correntes'],
+  ['ReceitasDeOperacoesDeCredito', 'Operações de crédito'],
+  ['OperacoesDeCreditoRefinanciamento', 'Operações de crédito para refinanciar a dívida'],
+  ['AlienacaoDeBens', 'Alienação de bens'],
+  ['TransferenciasDeCapital', 'Transferências de capital recebidas'],
+  ['TransferenciasDeCapitalDaUniaoEDeSuasEntidades', 'Das quais, transferências de capital da União'],
+  ['TransferenciasDeCapitalDosEstadosEDoDistritoFederalEDeSuasEntidades', 'Das quais, transferências de capital dos estados e do Distrito Federal'],
+  ['OutrasReceitasDeCapital', 'Outras receitas de capital'],
+  ['ReceitasIntraOrcamentariasTotal', 'Receita entre órgãos do próprio ente'],
+];
+const DESTINO: [string, string][] = [
+  ['PessoalEEncargosSociais', 'Pessoal e encargos sociais'],
+  ['JurosEEncargosDaDivida', 'Juros e encargos da dívida'],
+  ['OutrasDespesasCorrentes', 'Outras despesas correntes'],
+  ['TransferenciasAMunicipios', 'Das quais, transferências a municípios'],
+  ['TransferenciasAEstadosDistritoFederalEMunicipios', 'Das quais, transferências a estados, Distrito Federal e municípios'],
+  ['Investimentos', 'Investimentos'],
+  ['InversoesFinanceiras', 'Inversões financeiras'],
+  ['AmortizacaoDaDivida', 'Amortização da dívida'],
+  ['AmortizacaoRefinanciamentoDaDivida', 'Amortização do refinanciamento da dívida'],
+  ['DespesasIntraOrcamentariasTotal', 'Despesa entre órgãos do próprio ente'],
+];
+
+function flowLines(items: any[], defs: [string, string][], coluna: string) {
+  return defs
+    .map(([conta, label]) => ({ label, valor: pick(items, conta, coluna) }))
+    .filter((row): row is { label: string; valor: number } => typeof row.valor === 'number');
+}
+
+const DIVIDA_COMPOSICAO: [string, string][] = [
+  ['DividaMobiliaria', 'Dívida mobiliária'],
+  ['DividaContratual', 'Dívida contratual'],
+  ['RGF2EmprestimosInternos', 'Das quais, na dívida contratual: empréstimos internos'],
+  ['RGF2EmprestimosExternos', 'Das quais, na dívida contratual: empréstimos externos'],
+  ['RGF2FinanciamentosInternos', 'Das quais, na dívida contratual: financiamentos internos'],
+  ['RGF2FinanciamentosExternos', 'Das quais, na dívida contratual: financiamentos externos'],
+  ['RGF2ReestruturacaoDaDividaDeEstadosEMunicipios', 'Das quais, na dívida contratual: reestruturação da dívida de estados e municípios'],
+  ['PrecatoriosPosterioresA05052000VencidosENaoPagos', 'Precatórios vencidos e não pagos'],
+];
+
+const debtValue = (items: any[], conta: string, coluna: string) => items.find((i) => i.cod_conta === conta && i.coluna === coluna)?.valor ?? null;
+
+/** Dívida do ente no RGF Anexo 02, relatório do Executivo. */
+export async function debtSummary(ente: Ente): Promise<DebtSummary | null> {
+  for (const [year, period] of recentPeriods(3, 4)) {
+    const { items } = await getItems('rgf', {
+      an_exercicio: year, in_periodicidade: 'Q', nr_periodo: period, co_tipo_demonstrativo: 'RGF', no_anexo: 'RGF-Anexo 02',
+      co_esfera: esfera(ente), co_poder: 'E', id_ente: ente.ibge,
+    });
+    if (!items?.length) continue;
+    const col = `Até o ${period}º Quadrimestre`;
+    const liquida = debtValue(items, 'DividaConsolidadaLiquida', col);
+    const consolidada = debtValue(items, 'DividaConsolidada', col);
+    if (liquida == null && consolidada == null) continue;
+    const pctRow = items.find((i) => i.cod_conta === 'PercentualDaDCLSobreARCL' && i.coluna === col);
+    const pontos = [{ rotulo: 'Fim do ano anterior', coluna: 'SALDO DO EXERCÍCIO ANTERIOR' }];
+    for (let p = 1; p <= period; p++) pontos.push({ rotulo: `${p}º quadrimestre de ${year}`, coluna: `Até o ${p}º Quadrimestre` });
+    return {
+      periodLabel: `${period}º quadrimestre de ${year}`,
+      institution: items[0].instituicao,
+      consolidadaAnterior: debtValue(items, 'DividaConsolidada', 'SALDO DO EXERCÍCIO ANTERIOR'),
+      consolidada,
+      liquidaAnterior: debtValue(items, 'DividaConsolidadaLiquida', 'SALDO DO EXERCÍCIO ANTERIOR'),
+      liquida,
+      pctRcl: pctRow?.valor ?? null,
+      pctLabel: pctRow?.conta ?? null,
+      limite: debtValue(items, 'LimiteDefinidoPorResolucaoDoSenadoFederal', col),
+      serie: pontos
+        .map((p) => ({
+          rotulo: p.rotulo,
+          consolidada: debtValue(items, 'DividaConsolidada', p.coluna),
+          liquida: debtValue(items, 'DividaConsolidadaLiquida', p.coluna),
+        }))
+        .filter((p) => typeof p.consolidada === 'number' || typeof p.liquida === 'number'),
+      composicao: DIVIDA_COMPOSICAO
+        .map(([conta, label]) => ({ label, valor: debtValue(items, conta, col) }))
+        .filter((row): row is { label: string; valor: number } => typeof row.valor === 'number'),
     };
   }
   return null;

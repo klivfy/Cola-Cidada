@@ -55,7 +55,7 @@ Os testes de navegador bloqueiam as APIs públicas, então rodam offline e não 
 - `src/store.js` — estado no `localStorage`. **Nada é enviado a servidores** (opinião política é dado sensível, LGPD art. 5º, II).
 - `src/api.js` / `src/votes.js` — cliente da API da Câmara e cruzamento de votos nominais.
 - `src/directory.js` — diretório do Painel: carrega cada cargo (APIs da Câmara e do Senado, arquivos do TSE, Executivo e STF) no mesmo formato usado ao acompanhar.
-- `src/contas.js` — contas públicas pelo Siconfi (Tesouro Nacional): RREO (receita e despesa) e RGF (gasto com pessoal por órgão).
+- `src/contas.js` — contas públicas pelo Siconfi (Tesouro Nacional): RREO (receita, despesa, origem e destino) e RGF (pessoal por órgão e dívida do ente).
 - `src/views/` — Painel Público, Acompanhamento (Início), Quem Acompanho, Comparador, Alertas, Perfil.
 
 ## Decisões vs. protótipo original

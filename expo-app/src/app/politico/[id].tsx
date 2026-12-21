@@ -94,7 +94,7 @@ function CityEmendasBlock({ ibge }: { ibge: number }) {
       <Row label="Empenhado (reservado)" value={money(tot.e)} />
       <Row label="Pago até agora" value={money(tot.p)} />
       <Row label="Emendas" value={String(e.emendas)} />
-      <ThemedText type="small" themeColor="textSecondary">Quem mais enviou:</ThemedText>
+      <ThemedText type="small" themeColor="textSecondary">Origem: quem mais enviou</ThemedText>
       {e.autores.map((a) => (
         <Row key={a.nome} label={a.nome} value={money(a.valor)} />
       ))}
@@ -132,7 +132,7 @@ function EmendasCard({ e, name }: { e: AuthorEmendas | null; name: string }) {
       </ThemedText>
       {e.destinos.length ? (
         <View style={styles.gap}>
-          <ThemedText type="smallBold">Municípios que mais receberam</ThemedText>
+          <ThemedText type="smallBold">Destino: municípios que mais receberam</ThemedText>
           {e.destinos.map((d) => (
             <Row key={`${d.nome}${d.uf}`} label={`${d.nome}${d.uf ? ` (${d.uf})` : ''}`} value={money(d.valor)} />
           ))}
@@ -140,7 +140,7 @@ function EmendasCard({ e, name }: { e: AuthorEmendas | null; name: string }) {
       ) : null}
       {e.favorecidos.length ? (
         <View style={styles.gap}>
-          <ThemedText type="smallBold">Quem mais recebeu o dinheiro</ThemedText>
+          <ThemedText type="smallBold">Destino: quem mais recebeu o dinheiro</ThemedText>
           {e.favorecidos.map((f) => (
             <Row key={f.nome} label={f.nome} value={money(f.valor)} />
           ))}
