@@ -42,6 +42,8 @@ export type Action =
   | { type: 'addAlerts'; alerts: Alert[] }
   | { type: 'toggleSaved'; item: SavedItem }
   | { type: 'removeSaved'; id: string }
+  | { type: 'saveQuery'; queries: AppState['queries'] }
+  | { type: 'removeQuery'; id: string }
   | { type: 'setPref'; key: keyof Prefs; value: boolean }
   | { type: 'setDomicile'; state: string; city: string }
   | { type: 'replaceAll'; state: AppState }
@@ -62,7 +64,9 @@ export function reduce(state: AppState, action: Action): AppState {
         politicians: Array.isArray(action.state.politicians) ? action.state.politicians : [],
         alerts: Array.isArray(action.state.alerts) ? action.state.alerts : [],
         saved: Array.isArray(action.state.saved) ? action.state.saved : [],
-        queries: Array.isArray(action.state.queries) ? action.state.queries : [],
+        queries: Array.isArray(action.state.queries)
+          ? action.state.queries.filter((q): q is AppState['queries'][number] => !!q && typeof q.id === 'string' && typeof q.name === 'string' && !!q.filters && typeof q.filters === 'object')
+          : [],
         // preferências gravadas antes de existir uma delas: a ausente conta como ligada
         prefs: { ...defaultPrefs(), ...(action.state.prefs ?? {}) },
       };
@@ -90,6 +94,10 @@ export function reduce(state: AppState, action: Action): AppState {
         : { ...state, saved: [action.item, ...state.saved].slice(0, SAVED_LIMIT) };
     case 'removeSaved':
       return { ...state, saved: state.saved.filter((r) => r.id !== action.id) };
+    case 'saveQuery':
+      return { ...state, queries: action.queries };
+    case 'removeQuery':
+      return { ...state, queries: state.queries.filter((q) => q.id !== action.id) };
     case 'setPref':
       return { ...state, prefs: { ...state.prefs, [action.key]: action.value } };
     case 'setDomicile':

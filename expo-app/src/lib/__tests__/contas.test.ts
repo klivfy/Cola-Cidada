@@ -1,4 +1,4 @@
-import { budgetSummary, federalBodies, money, personnelSpending, recentContracts, recentPeriods, stateBodies, toContract, UNIAO } from '../contas';
+import { budgetSummary, debtSummary, federalBodies, money, personnelSpending, recentContracts, recentPeriods, stateBodies, toContract, UNIAO } from '../contas';
 import { UNITS } from '../directory';
 
 const ok = (body: unknown) => ({ ok: true, status: 200, json: async () => body });
@@ -43,6 +43,49 @@ describe('contas', () => {
     expect(r).toMatchObject({ institution: 'Governo Federal', revenue: 4e12, paid: 3.9e12 });
     expect(r?.periodLabel).toMatch(/º bimestre de \d{4}/);
     expect(urls.every((u) => u.includes('RREO-Anexo%2001') && !u.includes('+') && !/origem=https?:/.test(u))).toBe(true);
+    expect(r?.origem).toEqual([]);
+    expect(r?.destino).toEqual([]);
+  });
+
+  it('balanço separa origem da receita e destino do pago', async () => {
+    fetchMock.mockResolvedValue(
+      ok({
+        items: [
+          { instituicao: 'Governo Federal', cod_conta: 'TotalReceitas', coluna: 'Até o Bimestre (c)', valor: 4e12 },
+          { instituicao: 'Governo Federal', cod_conta: 'ReceitaTributaria', coluna: 'Até o Bimestre (c)', valor: 1e12 },
+          { instituicao: 'Governo Federal', cod_conta: 'OperacoesDeCreditoRefinanciamento', coluna: 'Até o Bimestre (c)', valor: 2e11 },
+          { instituicao: 'Governo Federal', cod_conta: 'PessoalEEncargosSociais', coluna: 'DESPESAS PAGAS ATÉ O BIMESTRE (j)', valor: 3e11 },
+          { instituicao: 'Governo Federal', cod_conta: 'AmortizacaoRefinanciamentoDaDivida', coluna: 'DESPESAS PAGAS ATÉ O BIMESTRE (j)', valor: 1e11 },
+        ],
+      })
+    );
+    const r = await budgetSummary({ kind: 'estado', ibge: 35 });
+    expect(r?.origem.map((x) => x.label)).toEqual(['Impostos, taxas e contribuições de melhoria', 'Operações de crédito para refinanciar a dívida']);
+    expect(r?.destino.map((x) => x.label)).toEqual(['Pessoal e encargos sociais', 'Amortização do refinanciamento da dívida']);
+  });
+
+  it('dívida lê o estoque, a série do ano e a composição, sem inventar limite', async () => {
+    fetchMock.mockImplementation(async (url: string) => {
+      const period = Number(new URL(url).searchParams.get('nr_periodo'));
+      const items: Record<string, unknown>[] = [
+        { instituicao: 'Governo Federal', cod_conta: 'DividaConsolidada', coluna: 'SALDO DO EXERCÍCIO ANTERIOR', valor: 10 },
+        { instituicao: 'Governo Federal', cod_conta: 'DividaConsolidadaLiquida', coluna: 'SALDO DO EXERCÍCIO ANTERIOR', valor: -1 },
+      ];
+      for (let p = 1; p <= period; p++) {
+        items.push(
+          { instituicao: 'Governo Federal', cod_conta: 'DividaConsolidada', coluna: `Até o ${p}º Quadrimestre`, valor: 10 + p },
+          { instituicao: 'Governo Federal', cod_conta: 'DividaConsolidadaLiquida', coluna: `Até o ${p}º Quadrimestre`, valor: 9 },
+          { instituicao: 'Governo Federal', conta: '% da DCL sobre a RCL (III/RCL)', cod_conta: 'PercentualDaDCLSobreARCL', coluna: `Até o ${p}º Quadrimestre`, valor: 545 },
+          { instituicao: 'Governo Federal', cod_conta: 'DividaMobiliaria', coluna: `Até o ${p}º Quadrimestre`, valor: 11 }
+        );
+      }
+      return ok({ items });
+    });
+    const r = await debtSummary(UNIAO);
+    expect(r).toMatchObject({ liquida: 9, pctRcl: 545, limite: null });
+    expect(r?.serie[0]).toMatchObject({ rotulo: 'Fim do ano anterior', consolidada: 10, liquida: -1 });
+    expect(r?.serie.at(-1)?.consolidada).toBe(r?.consolidada);
+    expect(r?.composicao).toEqual([{ label: 'Dívida mobiliária', valor: 11 }]);
   });
 
   it('pessoal: acha o órgão certo e devolve o peso na receita', async () => {

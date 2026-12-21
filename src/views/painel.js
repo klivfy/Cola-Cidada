@@ -3,7 +3,7 @@
 import { store } from '../store.js';
 import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs, loadOrcamentoUniao } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
-import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
+import { budgetSummary, debtSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { announce, esc, avatar, partyChip, ROLES, skeleton, reveal, tablist, brl, $ } from '../ui.js';
 import { creditsHtml } from '../creditos.js';
 import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
@@ -237,7 +237,36 @@ function orcamentoHtml(b, dados) {
   </div>`;
 }
 
-function accountsHtml(b, data) {
+function flowHtml(title, hint, rows) {
+  if (!rows?.length) return '';
+  return `<div class="stack u-gap-6">
+    <h3 class="sm u-fw-700">${title}</h3>
+    <p class="xs muted">${hint}</p>
+    <dl class="painel-figures">${rows.map((r) => `<div><dt>${esc(r.label)}</dt><dd><b>${money(r.valor)}</b></dd></div>`).join('')}</dl>
+  </div>`;
+}
+
+function debtHtml(debt, debtFailed) {
+  if (debtFailed) return '<p class="xs muted">Não foi possível consultar a dívida agora. O balanço acima continua valendo.</p>';
+  if (!debt) return '<p class="xs muted">O relatório de dívida deste ente não estava no Tesouro nos últimos quadrimestres.</p>';
+  const pct = (v) => (v == null ? 'não informado' : `${Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`);
+  const serie = (debt.serie || [])
+    .map((p) => `<div><dt>${esc(p.rotulo)}</dt><dd><b>${money(p.consolidada)}</b><span class="xs muted">líquida ${money(p.liquida)}</span></dd></div>`)
+    .join('');
+  return `<div class="stack u-gap-6">
+    <h3 class="sm u-fw-700">Dívida do ente</h3>
+    <p class="xs muted">Estoque da dívida, não o gasto do ano. O relatório é o do Executivo, no ${esc(debt.periodLabel)}. Fonte: Siconfi, RGF Anexo 02${debt.consultedAt ? `. Consultado em ${esc(queriedAt(debt.consultedAt))}` : ''}.</p>
+    <dl class="painel-figures">${serie}</dl>
+    ${flowHtml('De onde vem a dívida', 'Composição do estoque no quadrimestre. A soma destas linhas não precisa fechar a dívida consolidada: o relatório traz outras parcelas.', debt.composicao)}
+    <dl class="painel-figures">
+      <div><dt>${esc(debt.pctLabel || 'Dívida líquida sobre a receita corrente líquida')}</dt><dd><b>${pct(debt.pctRcl)}</b></dd></div>
+      ${debt.limite != null ? `<div><dt>Limite da resolução do Senado</dt><dd><b>${money(debt.limite)}</b></dd></div>` : ''}
+    </dl>
+    <p class="xs muted">Dívida líquida desconta caixa e haveres. Se ela cai e a dívida consolidada sobe, o caixa cresceu mais que a dívida. Valor negativo quer dizer caixa e haveres maiores que a dívida consolidada. O limite, quando o relatório o traz, está em reais.</p>
+  </div>`;
+}
+
+function accountsHtml(b, data, debt) {
   if (!data) return '<p class="sm muted">Este órgão ainda não entregou o relatório ao Tesouro nos últimos períodos.</p>';
   const rows = b.budget
     ? [
@@ -254,6 +283,9 @@ function accountsHtml(b, data) {
     <dl class="painel-figures">
       ${rows.map(([k, v, note]) => `<div><dt>${k}</dt><dd><b>${v}</b>${note ? `<span class="xs muted">${note}</span>` : ''}</dd></div>`).join('')}
     </dl>
+    ${b.budget ? flowHtml('De onde veio a receita', 'Receita arrecadada até o bimestre, pela origem declarada no balanço. Transferência recebida não é receita própria. Linha marcada “Das quais” já está dentro da linha de cima e não se soma de novo. O total do balanço continua sendo a cifra de controle: pode haver linhas menores fora desta lista.', data.origem) : ''}
+    ${b.budget ? flowHtml('Para onde foi o dinheiro pago', 'Despesa paga até o bimestre, pelo tipo de gasto. Juros e amortização são o serviço da dívida no ano, não o estoque. Linha marcada “Das quais” já está dentro da linha de cima.', data.destino) : ''}
+    ${b.budget ? debtHtml(debt, data.debtFailed) : ''}
     <p class="xs muted">${esc(data.institution)} · ${esc(data.periodLabel)}. Fonte: <a href="${SICONFI_URL}" target="_blank" rel="noopener noreferrer">Siconfi, Tesouro Nacional<span class="sr-only"> (abre em nova aba)</span></a>. Consultado em ${esc(queriedAt(data.consultedAt))}.</p>`;
 }
 
@@ -732,7 +764,15 @@ async function renderBodies(results, count, ufSel) {
           const data = b.budget
             ? await budgetSummary(b.ente)
             : await personnelSpending(b.ente, b.poder, b.match, { complete: !!b.heavy });
-          box.innerHTML = accountsHtml(b, data) + '<button class="btn outlined sm" data-refresh>Atualizar contas</button>';
+          let debt = null;
+          if (b.budget && data) {
+            try {
+              debt = await debtSummary(b.ente);
+            } catch {
+              data.debtFailed = true;
+            }
+          }
+          box.innerHTML = accountsHtml(b, data, debt) + '<button class="btn outlined sm" data-refresh>Atualizar contas</button>';
           box.dataset.loaded = '1';
           box.querySelector('[data-refresh]').onclick = () => {
             clearAccountsCache();

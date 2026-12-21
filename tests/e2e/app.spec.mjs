@@ -798,8 +798,8 @@ test.describe('fluxos', () => {
     await page.locator('[data-details]').first().click();
     await page.locator('#pol-tabs [data-tab=emendas]').click();
     await expect(page.locator('#tab-emendas')).toContainText('Emendas individuais desde 2023');
-    await expect(page.locator('#tab-emendas')).toContainText('Municípios que mais receberam');
-    await expect(page.locator('#tab-emendas')).toContainText('Quem mais recebeu o dinheiro');
+    await expect(page.locator('#tab-emendas')).toContainText('Destino: municípios que mais receberam');
+    await expect(page.locator('#tab-emendas')).toContainText('Destino: quem mais recebeu o dinheiro');
     await expect(page.locator('#tab-emendas')).toContainText('Resumo de');
     await page.keyboard.press('Escape');
     await page.locator('[data-details]').nth(1).click();

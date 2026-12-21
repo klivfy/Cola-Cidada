@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Switch, TextInput, View } from 'react-native';
 
+import { SavedQueries } from '@/components/saved-queries';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -13,6 +14,7 @@ import { disableNotifications, enableNotifications, notificationsSupported } fro
 import { useStore } from '@/lib/store';
 import type { Alert, AlertKind, Prefs } from '@/lib/types';
 import { KIND_LABELS, summarizeSince } from '@/lib/visit';
+import { alertMatches } from '@/lib/queries';
 
 const KINDS: Record<AlertKind, { label: string; link?: string }> = {
   plenario: { label: 'Plenário' },
@@ -51,14 +53,22 @@ export default function AlertasScreen() {
   const router = useRouter();
   const theme = useTheme();
   const snackbar = useSnackbar();
-  const { state, addAlerts, setPref, previousVisit, toggleSaved, removeSaved } = useStore();
-  const since = useMemo(() => summarizeSince(state.alerts, previousVisit, state.politicians), [state.alerts, state.politicians, previousVisit]);
+  const { state, addAlerts, setPref, previousVisit, feedEvents, toggleSaved, removeSaved } = useStore();
+  const [text, setText] = useState('');
+  const [person, setPerson] = useState('');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const since = useMemo(
+    () => summarizeSince(state.alerts, previousVisit, state.politicians, feedEvents),
+    [state.alerts, state.politicians, previousVisit, feedEvents]
+  );
   const [checking, setChecking] = useState(false);
   const [filter, setFilter] = useState<'all' | AlertKind>('all');
+  const filters = { kind: filter, text, person, from, to };
   const card = [styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }];
 
   const counts = (Object.keys(KINDS) as AlertKind[]).reduce((acc, k) => ({ ...acc, [k]: state.alerts.filter((a) => kindOf(a) === k).length }), {} as Record<AlertKind, number>);
-  const shown = state.alerts.filter((a) => filter === 'all' || kindOf(a) === filter);
+  const shown = state.alerts.filter((a) => alertMatches(a, filters));
 
   const check = async () => {
     setChecking(true);
@@ -103,7 +113,7 @@ export default function AlertasScreen() {
           {since.total ? (
             <>
               <ThemedText type="small">
-                {since.total} {since.total === 1 ? 'alerta encontrado' : 'alertas encontrados'}:{' '}
+                {since.total} {since.total === 1 ? 'novidade' : 'novidades'}:{' '}
                 {(Object.keys(since.byKind) as AlertKind[]).map((k) => `${since.byKind[k]} ${KIND_LABELS[k]}`).join(', ')}.
               </ThemedText>
               {since.byPerson.length ? (
@@ -113,10 +123,10 @@ export default function AlertasScreen() {
               ) : null}
             </>
           ) : (
-            <ThemedText type="small" themeColor="textSecondary">Nenhum alerta novo foi encontrado neste aparelho desde então.</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">Nenhuma novidade registrada desde então.</ThemedText>
           )}
           <ThemedText type="small" themeColor="textSecondary">
-            Só entram alertas já verificados aqui; o app não consulta o Congresso sozinho. Toque em “Verificar agora” para buscar novidades.
+            Conta os alertas já verificados neste aparelho e as votações que o Comparador mostrou e que ainda não viraram alerta. O app não consulta o Congresso sozinho. Toque em “Verificar agora” para buscar novidades.
           </ThemedText>
         </View>
       ) : null}
@@ -127,6 +137,58 @@ export default function AlertasScreen() {
           <Chip key={k} label={`${KINDS[k].label} (${counts[k]})`} on={filter === k} onPress={() => setFilter(k)} />
         ))}
       </View>
+
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        placeholder="Buscar no texto do alerta"
+        placeholderTextColor={theme.textSecondary}
+        accessibilityLabel="Buscar no texto do alerta"
+        style={[styles.input, { color: theme.text, borderColor: theme.border, backgroundColor: theme.backgroundElement }]}
+      />
+      {state.politicians.length ? (
+        <View style={styles.chips} accessibilityLabel="Filtrar por pessoa">
+          <Chip label="Todas as pessoas" on={!person} onPress={() => setPerson('')} />
+          {state.politicians.map((p) => (
+            <Chip key={p.id} label={p.name} on={person === p.id} onPress={() => setPerson(p.id)} />
+          ))}
+        </View>
+      ) : null}
+      <View style={styles.row}>
+        <TextInput
+          value={from}
+          onChangeText={setFrom}
+          placeholder="De"
+          placeholderTextColor={theme.textSecondary}
+          accessibilityLabel="Alertas a partir de"
+          autoCapitalize="none"
+          style={[styles.input, styles.flex, { color: theme.text, borderColor: theme.border, backgroundColor: theme.backgroundElement }]}
+        />
+        <TextInput
+          value={to}
+          onChangeText={setTo}
+          placeholder="Até"
+          placeholderTextColor={theme.textSecondary}
+          accessibilityLabel="Alertas até"
+          autoCapitalize="none"
+          style={[styles.input, styles.flex, { color: theme.text, borderColor: theme.border, backgroundColor: theme.backgroundElement }]}
+        />
+      </View>
+      <ThemedText type="small" themeColor="textSecondary">
+        Datas no formato AAAA-MM-DD. O histórico guarda os 200 alertas mais recentes neste aparelho. Os mais antigos saem quando chegam novos.
+      </ThemedText>
+      <SavedQueries
+        scope=""
+        read={() => filters}
+        apply={(f) => {
+          const kind = f.kind;
+          setFilter(kind === 'plenario' || kind === 'votacao' || kind === 'gasto' || kind === 'proposicao' ? kind : 'all');
+          setText(f.text || '');
+          setPerson(f.person || '');
+          setFrom(f.from || '');
+          setTo(f.to || '');
+        }}
+      />
 
       {!state.alerts.length ? (
         <View style={card}>
@@ -140,7 +202,7 @@ export default function AlertasScreen() {
         </View>
       ) : !shown.length ? (
         <ThemedText type="small" themeColor="textSecondary" accessibilityLiveRegion="polite">
-          Nenhum alerta deste tipo ainda.
+          Nenhum alerta com esses filtros.
         </ThemedText>
       ) : (
         shown.map((a) => {
@@ -174,7 +236,7 @@ export default function AlertasScreen() {
         </ThemedText>
         {!state.saved.length ? (
           <ThemedText type="small" themeColor="textSecondary">
-            Nada guardado ainda. Toque em “Guardar para ler depois” em um alerta. Os registros ficam só neste aparelho e entram no backup.
+            Nada guardado ainda. Toque em “Guardar para ler depois” em um alerta, em uma votação da Câmara ou em um contrato. Os registros ficam só neste aparelho e entram no backup.
           </ThemedText>
         ) : (
           state.saved.map((r) => (
@@ -250,5 +312,6 @@ const styles = StyleSheet.create({
   chip: { minHeight: 44, paddingHorizontal: Spacing.three, borderRadius: 22, borderWidth: 1, justifyContent: 'center' },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.two },
   savedRow: { gap: Spacing.one, paddingVertical: Spacing.one },
+  input: { minHeight: 44, borderRadius: 12, borderWidth: 1, paddingHorizontal: Spacing.three, fontSize: 16 },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, minHeight: 56 },
 });

@@ -229,7 +229,7 @@ function cityEmendasHtml(em) {
         <div><dt>Pago até agora</dt><dd>${compactBrl.format(tot.p)}</dd></div>
         <div><dt>Emendas</dt><dd>${em.emendas}</dd></div>
       </dl>
-      <span class="xs muted u-fw-700">Quem mais enviou:</span>
+      <span class="xs muted u-fw-700">Origem: quem mais enviou</span>
       <ul class="stack u-gap-6">${em.autores.map((a) => `<li class="row between sm u-bg-s2 u-p-6-12 u-br-r-sm"><span class="muted truncate u-maxw-240">${esc(a.nome)}</span><b>${compactBrl.format(a.valor)}</b></li>`).join('')}</ul>
       <p class="xs muted">Fonte: Portal da Transparência (CGU), resumo de ${fmtDate(em.geradoEm)}.</p>
     </div>`;
@@ -262,8 +262,8 @@ function emendasHtml(e) {
       })
       .join('')}
     <p class="sm">${e.emendas} emendas no período${e.especial ? `, ${brl(e.especial)} delas em transferências especiais (as "emendas Pix", que vão direto ao caixa do município)` : ''}.</p>
-    ${list(e.destinos, 'Municípios que mais receberam')}
-    ${list(e.favorecidos, 'Quem mais recebeu o dinheiro')}
+    ${list(e.destinos, 'Destino: municípios que mais receberam')}
+    ${list(e.favorecidos, 'Destino: quem mais recebeu o dinheiro')}
     <p class="xs muted">Fonte: <a href="https://portaldatransparencia.gov.br/emendas" target="_blank" rel="noopener noreferrer">Portal da Transparência (CGU)<span class="sr-only"> (abre em nova aba)</span></a>.
     Valores desde ${e.desde}; o pago inclui restos a pagar de anos anteriores. O parlamentar é ligado pelo nome parlamentar, e o resumo é gerado de tempos em tempos.</p>`;
 }
