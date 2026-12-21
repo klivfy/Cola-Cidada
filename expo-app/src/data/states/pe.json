@@ -1,132 +1,106 @@
 [
  {
-  "id": "pe-170002539230",
+  "id": "pe-170001619693",
   "name": "Dep. Abimael Santos",
-  "fullName": "Abimael dos Santos Pereira Leal",
+  "fullName": "Abimael dos Santos Pereira",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002539230",
-   "ballotNumber": "22622",
+   "year": 2022,
+   "sq": "170001619693",
+   "ballotNumber": "22010",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 682000,
+   "declaredAssets": 100000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002539230",
-  "photo": "/fotos/tse/2026/170002539230.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001619693",
+  "photo": "/fotos/tse/2022/170001619693.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002543728",
+  "id": "pe-170001618735",
   "name": "Dep. Adalto Santos",
-  "fullName": "Jose Adalto dos Santos",
+  "fullName": "José Adalto dos Santos",
   "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002543728",
+   "year": 2022,
+   "sq": "170001618735",
    "ballotNumber": "11000",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 990000,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 770000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002543728",
-  "photo": "/fotos/tse/2026/170002543728.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618735",
+  "photo": "/fotos/tse/2022/170001618735.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002540368",
+  "id": "pe-170001620371",
   "name": "Dep. Aglailson Victor",
-  "fullName": "Victor Moraes Queralvares Glaser",
-  "party": "PSD",
+  "fullName": "Victor Moraes Queralvares",
+  "party": "PSB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002540368",
-   "ballotNumber": "55444",
+   "year": 2022,
+   "sq": "170001620371",
+   "ballotNumber": "40123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3478627.89,
+   "declaredAssets": 1247634.48,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540368",
-  "photo": "/fotos/tse/2026/170002540368.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620371",
+  "photo": "/fotos/tse/2022/170001620371.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002535809",
-  "name": "Dep. Álvaro Porto",
-  "fullName": "Álvaro Porto de Barros",
-  "party": "MDB",
+  "id": "pe-170001605464",
+  "name": "Dep. Alvaro Porto",
+  "fullName": "Alvaro Porto de Barros",
+  "party": "PSDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002535809",
-   "ballotNumber": "15000",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3132199.96,
+   "year": 2022,
+   "sq": "170001605464",
+   "ballotNumber": "45000",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 2537199.96,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002535809",
-  "photo": "/fotos/tse/2026/170002535809.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001605464",
+  "photo": "/fotos/tse/2022/170001605464.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002539476",
-  "name": "Dep. André Ferreira",
-  "fullName": "André Ferreira Rodrigues",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002539476",
-   "ballotNumber": "22222",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2539007.53,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002539476",
-  "photo": "/fotos/tse/2026/170002539476.jpg"
- },
- {
-  "id": "pe-170002540372",
-  "name": "Dep. Andréa Medeiros",
-  "fullName": "Andrea Maria Ventura de Medeiros",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002540372",
-   "ballotNumber": "55655",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": null,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540372",
-  "photo": "/fotos/tse/2026/170002540372.jpg"
- },
- {
-  "id": "pe-170002543757",
+  "id": "pe-170001609285",
   "name": "Dep. Antonio Coelho",
   "fullName": "Antonio de Souza Leao Coelho",
   "party": "UNIÃO",
@@ -134,230 +108,249 @@
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002543757",
+   "year": 2022,
+   "sq": "170001609285",
    "ballotNumber": "44000",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 15089265.66,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1111085.36,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002543757",
-  "photo": "/fotos/tse/2026/170002543757.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001609285",
+  "photo": "/fotos/tse/2022/170001609285.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002540355",
+  "id": "pe-170001618738",
   "name": "Dep. Antonio Moraes",
   "fullName": "Antonio de Morais Andrade Neto",
-  "party": "PSD",
+  "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002540355",
-   "ballotNumber": "55100",
+   "year": 2022,
+   "sq": "170001618738",
+   "ballotNumber": "11200",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 5535533.38,
+   "declaredAssets": 1784143.73,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540355",
-  "photo": "/fotos/tse/2026/170002540355.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618738",
+  "photo": "/fotos/tse/2022/170001618738.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002542909",
-  "name": "Dep. Batista Cabral",
-  "fullName": "João Batista Cabral da Rocha",
-  "party": "PSB",
+  "id": "pe-170001609297",
+  "name": "Dep. Chaparral",
+  "fullName": "Cléber José de Aguiar da Silva",
+  "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002542909",
-   "ballotNumber": "40640",
+   "year": 2022,
+   "sq": "170001609297",
+   "ballotNumber": "44222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4201472.57,
+   "declaredAssets": 728116.54,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542909",
-  "photo": "/fotos/tse/2026/170002542909.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001609297",
+  "photo": "/fotos/tse/2022/170001609297.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002533341",
-  "name": "Dep. Breno Araújo",
-  "fullName": "Breno Ivson Lima Araújo",
-  "party": "PT",
+  "id": "pe-170001618756",
+  "name": "Dep. Claudiano Filho",
+  "fullName": "Claudiano Ferreira Martins Filho",
+  "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002533341",
-   "ballotNumber": "13333",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 99052.52,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533341",
-  "photo": "/fotos/tse/2026/170002533341.jpg"
- },
- {
-  "id": "pe-170002542417",
-  "name": "Dep. Bruno Marques",
-  "fullName": "Bruno Matheus Carvalho Marques",
-  "party": "PSB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002542417",
-   "ballotNumber": "40111",
+   "year": 2022,
+   "sq": "170001618756",
+   "ballotNumber": "11555",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 859218.09,
+   "declaredAssets": 88362.7,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542417",
-  "photo": "/fotos/tse/2026/170002542417.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618756",
+  "photo": "/fotos/tse/2022/170001618756.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002542424",
-  "name": "Dep. Cayo Albino",
-  "fullName": "Cayo Filipe Oliveira Albino",
-  "party": "PSB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002542424",
-   "ballotNumber": "40400",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 248195.06,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542424",
-  "photo": "/fotos/tse/2026/170002542424.jpg"
- },
- {
-  "id": "pe-170002539474",
-  "name": "Dep. Coronel Feitosa",
+  "id": "pe-170001619685",
+  "name": "Dep. Coronel Alberto Feitosa",
   "fullName": "Alberto Jorge do Nascimento Feitosa",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002539474",
-   "ballotNumber": "22022",
+   "year": 2022,
+   "sq": "170001619685",
+   "ballotNumber": "22222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2758825.59,
+   "declaredAssets": 2461864.82,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002539474",
-  "photo": "/fotos/tse/2026/170002539474.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001619685",
+  "photo": "/fotos/tse/2022/170001619685.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002533345",
+  "id": "pe-170001618395",
   "name": "Dep. Dani Portela",
   "fullName": "Danielle Gondim Portela",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001618395",
+   "ballotNumber": "50000",
+   "coalition": "PSOL/REDE",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618395",
+  "photo": "/fotos/tse/2022/170001618395.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001620384",
+  "name": "Dep. Dannilo Godoy",
+  "fullName": "Dannilo Cavalcante Vieira",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001620384",
+   "ballotNumber": "40234",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620384",
+  "photo": "/fotos/tse/2022/170001620384.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001605482",
+  "name": "Dep. Debora Almeida",
+  "fullName": "Debora Luzinete de Almeida Severo",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001605482",
+   "ballotNumber": "45555",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 925008.19,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001605482",
+  "photo": "/fotos/tse/2022/170001605482.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001620397",
+  "name": "Dep. Delegada Gleide Angelo",
+  "fullName": "Gleide Nascimento Angelo",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001620397",
+   "ballotNumber": "40190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 115786.35,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620397",
+  "photo": "/fotos/tse/2022/170001620397.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001608977",
+  "name": "Dep. Doriel",
+  "fullName": "Doriel Saturnino de Barros",
   "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002533345",
-   "ballotNumber": "13000",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 96922,
+   "year": 2022,
+   "sq": "170001608977",
+   "ballotNumber": "13123",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1110919.76,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533345",
-  "photo": "/fotos/tse/2026/170002533345.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001608977",
+  "photo": "/fotos/tse/2022/170001608977.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002543726",
-  "name": "Dep. Dannilo Godoy",
-  "fullName": "Dannilo Cavalcante Vieira",
-  "party": "PP",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002543726",
-   "ballotNumber": "11234",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 19964.11,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002543726",
-  "photo": "/fotos/tse/2026/170002543726.jpg"
- },
- {
-  "id": "pe-170002540370",
-  "name": "Dep. Débora Almeida",
-  "fullName": "Debora Luzinete de Almeida Severo",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002540370",
-   "ballotNumber": "55888",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1027644.26,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540370",
-  "photo": "/fotos/tse/2026/170002540370.jpg"
- },
- {
-  "id": "pe-170002535821",
-  "name": "Dep. Emerson Freitas",
-  "fullName": "Emerson Jhuan Pereira do Nascimento",
-  "party": "MDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002535821",
-   "ballotNumber": "15001",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": null,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002535821",
-  "photo": "/fotos/tse/2026/170002535821.jpg"
- },
- {
-  "id": "pe-170002542425",
+  "id": "pe-170001620394",
   "name": "Dep. Eriberto Filho",
   "fullName": "Eriberto Gabriel Acioli Medeiros",
   "party": "PSB",
@@ -365,83 +358,74 @@
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002542425",
+   "year": 2022,
+   "sq": "170001620394",
    "ballotNumber": "40444",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1865646.95,
+   "declaredAssets": 654605.5,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542425",
-  "photo": "/fotos/tse/2026/170002542425.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620394",
+  "photo": "/fotos/tse/2022/170001620394.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002540389",
-  "name": "Dep. Fábio Aragão",
-  "fullName": "Fabio Queiroz Aragao",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002540389",
-   "ballotNumber": "55777",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1698650,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540389",
-  "photo": "/fotos/tse/2026/170002540389.jpg"
- },
- {
-  "id": "pe-170002535176",
+  "id": "pe-170001610750",
   "name": "Dep. Fabrizio Ferraz",
-  "fullName": "Fabrizio Dario de Sa Ferraz",
-  "party": "PODE",
+  "fullName": "Fabrizio Dario de Sá Ferraz",
+  "party": "SOLIDARIEDADE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002535176",
-   "ballotNumber": "20111",
+   "year": 2022,
+   "sq": "170001610750",
+   "ballotNumber": "77111",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2121423.61,
+   "declaredAssets": 1298559.3,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002535176",
-  "photo": "/fotos/tse/2026/170002535176.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001610750",
+  "photo": "/fotos/tse/2022/170001610750.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002543747",
+  "id": "pe-170001620376",
   "name": "Dep. France Hacker",
   "fullName": "Franz Araujo Hacker",
-  "party": "PP",
+  "party": "PSB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002543747",
-   "ballotNumber": "11789",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 282400,
+   "year": 2022,
+   "sq": "170001620376",
+   "ballotNumber": "40789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 285056.47,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002543747",
-  "photo": "/fotos/tse/2026/170002543747.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620376",
+  "photo": "/fotos/tse/2022/170001620376.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002542422",
+  "id": "pe-170001620393",
   "name": "Dep. Francismar",
   "fullName": "Francismar Mendes Pontes",
   "party": "PSB",
@@ -449,146 +433,174 @@
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002542422",
+   "year": 2022,
+   "sq": "170001620393",
    "ballotNumber": "40654",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4449641.84,
+   "declaredAssets": 1998761.48,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542422",
-  "photo": "/fotos/tse/2026/170002542422.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620393",
+  "photo": "/fotos/tse/2022/170001620393.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002535197",
-  "name": "Dep. Gilson Machado Filho",
-  "fullName": "Gilson Machado Guimarães",
-  "party": "PODE",
+  "id": "pe-170001608972",
+  "name": "Dep. Gilmar Junior",
+  "fullName": "José Gilmar Costa de Souza Junior",
+  "party": "PV",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002535197",
-   "ballotNumber": "20222",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 916034.91,
+   "year": 2022,
+   "sq": "170001608972",
+   "ballotNumber": "43333",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 538800,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002535197",
-  "photo": "/fotos/tse/2026/170002535197.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001608972",
+  "photo": "/fotos/tse/2022/170001608972.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002543759",
-  "name": "Dep. Gleide Ângelo",
-  "fullName": "Gleide Nascimento Ângelo",
+  "id": "pe-170001610732",
+  "name": "Dep. Gustavo Gouveia",
+  "fullName": "Gustavo Fuchs Campos Gouveia",
+  "party": "SOLIDARIEDADE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001610732",
+   "ballotNumber": "77555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 591340.26,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001610732",
+  "photo": "/fotos/tse/2022/170001610732.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001618759",
+  "name": "Dep. Henrique Queiroz Filho",
+  "fullName": "Henrique Jose Queiroz Costa Filho",
   "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002543759",
-   "ballotNumber": "11111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 266352.27,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002543759",
-  "photo": "/fotos/tse/2026/170002543759.jpg"
- },
- {
-  "id": "pe-170002535184",
-  "name": "Dep. Gustavo Gouveia",
-  "fullName": "Gustavo Fuchs Campos Gouveia",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002535184",
-   "ballotNumber": "20200",
+   "year": 2022,
+   "sq": "170001618759",
+   "ballotNumber": "11777",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4408845.34,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002535184",
-  "photo": "/fotos/tse/2026/170002535184.jpg"
- },
- {
-  "id": "pe-170002540373",
-  "name": "Dep. Janjão",
-  "fullName": "João Francisco da Silva Neto",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002540373",
-   "ballotNumber": "55222",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 846727.55,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540373",
-  "photo": "/fotos/tse/2026/170002540373.jpg"
- },
- {
-  "id": "pe-170002540374",
-  "name": "Dep. Jarbas Filho",
-  "fullName": "Jarbas de Andrade Vasconcelos Filho",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002540374",
-   "ballotNumber": "55232",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 365291.39,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540374",
-  "photo": "/fotos/tse/2026/170002540374.jpg"
- },
- {
-  "id": "pe-170002535172",
-  "name": "Dep. Jeferson Timóteo",
-  "fullName": "Jeferson Timoteo de Lima",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002535172",
-   "ballotNumber": "20000",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 954881.62,
+   "declaredAssets": 515733.44,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002535172",
-  "photo": "/fotos/tse/2026/170002535172.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618759",
+  "photo": "/fotos/tse/2022/170001618759.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002533339",
+  "id": "pe-170001605490",
+  "name": "Dep. Izaias Regis",
+  "fullName": "Izaias Regis Neto",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001605490",
+   "ballotNumber": "45678",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 36829.65,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001605490",
+  "photo": "/fotos/tse/2022/170001605490.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001620402",
+  "name": "Dep. Jarbas Filho",
+  "fullName": "Jarbas de Andrade Vasconcelos Filho",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001620402",
+   "ballotNumber": "40156",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 195507.28,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620402",
+  "photo": "/fotos/tse/2022/170001620402.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001618730",
+  "name": "Dep. Jeferson Timóteo",
+  "fullName": "Jeferson Timóteo de Lima",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001618730",
+   "ballotNumber": "11011",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 903100,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618730",
+  "photo": "/fotos/tse/2022/170001618730.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001608974",
   "name": "Dep. João de Nadegi",
   "fullName": "João Victor Queiroz do Nascimento",
   "party": "PV",
@@ -596,83 +608,99 @@
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002533339",
+   "year": 2022,
+   "sq": "170001608974",
    "ballotNumber": "43643",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 3710125.47,
-   "status": "ELEITO POR QP"
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 420946.16,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533339",
-  "photo": "/fotos/tse/2026/170002533339.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001608974",
+  "photo": "/fotos/tse/2022/170001608974.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002533347",
-  "name": "Dep. João Paulo Costa",
-  "fullName": "João Paulo da Costa Cavalcanti",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002533347",
-   "ballotNumber": "13444",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 3291620.85,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533347",
-  "photo": "/fotos/tse/2026/170002533347.jpg"
- },
- {
-  "id": "pe-170002533338",
-  "name": "Dep. João Paulo do Pt",
+  "id": "pe-170001608984",
+  "name": "Dep. João Paulo",
   "fullName": "João Paulo Lima e Silva",
   "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002533338",
+   "year": 2022,
+   "sq": "170001608984",
    "ballotNumber": "13113",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1774297.24,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 2195507.24,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533338",
-  "photo": "/fotos/tse/2026/170002533338.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001608984",
+  "photo": "/fotos/tse/2022/170001608984.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002540375",
-  "name": "Dep. Joãozinho Tenório",
-  "fullName": "João Tenorio Vaz Cavalcanti Junior",
-  "party": "PSD",
+  "id": "pe-170001608952",
+  "name": "Dep. João Paulo Costa",
+  "fullName": "João Paulo da Costa Cavalcanti",
+  "party": "PC do B",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002540375",
-   "ballotNumber": "55555",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1879278.62,
+   "year": 2022,
+   "sq": "170001608952",
+   "ballotNumber": "65123",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1489480.95,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540375",
-  "photo": "/fotos/tse/2026/170002540375.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001608952",
+  "photo": "/fotos/tse/2022/170001608952.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002533346",
+  "id": "pe-170001609868",
+  "name": "Dep. Joãozinho Tenório",
+  "fullName": "João Tenório Vaz Cavalcanti Júnior",
+  "party": "PATRIOTA",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001609868",
+   "ballotNumber": "51555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1288145.64,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001609868",
+  "photo": "/fotos/tse/2022/170001609868.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001608973",
   "name": "Dep. Joaquim Lira",
   "fullName": "Joaquim Elias Carneiro de Lira",
   "party": "PV",
@@ -680,41 +708,74 @@
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002533346",
+   "year": 2022,
+   "sq": "170001608973",
    "ballotNumber": "43555",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1252522.68,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 2857511.35,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533346",
-  "photo": "/fotos/tse/2026/170002533346.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001608973",
+  "photo": "/fotos/tse/2022/170001608973.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002532386",
-  "name": "Dep. Jobson Almeida",
-  "fullName": "Jobson Almeida Lima",
-  "party": "REPUBLICANOS",
+  "id": "pe-170001619707",
+  "name": "Dep. Joel da Harpa",
+  "fullName": "Joel Maurino do Carmo",
+  "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002532386",
-   "ballotNumber": "10000",
+   "year": 2022,
+   "sq": "170001619707",
+   "ballotNumber": "22300",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 203385.13,
+   "declaredAssets": 1709257.12,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002532386",
-  "photo": "/fotos/tse/2026/170002532386.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001619707",
+  "photo": "/fotos/tse/2022/170001619707.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002543751",
+  "id": "pe-170001620399",
+  "name": "Dep. José Patriota",
+  "fullName": "Jose Coimbra Patriota Filho",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001620399",
+   "ballotNumber": "40413",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 639460.45,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620399",
+  "photo": "/fotos/tse/2022/170001620399.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001618737",
   "name": "Dep. Kaio Maniçoba",
   "fullName": "Kaio Cesar de Moura Maniçoba Novaes Ferraz",
   "party": "PP",
@@ -722,167 +783,199 @@
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002543751",
+   "year": 2022,
+   "sq": "170001618737",
    "ballotNumber": "11444",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 913951.26,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1460000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002543751",
-  "photo": "/fotos/tse/2026/170002543751.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618737",
+  "photo": "/fotos/tse/2022/170001618737.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002533335",
-  "name": "Dep. Lara Santana",
-  "fullName": "Lara de Oliveira Santana",
-  "party": "PV",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002533335",
-   "ballotNumber": "43456",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 331396.2,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533335",
-  "photo": "/fotos/tse/2026/170002533335.jpg"
- },
- {
-  "id": "pe-170002535207",
+  "id": "pe-170001610741",
   "name": "Dep. Luciano Duque",
   "fullName": "Luciano Duque de Godoy Sousa",
-  "party": "PODE",
+  "party": "SOLIDARIEDADE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002535207",
-   "ballotNumber": "20120",
+   "year": 2022,
+   "sq": "170001610741",
+   "ballotNumber": "77123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 615629.2,
+   "declaredAssets": null,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002535207",
-  "photo": "/fotos/tse/2026/170002535207.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001610741",
+  "photo": "/fotos/tse/2022/170001610741.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002542896",
-  "name": "Dep. Maria Arraes",
-  "fullName": "Maria Leal Arraes de Alencar Fortaleza",
-  "party": "PSB",
+  "id": "pe-170001610753",
+  "name": "Dep. Lula Cabral",
+  "fullName": "Luiz Cabral de Oliveira Filho",
+  "party": "SOLIDARIEDADE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002542896",
-   "ballotNumber": "40140",
+   "year": 2022,
+   "sq": "170001610753",
+   "ballotNumber": "77777",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 736174.82,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542896",
-  "photo": "/fotos/tse/2026/170002542896.jpg"
- },
- {
-  "id": "pe-170002543737",
-  "name": "Dep. Pastor Júnior Tércio",
-  "fullName": "Jose Ivanildo de Moura Júnior",
-  "party": "PP",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002543737",
-   "ballotNumber": "11222",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 2369061.97,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002543737",
-  "photo": "/fotos/tse/2026/170002543737.jpg"
- },
- {
-  "id": "pe-170002533350",
-  "name": "Dep. Professora Ivete Caetano",
-  "fullName": "Ivete Caetano de Oliveira",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002533350",
-   "ballotNumber": "13613",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 340000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533350",
-  "photo": "/fotos/tse/2026/170002533350.jpg"
- },
- {
-  "id": "pe-170002532296",
-  "name": "Dep. Renato Antunes",
-  "fullName": "Paulo Renato Antunes Guimaraes",
-  "party": "NOVO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002532296",
-   "ballotNumber": "30630",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2868922.55,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002532296",
-  "photo": "/fotos/tse/2026/170002532296.jpg"
- },
- {
-  "id": "pe-170002543723",
-  "name": "Dep. Roberta Arraes",
-  "fullName": "Roberta Macedo Bertino Arraes",
-  "party": "PP",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002543723",
-   "ballotNumber": "11511",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 499.07,
+   "declaredAssets": 5908000,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002543723",
-  "photo": "/fotos/tse/2026/170002543723.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001610753",
+  "photo": "/fotos/tse/2022/170001610753.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002542912",
+  "id": "pe-170001595443",
+  "name": "Dep. Mario Ricardo",
+  "fullName": "Mario Ricardo Santos de Lima",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001595443",
+   "ballotNumber": "10610",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2602963.28,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001595443",
+  "photo": "/fotos/tse/2022/170001595443.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001619691",
+  "name": "Dep. Nino de Enoque",
+  "fullName": "Enoque Ferreira da Costa Júnior",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001619691",
+   "ballotNumber": "22700",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 711041.18,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001619691",
+  "photo": "/fotos/tse/2022/170001619691.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001618728",
+  "name": "Dep. Pastor Cleiton Collins",
+  "fullName": "Cleiton Gonçalves da Silva",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001618728",
+   "ballotNumber": "11611",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1025000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618728",
+  "photo": "/fotos/tse/2022/170001618728.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001618752",
+  "name": "Dep. Pastor Junior Tercio",
+  "fullName": "José Ivanildo de Moura Junior",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001618752",
+   "ballotNumber": "11222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1028695.88,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001618752",
+  "photo": "/fotos/tse/2022/170001618752.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001619710",
+  "name": "Dep. Renato Antunes",
+  "fullName": "Paulo Renato Antunes Guimarães",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001619710",
+   "ballotNumber": "22622",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 823390,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001619710",
+  "photo": "/fotos/tse/2022/170001619710.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001620383",
   "name": "Dep. Rodrigo Farias",
   "fullName": "Rodrigo Mota de Farias",
   "party": "PSB",
@@ -890,62 +983,124 @@
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002542912",
-   "ballotNumber": "40123",
+   "year": 2022,
+   "sq": "170001620383",
+   "ballotNumber": "40540",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1693930.7,
+   "declaredAssets": null,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542912",
-  "photo": "/fotos/tse/2026/170002542912.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620383",
+  "photo": "/fotos/tse/2022/170001620383.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002542899",
-  "name": "Dep. Romerinho Jatobá",
-  "fullName": "Romero Jatobá Cavalcanti Neto",
+  "id": "pe-170001620381",
+  "name": "Dep. Rodrigo Novaes",
+  "fullName": "Rodrigo Cavalcanti Novaes",
   "party": "PSB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002542899",
+   "year": 2022,
+   "sq": "170001620381",
    "ballotNumber": "40555",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2886433.67,
+   "declaredAssets": 1532409.57,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542899",
-  "photo": "/fotos/tse/2026/170002542899.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620381",
+  "photo": "/fotos/tse/2022/170001620381.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002541232",
-  "name": "Dep. Sebastião Oliveira",
-  "fullName": "Sebastião Ignacio de Oliveira Junior",
-  "party": "AVANTE",
+  "id": "pe-170001609265",
+  "name": "Dep. Romero",
+  "fullName": "Romero Lima Bezerra de Albuquerque",
+  "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002541232",
-   "ballotNumber": "70123",
+   "year": 2022,
+   "sq": "170001609265",
+   "ballotNumber": "44444",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2549667.64,
+   "declaredAssets": 323636.26,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002541232",
-  "photo": "/fotos/tse/2026/170002541232.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001609265",
+  "photo": "/fotos/tse/2022/170001609265.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002542418",
+  "id": "pe-170001609264",
+  "name": "Dep. Romero Sales Filho",
+  "fullName": "Romero Antonio Raposo Sales Filho",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001609264",
+   "ballotNumber": "44123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 112141.56,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001609264",
+  "photo": "/fotos/tse/2022/170001609264.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001608960",
+  "name": "Dep. Rosa Amorim",
+  "fullName": "Rosa Karina Souza de Amorim",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001608960",
+   "ballotNumber": "13100",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001608960",
+  "photo": "/fotos/tse/2022/170001608960.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001620380",
   "name": "Dep. Sileno",
   "fullName": "Sileno Sousa Guedes",
   "party": "PSB",
@@ -953,79 +1108,120 @@
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002542418",
+   "year": 2022,
+   "sq": "170001620380",
    "ballotNumber": "40040",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2606351.46,
+   "declaredAssets": 2089000,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002542418",
-  "photo": "/fotos/tse/2026/170002542418.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620380",
+  "photo": "/fotos/tse/2022/170001620380.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002533353",
-  "name": "Dep. Vini Castello",
-  "fullName": "Vinícius Nascimento dos Santos",
-  "party": "PCDOB",
+  "id": "pe-170001620379",
+  "name": "Dep. Simone Santana",
+  "fullName": "Simone Alice de Oliveira Santana",
+  "party": "PSB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002533353",
-   "ballotNumber": "65013",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 143258.97,
+   "year": 2022,
+   "sq": "170001620379",
+   "ballotNumber": "40456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2203455.98,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002533353",
-  "photo": "/fotos/tse/2026/170002533353.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620379",
+  "photo": "/fotos/tse/2022/170001620379.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "pe-170002535174",
-  "name": "Dep. Wanderson Florencio",
-  "fullName": "Wanderson Sobral Florêncio",
-  "party": "PODE",
+  "id": "pe-170001609284",
+  "name": "Dep. Socorro Pimentel",
+  "fullName": "Maria do Socorro Holanda Muniz Falcão do Espirito Santo",
+  "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
   "source": "al-pe",
   "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "170002535174",
-   "ballotNumber": "20555",
+   "year": 2022,
+   "sq": "170001609284",
+   "ballotNumber": "44111",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1605373.89,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002535174",
-  "photo": "/fotos/tse/2026/170002535174.jpg"
- },
- {
-  "id": "pe-170002540379",
-  "name": "Dep. Zé de Irmã Teca",
-  "fullName": "José Bezerra Tenório Filho",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
-  "source": "al-pe",
-  "state": "PE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "170002540379",
-   "ballotNumber": "55333",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 735797.28,
+   "declaredAssets": 781628.36,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PE/170002540379",
-  "photo": "/fotos/tse/2026/170002540379.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001609284",
+  "photo": "/fotos/tse/2022/170001609284.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001620382",
+  "name": "Dep. Waldemar Borges",
+  "fullName": "Waldemar Alberto Borges Rodrigues Neto",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001620382",
+   "ballotNumber": "40640",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 436109,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001620382",
+  "photo": "/fotos/tse/2022/170001620382.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "pe-170001595431",
+  "name": "Dep. William Brigido",
+  "fullName": "William dos Santos Brigido",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Pernambuco (ALEPE)",
+  "source": "al-pe",
+  "state": "PE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "170001595431",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 132699.05,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/PE/170001595431",
+  "photo": "/fotos/tse/2022/170001595431.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

@@ -1,6 +1,31 @@
 [
  {
-  "id": "to-270002546680",
+  "id": "to-270001654140",
+  "name": "Dep. Amelio Cayres",
+  "fullName": "Amelio Cayres de Almeida",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Tocantins (ALETO)",
+  "source": "al-to",
+  "state": "TO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "270001654140",
+   "ballotNumber": "10555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 8858891.59,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001654140",
+  "photo": "/fotos/tse/2022/270001654140.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "to-270001620107",
   "name": "Dep. Claudia Lelis",
   "fullName": "Claudia Telles de Menezes Pires Martins Lelis",
   "party": "PV",
@@ -8,20 +33,24 @@
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002546680",
+   "year": 2022,
+   "sq": "270001620107",
    "ballotNumber": "43123",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 183635.73,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 71847.25,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002546680",
-  "photo": "/fotos/tse/2026/270002546680.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001620107",
+  "photo": "/fotos/tse/2022/270001620107.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002550096",
+  "id": "to-270001654142",
   "name": "Dep. Cleiton Cardoso",
   "fullName": "Cleiton Cardoso de Almeida",
   "party": "REPUBLICANOS",
@@ -29,104 +58,124 @@
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002550096",
+   "year": 2022,
+   "sq": "270001654142",
    "ballotNumber": "10700",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3401000,
+   "declaredAssets": 1786540,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002550096",
-  "photo": "/fotos/tse/2026/270002550096.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001654142",
+  "photo": "/fotos/tse/2022/270001654142.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002544633",
-  "name": "Dep. Dr Danilo Alencar",
-  "fullName": "Danilo Alencar de Andrade",
-  "party": "MDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Tocantins (ALETO)",
-  "source": "al-to",
-  "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "270002544633",
-   "ballotNumber": "15123",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1689589.7,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544633",
-  "photo": "/fotos/tse/2026/270002544633.jpg"
- },
- {
-  "id": "to-270002548450",
+  "id": "to-270001643143",
   "name": "Dep. Eduardo do Dertins",
   "fullName": "Eduardo Bonagura",
-  "party": "UNIÃO",
+  "party": "CIDADANIA",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002548450",
-   "ballotNumber": "44200",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 12195182,
+   "year": 2022,
+   "sq": "270001643143",
+   "ballotNumber": "23222",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 7187359.07,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002548450",
-  "photo": "/fotos/tse/2026/270002548450.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001643143",
+  "photo": "/fotos/tse/2022/270001643143.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002550089",
+  "id": "to-270001697343",
   "name": "Dep. Eduardo Fortes",
   "fullName": "Eduardo Malheiro Ribeiro Fortes",
-  "party": "REPUBLICANOS",
+  "party": "PSD",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002550089",
-   "ballotNumber": "10111",
+   "year": 2022,
+   "sq": "270001697343",
+   "ballotNumber": "55100",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2805000,
+   "declaredAssets": 698075.57,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002550089",
-  "photo": "/fotos/tse/2026/270002550089.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001697343",
+  "photo": "/fotos/tse/2022/270001697343.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002550085",
-  "name": "Dep. Eduardo Madruga",
-  "fullName": "Eduardo Silva Madruga",
-  "party": "REPUBLICANOS",
+  "id": "to-270001643135",
+  "name": "Dep. Eduardo Mantoan",
+  "fullName": "Eduardo Mantoan",
+  "party": "PSDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002550085",
-   "ballotNumber": "10444",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1729566,
+   "year": 2022,
+   "sq": "270001643135",
+   "ballotNumber": "45123",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 483437.18,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002550085",
-  "photo": "/fotos/tse/2026/270002550085.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001643135",
+  "photo": "/fotos/tse/2022/270001643135.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002544478",
+  "id": "to-270001643584",
+  "name": "Dep. Fabion Gomes",
+  "fullName": "Fabion Gomes de Sousa",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Tocantins (ALETO)",
+  "source": "al-to",
+  "state": "TO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "270001643584",
+   "ballotNumber": "22111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4386282.25,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001643584",
+  "photo": "/fotos/tse/2022/270001643584.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "to-270001643578",
   "name": "Dep. Gipão",
   "fullName": "Aldair da Costa Sousa",
   "party": "PL",
@@ -134,83 +183,124 @@
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002544478",
+   "year": 2022,
+   "sq": "270001643578",
    "ballotNumber": "22444",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1000000,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 400000,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544478",
-  "photo": "/fotos/tse/2026/270002544478.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001643578",
+  "photo": "/fotos/tse/2022/270001643578.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002546663",
+  "id": "to-270001697210",
+  "name": "Dep. Gutierres",
+  "fullName": "Gutierres Borges Torquato",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Tocantins (ALETO)",
+  "source": "al-to",
+  "state": "TO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "270001697210",
+   "ballotNumber": "12123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 477918.21,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001697210",
+  "photo": "/fotos/tse/2022/270001697210.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "to-270001620118",
   "name": "Dep. Ivory de Lira",
   "fullName": "Ivory de Lira Aguiar Cunha",
-  "party": "PCDOB",
+  "party": "PC do B",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002546663",
+   "year": 2022,
+   "sq": "270001620118",
    "ballotNumber": "65000",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 310000,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": null,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002546663",
-  "photo": "/fotos/tse/2026/270002546663.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001620118",
+  "photo": "/fotos/tse/2022/270001620118.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002542176",
+  "id": "to-270001643541",
+  "name": "Dep. Jair Farias",
+  "fullName": "Antonio Jair Abreu Farias",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Tocantins (ALETO)",
+  "source": "al-to",
+  "state": "TO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "270001643541",
+   "ballotNumber": "44777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2435000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001643541",
+  "photo": "/fotos/tse/2022/270001643541.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "to-270001654141",
   "name": "Dep. Jorge Frederico",
   "fullName": "Jorge Frederico",
-  "party": "PSDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Tocantins (ALETO)",
-  "source": "al-to",
-  "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "270002542176",
-   "ballotNumber": "45456",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 1978000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002542176",
-  "photo": "/fotos/tse/2026/270002542176.jpg"
- },
- {
-  "id": "to-270002550098",
-  "name": "Dep. Katia Chaves",
-  "fullName": "Katiuscya Alves Barbosa Chaves",
   "party": "REPUBLICANOS",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002550098",
-   "ballotNumber": "10222",
+   "year": 2022,
+   "sq": "270001654141",
+   "ballotNumber": "10456",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 348809.78,
+   "declaredAssets": 2741694,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002550098",
-  "photo": "/fotos/tse/2026/270002550098.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001654141",
+  "photo": "/fotos/tse/2022/270001654141.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002550095",
+  "id": "to-270001654146",
   "name": "Dep. Leo Barbosa",
   "fullName": "Yhgor Leonardo Castro Leite",
   "party": "REPUBLICANOS",
@@ -218,20 +308,24 @@
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002550095",
+   "year": 2022,
+   "sq": "270001654146",
    "ballotNumber": "10100",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2238282,
+   "declaredAssets": 1000000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002550095",
-  "photo": "/fotos/tse/2026/270002550095.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001654146",
+  "photo": "/fotos/tse/2022/270001654146.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002544625",
+  "id": "to-270001697331",
   "name": "Dep. Luciano Oliveira",
   "fullName": "Luciano Pereira de Oliveira",
   "party": "PSD",
@@ -239,209 +333,199 @@
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002544625",
+   "year": 2022,
+   "sq": "270001697331",
    "ballotNumber": "55222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4744891.03,
+   "declaredAssets": 678747.13,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544625",
-  "photo": "/fotos/tse/2026/270002544625.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001697331",
+  "photo": "/fotos/tse/2022/270001697331.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002550594",
-  "name": "Dep. Marcos Duarte",
-  "fullName": "Marcos Antonio Duarte da Silva",
-  "party": "PRD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Tocantins (ALETO)",
-  "source": "al-to",
-  "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "270002550594",
-   "ballotNumber": "25100",
-   "coalition": "25-PRD/77-SOLIDARIEDADE",
-   "declaredAssets": 613360.42,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002550594",
-  "photo": "/fotos/tse/2026/270002550594.jpg"
- },
- {
-  "id": "to-270002548429",
-  "name": "Dep. Marcos Junior",
-  "fullName": "Marcos Antonio Rodrigues Júnior",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Tocantins (ALETO)",
-  "source": "al-to",
-  "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "270002548429",
-   "ballotNumber": "20456",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4304287.02,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002548429",
-  "photo": "/fotos/tse/2026/270002548429.jpg"
- },
- {
-  "id": "to-270002544482",
+  "id": "to-270001643572",
   "name": "Dep. Marcus Marcelo",
-  "fullName": "Marcus Marcelo de Barros Araújo",
+  "fullName": "Marcus Marcelo de Barros Araujo",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002544482",
+   "year": 2022,
+   "sq": "270001643572",
    "ballotNumber": "22456",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1769280.43,
-   "status": "ELEITO POR MÉDIA"
+   "declaredAssets": 590000,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544482",
-  "photo": "/fotos/tse/2026/270002544482.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001643572",
+  "photo": "/fotos/tse/2022/270001643572.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002544480",
+  "id": "to-270001676100",
   "name": "Dep. Moisemar Marinho",
   "fullName": "Moisemar Alves Marinho",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Tocantins (ALETO)",
+  "source": "al-to",
+  "state": "TO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "270001676100",
+   "ballotNumber": "40777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 670000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001676100",
+  "photo": "/fotos/tse/2022/270001676100.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "to-270001654151",
+  "name": "Dep. Nilton Franco",
+  "fullName": "Nilton Bandeira Franco",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Tocantins (ALETO)",
+  "source": "al-to",
+  "state": "TO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "270001654151",
+   "ballotNumber": "10111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2713428.31,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001654151",
+  "photo": "/fotos/tse/2022/270001654151.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "to-270001654147",
+  "name": "Dep. Olyntho Neto",
+  "fullName": "Olyntho Garcia de Oliveira Neto",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Tocantins (ALETO)",
+  "source": "al-to",
+  "state": "TO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "270001654147",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1483298.17,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001654147",
+  "photo": "/fotos/tse/2022/270001654147.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "to-270001672845",
+  "name": "Dep. Professor Junior Geo",
+  "fullName": "Jose Luiz Pereira Junior",
+  "party": "PSC",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Tocantins (ALETO)",
+  "source": "al-to",
+  "state": "TO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "270001672845",
+   "ballotNumber": "20020",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 439912.77,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001672845",
+  "photo": "/fotos/tse/2022/270001672845.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "to-270001643585",
+  "name": "Dep. Professora Janad Valcari",
+  "fullName": "Janad Marques de Freitas Valcari",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002544480",
+   "year": 2022,
+   "sq": "270001643585",
    "ballotNumber": "22123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1812371.93,
+   "declaredAssets": 3259868.88,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544480",
-  "photo": "/fotos/tse/2026/270002544480.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001643585",
+  "photo": "/fotos/tse/2022/270001643585.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002548458",
-  "name": "Dep. Nilton Franco",
-  "fullName": "Nilton Bandeira Franco",
-  "party": "UNIÃO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Tocantins (ALETO)",
-  "source": "al-to",
-  "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "270002548458",
-   "ballotNumber": "44111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 4045244.39,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002548458",
-  "photo": "/fotos/tse/2026/270002548458.jpg"
- },
- {
-  "id": "to-270002548421",
-  "name": "Dep. Paulinho do Bonifácio",
-  "fullName": "Paulo Gomes de Souza",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Tocantins (ALETO)",
-  "source": "al-to",
-  "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "270002548421",
-   "ballotNumber": "20111",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 548995,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002548421",
-  "photo": "/fotos/tse/2026/270002548421.jpg"
- },
- {
-  "id": "to-270002544650",
-  "name": "Dep. Raul Cayres",
-  "fullName": "Raul Cayres Santos de Almeida",
-  "party": "MDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Tocantins (ALETO)",
-  "source": "al-to",
-  "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "270002544650",
-   "ballotNumber": "15555",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 317650.92,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544650",
-  "photo": "/fotos/tse/2026/270002544650.jpg"
- },
- {
-  "id": "to-270002542177",
-  "name": "Dep. Toinho Andrade",
-  "fullName": "Antonio Poincare Andrade Filho",
-  "party": "PSDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Tocantins (ALETO)",
-  "source": "al-to",
-  "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "270002542177",
-   "ballotNumber": "45555",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 2631141.82,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002542177",
-  "photo": "/fotos/tse/2026/270002542177.jpg"
- },
- {
-  "id": "to-270002544649",
-  "name": "Dep. Valdemar Júnior",
+  "id": "to-270001654154",
+  "name": "Dep. Valdemar Junior",
   "fullName": "Valdemar Rodrigues Lima Junior",
-  "party": "MDB",
+  "party": "REPUBLICANOS",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002544649",
-   "ballotNumber": "15015",
+   "year": 2022,
+   "sq": "270001654154",
+   "ballotNumber": "10010",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 970098.57,
+   "declaredAssets": 422840.93,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544649",
-  "photo": "/fotos/tse/2026/270002544649.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001654154",
+  "photo": "/fotos/tse/2022/270001654154.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002548456",
+  "id": "to-270001643532",
   "name": "Dep. Vanda Monteiro",
   "fullName": "Vandelucia Monteiro de Castro Reis",
   "party": "UNIÃO",
@@ -449,58 +533,70 @@
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002548456",
+   "year": 2022,
+   "sq": "270001643532",
    "ballotNumber": "44123",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1334920.97,
-   "status": "ELEITO POR QP"
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1169655.18,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002548456",
-  "photo": "/fotos/tse/2026/270002548456.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001643532",
+  "photo": "/fotos/tse/2022/270001643532.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002544484",
+  "id": "to-270001651895",
   "name": "Dep. Vilmar",
   "fullName": "Vilmar Alves de Oliveira",
-  "party": "PL",
+  "party": "SOLIDARIEDADE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002544484",
-   "ballotNumber": "22700",
+   "year": 2022,
+   "sq": "270001651895",
+   "ballotNumber": "77700",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 14510200,
+   "declaredAssets": 13591900,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544484",
-  "photo": "/fotos/tse/2026/270002544484.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001651895",
+  "photo": "/fotos/tse/2022/270001651895.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "to-270002544481",
+  "id": "to-270001697338",
   "name": "Dep. Wiston Gomes",
   "fullName": "Wiston Gomes Dias",
-  "party": "PL",
+  "party": "PSD",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Tocantins (ALETO)",
   "source": "al-to",
   "state": "TO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "270002544481",
-   "ballotNumber": "22111",
+   "year": 2022,
+   "sq": "270001697338",
+   "ballotNumber": "55000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2657480.05,
+   "declaredAssets": 288000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/TO/270002544481",
-  "photo": "/fotos/tse/2026/270002544481.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/TO/270001697338",
+  "photo": "/fotos/tse/2022/270001697338.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

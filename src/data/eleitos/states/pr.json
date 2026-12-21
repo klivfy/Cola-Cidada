@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "pr-160002546842",
+  "name": "Dep. Adão Litro",
+  "fullName": "Adao Fernandes da Silva",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546842",
+   "ballotNumber": "55125",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1949305.65,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546842",
+  "photo": "/fotos/tse/2026/160002546842.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547562",
+  "name": "Dep. Alexandre Amaro",
+  "fullName": "Alexandre Amaro",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547562",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 308297.95,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547562",
+  "photo": "/fotos/tse/2026/160002547562.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002533479",
+  "name": "Dep. Alisson Wandscheer",
+  "fullName": "Alisson Anthony Wandscheer",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002533479",
+   "ballotNumber": "11111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 368473.77,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002533479",
+  "photo": "/fotos/tse/2026/160002533479.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542231",
+  "name": "Dep. Angelo Vanhoni",
+  "fullName": "Angelo Carlos Vanhoni",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542231",
+   "ballotNumber": "13222",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1877647.21,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542231",
+  "photo": "/fotos/tse/2026/160002542231.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547690",
+  "name": "Dep. Anibelli Neto",
+  "fullName": "Antonio Annibelli Neto",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547690",
+   "ballotNumber": "15190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 14790149.37,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547690",
+  "photo": "/fotos/tse/2026/160002547690.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546819",
+  "name": "Dep. Artagão Júnior",
+  "fullName": "Artagao de Mattos Leao Junior",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546819",
+   "ballotNumber": "55015",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 33156194.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546819",
+  "photo": "/fotos/tse/2026/160002546819.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546804",
+  "name": "Dep. Batatinha",
+  "fullName": "Oziel Luiz de Souza",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546804",
+   "ballotNumber": "55000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 706745.1,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546804",
+  "photo": "/fotos/tse/2026/160002546804.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546829",
+  "name": "Dep. Bazana",
+  "fullName": "Pedro Paulo Bazana",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546829",
+   "ballotNumber": "55600",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 764018.15,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546829",
+  "photo": "/fotos/tse/2026/160002546829.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542235",
+  "name": "Dep. Beto Vizzotto",
+  "fullName": "Carlos Alberto Vizzotto",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542235",
+   "ballotNumber": "13213",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 20575789.94,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542235",
+  "photo": "/fotos/tse/2026/160002542235.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542382",
+  "name": "Dep. Bruno Secco",
+  "fullName": "Bruno Ricardo Secco Souza",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542382",
+   "ballotNumber": "30022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 77422.3,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542382",
+  "photo": "/fotos/tse/2026/160002542382.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002533442",
+  "name": "Dep. Cesar Silvestri",
+  "fullName": "Cesar Augusto Carollo Silvestri Filho",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002533442",
+   "ballotNumber": "11023",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 5439652.01,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002533442",
+  "photo": "/fotos/tse/2026/160002533442.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546827",
+  "name": "Dep. Cobra Reporter",
+  "fullName": "Devanil Reginaldo da Silva",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546827",
+   "ballotNumber": "55055",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1178876.87,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546827",
+  "photo": "/fotos/tse/2026/160002546827.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542377",
+  "name": "Dep. Deivid Wisley",
+  "fullName": "Deivid Wisley Angelos",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542377",
+   "ballotNumber": "30123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 402605.58,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542377",
+  "photo": "/fotos/tse/2026/160002542377.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547648",
+  "name": "Dep. Delegada Tathiana Guzella",
+  "fullName": "Tathiana Laiz Guzella",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547648",
+   "ballotNumber": "22777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3522535.18,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547648",
+  "photo": "/fotos/tse/2026/160002547648.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547624",
+  "name": "Dep. Delegado Jacovós",
+  "fullName": "José Aparecido Jacovós",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547624",
+   "ballotNumber": "22022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 10553106,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547624",
+  "photo": "/fotos/tse/2026/160002547624.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547646",
+  "name": "Dep. Denian Couto",
+  "fullName": "Denian Couto Coelho",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547646",
+   "ballotNumber": "22000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1116570.86,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547646",
+  "photo": "/fotos/tse/2026/160002547646.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547500",
+  "name": "Dep. do Carmo",
+  "fullName": "Paulo Rogerio do Carmo",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547500",
+   "ballotNumber": "20222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2096230.23,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547500",
+  "photo": "/fotos/tse/2026/160002547500.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542256",
+  "name": "Dep. Dr. Antenor",
+  "fullName": "Antenor Gomes de Lima",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542256",
+   "ballotNumber": "13500",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 188730,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542256",
+  "photo": "/fotos/tse/2026/160002542256.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547636",
+  "name": "Dep. Emerson Bacil",
+  "fullName": "Emerson Gielinski Bacil",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547636",
+   "ballotNumber": "22555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 328303.62,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547636",
+  "photo": "/fotos/tse/2026/160002547636.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547537",
+  "name": "Dep. Fabiana Parro",
+  "fullName": "Fabiana Medeiros Parro Rocha",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547537",
+   "ballotNumber": "20123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547537",
+  "photo": "/fotos/tse/2026/160002547537.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547608",
+  "name": "Dep. Fão do Bolsonaro",
+  "fullName": "Crysthofour Pereira de Almeida",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547608",
+   "ballotNumber": "22700",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 762202.16,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547608",
+  "photo": "/fotos/tse/2026/160002547608.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002533447",
+  "name": "Dep. Felipe Machado da Saúde",
+  "fullName": "Carlos Felippe Marcondes Machado",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002533447",
+   "ballotNumber": "11200",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 59472.3,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002533447",
+  "photo": "/fotos/tse/2026/160002533447.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547597",
+  "name": "Dep. Flávia Francischini",
+  "fullName": "Flávia Carolina Resende Jaber Francischini",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547597",
+   "ballotNumber": "22111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2001100,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547597",
+  "photo": "/fotos/tse/2026/160002547597.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547679",
+  "name": "Dep. Gerson Colodel",
+  "fullName": "Gerson Denilson Colodel",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547679",
+   "ballotNumber": "15123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 546278.59,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547679",
+  "photo": "/fotos/tse/2026/160002547679.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547650",
+  "name": "Dep. Gilberto Ribeiro",
+  "fullName": "Jose Gilberto do Carmo Alves Ribeiro",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547650",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 727405.86,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547650",
+  "photo": "/fotos/tse/2026/160002547650.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546872",
+  "name": "Dep. Goura",
+  "fullName": "Jorge Gomes de Oliveira Brand",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546872",
+   "ballotNumber": "12108",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 260025.97,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546872",
+  "photo": "/fotos/tse/2026/160002546872.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546833",
+  "name": "Dep. Gugu Bueno",
+  "fullName": "Aldino Jorge Bueno",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546833",
+   "ballotNumber": "55022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1380721.68,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546833",
+  "photo": "/fotos/tse/2026/160002546833.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546846",
+  "name": "Dep. Hussein Bakri",
+  "fullName": "Hussein Bakri",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546846",
+   "ballotNumber": "55888",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1303157.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546846",
+  "photo": "/fotos/tse/2026/160002546846.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547611",
+  "name": "Dep. Itamar Paim",
+  "fullName": "Itamar Paim Pruch",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547611",
+   "ballotNumber": "22444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1008850.47,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547611",
+  "photo": "/fotos/tse/2026/160002547611.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547550",
+  "name": "Dep. Jasson Goulart",
+  "fullName": "Jason Goulart",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547550",
+   "ballotNumber": "10789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2319991.33,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547550",
+  "photo": "/fotos/tse/2026/160002547550.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547605",
+  "name": "Dep. Jessicão",
+  "fullName": "Jessica Ramos Moreno",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547605",
+   "ballotNumber": "22500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 34500,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547605",
+  "photo": "/fotos/tse/2026/160002547605.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547530",
+  "name": "Dep. Lu Bonatto",
+  "fullName": "Luciane Bonatto",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547530",
+   "ballotNumber": "20000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 370980,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547530",
+  "photo": "/fotos/tse/2026/160002547530.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542371",
+  "name": "Dep. Luiz Fernando Guerra",
+  "fullName": "Luiz Fernando Guerra Filho",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542371",
+   "ballotNumber": "30000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 17105349.13,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542371",
+  "photo": "/fotos/tse/2026/160002542371.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002533460",
+  "name": "Dep. Mabel Canto",
+  "fullName": "Mabel Corá Canto",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002533460",
+   "ballotNumber": "11100",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 635699.52,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002533460",
+  "photo": "/fotos/tse/2026/160002533460.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546832",
+  "name": "Dep. Marcio Nunes",
+  "fullName": "Marcio Fernando Nunes",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546832",
+   "ballotNumber": "55123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1339679.9,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546832",
+  "photo": "/fotos/tse/2026/160002546832.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002533451",
+  "name": "Dep. Maria Victoria",
+  "fullName": "Maria Victoria Borghetti Barros",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002533451",
+   "ballotNumber": "11511",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1700836.17,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002533451",
+  "photo": "/fotos/tse/2026/160002533451.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542248",
+  "name": "Dep. Mario Verri",
+  "fullName": "Mario Sergio Verri",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542248",
+   "ballotNumber": "13300",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 279022.33,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542248",
+  "photo": "/fotos/tse/2026/160002542248.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547616",
+  "name": "Dep. Matheus Vermelho",
+  "fullName": "Matheus Veloso Maria",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547616",
+   "ballotNumber": "22888",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 61910,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547616",
+  "photo": "/fotos/tse/2026/160002547616.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547640",
+  "name": "Dep. Mauro Moraes",
+  "fullName": "Mauro Rafael Moraes e Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547640",
+   "ballotNumber": "22655",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5217196.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547640",
+  "photo": "/fotos/tse/2026/160002547640.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542233",
+  "name": "Dep. Miss Preta",
+  "fullName": "Edna dos Santos Sousa",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542233",
+   "ballotNumber": "13123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 5754.66,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542233",
+  "photo": "/fotos/tse/2026/160002542233.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546834",
+  "name": "Dep. Moacyr Fadel",
+  "fullName": "Moacyr Elias Fadel Junior",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546834",
+   "ballotNumber": "55455",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3477890.11,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546834",
+  "photo": "/fotos/tse/2026/160002546834.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547552",
+  "name": "Dep. Ney Leprevost",
+  "fullName": "Ney Leprevost Neto",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547552",
+   "ballotNumber": "10669",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3028860.78,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547552",
+  "photo": "/fotos/tse/2026/160002547552.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547629",
+  "name": "Dep. Paulo Gomes da Tv",
+  "fullName": "Paulo Roberto Moreira Gomes Junior",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547629",
+   "ballotNumber": "22122",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 11636167,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547629",
+  "photo": "/fotos/tse/2026/160002547629.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002533488",
+  "name": "Dep. Paulo Mac Donald",
+  "fullName": "Paulo Mac Donald Ghisi",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002533488",
+   "ballotNumber": "11333",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 4755431.96,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002533488",
+  "photo": "/fotos/tse/2026/160002533488.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547632",
+  "name": "Dep. Paulo Melo",
+  "fullName": "Paulo Henrique Rivera de Melo",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547632",
+   "ballotNumber": "22922",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 699640.09,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547632",
+  "photo": "/fotos/tse/2026/160002547632.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542281",
+  "name": "Dep. Prof. Lemos",
+  "fullName": "Jose Rodrigues Lemos",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542281",
+   "ballotNumber": "13013",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 990444.87,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542281",
+  "photo": "/fotos/tse/2026/160002542281.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002547614",
+  "name": "Dep. Ricardo Zampieri",
+  "fullName": "Ricardo Albertus Zampieri",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002547614",
+   "ballotNumber": "22001",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 240798.74,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002547614",
+  "photo": "/fotos/tse/2026/160002547614.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546808",
+  "name": "Dep. Romanelli",
+  "fullName": "Luiz Claudio Romanelli",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546808",
+   "ballotNumber": "55678",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3798098.45,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546808",
+  "photo": "/fotos/tse/2026/160002546808.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546822",
+  "name": "Dep. Soldado Adriano José",
+  "fullName": "Adriano José da Silva",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546822",
+   "ballotNumber": "55900",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 842307.72,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546822",
+  "photo": "/fotos/tse/2026/160002546822.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546843",
+  "name": "Dep. Thiago Buhrer",
+  "fullName": "Thiago Fernando Buhrer",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546843",
+   "ballotNumber": "55777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1566186.16,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546843",
+  "photo": "/fotos/tse/2026/160002546843.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542277",
+  "name": "Dep. Thiago Foltran",
+  "fullName": "Thiago Justi Foltran",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542277",
+   "ballotNumber": "13026",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 391619.89,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542277",
+  "photo": "/fotos/tse/2026/160002542277.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546805",
+  "name": "Dep. Traiano",
+  "fullName": "Ademar Luiz Traiano",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546805",
+   "ballotNumber": "55789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2588446.47,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546805",
+  "photo": "/fotos/tse/2026/160002546805.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002546813",
+  "name": "Dep. Ulisses Maia",
+  "fullName": "Ulisses de Jesus Maia Kotsifas",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002546813",
+   "ballotNumber": "55565",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2215970.57,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002546813",
+  "photo": "/fotos/tse/2026/160002546813.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pr-160002542263",
+  "name": "Dep. Yasmin Hachem",
+  "fullName": "Yasmin Victoria Souza Hachem",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Paraná (ALEP)",
+  "source": "al-pr",
+  "state": "PR",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "160002542263",
+   "ballotNumber": "13413",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 666843.19,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PR/160002542263",
+  "photo": "/fotos/tse/2026/160002542263.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

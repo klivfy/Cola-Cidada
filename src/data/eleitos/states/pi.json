@@ -1,0 +1,782 @@
+[
+ {
+  "id": "pi-180002536221",
+  "name": "Dep. Ana Paula",
+  "fullName": "Ana Paula Mendes de Araujo",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002536221",
+   "ballotNumber": "15110",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5338219.9,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002536221",
+  "photo": "/fotos/tse/2026/180002536221.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002536231",
+  "name": "Dep. Anyara Santos",
+  "fullName": "Anyara Soares Aires Santos",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002536231",
+   "ballotNumber": "15199",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1060447.63,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002536231",
+  "photo": "/fotos/tse/2026/180002536231.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533564",
+  "name": "Dep. Breno Macêdo",
+  "fullName": "Breno Nunes Macêdo",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533564",
+   "ballotNumber": "43000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 2081162.74,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533564",
+  "photo": "/fotos/tse/2026/180002533564.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002536218",
+  "name": "Dep. Cel Carlos Augusto",
+  "fullName": "Carlos Augusto Gomes de Souza",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002536218",
+   "ballotNumber": "15444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2419618,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002536218",
+  "photo": "/fotos/tse/2026/180002536218.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533555",
+  "name": "Dep. Dr. Gil Carlos",
+  "fullName": "Gil Carlos Modesto Alves",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533555",
+   "ballotNumber": "13555",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 3803858.42,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533555",
+  "photo": "/fotos/tse/2026/180002533555.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002536216",
+  "name": "Dep. Dr. Hélio",
+  "fullName": "Jose Helio de Carvalho Oliveira",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002536216",
+   "ballotNumber": "15222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4221162.64,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002536216",
+  "photo": "/fotos/tse/2026/180002536216.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533551",
+  "name": "Dep. Dr. Thales Coelho",
+  "fullName": "Thales Coelho Pimentel",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533551",
+   "ballotNumber": "13999",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1583395.45,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533551",
+  "photo": "/fotos/tse/2026/180002533551.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533559",
+  "name": "Dep. Dr. Vinicius",
+  "fullName": "Vinicius Pontes do Nascimento",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533559",
+   "ballotNumber": "13121",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 995000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533559",
+  "photo": "/fotos/tse/2026/180002533559.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533560",
+  "name": "Dep. Evaldo Gomes",
+  "fullName": "Evaldo Gomes da Silva",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533560",
+   "ballotNumber": "13234",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 2820847.99,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533560",
+  "photo": "/fotos/tse/2026/180002533560.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533543",
+  "name": "Dep. Fábio Novo",
+  "fullName": "Fabio Nunez Novo",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533543",
+   "ballotNumber": "13111",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 2294745.19,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533543",
+  "photo": "/fotos/tse/2026/180002533543.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533541",
+  "name": "Dep. Fábio Xavier",
+  "fullName": "Fabio Henrique Mendonça Xavier de Oliveira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533541",
+   "ballotNumber": "13777",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 631999.08,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533541",
+  "photo": "/fotos/tse/2026/180002533541.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533565",
+  "name": "Dep. Firmino Paulo",
+  "fullName": "Firmino Soares Paulo",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533565",
+   "ballotNumber": "13789",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 984632.85,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533565",
+  "photo": "/fotos/tse/2026/180002533565.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533561",
+  "name": "Dep. Flávio Júnior",
+  "fullName": "Flavio Rodrigues Nogueira Junior",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533561",
+   "ballotNumber": "13258",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 6185099.71,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533561",
+  "photo": "/fotos/tse/2026/180002533561.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002539038",
+  "name": "Dep. Gustavo Neiva",
+  "fullName": "Gustavo Sousa de Neiva",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002539038",
+   "ballotNumber": "11111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2411349.09,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002539038",
+  "photo": "/fotos/tse/2026/180002539038.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533549",
+  "name": "Dep. Helio Isaias",
+  "fullName": "Helio Isaias da Silva",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533549",
+   "ballotNumber": "13454",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533549",
+  "photo": "/fotos/tse/2026/180002533549.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002536214",
+  "name": "Dep. Henrique Pires",
+  "fullName": "Antonio Henrique de Carvalho Pires",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002536214",
+   "ballotNumber": "15123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 7643821.66,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002536214",
+  "photo": "/fotos/tse/2026/180002536214.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533567",
+  "name": "Dep. Janainna Marques",
+  "fullName": "Janainna Pinto Marques Tavares",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533567",
+   "ballotNumber": "13456",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 2340000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533567",
+  "photo": "/fotos/tse/2026/180002533567.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002536217",
+  "name": "Dep. João Madison",
+  "fullName": "João Madison Nogueira",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002536217",
+   "ballotNumber": "15555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 880361.03,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002536217",
+  "photo": "/fotos/tse/2026/180002536217.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002534825",
+  "name": "Dep. Júlio Cesar Filho",
+  "fullName": "Julio Cesar de Carvalho Lima Filho",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002534825",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1324874.92,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002534825",
+  "photo": "/fotos/tse/2026/180002534825.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002539021",
+  "name": "Dep. Júnior Percy",
+  "fullName": "Raimundo Nonato Lima Percy Junior",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002539021",
+   "ballotNumber": "11444",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 751314.74,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002539021",
+  "photo": "/fotos/tse/2026/180002539021.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533547",
+  "name": "Dep. Limma",
+  "fullName": "Francisco das Chagas Limma",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533547",
+   "ballotNumber": "13123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 2846387.25,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533547",
+  "photo": "/fotos/tse/2026/180002533547.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002534827",
+  "name": "Dep. Marden Menezes",
+  "fullName": "Marden Luis Brito Cavalcante e Meneses",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002534827",
+   "ballotNumber": "55456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2797804.75,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002534827",
+  "photo": "/fotos/tse/2026/180002534827.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533553",
+  "name": "Dep. Nerinho",
+  "fullName": "Jose Icemar Lavor Neri",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533553",
+   "ballotNumber": "13000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1252898.18,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533553",
+  "photo": "/fotos/tse/2026/180002533553.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002533544",
+  "name": "Dep. Rubens Vieira",
+  "fullName": "Rubens de Sousa Vieira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002533544",
+   "ballotNumber": "13888",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 965059.21,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002533544",
+  "photo": "/fotos/tse/2026/180002533544.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002536235",
+  "name": "Dep. Severo Eulálio",
+  "fullName": "Severo Maria Eulalio Neto",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002536235",
+   "ballotNumber": "15101",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1667052.42,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002536235",
+  "photo": "/fotos/tse/2026/180002536235.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002534819",
+  "name": "Dep. Simone Pereira",
+  "fullName": "Simone Pereira de Farias Araujo",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002534819",
+   "ballotNumber": "55255",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 407346,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002534819",
+  "photo": "/fotos/tse/2026/180002534819.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002536234",
+  "name": "Dep. Themístocles Filho",
+  "fullName": "Themistocles de Sampaio Pereira Filho",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002536234",
+   "ballotNumber": "15111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1227790.42,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002536234",
+  "photo": "/fotos/tse/2026/180002536234.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002534826",
+  "name": "Dep. Toninho de Caridade",
+  "fullName": "Antoniel de Sousa Silva",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002534826",
+   "ballotNumber": "55789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 370000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002534826",
+  "photo": "/fotos/tse/2026/180002534826.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002534820",
+  "name": "Dep. Wilson Capote",
+  "fullName": "Raimundo Wilson Sérvulo de Sousa",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002534820",
+   "ballotNumber": "55333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2372253.39,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002534820",
+  "photo": "/fotos/tse/2026/180002534820.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pi-180002539019",
+  "name": "Dep. Zé Fernando",
+  "fullName": "Jose Fernando Oliveira de Brito",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Piauí (ALEPI)",
+  "source": "al-pi",
+  "state": "PI",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "180002539019",
+   "ballotNumber": "11789",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2358094.99,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PI/180002539019",
+  "photo": "/fotos/tse/2026/180002539019.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

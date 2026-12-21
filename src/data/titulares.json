@@ -1,195 +1,199 @@
 {
- "fonte": "TSE consulta_cand_2026 (eleitos para mandato 2027–2031); prefeitos de capital e cidades-polo: conferência anterior sobre TSE 2024",
- "consultadoEm": "2026-12-18",
+ "fonte": "Wikipédia (Lista de governadores das unidades federativas do Brasil; Lista de prefeitos das capitais do Brasil), conferida com o TSE em 14/10/2026; Alagoas atualizado em 21/12/2026 com o termo de assunção publicado pelo Estado",
+ "consultadoEm": "2026-12-21",
  "governadores": {
   "AC": {
    "name": "Mailza Assis",
    "party": "PP",
-   "desde": "2027-01-06",
+   "desde": "2026-04-02",
    "condicao": "titular",
-   "vice": "Jessica Sales"
+   "vice": null
   },
   "AL": {
-   "name": "Jhc",
-   "party": "PSDB",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Célia Rocha"
-  },
-  "AM": {
-   "name": "Omar Aziz",
-   "party": "PSD",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Alessandra Campelo"
+   "name": "Marcelo Victor",
+   "party": "MDB",
+   "desde": "2026-12-06",
+   "condicao": "interino",
+   "vice": null,
+   "nota": "Presidente da Assembleia Legislativa no exercício do cargo de governador, após a renúncia de Paulo Dantas e a vacância da vice-governadoria. A posse do eleito de 2026 está marcada para 6/01/2027."
   },
   "AP": {
-   "name": "Dr. Furlan",
-   "party": "PSD",
-   "desde": "2027-01-06",
+   "name": "Clécio Luís",
+   "party": "UNIÃO",
+   "desde": "2023-01-01",
    "condicao": "titular",
-   "vice": "Luciana Gurgel"
+   "vice": "Teles Junior"
+  },
+  "AM": {
+   "name": "Roberto Cidade",
+   "party": "UNIÃO",
+   "desde": "2026-04-04",
+   "condicao": "eleito pela Assembleia",
+   "vice": "Serafim Corrêa",
+   "nota": "Eleito pela Assembleia Legislativa em eleição indireta, em maio de 2026, para completar o mandato."
   },
   "BA": {
    "name": "Jerônimo Rodrigues",
    "party": "PT",
-   "desde": "2027-01-06",
+   "desde": "2023-01-01",
    "condicao": "titular",
    "vice": "Geraldo Júnior"
   },
   "CE": {
    "name": "Elmano de Freitas",
    "party": "PT",
-   "desde": "2027-01-06",
+   "desde": "2023-01-01",
    "condicao": "titular",
-   "vice": "Gabriella Aguiar"
+   "vice": "Jade Romero"
   },
   "DF": {
    "name": "Celina Leão",
    "party": "PP",
-   "desde": "2027-01-06",
+   "desde": "2026-03-30",
    "condicao": "titular",
-   "vice": "Gustavo Rocha"
+   "vice": null
   },
   "ES": {
-   "name": "Lorenzo Pazolini",
-   "party": "REPUBLICANOS",
-   "desde": "2027-01-06",
+   "name": "Ricardo Ferraço",
+   "party": "MDB",
+   "desde": "2026-03-02",
    "condicao": "titular",
-   "vice": "Eliane Leal"
+   "vice": null
   },
   "GO": {
    "name": "Daniel Vilela",
    "party": "MDB",
-   "desde": "2027-01-06",
+   "desde": "2026-03-31",
    "condicao": "titular",
-   "vice": "Luiz do Carmo"
+   "vice": null
   },
   "MA": {
-   "name": "Eduardo Braide",
-   "party": "PSD",
-   "desde": "2027-01-06",
+   "name": "Carlos Brandão Júnior",
+   "party": "MDB",
+   "desde": "2022-04-02",
    "condicao": "titular",
-   "vice": "Elaine Carneiro"
-  },
-  "MG": {
-   "name": "Cleitinho Azevedo",
-   "party": "REPUBLICANOS",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Falcão"
-  },
-  "MS": {
-   "name": "Eduardo Riedel",
-   "party": "PP",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Barbosinha"
+   "vice": "Felipe Camarão"
   },
   "MT": {
    "name": "Otaviano Pivetta",
    "party": "REPUBLICANOS",
-   "desde": "2027-01-06",
+   "desde": "2026-03-31",
    "condicao": "titular",
-   "vice": "Gisela Simona"
+   "vice": null
+  },
+  "MS": {
+   "name": "Eduardo Riedel",
+   "party": "PP",
+   "desde": "2023-01-01",
+   "condicao": "titular",
+   "vice": "Barbosinha"
+  },
+  "MG": {
+   "name": "Mateus Simões",
+   "party": "PSD",
+   "desde": "2026-03-22",
+   "condicao": "titular",
+   "vice": null
   },
   "PA": {
-   "name": "Dr. Daniel",
-   "party": "PODE",
-   "desde": "2027-01-06",
+   "name": "Hana Ghassan",
+   "party": "MDB",
+   "desde": "2026-04-02",
    "condicao": "titular",
-   "vice": "Ellayne D Almeida"
+   "vice": null
   },
   "PB": {
    "name": "Lucas Ribeiro",
    "party": "PP",
-   "desde": "2027-01-06",
+   "desde": "2026-04-02",
    "condicao": "titular",
-   "vice": "Ligia Feliciano"
+   "vice": null
+  },
+  "PR": {
+   "name": "Ratinho Júnior",
+   "party": "PSD",
+   "desde": "2019-01-01",
+   "condicao": "titular",
+   "vice": "Darci Piana"
   },
   "PE": {
    "name": "Raquel Lyra",
    "party": "PSD",
-   "desde": "2027-01-06",
+   "desde": "2023-01-01",
    "condicao": "titular",
    "vice": "Priscila Krause"
   },
   "PI": {
    "name": "Rafael Fonteles",
    "party": "PT",
-   "desde": "2027-01-06",
+   "desde": "2023-01-01",
    "condicao": "titular",
-   "vice": "Washington Bandeira"
-  },
-  "PR": {
-   "name": "Sergio Moro",
-   "party": "PL",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Edson Vasconcelos"
+   "vice": "Themístocles Filho"
   },
   "RJ": {
-   "name": "Douglas Ruas",
-   "party": "PL",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Fernanda Louback"
+   "name": "Ricardo Couto",
+   "party": "S/PARTIDO",
+   "desde": "2026-03-23",
+   "condicao": "interino",
+   "vice": null,
+   "nota": "Governador(a) interino(a), na linha de sucessão."
   },
   "RN": {
-   "name": "Cadu de Lula",
+   "name": "Fátima Bezerra",
    "party": "PT",
-   "desde": "2027-01-06",
+   "desde": "2019-01-01",
    "condicao": "titular",
-   "vice": "Larissa"
-  },
-  "RO": {
-   "name": "Marcos Rogério",
-   "party": "PL",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Delegado Camargo"
-  },
-  "RR": {
-   "name": "Arthur Henrique",
-   "party": "PL",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Haroldo Cathedral"
+   "vice": "Walter Alves"
   },
   "RS": {
-   "name": "Zucco",
-   "party": "PL",
-   "desde": "2027-01-06",
+   "name": "Eduardo Leite",
+   "party": "PSD",
+   "desde": "2023-01-01",
    "condicao": "titular",
-   "vice": "Silvana Covatti"
+   "vice": "Gabriel Souza"
+  },
+  "RO": {
+   "name": "Marcos Rocha",
+   "party": "PSD",
+   "desde": "2019-01-01",
+   "condicao": "titular",
+   "vice": "Sérgio Alves"
+  },
+  "RR": {
+   "name": "Soldado Sampaio",
+   "party": "REPUBLICANOS",
+   "desde": "2026-04-30",
+   "condicao": "interino",
+   "vice": null,
+   "nota": "Governador(a) interino(a), na linha de sucessão."
   },
   "SC": {
    "name": "Jorginho Mello",
    "party": "PL",
-   "desde": "2027-01-06",
+   "desde": "2023-01-01",
    "condicao": "titular",
-   "vice": "Adriano Silva"
-  },
-  "SE": {
-   "name": "Fábio",
-   "party": "PSD",
-   "desde": "2027-01-06",
-   "condicao": "titular",
-   "vice": "Jeferson Andrade"
+   "vice": "Delegada Marilisa"
   },
   "SP": {
-   "name": "Tarcísio",
+   "name": "Tarcísio de Freitas",
    "party": "REPUBLICANOS",
-   "desde": "2027-01-06",
+   "desde": "2023-01-01",
    "condicao": "titular",
    "vice": "Felicio Ramuth"
   },
-  "TO": {
-   "name": "Vicentinho Júnior",
-   "party": "PSDB",
-   "desde": "2027-01-06",
+  "SE": {
+   "name": "Fábio Mitidieri",
+   "party": "PSD",
+   "desde": "2023-01-01",
    "condicao": "titular",
-   "vice": "Amélio Cayres"
+   "vice": "Zezinho Sobral"
+  },
+  "TO": {
+   "name": "Wanderlei Barbosa",
+   "party": "REPUBLICANOS",
+   "desde": "2022-03-11",
+   "condicao": "titular",
+   "vice": "Laurez Moreira"
   }
  },
  "prefeitos": {
@@ -380,23 +384,28 @@
   "consultadoEm": "2026-10-15",
   "fonte": "Notícias e sites oficiais, pesquisados cidade por cidade (veja a nota de cada perfil). Cidades que não aparecem aqui não tiveram mudança encontrada.",
   "ocupantes": {
-   "1200450": {
-    "nota": "Não foi possível conferir quem ocupa a prefeitura hoje; o nome é o de quem foi eleito em 2024."
-   },
-   "1301209": {
-    "name": "Jeany de Paula Amaral Pinheiro",
-    "party": "—",
-    "desde": "2026-09-17",
+   "2503209": {
+    "name": "Evilásio Cavalcanti Neto",
+    "party": "AVANTE",
+    "desde": "2026-05-25",
     "condicao": "interino",
     "vice": null,
-    "nota": "Adail Pinheiro foi afastado por 90 dias por decisão do STF (Operação Dinastia do Lago, da PF); a presidente da Câmara Municipal assumiu como prefeita interina. O afastamento termina por volta de dezembro de 2026."
+    "nota": "Edvaldo Neto venceu a eleição suplementar de 12/04/2026 (após a cassação de André Coutinho), foi afastado em 14/04/2026 e diplomado em 25/05 sem tomar posse; o vice, Evilásio, exerce a prefeitura interinamente."
    },
-   "2307650": {
-    "name": "Roberto Soares Pessoa",
-    "party": "PSD",
+   "4209102": {
+    "name": "Rejane Gambin",
+    "party": "NOVO",
+    "desde": "2026-04-02",
     "condicao": "titular",
-    "vice": "Gerson Cecchini de Souza",
-    "nota": "Continua prefeito, mas trocou o União Brasil pelo PSD em 2026."
+    "vice": null,
+    "nota": "Adriano Silva deixou o cargo em abril de 2026 para ser pré-candidato a vice-governador; a vice, Rejane Gambin, assumiu e governa até 2028."
+   },
+   "5008305": {
+    "name": "Cassiano Rojas Maia",
+    "party": "PP",
+    "condicao": "titular",
+    "vice": "Vera Helena Arsioli Pinho",
+    "nota": "O TSE registra a eleição pelo PSDB; reportagens recentes o listam como PP. Confira a filiação no TSE."
    },
    "2408003": {
     "name": "Marcos Medeiros",
@@ -406,13 +415,13 @@
     "vice": null,
     "nota": "Allyson Bezerra renunciou para disputar o governo do RN e o vice, Marcos Medeiros, assumiu. O partido dele varia entre as fontes (PSD ou Republicanos)."
    },
-   "2503209": {
-    "name": "Evilásio Cavalcanti Neto",
-    "party": "AVANTE",
-    "desde": "2026-05-25",
+   "1301209": {
+    "name": "Jeany de Paula Amaral Pinheiro",
+    "party": "—",
+    "desde": "2026-09-17",
     "condicao": "interino",
     "vice": null,
-    "nota": "Edvaldo Neto venceu a eleição suplementar de 12/04/2026 (após a cassação de André Coutinho), foi afastado em 14/04/2026 e diplomado em 25/05 sem tomar posse; o vice, Evilásio, exerce a prefeitura interinamente."
+    "nota": "Adail Pinheiro foi afastado por 90 dias por decisão do STF (Operação Dinastia do Lago, da PF); a presidente da Câmara Municipal assumiu como prefeita interina. O afastamento termina por volta de dezembro de 2026."
    },
    "2802908": {
     "name": "José Paes dos Santos (Zequinha da Cenoura)",
@@ -429,20 +438,15 @@
     "vice": "Vanderlei Pelizer Pereira",
     "nota": "Continua prefeito, mas trocou o PP pelo PL em 07/10/2026."
    },
-   "4209102": {
-    "name": "Rejane Gambin",
-    "party": "NOVO",
-    "desde": "2026-04-02",
+   "2307650": {
+    "name": "Roberto Soares Pessoa",
+    "party": "PSD",
     "condicao": "titular",
-    "vice": null,
-    "nota": "Adriano Silva deixou o cargo em abril de 2026 para ser pré-candidato a vice-governador; a vice, Rejane Gambin, assumiu e governa até 2028."
+    "vice": "Gerson Cecchini de Souza",
+    "nota": "Continua prefeito, mas trocou o União Brasil pelo PSD em 2026."
    },
-   "5008305": {
-    "name": "Cassiano Rojas Maia",
-    "party": "PP",
-    "condicao": "titular",
-    "vice": "Vera Helena Arsioli Pinho",
-    "nota": "O TSE registra a eleição pelo PSDB; reportagens recentes o listam como PP. Confira a filiação no TSE."
+   "1200450": {
+    "nota": "Não foi possível conferir quem ocupa a prefeitura hoje; o nome é o de quem foi eleito em 2024."
    }
   }
  }

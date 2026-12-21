@@ -30,7 +30,7 @@ describe('reduce', () => {
   it('adiciona e preenche o mandato padrão quando falta', () => {
     const s = reduce(initialState(), { type: 'add', politician: mk('a') });
     expect(s.politicians).toHaveLength(1);
-    expect(s.politicians[0].mandate).toEqual(['2027-02-01', '2031-01-31']);
+    expect(s.politicians[0].mandate).toEqual(['2023-02-01', '2027-01-31']);
   });
 
   it('mantém o mandato informado e ignora duplicados', () => {

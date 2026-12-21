@@ -1,0 +1,1068 @@
+[
+ {
+  "id": "pa-140002544268",
+  "name": "Dep. Alexandre Gomes",
+  "fullName": "Alexandre Cesar Santos Gomes",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002544268",
+   "ballotNumber": "20200",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3006505.99,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002544268",
+  "photo": "/fotos/tse/2026/140002544268.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541711",
+  "name": "Dep. Ana Cunha",
+  "fullName": "Ana Maria do Socorro Magno Cunha",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541711",
+   "ballotNumber": "15130",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2192407.84,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541711",
+  "photo": "/fotos/tse/2026/140002541711.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541723",
+  "name": "Dep. Andrea Dantas",
+  "fullName": "Andrea Costa Dantas",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541723",
+   "ballotNumber": "15011",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2665990,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541723",
+  "photo": "/fotos/tse/2026/140002541723.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541727",
+  "name": "Dep. Andreia Xarão",
+  "fullName": "Andreia Serra Melo",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541727",
+   "ballotNumber": "15123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 386283.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541727",
+  "photo": "/fotos/tse/2026/140002541727.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002551143",
+  "name": "Dep. Angelo Ferrari",
+  "fullName": "Angelo Augusto de Oliveira Ferrari",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002551143",
+   "ballotNumber": "44500",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2897668.7,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002551143",
+  "photo": "/fotos/tse/2026/140002551143.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541710",
+  "name": "Dep. Carlos Vinicios",
+  "fullName": "Carlos Vinicios de Melo Vieira",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541710",
+   "ballotNumber": "15789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 12083682.33,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541710",
+  "photo": "/fotos/tse/2026/140002541710.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541729",
+  "name": "Dep. Chamonzinho",
+  "fullName": "Wenderson Azevedo Chamon",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541729",
+   "ballotNumber": "15100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 8679407.74,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541729",
+  "photo": "/fotos/tse/2026/140002541729.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541714",
+  "name": "Dep. Cilene Couto",
+  "fullName": "Cilene Lisboa Couto Marques",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541714",
+   "ballotNumber": "15112",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 965316.93,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541714",
+  "photo": "/fotos/tse/2026/140002541714.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002549265",
+  "name": "Dep. Coronel Neil",
+  "fullName": "Neil Duarte de Souza",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002549265",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1589778.37,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549265",
+  "photo": "/fotos/tse/2026/140002549265.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002536866",
+  "name": "Dep. Delegado Nilton Neves",
+  "fullName": "Nilton Silva das Neves",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002536866",
+   "ballotNumber": "55100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1564000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002536866",
+  "photo": "/fotos/tse/2026/140002536866.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541713",
+  "name": "Dep. Dr Sipriano Ferraz",
+  "fullName": "Sipriano Ferraz Santos Junior",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541713",
+   "ballotNumber": "15999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1909783.54,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541713",
+  "photo": "/fotos/tse/2026/140002541713.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002548993",
+  "name": "Dep. Elias Santiago",
+  "fullName": "Elias Guimaraes Santiago",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002548993",
+   "ballotNumber": "13011",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 597988.91,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002548993",
+  "photo": "/fotos/tse/2026/140002548993.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541728",
+  "name": "Dep. Erick Monteiro",
+  "fullName": "Erick da Costa Monteiro",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541728",
+   "ballotNumber": "15555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1866736.5,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541728",
+  "photo": "/fotos/tse/2026/140002541728.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541733",
+  "name": "Dep. Eugenio Gadelha",
+  "fullName": "Eugenio Pacelli Furtado Gadelha",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541733",
+   "ballotNumber": "15321",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4212106.98,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541733",
+  "photo": "/fotos/tse/2026/140002541733.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002548978",
+  "name": "Dep. Fábio Figueiras",
+  "fullName": "Fabio de Melo Figueiras",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002548978",
+   "ballotNumber": "43333",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1270495.86,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002548978",
+  "photo": "/fotos/tse/2026/140002548978.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002544232",
+  "name": "Dep. Fabricio Miranda",
+  "fullName": "Fabricio Andre Oliveira de Miranda",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002544232",
+   "ballotNumber": "20333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002544232",
+  "photo": "/fotos/tse/2026/140002544232.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002536869",
+  "name": "Dep. Gustavo Sefer",
+  "fullName": "Gustavo Bemerguy Sefer",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002536869",
+   "ballotNumber": "55123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 19034199.89,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002536869",
+  "photo": "/fotos/tse/2026/140002536869.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541730",
+  "name": "Dep. Iran Lima",
+  "fullName": "Iran Ataide de Lima",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541730",
+   "ballotNumber": "15678",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2971802.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541730",
+  "photo": "/fotos/tse/2026/140002541730.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002549286",
+  "name": "Dep. Jk do Povão",
+  "fullName": "Juscelino Kubitschek Campos de Souza",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002549286",
+   "ballotNumber": "22777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 484000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549286",
+  "photo": "/fotos/tse/2026/140002549286.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002546681",
+  "name": "Dep. João Coelho",
+  "fullName": "Joao Paulo Albuquerque Coelho",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002546681",
+   "ballotNumber": "12000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 52567171.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002546681",
+  "photo": "/fotos/tse/2026/140002546681.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002536805",
+  "name": "Dep. Juá Pará",
+  "fullName": "Glebson Cavalcante da Silva",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002536805",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 250001,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002536805",
+  "photo": "/fotos/tse/2026/140002536805.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002549262",
+  "name": "Dep. Lanuzia Cunha",
+  "fullName": "Lanuzia Lobo Costa",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002549262",
+   "ballotNumber": "22022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 707500,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549262",
+  "photo": "/fotos/tse/2026/140002549262.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002536873",
+  "name": "Dep. Leonardo Vale",
+  "fullName": "Leonardo Dutra Vale",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002536873",
+   "ballotNumber": "55777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 172810.26,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002536873",
+  "photo": "/fotos/tse/2026/140002536873.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002544313",
+  "name": "Dep. Lívia Duarte",
+  "fullName": "Lívia Duarte Puty",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002544313",
+   "ballotNumber": "50123",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 414307,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002544313",
+  "photo": "/fotos/tse/2026/140002544313.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002551127",
+  "name": "Dep. Luth Rebelo",
+  "fullName": "Luiz Furtado Rebelo Filho",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002551127",
+   "ballotNumber": "11222",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 12951000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002551127",
+  "photo": "/fotos/tse/2026/140002551127.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002549007",
+  "name": "Dep. Maria",
+  "fullName": "Maria do Carmo Martins Lima",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002549007",
+   "ballotNumber": "13123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1656990.7,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549007",
+  "photo": "/fotos/tse/2026/140002549007.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002549285",
+  "name": "Dep. Mariza Almeida",
+  "fullName": "Mariza Almeida Sousa Mendonca",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002549285",
+   "ballotNumber": "22111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 120636,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549285",
+  "photo": "/fotos/tse/2026/140002549285.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002549269",
+  "name": "Dep. Mayky Vilaça",
+  "fullName": "Mayky Tayly Guimaraes Franco",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002549269",
+   "ballotNumber": "22000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549269",
+  "photo": "/fotos/tse/2026/140002549269.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002548983",
+  "name": "Dep. Miro Sanova",
+  "fullName": "Waldemiro Eduardo de Assis Sanova Nascimento",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002548983",
+   "ballotNumber": "13789",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1023150,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002548983",
+  "photo": "/fotos/tse/2026/140002548983.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541738",
+  "name": "Dep. Nenem Albuquerque",
+  "fullName": "Washington Costa de Albuquerque",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541738",
+   "ballotNumber": "15777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 250000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541738",
+  "photo": "/fotos/tse/2026/140002541738.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002551139",
+  "name": "Dep. Paula Titan",
+  "fullName": "Paula Cristina Titan Rebello",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002551139",
+   "ballotNumber": "11777",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 3590010.22,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002551139",
+  "photo": "/fotos/tse/2026/140002551139.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002540873",
+  "name": "Dep. Paulo Henrique Gomes",
+  "fullName": "Paulo Henrique da Silva Gomes",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002540873",
+   "ballotNumber": "70777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 670400,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002540873",
+  "photo": "/fotos/tse/2026/140002540873.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002549255",
+  "name": "Dep. Renata Fonseca",
+  "fullName": "Renata Abreu do Nascimento Fonseca",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002549255",
+   "ballotNumber": "22333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 261205,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549255",
+  "photo": "/fotos/tse/2026/140002549255.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541323",
+  "name": "Dep. Renato Oliveira",
+  "fullName": "Renato Paiva de Oliveira",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541323",
+   "ballotNumber": "70000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541323",
+  "photo": "/fotos/tse/2026/140002541323.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541732",
+  "name": "Dep. Ronie Silva",
+  "fullName": "Ronie Rufino da Silva",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541732",
+   "ballotNumber": "15111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1938005.34,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541732",
+  "photo": "/fotos/tse/2026/140002541732.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002544257",
+  "name": "Dep. Rui Begot",
+  "fullName": "Rui Begot da Rocha",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002544257",
+   "ballotNumber": "20222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3970118.66,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002544257",
+  "photo": "/fotos/tse/2026/140002544257.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002549266",
+  "name": "Dep. Tati Barra",
+  "fullName": "Tatiane Calabria Coelho",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002549266",
+   "ballotNumber": "22555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 558047.49,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002549266",
+  "photo": "/fotos/tse/2026/140002549266.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002551125",
+  "name": "Dep. Thiago Araujo",
+  "fullName": "Thiago Araujo",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002551125",
+   "ballotNumber": "44333",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 4962636.08,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002551125",
+  "photo": "/fotos/tse/2026/140002551125.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002536775",
+  "name": "Dep. Torrinho Torres",
+  "fullName": "Francisco Torres de Paula Filho",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002536775",
+   "ballotNumber": "10234",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5048260.83,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002536775",
+  "photo": "/fotos/tse/2026/140002536775.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002551126",
+  "name": "Dep. Victor Dias",
+  "fullName": "Victor Orengel Dias",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002551126",
+   "ballotNumber": "44444",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 9561295.97,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002551126",
+  "photo": "/fotos/tse/2026/140002551126.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pa-140002541717",
+  "name": "Dep. Watanabe",
+  "fullName": "Yasuhide Watanabe Filho",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Pará (ALEPA)",
+  "source": "al-pa",
+  "state": "PA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "140002541717",
+   "ballotNumber": "15115",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1174213,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PA/140002541717",
+  "photo": "/fotos/tse/2026/140002541717.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

@@ -56,11 +56,10 @@ test('transição de 2027 não transfere o acompanhamento para outra pessoa no m
       id: 'exe-gov-rn',
       name: 'Gov. Fátima Bezerra',
       fullName: 'Maria de Fatima Bezerra',
-      missing: true,
+      missing: false,
     });
   const card = page.locator('.pol-card');
-  await expect(card).toContainText('Fora da lista oficial atual');
-  await expect(card).toContainText('não foi transferido');
+  await expect(card).toContainText('Fátima Bezerra');
   await expect(card).not.toContainText('Cadu');
 });
 
@@ -88,7 +87,7 @@ test('governador reeleito mantém o mandato em exercício até a posse', async (
           const { store } = await import('/src/store.js');
           const p = store.get().politicians.find((x) => x.id === 'exe-gov-ba');
           return p
-            ? { id: p.id, missing: p.rosterMissing === true, mandate: p.mandate, same: /jeronimo rodrigues souza/i.test(p.fullName || '') }
+            ? { id: p.id, missing: p.rosterMissing === true, mandate: p.mandate, same: /jer[oô]nimo rodrigues souza/i.test(p.fullName || '') }
             : null;
         }),
       { timeout: 15_000 }

@@ -1,0 +1,1640 @@
+[
+ {
+  "id": "ba-50002532691",
+  "name": "Dep. Alex da Piatã",
+  "fullName": "Alex Lopes da Silva",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532691",
+   "ballotNumber": "55000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5295352.81,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532691",
+  "photo": "/fotos/tse/2026/50002532691.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532683",
+  "name": "Dep. Andrea Castro",
+  "fullName": "Andrea Rodrigues Simas Castro",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532683",
+   "ballotNumber": "55670",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5973288.06,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532683",
+  "photo": "/fotos/tse/2026/50002532683.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537857",
+  "name": "Dep. Angelo Almeida",
+  "fullName": "Angelo Mario Cerqueira de Almeida",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537857",
+   "ballotNumber": "13100",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 498486.91,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537857",
+  "photo": "/fotos/tse/2026/50002537857.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532530",
+  "name": "Dep. Angelo Coronel Filho",
+  "fullName": "Angelo Mario Coronel de Azevedo Martins Ii",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532530",
+   "ballotNumber": "10111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3542302.17,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532530",
+  "photo": "/fotos/tse/2026/50002532530.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537844",
+  "name": "Dep. Bobô",
+  "fullName": "Raimundo Nonato Tavares da Silva",
+  "party": "PCDOB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537844",
+   "ballotNumber": "65888",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1213069.66,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537844",
+  "photo": "/fotos/tse/2026/50002537844.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002531381",
+  "name": "Dep. Cacau da Mata",
+  "fullName": "Carmerindo Santana Filho",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002531381",
+   "ballotNumber": "12000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 502000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002531381",
+  "photo": "/fotos/tse/2026/50002531381.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002538724",
+  "name": "Dep. Carlinhos Sobral",
+  "fullName": "Carlos Augusto Silveira Sobral",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002538724",
+   "ballotNumber": "15555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1812370,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002538724",
+  "photo": "/fotos/tse/2026/50002538724.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535081",
+  "name": "Dep. Cinthya Marabá",
+  "fullName": "Cinthya Nunes Faria Borges",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535081",
+   "ballotNumber": "22000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 94451.85,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535081",
+  "photo": "/fotos/tse/2026/50002535081.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532684",
+  "name": "Dep. Cláudia Oliveira",
+  "fullName": "Claudia Silva Santos Oliveira",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532684",
+   "ballotNumber": "55789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 772605.38,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532684",
+  "photo": "/fotos/tse/2026/50002532684.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532693",
+  "name": "Dep. Denise Menezes",
+  "fullName": "Denise Edeltrudes Sousa Belitardo de Menezes",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532693",
+   "ballotNumber": "55111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1326211.12,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532693",
+  "photo": "/fotos/tse/2026/50002532693.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535102",
+  "name": "Dep. Diego Castro",
+  "fullName": "Diego Castro Barbosa",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535102",
+   "ballotNumber": "22380",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 28800,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535102",
+  "photo": "/fotos/tse/2026/50002535102.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535030",
+  "name": "Dep. Dr. Pitágoras",
+  "fullName": "Pitágoras Alves da Silva Ibiapina",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535030",
+   "ballotNumber": "11111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1982569.9,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535030",
+  "photo": "/fotos/tse/2026/50002535030.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532561",
+  "name": "Dep. Dr. Thiago Gilleno",
+  "fullName": "Thiago Gilleno Sales de Oliveira",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532561",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 520000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532561",
+  "photo": "/fotos/tse/2026/50002532561.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532688",
+  "name": "Dep. Eduardo Alencar",
+  "fullName": "José Eduardo Mendonça de Alencar",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532688",
+   "ballotNumber": "55333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 660512.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532688",
+  "photo": "/fotos/tse/2026/50002532688.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002538682",
+  "name": "Dep. Eduardo Salles",
+  "fullName": "Eduardo Seixas de Salles",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002538682",
+   "ballotNumber": "43222",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1838104.41,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002538682",
+  "photo": "/fotos/tse/2026/50002538682.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535050",
+  "name": "Dep. Elinaldo",
+  "fullName": "Antonio Elinaldo Araujo da Silva",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535050",
+   "ballotNumber": "44111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1423147.04,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535050",
+  "photo": "/fotos/tse/2026/50002535050.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537865",
+  "name": "Dep. Euclides Fernandes",
+  "fullName": "Euclides Nunes Fernandes",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537865",
+   "ballotNumber": "13123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 5286788.57,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537865",
+  "photo": "/fotos/tse/2026/50002537865.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537854",
+  "name": "Dep. Fabrício",
+  "fullName": "Jean Fabricio Falcão",
+  "party": "PCDOB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537854",
+   "ballotNumber": "65333",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 610000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537854",
+  "photo": "/fotos/tse/2026/50002537854.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537872",
+  "name": "Dep. Fátima Nunes",
+  "fullName": "Maria de Fatima Nunes dos Anjos",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537872",
+   "ballotNumber": "13567",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 470000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537872",
+  "photo": "/fotos/tse/2026/50002537872.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535049",
+  "name": "Dep. Hassan de Zé Cocá",
+  "fullName": "Hassan Andrade Iossef",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535049",
+   "ballotNumber": "11122",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 667143.86,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535049",
+  "photo": "/fotos/tse/2026/50002535049.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535104",
+  "name": "Dep. Igor",
+  "fullName": "Igor Thomaz de Carvalho Dominguez Souza",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535104",
+   "ballotNumber": "22444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2527440.84,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535104",
+  "photo": "/fotos/tse/2026/50002535104.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532697",
+  "name": "Dep. Ivana Bastos",
+  "fullName": "Ivana Teixeira Bastos",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532697",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 7856334.32,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532697",
+  "photo": "/fotos/tse/2026/50002532697.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535120",
+  "name": "Dep. Jânio Natal Júnior",
+  "fullName": "Janio Natal Andrade Borges Junior",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535120",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1185000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535120",
+  "photo": "/fotos/tse/2026/50002535120.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535570",
+  "name": "Dep. João de Furão",
+  "fullName": "João Pedro Labriola Cardozo",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535570",
+   "ballotNumber": "70456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 501333.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535570",
+  "photo": "/fotos/tse/2026/50002535570.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002533156",
+  "name": "Dep. Jordavio Ramos",
+  "fullName": "Jordávio Alexandre Espinola Ramos",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002533156",
+   "ballotNumber": "45555",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 2626854.73,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002533156",
+  "photo": "/fotos/tse/2026/50002533156.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002531394",
+  "name": "Dep. Josafá Marinho",
+  "fullName": "Josafá Marinho de Aguiar",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002531394",
+   "ballotNumber": "12222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 800000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002531394",
+  "photo": "/fotos/tse/2026/50002531394.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532550",
+  "name": "Dep. José de Arimateia",
+  "fullName": "José de Arimateia Coriolano de Paiva",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532550",
+   "ballotNumber": "10456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 624840.8,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532550",
+  "photo": "/fotos/tse/2026/50002532550.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537861",
+  "name": "Dep. Júlio Pinheiro",
+  "fullName": "Julio Pinheiro dos Santos Junior",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537861",
+   "ballotNumber": "13999",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 418035.42,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537861",
+  "photo": "/fotos/tse/2026/50002537861.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537867",
+  "name": "Dep. Junior Muniz",
+  "fullName": "Denivaldo Muniz Lopes Junior",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537867",
+   "ballotNumber": "13000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 488316.55,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537867",
+  "photo": "/fotos/tse/2026/50002537867.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535029",
+  "name": "Dep. Junior Nascimento",
+  "fullName": "Antonio Carlos Nascimento Junior",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535029",
+   "ballotNumber": "44333",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1567114.2,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535029",
+  "photo": "/fotos/tse/2026/50002535029.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532564",
+  "name": "Dep. Jurailton Santos",
+  "fullName": "Jurailton de Sousa Santos",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532564",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 165000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532564",
+  "photo": "/fotos/tse/2026/50002532564.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537853",
+  "name": "Dep. Juvenilson Passos",
+  "fullName": "Juvenilson Passos dos Santos",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537853",
+   "ballotNumber": "13300",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 916021.6,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537853",
+  "photo": "/fotos/tse/2026/50002537853.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535899",
+  "name": "Dep. Kleber  Rosa",
+  "fullName": "Kleber Rosa de Souza",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535899",
+   "ballotNumber": "50500",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 504000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535899",
+  "photo": "/fotos/tse/2026/50002535899.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535556",
+  "name": "Dep. Léo de Neco",
+  "fullName": "Leonardo Barbosa Cardoso",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535556",
+   "ballotNumber": "70700",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 318282.32,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535556",
+  "photo": "/fotos/tse/2026/50002535556.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002531378",
+  "name": "Dep. Luciano Pinheiro",
+  "fullName": "Luciano Pinheiro Damasceno e Santos",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002531378",
+   "ballotNumber": "12345",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2994149.58,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002531378",
+  "photo": "/fotos/tse/2026/50002531378.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535065",
+  "name": "Dep. Luciano Simões Filho",
+  "fullName": "Luciano Simoes de Castro Barbosa Filho",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535065",
+   "ballotNumber": "44123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 653844.31,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535065",
+  "photo": "/fotos/tse/2026/50002535065.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532689",
+  "name": "Dep. Ludmilla Fiscina",
+  "fullName": "Ludmilla Fonseca Fiscina",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532689",
+   "ballotNumber": "55444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 912000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532689",
+  "photo": "/fotos/tse/2026/50002532689.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002531363",
+  "name": "Dep. Marcinho Oliveira",
+  "fullName": "Marcio Evangelista de Oliveira",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002531363",
+   "ballotNumber": "12777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3845559.17,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002531363",
+  "photo": "/fotos/tse/2026/50002531363.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002538677",
+  "name": "Dep. Marquinho Viana",
+  "fullName": "Marcos Aguiar Viana",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002538677",
+   "ballotNumber": "43888",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1456963,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002538677",
+  "photo": "/fotos/tse/2026/50002538677.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002531393",
+  "name": "Dep. Neto Coelho",
+  "fullName": "José Nilton Coelho Neto",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002531393",
+   "ballotNumber": "12800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 526090,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002531393",
+  "photo": "/fotos/tse/2026/50002531393.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537862",
+  "name": "Dep. Neusa Cadore",
+  "fullName": "Neusa Cadore",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537862",
+   "ballotNumber": "13690",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 603157.95,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537862",
+  "photo": "/fotos/tse/2026/50002537862.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532698",
+  "name": "Dep. Niltinho",
+  "fullName": "Nilton Silva Bastos Junior",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532698",
+   "ballotNumber": "55999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1160000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532698",
+  "photo": "/fotos/tse/2026/50002532698.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537846",
+  "name": "Dep. Osni",
+  "fullName": "Osni Cardoso de Araujo",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537846",
+   "ballotNumber": "13013",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 400000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537846",
+  "photo": "/fotos/tse/2026/50002537846.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535103",
+  "name": "Dep. Paulo Câmara",
+  "fullName": "Paulo Sergio de Sa Bittencourt Camara",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535103",
+   "ballotNumber": "22500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1912208.02,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535103",
+  "photo": "/fotos/tse/2026/50002535103.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535068",
+  "name": "Dep. Pedro Tavares",
+  "fullName": "Pedro Paulo Tavares Batista de Mello e Silva",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535068",
+   "ballotNumber": "44000",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2877304.34,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535068",
+  "photo": "/fotos/tse/2026/50002535068.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535032",
+  "name": "Dep. Penalva",
+  "fullName": "Emerson Penalva Lopes dos Santos",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535032",
+   "ballotNumber": "11123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2505706.35,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535032",
+  "photo": "/fotos/tse/2026/50002535032.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002532694",
+  "name": "Dep. Ricardo Rodrigues",
+  "fullName": "Jose Ricardo Rodrigues Barbosa",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002532694",
+   "ballotNumber": "55777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1425940.38,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002532694",
+  "photo": "/fotos/tse/2026/50002532694.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537847",
+  "name": "Dep. Roberto Carlos",
+  "fullName": "Roberto Carlos Almeida Leal",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537847",
+   "ballotNumber": "43333",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1969330.56,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537847",
+  "photo": "/fotos/tse/2026/50002537847.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537869",
+  "name": "Dep. Robinson",
+  "fullName": "Robinson Santos Almeida",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537869",
+   "ballotNumber": "13500",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1376762.74,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537869",
+  "photo": "/fotos/tse/2026/50002537869.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002538714",
+  "name": "Dep. Rogério Andrade",
+  "fullName": "Andre Rogerio de Araujo Andrade",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002538714",
+   "ballotNumber": "15444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1380364.72,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002538714",
+  "photo": "/fotos/tse/2026/50002538714.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537866",
+  "name": "Dep. Rosemberg",
+  "fullName": "Rosemberg Evangelista Pinto",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537866",
+   "ballotNumber": "13444",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 4013620.62,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537866",
+  "photo": "/fotos/tse/2026/50002537866.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537849",
+  "name": "Dep. Rowenna",
+  "fullName": "Rowenna dos Santos Brito",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537849",
+   "ballotNumber": "13456",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 463855.81,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537849",
+  "photo": "/fotos/tse/2026/50002537849.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535119",
+  "name": "Dep. Samuel Júnior",
+  "fullName": "Samuel Santana Couto Junior",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535119",
+   "ballotNumber": "22133",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1655000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535119",
+  "photo": "/fotos/tse/2026/50002535119.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535060",
+  "name": "Dep. Sandro Regis",
+  "fullName": "Sandro de Oliveira Regis",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535060",
+   "ballotNumber": "44444",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 5924535.02,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535060",
+  "photo": "/fotos/tse/2026/50002535060.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535558",
+  "name": "Dep. Silva Neto",
+  "fullName": "Antonio Carvalho da Silva Neto",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535558",
+   "ballotNumber": "70444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1596915.54,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535558",
+  "photo": "/fotos/tse/2026/50002535558.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535085",
+  "name": "Dep. Soldado Prisco",
+  "fullName": "Marco Prisco Caldas Machado",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535085",
+   "ballotNumber": "22345",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 435000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535085",
+  "photo": "/fotos/tse/2026/50002535085.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537856",
+  "name": "Dep. Tagner",
+  "fullName": "Tagner Oliveira Cerqueira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537856",
+   "ballotNumber": "13467",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 127354.65,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537856",
+  "photo": "/fotos/tse/2026/50002537856.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535537",
+  "name": "Dep. Tancredo Isidório",
+  "fullName": "Tancredo Isidorio Celestino de Santana",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535537",
+   "ballotNumber": "70000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 646003.63,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535537",
+  "photo": "/fotos/tse/2026/50002535537.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002533133",
+  "name": "Dep. Tiago Correia",
+  "fullName": "Tiago Brandão Correia",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002533133",
+   "ballotNumber": "45556",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 8578965.2,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002533133",
+  "photo": "/fotos/tse/2026/50002533133.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002538687",
+  "name": "Dep. Vilma Reis",
+  "fullName": "Vilma Maria dos Santos Reis",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002538687",
+   "ballotNumber": "13033",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 294749.69,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002538687",
+  "photo": "/fotos/tse/2026/50002538687.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002535584",
+  "name": "Dep. Vitor Azevedo",
+  "fullName": "Vitor Viana Paranhos de Azevedo",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002535584",
+   "ballotNumber": "70333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3422444.15,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002535584",
+  "photo": "/fotos/tse/2026/50002535584.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002538674",
+  "name": "Dep. Zé Raimundo",
+  "fullName": "José Raimundo Fontes",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002538674",
+   "ballotNumber": "13222",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 3730430.59,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002538674",
+  "photo": "/fotos/tse/2026/50002538674.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "ba-50002537848",
+  "name": "Dep. Zó do Sertão",
+  "fullName": "Crisostomo Antonio Lima",
+  "party": "PCDOB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Bahia (ALBA)",
+  "source": "al-ba",
+  "state": "BA",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "50002537848",
+   "ballotNumber": "65456",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 180000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/BA/50002537848",
+  "photo": "/fotos/tse/2026/50002537848.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

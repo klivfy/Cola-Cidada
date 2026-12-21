@@ -28,6 +28,7 @@ export async function openDossierModal(p) {
       </div>
       <div class="row">
         <button class="btn primary sm" id="btn-print-dossier"><span class="mi" aria-hidden="true">print</span>Imprimir / Salvar PDF</button>
+        <button class="btn outlined sm" id="btn-download-dossier" type="button">Baixar relatório</button>
         <button class="btn icon ghost" data-close aria-label="Fechar"><span class="mi" aria-hidden="true">close</span></button>
       </div>
     </div>
@@ -360,6 +361,19 @@ export async function openDossierModal(p) {
     `;
 
     btnPrint.onclick = () => window.print();
+    const downloadBtn = el.querySelector('#btn-download-dossier');
+    if (downloadBtn) {
+      downloadBtn.onclick = () => {
+        const paper = dossierContent.querySelector('.dossier-paper');
+        if (!paper) return;
+        const blob = new Blob([`<!doctype html><meta charset="utf-8"><title>Relatório local</title>${paper.outerHTML}`], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'relatorio-local.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+    }
     const verifyBtn = dossierContent.querySelector('#btn-verify-dossier');
     const verifyOut = dossierContent.querySelector('#dossier-verify');
     verifyBtn.onclick = async () => {

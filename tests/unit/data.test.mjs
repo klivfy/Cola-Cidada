@@ -53,9 +53,12 @@ test('executivo: 1 presidente, 27 governadores e 26 prefeitos de capitais, com i
 });
 
 test('executivo: quem assumiu no lugar do eleito não herda a ficha do TSE nem o vice da chapa', () => {
-  // governadores 2027 = eleitos TSE 2026; sucessões mid-term ficam nos prefeitos (ciclo 2024)
-  assert.equal(exe.governadores.filter((e) => e.eleitoPeloTse).length, 0);
-  assert.ok(exe.governadores.every((e) => e.tse?.year === 2026));
+  // até a posse de 2027, governadores em exercício; quem substituiu o eleito de 2022 não herda a ficha do TSE
+  assert.ok(exe.governadores.every((e) => e.mandate[1] <= '2027-01-05'));
+  assert.ok(exe.governadores.some((e) => e.eleitoPeloTse));
+  const eleitos = JSON.parse(readFileSync(new URL('../../src/data/eleitos/executivo.json', import.meta.url)));
+  assert.equal(eleitos.governadores.length, 27);
+  assert.ok(eleitos.governadores.every((e) => e.tse?.year === 2026));
   const swapped = exe.prefeitos.filter((e) => e.eleitoPeloTse);
   assert.ok(swapped.length > 0);
   for (const e of swapped) {

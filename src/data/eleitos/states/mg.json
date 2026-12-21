@@ -1,0 +1,2004 @@
+[
+ {
+  "id": "mg-130002535320",
+  "name": "Dep. Adriana Souza",
+  "fullName": "Adriana Cristina Fabiano de Souza",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535320",
+   "ballotNumber": "13000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535320",
+  "photo": "/fotos/tse/2026/130002535320.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542812",
+  "name": "Dep. Adriano Alvarenga",
+  "fullName": "Adriano de Almeida Alvarenga",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542812",
+   "ballotNumber": "11123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 5978265.17,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542812",
+  "photo": "/fotos/tse/2026/130002542812.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542081",
+  "name": "Dep. Alê Portela",
+  "fullName": "Alessandra Diniz Portela Silveira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542081",
+   "ballotNumber": "22333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 251815.84,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542081",
+  "photo": "/fotos/tse/2026/130002542081.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542080",
+  "name": "Dep. Amanda Teixeira Dias",
+  "fullName": "Amanda Caroline Teixeira Dias",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542080",
+   "ballotNumber": "22000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542080",
+  "photo": "/fotos/tse/2026/130002542080.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535321",
+  "name": "Dep. Ana Paula Siqueira",
+  "fullName": "Ana Paula Siqueira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535321",
+   "ballotNumber": "13444",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 471000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535321",
+  "photo": "/fotos/tse/2026/130002535321.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542079",
+  "name": "Dep. Anderson Lima",
+  "fullName": "Anderson Lima da Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542079",
+   "ballotNumber": "22221",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1030000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542079",
+  "photo": "/fotos/tse/2026/130002542079.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535371",
+  "name": "Dep. Andréia de Jesus",
+  "fullName": "Andréia de Jesus Silva",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535371",
+   "ballotNumber": "13050",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 263963.15,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535371",
+  "photo": "/fotos/tse/2026/130002535371.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542060",
+  "name": "Dep. Antonio Carlos Arantes",
+  "fullName": "Antônio Carlos Arantes",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542060",
+   "ballotNumber": "22123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5786780.83,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542060",
+  "photo": "/fotos/tse/2026/130002542060.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535347",
+  "name": "Dep. Beatriz Cerqueira",
+  "fullName": "Beatriz da Silva Cerqueira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535347",
+   "ballotNumber": "13123",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 711053.43,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535347",
+  "photo": "/fotos/tse/2026/130002535347.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535327",
+  "name": "Dep. Betão",
+  "fullName": "Roberto Cupolillo",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535327",
+   "ballotNumber": "13613",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1276025.06,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535327",
+  "photo": "/fotos/tse/2026/130002535327.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542754",
+  "name": "Dep. Betinho Pinto Coelho",
+  "fullName": "Alberto Pinto Coelho Neto",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542754",
+   "ballotNumber": "44111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2555065.85,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542754",
+  "photo": "/fotos/tse/2026/130002542754.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542113",
+  "name": "Dep. Bruno Engler",
+  "fullName": "Bruno de Castro Engler Florencio de Almeida",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542113",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 391114.02,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542113",
+  "photo": "/fotos/tse/2026/130002542113.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002533517",
+  "name": "Dep. Cabo Gregorio Silva",
+  "fullName": "Thiago Gregorio Cezario da Silva",
+  "party": "DEMOCRATA",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002533517",
+   "ballotNumber": "35190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 885244.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002533517",
+  "photo": "/fotos/tse/2026/130002533517.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002539905",
+  "name": "Dep. Carlos Henrique",
+  "fullName": "Carlos Henrique Alves da Silva",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002539905",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2200596.32,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002539905",
+  "photo": "/fotos/tse/2026/130002539905.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002544127",
+  "name": "Dep. Carol Caram",
+  "fullName": "Ana Carolina Pinto Caram Guimaraes",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002544127",
+   "ballotNumber": "70123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1667060.9,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002544127",
+  "photo": "/fotos/tse/2026/130002544127.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542071",
+  "name": "Dep. Chiara Biondini",
+  "fullName": "Chiara Teixeira Biondini",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542071",
+   "ballotNumber": "22777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 825182.25,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542071",
+  "photo": "/fotos/tse/2026/130002542071.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542072",
+  "name": "Dep. Coronel Henrique",
+  "fullName": "Carlos Henrique Coelho de Campos",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542072",
+   "ballotNumber": "22500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3914744.85,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542072",
+  "photo": "/fotos/tse/2026/130002542072.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535330",
+  "name": "Dep. Cristiano Silveira",
+  "fullName": "Cristiano Tadeu da Silveira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535330",
+   "ballotNumber": "13120",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 921703.92,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535330",
+  "photo": "/fotos/tse/2026/130002535330.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535346",
+  "name": "Dep. Daniel Sucupira",
+  "fullName": "Daniel Batista Sucupira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535346",
+   "ballotNumber": "13222",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1418000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535346",
+  "photo": "/fotos/tse/2026/130002535346.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542110",
+  "name": "Dep. Delegada Sheila",
+  "fullName": "Sheila Aparecida Pedrosa de Mello",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542110",
+   "ballotNumber": "22100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 985615,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542110",
+  "photo": "/fotos/tse/2026/130002542110.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549948",
+  "name": "Dep. Delegado Christiano Xavier",
+  "fullName": "Christiano Augusto Xavier Ferreira",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549948",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2495681.59,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549948",
+  "photo": "/fotos/tse/2026/130002549948.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542068",
+  "name": "Dep. Denerval Germano",
+  "fullName": "Denerval Germano da Cruz",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542068",
+   "ballotNumber": "22345",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 23891366.92,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542068",
+  "photo": "/fotos/tse/2026/130002542068.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542748",
+  "name": "Dep. Doorgal Andrada",
+  "fullName": "Doorgal Gustavo Sad Lafayette de Andrada",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542748",
+   "ballotNumber": "11300",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2539901.45,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542748",
+  "photo": "/fotos/tse/2026/130002542748.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535374",
+  "name": "Dep. Dr. Jean Freire",
+  "fullName": "Jean Mark Freire Silva",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535374",
+   "ballotNumber": "13100",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 498738.63,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535374",
+  "photo": "/fotos/tse/2026/130002535374.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002534569",
+  "name": "Dep. Dr. Maurício",
+  "fullName": "Maurício Lemes de Carvalho",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002534569",
+   "ballotNumber": "30230",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 8495191.27,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002534569",
+  "photo": "/fotos/tse/2026/130002534569.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002540054",
+  "name": "Dep. Dra Laís Santiago",
+  "fullName": "Lais Santiago Jorge",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002540054",
+   "ballotNumber": "12111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 16247840.31,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002540054",
+  "photo": "/fotos/tse/2026/130002540054.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549949",
+  "name": "Dep. Duarte",
+  "fullName": "Nacib Duarte Bechir",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549949",
+   "ballotNumber": "55789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1243000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549949",
+  "photo": "/fotos/tse/2026/130002549949.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542082",
+  "name": "Dep. Eduardo Azevedo",
+  "fullName": "Eduardo Henrique de Azevedo",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542082",
+   "ballotNumber": "22010",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 863000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542082",
+  "photo": "/fotos/tse/2026/130002542082.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549952",
+  "name": "Dep. Elismar Prado",
+  "fullName": "Elismar Fernandes Prado",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549952",
+   "ballotNumber": "55100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1703029.96,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549952",
+  "photo": "/fotos/tse/2026/130002549952.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549954",
+  "name": "Dep. Enes Candido",
+  "fullName": "Enes Candido Damacena Junior",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549954",
+   "ballotNumber": "55678",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 664623.54,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549954",
+  "photo": "/fotos/tse/2026/130002549954.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535388",
+  "name": "Dep. Fabão",
+  "fullName": "Fabio Dias Queiroz Zavitoski",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535388",
+   "ballotNumber": "43999",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 8794.1,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535388",
+  "photo": "/fotos/tse/2026/130002535388.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002532941",
+  "name": "Dep. Fernando Breno",
+  "fullName": "Fernando Breno Valadares Vieira",
+  "party": "PRD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002532941",
+   "ballotNumber": "25123",
+   "coalition": "25-PRD/77-SOLIDARIEDADE",
+   "declaredAssets": 1265803.62,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002532941",
+  "photo": "/fotos/tse/2026/130002532941.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002548716",
+  "name": "Dep. Flávia Borja",
+  "fullName": "Flavia Ferreira Borja Pinto",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002548716",
+   "ballotNumber": "20000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 142953.75,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002548716",
+  "photo": "/fotos/tse/2026/130002548716.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549960",
+  "name": "Dep. Gil Pereira",
+  "fullName": "Gilberto Wagner Martins Pereira Antunes",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549960",
+   "ballotNumber": "55210",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2089610.07,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549960",
+  "photo": "/fotos/tse/2026/130002549960.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542804",
+  "name": "Dep. Grego da Fundação",
+  "fullName": "Ioannis Konstantinos Grammatikopoulos",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542804",
+   "ballotNumber": "44500",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1182373.47,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542804",
+  "photo": "/fotos/tse/2026/130002542804.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542047",
+  "name": "Dep. Gustavo Santana",
+  "fullName": "Gustavo de Vasconcellos Moreira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542047",
+   "ballotNumber": "22800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 338419.74,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542047",
+  "photo": "/fotos/tse/2026/130002542047.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549940",
+  "name": "Dep. Gustavo Valadares",
+  "fullName": "Gustavo da Cunha Pereira Valadares",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549940",
+   "ballotNumber": "55000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5334800,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549940",
+  "photo": "/fotos/tse/2026/130002549940.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002540609",
+  "name": "Dep. Heleno do Hospital",
+  "fullName": "Heleno Marcio de Melo Boy",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002540609",
+   "ballotNumber": "45500",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 694844.72,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002540609",
+  "photo": "/fotos/tse/2026/130002540609.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002539490",
+  "name": "Dep. Iza Lourença",
+  "fullName": "Izabella Lourença Amorim Romualdo",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002539490",
+   "ballotNumber": "50099",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 5064.87,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002539490",
+  "photo": "/fotos/tse/2026/130002539490.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002544403",
+  "name": "Dep. João do Social",
+  "fullName": "Joao Vitor Kallel dos Santos Dias",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002544403",
+   "ballotNumber": "70000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002544403",
+  "photo": "/fotos/tse/2026/130002544403.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549959",
+  "name": "Dep. João Magalhães",
+  "fullName": "João Lúcio Magalhães Bifano",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549959",
+   "ballotNumber": "55133",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 225209.21,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549959",
+  "photo": "/fotos/tse/2026/130002549959.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002533229",
+  "name": "Dep. Juca Bahia",
+  "fullName": "José Valadares Bahia",
+  "party": "PRD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002533229",
+   "ballotNumber": "25555",
+   "coalition": "25-PRD/77-SOLIDARIEDADE",
+   "declaredAssets": 23504888,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002533229",
+  "photo": "/fotos/tse/2026/130002533229.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535334",
+  "name": "Dep. Leleco Pimentel",
+  "fullName": "Whelton Pimentel de Freitas",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535334",
+   "ballotNumber": "13579",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 100000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535334",
+  "photo": "/fotos/tse/2026/130002535334.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535363",
+  "name": "Dep. Leninha",
+  "fullName": "Marilene Alves de Souza",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535363",
+   "ballotNumber": "13456",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 185000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535363",
+  "photo": "/fotos/tse/2026/130002535363.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002539522",
+  "name": "Dep. Lucas Lasmar",
+  "fullName": "Lucas Lasmar de Moura Costa Resende",
+  "party": "REDE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002539522",
+   "ballotNumber": "18900",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 1146399.14,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002539522",
+  "photo": "/fotos/tse/2026/130002539522.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002539910",
+  "name": "Dep. Lud Falcão",
+  "fullName": "Ludimila Fonseca Azevedo Falcao",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002539910",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 10479.34,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002539910",
+  "photo": "/fotos/tse/2026/130002539910.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002543650",
+  "name": "Dep. Luiz Paulo",
+  "fullName": "Luiz Paulo Gloria Guimaraes",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002543650",
+   "ballotNumber": "40200",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002543650",
+  "photo": "/fotos/tse/2026/130002543650.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535362",
+  "name": "Dep. Luizinho",
+  "fullName": "Luiz Antonio da Silva",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535362",
+   "ballotNumber": "13125",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 561068.16,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535362",
+  "photo": "/fotos/tse/2026/130002535362.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535329",
+  "name": "Dep. Macaé Evaristo",
+  "fullName": "Macae Maria Evaristo dos Santos",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535329",
+   "ballotNumber": "13130",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 40000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535329",
+  "photo": "/fotos/tse/2026/130002535329.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542066",
+  "name": "Dep. Marcelo Heitor",
+  "fullName": "Marcelo Heitor da Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542066",
+   "ballotNumber": "22722",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1403678.25,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542066",
+  "photo": "/fotos/tse/2026/130002542066.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002539931",
+  "name": "Dep. Maria Clara",
+  "fullName": "Maria Clara Matos Marra",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002539931",
+   "ballotNumber": "45300",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 634796.49,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002539931",
+  "photo": "/fotos/tse/2026/130002539931.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542054",
+  "name": "Dep. Marilia Amaral",
+  "fullName": "Marília Feliciano de Souza Amaral",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542054",
+   "ballotNumber": "22999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 804500,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542054",
+  "photo": "/fotos/tse/2026/130002542054.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535378",
+  "name": "Dep. Mário Henrique Caixa",
+  "fullName": "Mario Henrique da Silva",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535378",
+   "ballotNumber": "43333",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 3171190.4,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535378",
+  "photo": "/fotos/tse/2026/130002535378.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542062",
+  "name": "Dep. Marli Ribeiro",
+  "fullName": "Marli Ferreira da Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542062",
+   "ballotNumber": "22022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 201359.18,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542062",
+  "photo": "/fotos/tse/2026/130002542062.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535325",
+  "name": "Dep. Marquinho Lemos",
+  "fullName": "Marcos Joseraldo Lemos",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535325",
+   "ballotNumber": "13139",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1536954.97,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535325",
+  "photo": "/fotos/tse/2026/130002535325.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002539884",
+  "name": "Dep. Mauro Tramonte",
+  "fullName": "Mauro Henrique Tramonte",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002539884",
+   "ballotNumber": "10800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 235009.07,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002539884",
+  "photo": "/fotos/tse/2026/130002539884.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542782",
+  "name": "Dep. Nayara Rocha",
+  "fullName": "Nayara Rocha Perdigão Lara",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542782",
+   "ballotNumber": "11789",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 801200.83,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542782",
+  "photo": "/fotos/tse/2026/130002542782.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002539885",
+  "name": "Dep. Neilando Pimenta",
+  "fullName": "Neilando Alves Pimenta",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002539885",
+   "ballotNumber": "10789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2902731.66,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002539885",
+  "photo": "/fotos/tse/2026/130002539885.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002543664",
+  "name": "Dep. Noraldino Junior",
+  "fullName": "Noraldino Lucio Dias Junior",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002543664",
+   "ballotNumber": "40123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3895435,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002543664",
+  "photo": "/fotos/tse/2026/130002543664.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542107",
+  "name": "Dep. Pablo Almeida",
+  "fullName": "Phablo Gomes Almeida",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542107",
+   "ballotNumber": "22111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 43750,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542107",
+  "photo": "/fotos/tse/2026/130002542107.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542093",
+  "name": "Dep. Pedro Luiz",
+  "fullName": "Pedro Luiz da Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542093",
+   "ballotNumber": "22001",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 190000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542093",
+  "photo": "/fotos/tse/2026/130002542093.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549938",
+  "name": "Dep. Raul Belem",
+  "fullName": "Raul José de Belem",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549938",
+   "ballotNumber": "55700",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1663000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549938",
+  "photo": "/fotos/tse/2026/130002549938.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535376",
+  "name": "Dep. Ricardo Campos",
+  "fullName": "Ricardo Augusto da Costa Campos",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535376",
+   "ballotNumber": "13789",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 350000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535376",
+  "photo": "/fotos/tse/2026/130002535376.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542096",
+  "name": "Dep. Roberta Lopes",
+  "fullName": "Roberta Lopes Alves",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542096",
+   "ballotNumber": "22032",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 19289,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542096",
+  "photo": "/fotos/tse/2026/130002542096.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002532951",
+  "name": "Dep. Roberto Andrade",
+  "fullName": "Roberto Dias de Andrade",
+  "party": "PRD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002532951",
+   "ballotNumber": "25222",
+   "coalition": "25-PRD/77-SOLIDARIEDADE",
+   "declaredAssets": 16109603.12,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002532951",
+  "photo": "/fotos/tse/2026/130002532951.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002548769",
+  "name": "Dep. Rodrigo Cadeirante",
+  "fullName": "Rodrigo Maia de Oliveira",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002548769",
+   "ballotNumber": "20120",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 703492.77,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002548769",
+  "photo": "/fotos/tse/2026/130002548769.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542747",
+  "name": "Dep. Rodrigo Lopes",
+  "fullName": "Rodrigo Aparecido Lopes",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542747",
+   "ballotNumber": "44123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 434000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542747",
+  "photo": "/fotos/tse/2026/130002542747.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542048",
+  "name": "Dep. Samuel Caires",
+  "fullName": "Claudio Samuel Sousa Caires",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542048",
+   "ballotNumber": "22822",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542048",
+  "photo": "/fotos/tse/2026/130002542048.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542109",
+  "name": "Dep. Sargento Rodrigues",
+  "fullName": "Washington Fernando Rodrigues",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542109",
+   "ballotNumber": "22122",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2590000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542109",
+  "photo": "/fotos/tse/2026/130002542109.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002549957",
+  "name": "Dep. Tito Torres",
+  "fullName": "Tito Bruno Miranda Torres Duarte",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002549957",
+   "ballotNumber": "55240",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 828253.65,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002549957",
+  "photo": "/fotos/tse/2026/130002549957.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002539932",
+  "name": "Dep. Tony Carlos",
+  "fullName": "Antonio Carlos Silva Nunes",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002539932",
+   "ballotNumber": "45200",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 3440000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002539932",
+  "photo": "/fotos/tse/2026/130002539932.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542094",
+  "name": "Dep. Ugleno Alves",
+  "fullName": "Ugleno Alves Pereira Santos",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542094",
+   "ballotNumber": "22888",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 126000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542094",
+  "photo": "/fotos/tse/2026/130002542094.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002535348",
+  "name": "Dep. Ulysses Gomes",
+  "fullName": "Ulysses Gomes de Oliveira Neto",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002535348",
+   "ballotNumber": "13077",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 354089.87,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002535348",
+  "photo": "/fotos/tse/2026/130002535348.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542764",
+  "name": "Dep. Vitório",
+  "fullName": "Vitorio Filho Ribeiro",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542764",
+   "ballotNumber": "11025",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 608092.31,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542764",
+  "photo": "/fotos/tse/2026/130002542764.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542058",
+  "name": "Dep. Vittorio Medioli",
+  "fullName": "Vittorio Medioli",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542058",
+   "ballotNumber": "22211",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 356809269.47,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542058",
+  "photo": "/fotos/tse/2026/130002542058.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002542753",
+  "name": "Dep. Zé Guilherme",
+  "fullName": "Jose Guilherme Ferreira Filho",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002542753",
+   "ballotNumber": "11111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 87000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002542753",
+  "photo": "/fotos/tse/2026/130002542753.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "mg-130002534510",
+  "name": "Dep. Zé Laviola",
+  "fullName": "Jose Laviola Neto de Lira",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Minas Gerais (ALMG)",
+  "source": "al-mg",
+  "state": "MG",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "130002534510",
+   "ballotNumber": "30011",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2260884.89,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/MG/130002534510",
+  "photo": "/fotos/tse/2026/130002534510.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

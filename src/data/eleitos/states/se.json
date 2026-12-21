@@ -1,0 +1,626 @@
+[
+ {
+  "id": "se-260002547476",
+  "name": "Dep. Adailton Martins",
+  "fullName": "Adailton Martins de Oliveira Filho",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002547476",
+   "ballotNumber": "55123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2262696.27,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002547476",
+  "photo": "/fotos/tse/2026/260002547476.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002535597",
+  "name": "Dep. Ana Luiza",
+  "fullName": "Ana Luiza Silva de Carvalho",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002535597",
+   "ballotNumber": "10111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 490094.86,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002535597",
+  "photo": "/fotos/tse/2026/260002535597.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002535754",
+  "name": "Dep. Antônio Bala",
+  "fullName": "Antônio Menezes Leite Neto",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002535754",
+   "ballotNumber": "15555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 22500,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002535754",
+  "photo": "/fotos/tse/2026/260002535754.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002545624",
+  "name": "Dep. Camilo Daniel",
+  "fullName": "Camilo Feitosa Daniel",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002545624",
+   "ballotNumber": "13000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 160000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002545624",
+  "photo": "/fotos/tse/2026/260002545624.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002547486",
+  "name": "Dep. Coronel Ribeiro",
+  "fullName": "Alexsandro Ribeiro de Souza",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002547486",
+   "ballotNumber": "55190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1051900,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002547486",
+  "photo": "/fotos/tse/2026/260002547486.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002548691",
+  "name": "Dep. Cristiano Cavalcante",
+  "fullName": "Christiano Rogério Rêgo Cavalcante",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002548691",
+   "ballotNumber": "44444",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 4690000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002548691",
+  "photo": "/fotos/tse/2026/260002548691.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002548698",
+  "name": "Dep. Dra Lidiane Lucena",
+  "fullName": "Lidiane Cecília Azevedo Carvalho Lucena",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002548698",
+   "ballotNumber": "44000",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 130000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002548698",
+  "photo": "/fotos/tse/2026/260002548698.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002535762",
+  "name": "Dep. Fábio Henrique",
+  "fullName": "Fabio Henrique Santana de Carvalho",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002535762",
+   "ballotNumber": "15500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 135069.48,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002535762",
+  "photo": "/fotos/tse/2026/260002535762.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002535596",
+  "name": "Dep. Georgeo Passos",
+  "fullName": "Georgeo Antonio Cespedes Passos",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002535596",
+   "ballotNumber": "10777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 639490,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002535596",
+  "photo": "/fotos/tse/2026/260002535596.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002545636",
+  "name": "Dep. Ibrain de Valmir",
+  "fullName": "Ibrain Silva Monteiro",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002545636",
+   "ballotNumber": "43000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 771157.28,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002545636",
+  "photo": "/fotos/tse/2026/260002545636.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002547478",
+  "name": "Dep. Jorginho Araujo",
+  "fullName": "Jorge Araujo Filho",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002547478",
+   "ballotNumber": "55777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 680234.55,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002547478",
+  "photo": "/fotos/tse/2026/260002547478.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002548692",
+  "name": "Dep. Kaká Santos",
+  "fullName": "Claílton Batista dos Santos",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002548692",
+   "ballotNumber": "44555",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 226002.65,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002548692",
+  "photo": "/fotos/tse/2026/260002548692.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002540205",
+  "name": "Dep. Kitty Lima",
+  "fullName": "Priscilla Lima da Costa Pinto",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002540205",
+   "ballotNumber": "40400",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 596688.19,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002540205",
+  "photo": "/fotos/tse/2026/260002540205.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002547426",
+  "name": "Dep. Linda Brasil",
+  "fullName": "Linda Brasil Azevedo Santos",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002547426",
+   "ballotNumber": "50180",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 668000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002547426",
+  "photo": "/fotos/tse/2026/260002547426.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002547487",
+  "name": "Dep. Luciano Bispo",
+  "fullName": "Luciano Bispo de Lima",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002547487",
+   "ballotNumber": "55015",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 905000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002547487",
+  "photo": "/fotos/tse/2026/260002547487.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002550754",
+  "name": "Dep. Luciano Pimentel",
+  "fullName": "Luciano Azevedo Pimentel",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002550754",
+   "ballotNumber": "22123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4650254.62,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002550754",
+  "photo": "/fotos/tse/2026/260002550754.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002547482",
+  "name": "Dep. Maisa Mitidieri",
+  "fullName": "Maisa Cruz Mitidieri",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002547482",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2773560.49,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002547482",
+  "photo": "/fotos/tse/2026/260002547482.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002549384",
+  "name": "Dep. Marcelo Sobral",
+  "fullName": "Marcelo Oliveira Sobral",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002549384",
+   "ballotNumber": "44111",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2460000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002549384",
+  "photo": "/fotos/tse/2026/260002549384.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002535601",
+  "name": "Dep. Marcos Oliveira",
+  "fullName": "Marcos Vinicius Lima de Oliveira",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002535601",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 150000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002535601",
+  "photo": "/fotos/tse/2026/260002535601.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002549385",
+  "name": "Dep. Netinho Guimarães",
+  "fullName": "Leudes Alves dos Santos Neto",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002549385",
+   "ballotNumber": "44777",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1293987.2,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002549385",
+  "photo": "/fotos/tse/2026/260002549385.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002530060",
+  "name": "Dep. Norberto Pinto",
+  "fullName": "Norberto Souza Pinto",
+  "party": "AVANTE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002530060",
+   "ballotNumber": "70456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 291194,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002530060",
+  "photo": "/fotos/tse/2026/260002530060.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002549381",
+  "name": "Dep. Pato Maravilha",
+  "fullName": "Carlos Alexandre Santos Costa",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002549381",
+   "ballotNumber": "44222",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": null,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002549381",
+  "photo": "/fotos/tse/2026/260002549381.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002545628",
+  "name": "Dep. Paulo Jr",
+  "fullName": "Paulo Roberto de Santana Junior",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002545628",
+   "ballotNumber": "43777",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 278000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002545628",
+  "photo": "/fotos/tse/2026/260002545628.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "se-260002540207",
+  "name": "Dep. Zezinho Sobral",
+  "fullName": "Jose Macedo Sobral",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Sergipe (ALESE)",
+  "source": "al-se",
+  "state": "SE",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "260002540207",
+   "ballotNumber": "40000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 5479005.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/SE/260002540207",
+  "photo": "/fotos/tse/2026/260002540207.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]
