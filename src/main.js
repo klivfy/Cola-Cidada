@@ -34,6 +34,7 @@ const viewLoaders = {
   perfil: () => import('./views/perfil.js'),
   'minha-regiao': () => import('./views/regiao.js'),
   cookies: () => import('./views/cookies.js'),
+  privacidade: () => import('./views/privacidade.js'),
   busca: () => import('./views/busca.js'),
   agenda: () => import('./views/agenda.js'),
   contratos: () => import('./views/contratos.js'),
@@ -74,6 +75,7 @@ const routes = {
   perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
   'minha-regiao': { label: 'Minha região', parent: 'perfil', nav: false },
   cookies: { label: 'Política de Cookies', parent: 'perfil', nav: false },
+  privacidade: { label: 'Política de Privacidade', parent: 'perfil', nav: false },
   busca: { icon: 'explore', label: 'Busca geral', short: 'Busca' },
   agenda: { label: 'Agenda legislativa', parent: 'inicio', nav: false },
   contratos: { label: 'Contratos', parent: 'painel', nav: false },
@@ -192,6 +194,7 @@ function shell() {
           <div class="footer-bottom u-border-none u-pt-0">
             <div class="u-fs-13">© ${new Date().getFullYear()} ${APP_NAME} · ${COMPANY_NAME}</div>
             <div class="footer-badges">
+              <a class="footer-email" href="#/privacidade">Privacidade</a>
               <a class="footer-email" href="#/cookies">Política de Cookies</a>
               <a class="footer-email" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
               <span class="footer-badge-item">

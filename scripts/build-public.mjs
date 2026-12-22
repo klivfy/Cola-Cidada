@@ -17,6 +17,7 @@ const rootFiles = [
 ];
 const directories = new Map([
   ['src', new Set(['.js', '.css', '.json'])],
+  ['icons', new Set(['.png'])],
   ['fonts', new Set(['.woff2'])],
   ['fotos', new Set(['.jpg', '.jpeg', '.png', '.webp'])],
   ['bandeiras', new Set(['.png', '.jpg', '.webp'])],
