@@ -13,6 +13,7 @@ import {
 } from './api.js';
 import { COURT_SECTIONS } from './judiciario.js';
 import { defaultMandate } from './ui.js';
+import { officeMandate, officeStatusLabel } from './legislature.js';
 
 export const SECTION_GROUPS = [
   { key: 'executivo', label: 'Executivo' },
@@ -22,12 +23,12 @@ export const SECTION_GROUPS = [
 ];
 
 export const SECTIONS = [
-  { key: 'presidencia', label: 'Presidência', group: 'executivo', icon: 'account_balance', hint: 'Presidente e vice-presidente da República' },
-  { key: 'governadores', label: 'Governadores', group: 'executivo', icon: 'flag', hint: 'Governadores dos 26 estados e do DF', filter: 'uf' },
+  { key: 'presidencia', label: 'Presidência', group: 'executivo', icon: 'account_balance', hint: 'Presidente e vice-presidente da República em exercício' },
+  { key: 'governadores', label: 'Governadores', group: 'executivo', icon: 'flag', hint: 'Governadores em exercício nos 26 estados e no DF', filter: 'uf' },
   { key: 'prefeitos', label: 'Prefeitos', group: 'executivo', icon: 'location_city', hint: 'Prefeitos das 26 capitais e das duas maiores cidades de cada estado (por PIB)', filter: 'uf' },
   { key: 'senado', label: 'Senado', group: 'legislativo', icon: 'groups', hint: 'Senadores em exercício', filter: 'uf' },
   { key: 'camara', label: 'Câmara', group: 'legislativo', icon: 'how_to_vote', hint: 'Deputados federais em exercício', filter: 'uf' },
-  { key: 'assembleias', label: 'Assembleias', group: 'legislativo', icon: 'apartment', hint: 'Deputados estaduais e distritais', filter: 'uf', requiresUf: true },
+  { key: 'assembleias', label: 'Assembleias', group: 'legislativo', icon: 'apartment', hint: 'Deputados estaduais e distritais em exercício', filter: 'uf', requiresUf: true },
   { key: 'vereadores', label: 'Vereadores', group: 'legislativo', icon: 'diversity_3', hint: 'Vereadores das capitais e das duas maiores cidades de cada estado (por PIB)', filter: 'uf', requiresUf: true },
   ...COURT_SECTIONS.map((c) => ({
     key: c.key,
@@ -94,7 +95,7 @@ export async function loadSection(key, uf = '') {
         uf: d.uf,
         photo: d.photo,
         roleKey: 'dep-federal',
-        mandate: defaultMandate('dep-federal'),
+        mandate: officeMandate('dep-federal'),
       }));
     }
     case 'governadores': {
@@ -112,7 +113,8 @@ export async function loadSection(key, uf = '') {
         source: d.source || `al-${uf.toLowerCase()}`,
         uf: d.state || uf,
         roleKey: 'dep-estadual',
-        mandate: defaultMandate('dep-estadual', d.state || uf),
+        mandate: d.mandate || officeMandate('dep-estadual') || defaultMandate('dep-estadual', d.state || uf),
+        situacao: d.situacao || officeStatusLabel(d),
       }));
     }
     case 'vereadores': {

@@ -40,12 +40,12 @@ const KINDS = { votacao: 'votos', gasto: 'gastos', proposicao: 'projetos', plena
  * Resume os alertas que o aparelho registrou depois de `previous`. Só conta eventos rastreáveis (com id) já
  * consultados neste aparelho; não faz consulta nova. `seenAt` é quando o alerta foi encontrado; `ts` é o da fonte.
  */
-export function summarizeSince(alerts = [], previous, politicians = []) {
+export function summarizeSince(alerts = [], previous, politicians = [], feedEvents = []) {
   if (!valid(previous)) return null;
   const since = Date.parse(previous);
   const seen = new Set();
   const items = [];
-  for (const a of alerts) {
+  for (const a of [...alerts, ...feedEvents]) {
     if (!a?.id || seen.has(a.id)) continue;
     const at = Date.parse(a.seenAt || a.ts);
     if (Number.isNaN(at) || at <= since) continue;
@@ -69,4 +69,52 @@ export function summarizeSince(alerts = [], previous, politicians = []) {
     byPerson: [...byPerson].map(([id, count]) => ({ id, name: names.get(id) || 'Pessoa removida da lista', count })).sort((a, b) => b.count - a.count),
     items: items.slice(0, 5),
   };
+}
+
+const short = (s, n = 110) => (s && s.length > n ? `${s.slice(0, n - 1)}…` : s || '');
+
+/**
+ * Votos que o Resumo acabou de mostrar e que ainda não viraram alerta.
+ * O id é o mesmo do alerta, para o mesmo voto não contar duas vezes.
+ */
+export function feedVoteEvents({ camara = [], senado = [], politicians = [], seenAt = new Date().toISOString() } = {}) {
+  const deputies = politicians.filter((p) => p.camaraId);
+  const senators = politicians.filter((p) => p.senadoId);
+  const out = [];
+  for (const v of camara) {
+    if (!v?.id) continue;
+    const ts = v.dataHoraRegistro || v.data || seenAt;
+    for (const d of deputies) {
+      const vote = v.byPol?.[d.id];
+      if (!vote) continue;
+      out.push({
+        id: `camara:${v.id}:${d.id}`,
+        ts,
+        seenAt,
+        kind: 'votacao',
+        politicianId: d.id,
+        text: `${d.name} (${d.party}/${d.uf}) votou ${String(vote).toUpperCase()} na Câmara — ${short(v.descricao || 'Votação nominal no Plenário')}`,
+        fromFeed: true,
+      });
+    }
+  }
+  for (const v of senado) {
+    const key = v?.key;
+    if (!key) continue;
+    const ts = v.date || seenAt;
+    for (const s of senators) {
+      const vote = v.bySenator?.[s.id];
+      if (!vote) continue;
+      out.push({
+        id: `senado:${key}:${s.id}`,
+        ts,
+        seenAt,
+        kind: 'votacao',
+        politicianId: s.id,
+        text: `${s.name} (${s.party}/${s.uf}) votou ${String(vote).toUpperCase()} no Senado — ${short(v.matter || v.summary || 'Votação nominal')}`,
+        fromFeed: true,
+      });
+    }
+  }
+  return out;
 }

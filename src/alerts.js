@@ -19,7 +19,8 @@ export const prefOn = (prefs, k) => prefs?.[k] !== false;
  * Reúne os alertas novos possíveis. `deps` permite trocar as consultas nos testes.
  * Cada alerta: { id, ts, kind: 'plenario'|'votacao'|'gasto'|'proposicao'|'orcamento', text, politicianId?, url? }
  */
-export async function collectAlerts({ politicians = [], prefs = {}, domicilio = '' }, deps = {}) {
+export async function collectAlerts({ politicians = [], prefs = {}, alertRules = {}, domicilio = '' }, deps = {}) {
+  const expenseMin = Number.isFinite(alertRules.expenseMin) ? alertRules.expenseMin : EXPENSE_THRESHOLD;
   const {
     camara = loadComparison,
     senado = loadSenatePublic,
@@ -82,7 +83,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, domicilio = 
       if (prefOn(prefs, 'expenses')) {
         try {
           for (const e of await expenses(d.camaraId, 30)) {
-            if (!(e.value >= EXPENSE_THRESHOLD)) continue;
+            if (!(e.value >= expenseMin)) continue;
             out.push({
               id: `ceap:${d.camaraId}:${e.docNumber || e.id || e.type || 'x'}:${e.date}:${e.value}:${e.supplier || ''}`,
               ts: e.date || new Date().toISOString(),
@@ -119,7 +120,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, domicilio = 
       try {
         const entry = await ceaps(s.senadoId);
         for (const e of entry?.grandes || []) {
-          if (e.data < since || !(e.valor >= EXPENSE_THRESHOLD)) continue;
+          if (e.data < since || !(e.valor >= expenseMin)) continue;
           out.push({
             id: `ceaps:${s.senadoId}:${e.id}`, ts: e.data, kind: 'gasto', politicianId: s.id,
             text: `${s.name} (${s.party}/${s.uf}) usou ${brl(e.valor)} da cota parlamentar em ${dateBr(e.data)} — ${e.tipo}${e.fornecedor ? `, ${e.fornecedor}` : ''}`,

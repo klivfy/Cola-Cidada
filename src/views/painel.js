@@ -3,7 +3,7 @@
 import { store } from '../store.js';
 import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs, loadOrcamentoUniao, loadJusticaNumeros } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
-import { budgetSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
+import { budgetSummary, debtSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { announce, esc, avatar, partyChip, ROLES, skeleton, tablist, brl, $ } from '../ui.js';
 import { creditsHtml } from '../creditos.js';
 import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
@@ -11,6 +11,8 @@ import { safeUrl } from '../urls.js';
 import { COURT_SECTIONS } from '../judiciario.js';
 import { orcamentoDe, resumoOrcamento, pctTexto, dataBr } from '../orcamento.js';
 import { SIGLA_FEDERAL, tribunalPorSigla, indicadores, rotuloBase } from '../justica-numeros.js';
+import { officeStatusLabel, beforeInauguration } from '../legislature.js';
+import { loadElectedExecutive, electedStateDeputies, transitionNote } from '../api.js';
 
 // Ficha/dossiê/share/plenário ficam fora do caminho crítico do Painel.
 const openPoliticianDetails = async (p) => {
@@ -82,6 +84,7 @@ function card(p) {
     <div class="painel-card-text">
       <h2 class="painel-name">${esc(p.name)}</h2>
       <p class="sm muted">${esc(role)} · ${esc(placeOf(p))}</p>
+      <p class="sm">${esc(officeStatusLabel(p))}</p>
       ${showVice && vice ? `<p class="sm">Vice: ${esc(vice)}</p>` : ''}
       ${elected ? `<p class="sm">Eleito(a) em ${esc(elected.year)}: ${esc(elected.name)} (${esc(elected.party)})</p>` : ''}
       ${p.condicao ? `<span class="sm">${esc(p.condicao)}</span>` : ''}
@@ -158,7 +161,16 @@ function contractItem(c) {
   return `<li class="stack u-gap-2 sm u-bg-s2 u-p-8-12 u-br-r-sm">
     <div class="row between"><b>${c.value == null ? 'valor não informado' : brl(c.value)}</b><span class="xs muted">${fmtDay(c.date)}</span></div>
     <span>${esc(c.object.slice(0, 220))}${c.object.length > 220 ? '…' : ''}</span>
-    <span class="xs muted">${esc(c.supplier)}${c.kind ? ` · ${esc(c.kind)}` : ''}${c.emenda ? ' · <b>emenda parlamentar</b>' : ''}</span>
+    <span class="xs muted">${esc(c.supplier)}${c.kind ? ` · ${esc(c.kind)}` : ''}${c.emenda ? ' · <b>emenda parlamentar</b>' : ''}${c.compra ? ` · contratação ${esc(c.compra)}` : ''}</span>
+    ${
+      c.aditivosConsultados && c.aditivos?.length
+        ? `<span class="xs muted">Aditivos deste contrato: ${c.aditivos.map((a) => `${esc(a.numero || a.sequencial || 'sem número')}${a.valorAcrescido == null ? '' : ` (${brl(a.valorAcrescido)})`}`).join('; ')}. O valor do aditivo não entra de novo na soma.</span>`
+        : c.aditivosConsultados
+          ? '<span class="xs muted">Nenhum termo aditivo publicado para este contrato.</span>'
+          : c.aditivosConsultados === false
+            ? '<span class="xs muted">Os termos aditivos deste contrato não foram consultados.</span>'
+            : ''
+    }
     <span class="row">
       ${safeUrl(c.url) ? `<a class="xs" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">Ver no PNCP<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
       ${c.id ? `<button type="button" class="btn ghost sm" data-contract-save="${esc(c.id)}" aria-pressed="${Boolean(saved)}" aria-label="Guardar contrato para ler depois: ${esc(c.object.slice(0, 60))}">${saved ? 'Guardado' : 'Guardar'}</button>` : ''}
@@ -248,7 +260,36 @@ function orcamentoHtml(b, dados, jn) {
   </div>`;
 }
 
-function accountsHtml(b, data) {
+function flowHtml(title, hint, rows) {
+  if (!rows?.length) return '';
+  return `<div class="stack u-gap-6">
+    <h3 class="sm u-fw-700">${title}</h3>
+    <p class="xs muted">${hint}</p>
+    <dl class="painel-figures">${rows.map((r) => `<div><dt>${esc(r.label)}</dt><dd><b>${money(r.valor)}</b></dd></div>`).join('')}</dl>
+  </div>`;
+}
+
+function debtHtml(debt, debtFailed) {
+  if (debtFailed) return '<p class="xs muted">Não foi possível consultar a dívida agora. O balanço acima continua valendo.</p>';
+  if (!debt) return '<p class="xs muted">O relatório de dívida deste ente não estava no Tesouro nos últimos quadrimestres.</p>';
+  const pct = (v) => (v == null ? 'não informado' : `${Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`);
+  const serie = (debt.serie || [])
+    .map((p) => `<div><dt>${esc(p.rotulo)}</dt><dd><b>${money(p.consolidada)}</b><span class="xs muted">líquida ${money(p.liquida)}</span></dd></div>`)
+    .join('');
+  return `<div class="stack u-gap-6">
+    <h3 class="sm u-fw-700">Dívida do ente</h3>
+    <p class="xs muted">Estoque da dívida, não o gasto do ano. O relatório é o do Executivo, no ${esc(debt.periodLabel)}. Fonte: Siconfi, RGF Anexo 02${debt.consultedAt ? `. Consultado em ${esc(queriedAt(debt.consultedAt))}` : ''}.</p>
+    <dl class="painel-figures">${serie}</dl>
+    ${flowHtml('De onde vem a dívida', 'Composição do estoque no quadrimestre. A soma destas linhas não precisa fechar a dívida consolidada: o relatório traz outras parcelas.', debt.composicao)}
+    <dl class="painel-figures">
+      <div><dt>${esc(debt.pctLabel || 'Dívida líquida sobre a receita corrente líquida')}</dt><dd><b>${pct(debt.pctRcl)}</b></dd></div>
+      ${debt.limite != null ? `<div><dt>Limite da resolução do Senado</dt><dd><b>${money(debt.limite)}</b></dd></div>` : ''}
+    </dl>
+    <p class="xs muted">Dívida líquida desconta caixa e haveres. Se ela cai e a dívida consolidada sobe, o caixa cresceu mais que a dívida. Valor negativo quer dizer caixa e haveres maiores que a dívida consolidada. O limite, quando o relatório o traz, está em reais.</p>
+  </div>`;
+}
+
+function accountsHtml(b, data, debt) {
   if (!data) return '<p class="sm muted">Este órgão ainda não entregou o relatório ao Tesouro nos últimos períodos.</p>';
   const rows = b.budget
     ? [
@@ -265,6 +306,9 @@ function accountsHtml(b, data) {
     <dl class="painel-figures">
       ${rows.map(([k, v, note]) => `<div><dt>${k}</dt><dd><b>${v}</b>${note ? `<span class="xs muted">${note}</span>` : ''}</dd></div>`).join('')}
     </dl>
+    ${b.budget ? flowHtml('De onde veio a receita', 'Receita arrecadada até o bimestre, pela origem declarada no balanço. Transferência recebida não é receita própria. Linha marcada “Das quais” já está dentro da linha de cima e não se soma de novo. O total do balanço continua sendo a cifra de controle: pode haver linhas menores fora desta lista.', data.origem) : ''}
+    ${b.budget ? flowHtml('Para onde foi o dinheiro pago', 'Despesa paga até o bimestre, pelo tipo de gasto. Juros e amortização são o serviço da dívida no ano, não o estoque. Linha marcada “Das quais” já está dentro da linha de cima.', data.destino) : ''}
+    ${b.budget ? debtHtml(debt, data.debtFailed) : ''}
     <p class="xs muted">${esc(data.institution)} · ${esc(data.periodLabel)}. Fonte: <a href="${SICONFI_URL}" target="_blank" rel="noopener noreferrer">Siconfi, Tesouro Nacional<span class="sr-only"> (abre em nova aba)</span></a>. Consultado em ${esc(queriedAt(data.consultedAt))}.</p>`;
 }
 
@@ -429,6 +473,55 @@ export async function render(root) {
   });
   await renderPanel(panel);
   return () => observer.disconnect();
+}
+
+async function paintElected(panel, section, token) {
+  const role = { presidencia: 'presidente', governadores: 'governador', assembleias: 'dep-estadual' }[section.key];
+  const boxId = 'painel-eleitos';
+  panel.querySelector(`#${boxId}`)?.remove();
+  if (!role || !beforeInauguration(role)) return;
+  if (section.key === 'assembleias' && !view.uf) return;
+  let people = [];
+  try {
+    if (section.key === 'assembleias') {
+      people = (await electedStateDeputies(view.uf)).map((d) => ({
+        ...d,
+        uf: d.state || view.uf,
+        roleKey: 'dep-estadual',
+      }));
+    } else {
+      const elected = await loadElectedExecutive();
+      const rows = section.key === 'presidencia' ? elected?.presidente || [] : elected?.governadores || [];
+      people = rows
+        .filter((p) => !view.uf || p.state === view.uf)
+        .map((p) => ({ ...p, uf: p.state }));
+    }
+  } catch {
+    return;
+  }
+  if (token !== panelToken || !panel.isConnected || !people.length) return;
+  const note = transitionNote(role);
+  const box = document.createElement('details');
+  box.id = boxId;
+  box.className = 'card soft stack u-gap-8 u-mt-14';
+  box.innerHTML = `<summary class="sm painel-eleitos-summary"><b>Eleitos de 2026</b> · ${people.length} ${people.length === 1 ? 'pessoa' : 'pessoas'} · ainda não tomaram posse</summary>
+    <p class="xs muted">${esc(note)} A lista acima é de quem exerce o cargo. Abrir a ficha do eleito não troca o ocupante atual.</p>
+    <ul class="stack u-gap-8 u-list-none u-p-0">${people
+      .slice(0, 40)
+      .map(
+        (p) => `<li class="row between"><span><b>${esc(p.name)}</b> <span class="xs muted">${esc(p.party || '')}${p.uf ? ` · ${esc(p.uf)}` : ''}</span></span>
+        <button type="button" class="btn ghost sm" data-elected="${esc(p.id)}">Ver ficha<span class="sr-only"> de ${esc(p.name)}</span></button></li>`
+      )
+      .join('')}</ul>
+    ${people.length > 40 ? `<p class="xs muted">Mostrando 40 de ${people.length}. Use a busca da lista em exercício ou a busca geral para achar outro nome.</p>` : ''}`;
+  panel.appendChild(box);
+  const byId = new Map(people.map((p) => [p.id, p]));
+  box.querySelectorAll('[data-elected]').forEach((btn) => {
+    btn.onclick = () => {
+      const person = byId.get(btn.dataset.elected);
+      if (person) openPoliticianDetails(person);
+    };
+  });
 }
 
 let panelToken = 0;
@@ -623,6 +716,7 @@ async function renderPanel(panel) {
   }
   loaded = true;
   paint();
+  await paintElected(panel, section, token);
   announce(panel, `${list.length} ${list.length === 1 ? 'pessoa carregada' : 'pessoas carregadas'} em ${section.label}.`);
 }
 
@@ -657,6 +751,7 @@ async function renderBodies(results, count, ufSel) {
   results.innerHTML = `
     <a class="btn outlined sm" href="#/poderes"><span class="mi u-fs-18" aria-hidden="true">balance</span>Ver gastos por Poder</a>
     <p class="sm muted">Executivo, Legislativo e Judiciário · Tesouro Nacional</p>
+    <p class="row"><a class="btn outlined sm" href="#/poderes">Gastos por Poder</a> <a class="btn outlined sm" href="#/contratos">Contratos da prefeitura</a> <a class="btn outlined sm" href="#/busca">Busca geral</a></p>
     <ul class="painel-grid painel-bodies" aria-label="Órgãos e contas">${bodies.map(bodyCard).join('')}</ul>
     <p class="xs muted">As contas vêm dos relatórios que a União, os estados e os municípios entregam ao Tesouro Nacional por exigência da
     Lei de Responsabilidade Fiscal (RREO e RGF). O orçamento dos órgãos federais vem do SIOP, da Secretaria de Orçamento Federal.
@@ -743,7 +838,15 @@ async function renderBodies(results, count, ufSel) {
           const data = b.budget
             ? await budgetSummary(b.ente)
             : await personnelSpending(b.ente, b.poder, b.match, { complete: !!b.heavy });
-          box.innerHTML = accountsHtml(b, data) + '<button class="btn outlined sm" data-refresh>Atualizar contas</button>';
+          let debt = null;
+          if (b.budget && data) {
+            try {
+              debt = await debtSummary(b.ente);
+            } catch {
+              data.debtFailed = true;
+            }
+          }
+          box.innerHTML = accountsHtml(b, data, debt) + '<button class="btn outlined sm" data-refresh>Atualizar contas</button>';
           box.dataset.loaded = '1';
           box.querySelector('[data-refresh]').onclick = () => {
             clearAccountsCache();

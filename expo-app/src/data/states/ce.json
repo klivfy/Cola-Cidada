@@ -1,111 +1,206 @@
 [
  {
-  "id": "ce-60002542833",
-  "name": "Dep. Abreu Junior",
-  "fullName": "Francisco Gonçalves Abreu Junior",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002542833",
-   "ballotNumber": "22221",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 840129,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002542833",
-  "photo": "/fotos/tse/2026/60002542833.jpg"
- },
- {
-  "id": "ce-60002542851",
-  "name": "Dep. Bella Carmelo",
-  "fullName": "Isabella Antonnia Casale Rocha Carneiro Leão",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002542851",
-   "ballotNumber": "22022",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 39119.32,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002542851",
-  "photo": "/fotos/tse/2026/60002542851.jpg"
- },
- {
-  "id": "ce-60002540730",
-  "name": "Dep. Catanho",
-  "fullName": "Waldemir Catanho de Sena Junior",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002540730",
-   "ballotNumber": "13131",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 468196.55,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540730",
-  "photo": "/fotos/tse/2026/60002540730.jpg"
- },
- {
-  "id": "ce-60002541536",
-  "name": "Dep. Davi Benevides",
-  "fullName": "David Santa Cruz Benevides",
-  "party": "PSDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002541536",
-   "ballotNumber": "45456",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 976847.49,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002541536",
-  "photo": "/fotos/tse/2026/60002541536.jpg"
- },
- {
-  "id": "ce-60002542459",
-  "name": "Dep. Davi de Raimundão",
-  "fullName": "David Ney Goncalves de Macedo",
+  "id": "ce-60001635809",
+  "name": "Dep. Agenor Neto",
+  "fullName": "Agenor Gomes de Araujo Neto",
   "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002542459",
-   "ballotNumber": "15222",
+   "year": 2022,
+   "sq": "60001635809",
+   "ballotNumber": "15888",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1900845.99,
+   "declaredAssets": 1597723.94,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002542459",
-  "photo": "/fotos/tse/2026/60002542459.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001635809",
+  "photo": "/fotos/tse/2022/60001635809.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002545115",
+  "id": "ce-60001633672",
+  "name": "Dep. Alysson Aguiar",
+  "fullName": "Antonio Alysson de Aguiar Paula",
+  "party": "PC do B",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001633672",
+   "ballotNumber": "65700",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1114837.99,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633672",
+  "photo": "/fotos/tse/2022/60001633672.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603547",
+  "name": "Dep. Antonio Henrique",
+  "fullName": "Antonio Henrique da Silva",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603547",
+   "ballotNumber": "12111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 673641.8,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603547",
+  "photo": "/fotos/tse/2022/60001603547.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001608819",
+  "name": "Dep. Apóstolo Luiz Henrique",
+  "fullName": "Luiz Henrique Castelo Lima",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001608819",
+   "ballotNumber": "10000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2773132.44,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001608819",
+  "photo": "/fotos/tse/2022/60001608819.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001633791",
+  "name": "Dep. Carmelo Neto",
+  "fullName": "Carmelo Silveira Carneiro Leão Neto",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001633791",
+   "ballotNumber": "22022",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 42718.77,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633791",
+  "photo": "/fotos/tse/2022/60001633791.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603529",
+  "name": "Dep. Cláudio Pinho",
+  "fullName": "Francisco Claudio Pinto Pinho",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603529",
+   "ballotNumber": "12123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 6068388.32,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603529",
+  "photo": "/fotos/tse/2022/60001603529.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001635805",
+  "name": "Dep. Danniel Oliveira",
+  "fullName": "Danniel Lopes de Oliveira Sousa",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001635805",
+   "ballotNumber": "15333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1097687.43,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001635805",
+  "photo": "/fotos/tse/2022/60001635805.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001635812",
+  "name": "Dep. Davi de Raimundão",
+  "fullName": "David Ney Gonçalves de Macêdo",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001635812",
+   "ballotNumber": "15222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 539062,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001635812",
+  "photo": "/fotos/tse/2022/60001635812.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001608816",
   "name": "Dep. David Durand",
   "fullName": "David de Albuquerque Durand",
   "party": "REPUBLICANOS",
@@ -113,20 +208,24 @@
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002545115",
+   "year": 2022,
+   "sq": "60001608816",
    "ballotNumber": "10123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 150000,
+   "declaredAssets": 98849.95,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002545115",
-  "photo": "/fotos/tse/2026/60002545115.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001608816",
+  "photo": "/fotos/tse/2022/60001608816.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002540712",
+  "id": "ce-60001633671",
   "name": "Dep. de Assis Diniz",
   "fullName": "Francisco de Assis Diniz",
   "party": "PT",
@@ -134,83 +233,99 @@
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002540712",
+   "year": 2022,
+   "sq": "60001633671",
    "ballotNumber": "13456",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 5796611.49,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1928609.44,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540712",
-  "photo": "/fotos/tse/2026/60002540712.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633671",
+  "photo": "/fotos/tse/2022/60001633671.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002537663",
-  "name": "Dep. Domingos Filho",
-  "fullName": "Domingos Gomes de Aguiar Filho",
+  "id": "ce-60001613523",
+  "name": "Dep. Dep Fernando Hugo - Dr Hugo",
+  "fullName": "Fernando Hugo da Silva Colares",
   "party": "PSD",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002537663",
-   "ballotNumber": "55555",
+   "year": 2022,
+   "sq": "60001613523",
+   "ballotNumber": "55678",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3538938.18,
+   "declaredAssets": 2656654.84,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002537663",
-  "photo": "/fotos/tse/2026/60002537663.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001613523",
+  "photo": "/fotos/tse/2022/60001613523.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536690",
-  "name": "Dep. Dr. Geronimo",
-  "fullName": "Geronimo de Souza Munhoz",
-  "party": "PSB",
+  "id": "ce-60001613535",
+  "name": "Dep. Dr. Lucílvio Girão",
+  "fullName": "Lucílvio Girão Sales",
+  "party": "PSD",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536690",
-   "ballotNumber": "40111",
+   "year": 2022,
+   "sq": "60001613535",
+   "ballotNumber": "55234",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 448164,
-   "status": "ELEITO POR MÉDIA"
+   "declaredAssets": 865212.95,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536690",
-  "photo": "/fotos/tse/2026/60002536690.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001613535",
+  "photo": "/fotos/tse/2022/60001613535.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002542831",
-  "name": "Dep. Dra Mayra Pinheiro",
-  "fullName": "Mayra Isabel Correia Pinheiro",
-  "party": "PL",
+  "id": "ce-60001608929",
+  "name": "Dep. Dr. Oscar Rodrigues",
+  "fullName": "Oscar Spindola Rodrigues Junior",
+  "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002542831",
-   "ballotNumber": "22000",
+   "year": 2022,
+   "sq": "60001608929",
+   "ballotNumber": "44888",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 303352.76,
+   "declaredAssets": 10000074.63,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002542831",
-  "photo": "/fotos/tse/2026/60002542831.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001608929",
+  "photo": "/fotos/tse/2022/60001608929.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002542832",
+  "id": "ce-60001633828",
   "name": "Dep. Dra Silvana",
   "fullName": "Silvana Oliveira de Sousa",
   "party": "PL",
@@ -218,41 +333,24 @@
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002542832",
+   "year": 2022,
+   "sq": "60001633828",
    "ballotNumber": "22777",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 310414.48,
+   "declaredAssets": 381677.94,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002542832",
-  "photo": "/fotos/tse/2026/60002542832.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633828",
+  "photo": "/fotos/tse/2022/60001633828.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536670",
-  "name": "Dep. Elizeu Monteiro",
-  "fullName": "Elizeu Charles Monteiro",
-  "party": "PSB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002536670",
-   "ballotNumber": "40200",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 466023,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536670",
-  "photo": "/fotos/tse/2026/60002536670.jpg"
- },
- {
-  "id": "ce-60002541558",
+  "id": "ce-60001723722",
   "name": "Dep. Emilia Pessoa",
   "fullName": "Maria Emilia Pessoa de Lima Carneiro",
   "party": "PSDB",
@@ -260,293 +358,199 @@
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002541558",
+   "year": 2022,
+   "sq": "60001723722",
    "ballotNumber": "45123",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 1091941.76,
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 399115.42,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002541558",
-  "photo": "/fotos/tse/2026/60002541558.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001723722",
+  "photo": "/fotos/tse/2022/60001723722.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536666",
-  "name": "Dep. Fabiola Carneiro",
-  "fullName": "Antonia Fabiola Bezerra Lopes Carneiro",
-  "party": "PSB",
+  "id": "ce-60001603535",
+  "name": "Dep. Evandro Leitão",
+  "fullName": "Evandro Sá Barreto Leitão",
+  "party": "PDT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536666",
-   "ballotNumber": "40700",
+   "year": 2022,
+   "sq": "60001603535",
+   "ballotNumber": "12000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1461340.91,
+   "declaredAssets": 1107058.65,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536666",
-  "photo": "/fotos/tse/2026/60002536666.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603535",
+  "photo": "/fotos/tse/2022/60001603535.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002541543",
-  "name": "Dep. Felipe Vasques",
-  "fullName": "Felipe Mikael Vasques Monteiro",
-  "party": "PSDB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002541543",
-   "ballotNumber": "45222",
-   "coalition": "45-PSDB/23-CIDADANIA",
-   "declaredAssets": 542208.57,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002541543",
-  "photo": "/fotos/tse/2026/60002541543.jpg"
- },
- {
-  "id": "ce-60002537669",
-  "name": "Dep. Firmo Camurça",
-  "fullName": "Jose Firmo Camurca Neto",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002537669",
-   "ballotNumber": "55888",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1316686.31,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002537669",
-  "photo": "/fotos/tse/2026/60002537669.jpg"
- },
- {
-  "id": "ce-60002540698",
-  "name": "Dep. Franzé Carneiro",
-  "fullName": "Francisco Jose Magalhaes Carneiro",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002540698",
-   "ballotNumber": "13222",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 2884505.17,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540698",
-  "photo": "/fotos/tse/2026/60002540698.jpg"
- },
- {
-  "id": "ce-60002538634",
-  "name": "Dep. Gabriel Biologia",
-  "fullName": "Gabriel Lima de Aguiar",
-  "party": "PSOL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002538634",
-   "ballotNumber": "50555",
-   "coalition": "50-PSOL/18-REDE",
-   "declaredAssets": 206221.42,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002538634",
-  "photo": "/fotos/tse/2026/60002538634.jpg"
- },
- {
-  "id": "ce-60002540717",
-  "name": "Dep. Gadyel",
-  "fullName": "Gadyel Goncalves de Aguiar Paula",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002540717",
-   "ballotNumber": "13700",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1425356.35,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540717",
-  "photo": "/fotos/tse/2026/60002540717.jpg"
- },
- {
-  "id": "ce-60002545132",
-  "name": "Dep. Gardel Rolim",
-  "fullName": "Gardel Ferreira Rolim",
-  "party": "REPUBLICANOS",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002545132",
-   "ballotNumber": "10333",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2178907.29,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002545132",
-  "photo": "/fotos/tse/2026/60002545132.jpg"
- },
- {
-  "id": "ce-60002532467",
-  "name": "Dep. Georgia do Marcelão",
-  "fullName": "Georgia Maria Lopes Fontenele Teles",
-  "party": "SOLIDARIEDADE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002532467",
-   "ballotNumber": "77123",
-   "coalition": "25-PRD/77-SOLIDARIEDADE",
-   "declaredAssets": 385731.54,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002532467",
-  "photo": "/fotos/tse/2026/60002532467.jpg"
- },
- {
-  "id": "ce-60002536687",
-  "name": "Dep. Guilherme Landim",
-  "fullName": "Guilherme Sampaio Landim",
-  "party": "PSB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002536687",
-   "ballotNumber": "40114",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3100299.92,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536687",
-  "photo": "/fotos/tse/2026/60002536687.jpg"
- },
- {
-  "id": "ce-60002540726",
-  "name": "Dep. Ilo Neto",
-  "fullName": "Jose Ilo Alves Dantas Neto",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002540726",
-   "ballotNumber": "13999",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 14029487.36,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540726",
-  "photo": "/fotos/tse/2026/60002540726.jpg"
- },
- {
-  "id": "ce-60002540708",
-  "name": "Dep. Jade Romero",
-  "fullName": "Jade Afonso Romero",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002540708",
-   "ballotNumber": "13013",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 232552.25,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540708",
-  "photo": "/fotos/tse/2026/60002540708.jpg"
- },
- {
-  "id": "ce-60002536195",
-  "name": "Dep. James Bel",
-  "fullName": "James Martins Pereira Barros",
+  "id": "ce-60001608946",
+  "name": "Dep. Felipe Mota",
+  "fullName": "Felipe Aguiar Fonseca da Mota",
   "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536195",
+   "year": 2022,
+   "sq": "60001608946",
    "ballotNumber": "44111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 474935.76,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 715864.08,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536195",
-  "photo": "/fotos/tse/2026/60002536195.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001608946",
+  "photo": "/fotos/tse/2022/60001608946.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536677",
-  "name": "Dep. Jeová Mota",
-  "fullName": "Jose Jeova Souto Mota",
-  "party": "PSB",
+  "id": "ce-60001633655",
+  "name": "Dep. Fernando Santana",
+  "fullName": "Fernando Matos Santana",
+  "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536677",
-   "ballotNumber": "40444",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1059202.68,
+   "year": 2022,
+   "sq": "60001633655",
+   "ballotNumber": "13222",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 291777.69,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536677",
-  "photo": "/fotos/tse/2026/60002536677.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633655",
+  "photo": "/fotos/tse/2022/60001633655.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002540713",
+  "id": "ce-60001608940",
+  "name": "Dep. Firmo Camurça",
+  "fullName": "José Firmo Camurça Neto",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001608940",
+   "ballotNumber": "44777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 368680.33,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001608940",
+  "photo": "/fotos/tse/2022/60001608940.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001613538",
+  "name": "Dep. Gabriella Aguiar",
+  "fullName": "Gabriella Pequeno Costa Gomes de Aguiar",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001613538",
+   "ballotNumber": "55555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 579731.13,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001613538",
+  "photo": "/fotos/tse/2022/60001613538.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603525",
+  "name": "Dep. Guilherme Landim",
+  "fullName": "Guilherme Sampaio Landim",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603525",
+   "ballotNumber": "12114",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1035747.35,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603525",
+  "photo": "/fotos/tse/2022/60001603525.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603522",
+  "name": "Dep. Jeová Mota",
+  "fullName": "José Jeová Souto Mota",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603522",
+   "ballotNumber": "12444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 547941.66,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603522",
+  "photo": "/fotos/tse/2022/60001603522.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001633653",
   "name": "Dep. Jô Farias",
   "fullName": "Josefa Medeiros Farias",
   "party": "PT",
@@ -554,398 +558,574 @@
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002540713",
+   "year": 2022,
+   "sq": "60001633653",
    "ballotNumber": "13258",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 229288.84,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 1936721.01,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540713",
-  "photo": "/fotos/tse/2026/60002540713.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633653",
+  "photo": "/fotos/tse/2022/60001633653.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002540725",
+  "id": "ce-60001619178",
   "name": "Dep. João Jaime",
-  "fullName": "Joao Jaime Gomes Marinho de Andrade",
-  "party": "PV",
+  "fullName": "João Jaime Gomes Marinho de Andrade",
+  "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002540725",
-   "ballotNumber": "43000",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 3651313.43,
+   "year": 2022,
+   "sq": "60001619178",
+   "ballotNumber": "11000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1645677.06,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540725",
-  "photo": "/fotos/tse/2026/60002540725.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001619178",
+  "photo": "/fotos/tse/2022/60001619178.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002540714",
-  "name": "Dep. Lais Nunes",
-  "fullName": "Ana Lais Peixoto Correia Nunes",
+  "id": "ce-60001633675",
+  "name": "Dep. Juliana Lucena",
+  "fullName": "Juliana de Holanda Lucena Rodrigues",
   "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002540714",
-   "ballotNumber": "13111",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1159408.55,
+   "year": 2022,
+   "sq": "60001633675",
+   "ballotNumber": "13555",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": null,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540714",
-  "photo": "/fotos/tse/2026/60002540714.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633675",
+  "photo": "/fotos/tse/2022/60001633675.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002538353",
-  "name": "Dep. Leo Suricate",
-  "fullName": "Leonardo de Souza Xavier",
-  "party": "PSOL",
+  "id": "ce-60001633659",
+  "name": "Dep. Julinho",
+  "fullName": "Julio Cesar Costa Lima Junior",
+  "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002538353",
-   "ballotNumber": "50013",
-   "coalition": "50-PSOL/18-REDE",
-   "declaredAssets": 10000,
+   "year": 2022,
+   "sq": "60001633659",
+   "ballotNumber": "13789",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 401677.92,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002538353",
-  "photo": "/fotos/tse/2026/60002538353.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633659",
+  "photo": "/fotos/tse/2022/60001633659.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536667",
-  "name": "Dep. Lia Gomes",
-  "fullName": "Lia Ferreira Gomes",
-  "party": "PSB",
+  "id": "ce-60001633656",
+  "name": "Dep. Larissa Gaspar",
+  "fullName": "Larissa Maria Fernandes Gaspar da Costa",
+  "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536667",
-   "ballotNumber": "40123",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1845005.48,
+   "year": 2022,
+   "sq": "60001633656",
+   "ballotNumber": "13133",
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 575143.14,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536667",
-  "photo": "/fotos/tse/2026/60002536667.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633656",
+  "photo": "/fotos/tse/2022/60001633656.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002540719",
-  "name": "Dep. Liziany Medeiros",
-  "fullName": "Francisca Liziany Medeiros de Oliveira",
-  "party": "PT",
+  "id": "ce-60001619175",
+  "name": "Dep. Leonardo Pinheiro",
+  "fullName": "Leonardo Franklin Nogueira Pinheiro",
+  "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002540719",
-   "ballotNumber": "13133",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 510523.77,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540719",
-  "photo": "/fotos/tse/2026/60002540719.jpg"
- },
- {
-  "id": "ce-60002536680",
-  "name": "Dep. Manu Pimenta",
-  "fullName": "Manoela Siqueira Pimenta Mendes",
-  "party": "PSB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002536680",
-   "ballotNumber": "40100",
+   "year": 2022,
+   "sq": "60001619175",
+   "ballotNumber": "11444",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2353300.25,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 423988.24,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536680",
-  "photo": "/fotos/tse/2026/60002536680.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001619175",
+  "photo": "/fotos/tse/2022/60001619175.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536673",
+  "id": "ce-60001603543",
+  "name": "Dep. Lia Gomes",
+  "fullName": "Lia Ferreira Gomes",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603543",
+   "ballotNumber": "12345",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1722554.49,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603543",
+  "photo": "/fotos/tse/2022/60001603543.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001723725",
+  "name": "Dep. Luana Ribeiro",
+  "fullName": "Luana Régia de Freitas Lima",
+  "party": "CIDADANIA",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001723725",
+   "ballotNumber": "23123",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 145000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001723725",
+  "photo": "/fotos/tse/2022/60001723725.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001646075",
+  "name": "Dep. Lucinildo Frota",
+  "fullName": "Lucinildo da Frota Brito",
+  "party": "PMN",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001646075",
+   "ballotNumber": "33789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 300000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001646075",
+  "photo": "/fotos/tse/2022/60001646075.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603545",
   "name": "Dep. Marcos Sobreira",
   "fullName": "Marcos Marcel Rodrigues Sobreira",
-  "party": "PSB",
+  "party": "PDT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536673",
-   "ballotNumber": "40333",
+   "year": 2022,
+   "sq": "60001603545",
+   "ballotNumber": "12333",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1543100.93,
+   "declaredAssets": 1393136.01,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536673",
-  "photo": "/fotos/tse/2026/60002536673.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603545",
+  "photo": "/fotos/tse/2022/60001603545.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536668",
+  "id": "ce-60001633816",
   "name": "Dep. Marta Gonçalves",
-  "fullName": "Marta Maria do Socorro Lima Barros Goncalves",
-  "party": "PSB",
+  "fullName": "Marta Maria do Socorro Lima Barros Gonçalves",
+  "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536668",
-   "ballotNumber": "40555",
+   "year": 2022,
+   "sq": "60001633816",
+   "ballotNumber": "22555",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1423346.66,
+   "declaredAssets": 524349.96,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536668",
-  "photo": "/fotos/tse/2026/60002536668.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633816",
+  "photo": "/fotos/tse/2022/60001633816.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002540709",
-  "name": "Dep. Missias Dias",
+  "id": "ce-60001633648",
+  "name": "Dep. Missias do Mst",
   "fullName": "Manoel Missias Bezerra",
   "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002540709",
+   "year": 2022,
+   "sq": "60001633648",
    "ballotNumber": "13123",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 312293.49,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 62898.45,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540709",
-  "photo": "/fotos/tse/2026/60002540709.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633648",
+  "photo": "/fotos/tse/2022/60001633648.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002540729",
-  "name": "Dep. Moisés Braz",
+  "id": "ce-60001633642",
+  "name": "Dep. Moises Braz",
   "fullName": "Moises Braz Ricardo",
   "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002540729",
+   "year": 2022,
+   "sq": "60001633642",
    "ballotNumber": "13333",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 767873.37,
-   "status": "ELEITO POR MÉDIA"
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 651113.64,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002540729",
-  "photo": "/fotos/tse/2026/60002540729.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633642",
+  "photo": "/fotos/tse/2022/60001633642.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536203",
-  "name": "Dep. Moses Filho",
-  "fullName": "Moses Haendel Melo Rodrigues Filho",
+  "id": "ce-60001603523",
+  "name": "Dep. Oriel Filho",
+  "fullName": "Oriel Guimaraes Nunes Filho",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603523",
+   "ballotNumber": "12555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1835858,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603523",
+  "photo": "/fotos/tse/2022/60001603523.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603520",
+  "name": "Dep. Osmar Baquit",
+  "fullName": "Francisco Osmar Diógenes Baquit",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603520",
+   "ballotNumber": "12222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 692887.1,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603520",
+  "photo": "/fotos/tse/2022/60001603520.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001633829",
+  "name": "Dep. Pr.alcides Fernandes",
+  "fullName": "Alcides Fernandes da Silva",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001633829",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 881000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001633829",
+  "photo": "/fotos/tse/2022/60001633829.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603536",
+  "name": "Dep. Queiroz Filho",
+  "fullName": "Francisco Jose Queiroz Maia Filho",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603536",
+   "ballotNumber": "12300",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 283235.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603536",
+  "photo": "/fotos/tse/2022/60001603536.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001613104",
+  "name": "Dep. Renato Roseno",
+  "fullName": "Renato Roseno de Oliveira",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001613104",
+   "ballotNumber": "50500",
+   "coalition": "PSOL/REDE",
+   "declaredAssets": 441367.29,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001613104",
+  "photo": "/fotos/tse/2022/60001613104.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603528",
+  "name": "Dep. Romeu Aldigueri",
+  "fullName": "Romeu Aldigueri de Arruda Coelho",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603528",
+   "ballotNumber": "12456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4167809.24,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603528",
+  "photo": "/fotos/tse/2022/60001603528.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001603518",
+  "name": "Dep. Salmito",
+  "fullName": "João Salmito Filho",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
+  "source": "al-ce",
+  "state": "CE",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "60001603518",
+   "ballotNumber": "12500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 512311.53,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603518",
+  "photo": "/fotos/tse/2022/60001603518.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ce-60001608935",
+  "name": "Dep. Sargento Reginauro",
+  "fullName": "Reginauro Sousa Nascimento",
   "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536203",
-   "ballotNumber": "44444",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 983162.78,
+   "year": 2022,
+   "sq": "60001608935",
+   "ballotNumber": "44190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 210349,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536203",
-  "photo": "/fotos/tse/2026/60002536203.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001608935",
+  "photo": "/fotos/tse/2022/60001608935.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536679",
-  "name": "Dep. Osmar Baquit",
-  "fullName": "Francisco Osmar Diógenes Baquit",
-  "party": "PSB",
+  "id": "ce-60001603516",
+  "name": "Dep. Sergio Aguiar",
+  "fullName": "Sergio de Araújo Lima Aguiar",
+  "party": "PDT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536679",
-   "ballotNumber": "40222",
+   "year": 2022,
+   "sq": "60001603516",
+   "ballotNumber": "12888",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 846342.79,
+   "declaredAssets": 2142106.45,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536679",
-  "photo": "/fotos/tse/2026/60002536679.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001603516",
+  "photo": "/fotos/tse/2022/60001603516.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002536692",
-  "name": "Dep. Paloma Nunes",
-  "fullName": "Maria Paloma de Araujo Cavalcante Vieira",
-  "party": "PSB",
+  "id": "ce-60001634432",
+  "name": "Dep. Stuart Castro",
+  "fullName": "Stuart Castro Farias Lima",
+  "party": "AVANTE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536692",
-   "ballotNumber": "40789",
+   "year": 2022,
+   "sq": "60001634432",
+   "ballotNumber": "70222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 357325.09,
+   "declaredAssets": 3252716,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536692",
-  "photo": "/fotos/tse/2026/60002536692.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001634432",
+  "photo": "/fotos/tse/2022/60001634432.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ce-60002542827",
-  "name": "Dep. Pastor Frota",
-  "fullName": "Jose Nilson Soares Frota Neto",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002542827",
-   "ballotNumber": "22888",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 13339.51,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002542827",
-  "photo": "/fotos/tse/2026/60002542827.jpg"
- },
- {
-  "id": "ce-60002545224",
-  "name": "Dep. Romeu Aldigueri",
-  "fullName": "Romeu Aldigueri de Arruda Coelho",
-  "party": "PSB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002545224",
-   "ballotNumber": "40777",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 5087298,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002545224",
-  "photo": "/fotos/tse/2026/60002545224.jpg"
- },
- {
-  "id": "ce-60002536676",
-  "name": "Dep. Sérgio Aguiar",
-  "fullName": "Sergio de Araujo Lima Aguiar",
-  "party": "PSB",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002536676",
-   "ballotNumber": "40888",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4252050.16,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536676",
-  "photo": "/fotos/tse/2026/60002536676.jpg"
- },
- {
-  "id": "ce-60002537671",
-  "name": "Dep. Simão Pedro",
-  "fullName": "Simão Pedro Alves Pequeno",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002537671",
-   "ballotNumber": "55333",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 983119.6,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002537671",
-  "photo": "/fotos/tse/2026/60002537671.jpg"
- },
- {
-  "id": "ce-60002542842",
-  "name": "Dep. Tancredo dos Santos",
-  "fullName": "Tancredo dos Santos Moreira",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
-  "source": "al-ce",
-  "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "60002542842",
-   "ballotNumber": "22222",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 680864.26,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002542842",
-  "photo": "/fotos/tse/2026/60002542842.jpg"
- },
- {
-  "id": "ce-60002536196",
+  "id": "ce-60001619179",
   "name": "Dep. Zezinho Albuquerque",
   "fullName": "Jose Jacome Carneiro Albuquerque",
   "party": "PP",
@@ -953,16 +1133,20 @@
   "house": "Assembleia Legislativa do Estado do Ceará (ALECE)",
   "source": "al-ce",
   "state": "CE",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "60002536196",
+   "year": 2022,
+   "sq": "60001619179",
    "ballotNumber": "11111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 4682025.99,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2520998.23,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/CE/60002536196",
-  "photo": "/fotos/tse/2026/60002536196.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/CE/60001619179",
+  "photo": "/fotos/tse/2022/60001619179.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

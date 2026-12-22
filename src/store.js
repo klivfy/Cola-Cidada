@@ -10,6 +10,10 @@ const defaults = () => ({
   alerts: [], // {id, ts, politicianId, text}
   saved: [], // registros guardados para ler depois: {id, kind, title, url, source, savedAt}
   queries: [], // consultas salvas da Central de Alertas: {id, name, filters:{kind, text, person, from, to}}
+  notes: [], // anotações locais: {id, text, updatedAt}
+  proposicoes: [], // projetos acompanhados: {id, title, house, url, savedAt}
+  listas: [], // listas temáticas: {id, name, personIds}
+  alertRules: { expenseMin: 5000 },
   // Vazio até o cidadão escolher — nunca inventar SP por omissão.
   domicile: { state: '', city: '' },
   onboardingDone: false,
@@ -52,6 +56,14 @@ function normalize(value, legacy = false) {
   const queries = value.queries ?? [];
   if (!Array.isArray(queries) || queries.length > QUERIES_LIMIT || queries.some((q) => !isRecord(q) || typeof q.id !== 'string' ||
       typeof q.name !== 'string' || !isRecord(q.filters) || Object.values(q.filters).some((v) => typeof v !== 'string'))) throw new Error('Consulta salva inválida');
+  const notes = value.notes ?? [];
+  if (!Array.isArray(notes) || notes.length > 500 || notes.some((n) => !isRecord(n) || typeof n.id !== 'string' || typeof n.text !== 'string' || n.text.length > 4000)) throw new Error('Anotação inválida');
+  const proposicoes = value.proposicoes ?? [];
+  if (!Array.isArray(proposicoes) || proposicoes.length > 200 || proposicoes.some((p) => !isRecord(p) || typeof p.id !== 'string' || typeof p.title !== 'string' || (p.url != null && !safeUrl(p.url)))) throw new Error('Projeto acompanhado inválido');
+  const listas = value.listas ?? [];
+  if (!Array.isArray(listas) || listas.length > 40 || listas.some((l) => !isRecord(l) || typeof l.id !== 'string' || typeof l.name !== 'string' || !Array.isArray(l.personIds) || l.personIds.some((id) => typeof id !== 'string'))) throw new Error('Lista inválida');
+  const alertRules = { expenseMin: 5000, ...(isRecord(value.alertRules) ? value.alertRules : {}) };
+  if (!Number.isFinite(alertRules.expenseMin) || alertRules.expenseMin < 0 || alertRules.expenseMin > 1_000_000) throw new Error('Regra de alerta inválida');
   if (value.prefs != null && (!isRecord(value.prefs) || Object.values(value.prefs).some((v) => typeof v !== 'boolean'))) throw new Error('Preferências inválidas');
   if (value.domicile != null && (!isRecord(value.domicile) || typeof value.domicile.state !== 'string' || typeof value.domicile.city !== 'string')) throw new Error('Domicílio inválido');
   if (value.theme != null && !['system', 'light', 'dark'].includes(value.theme)) throw new Error('Tema inválido');
@@ -68,7 +80,7 @@ function normalize(value, legacy = false) {
   // Só as chaves que o app conhece ficam guardadas: um backup não acrescenta campos soltos ao armazenamento.
   const base = defaults();
   const known = Object.fromEntries(['theme', 'domicile', 'schemaVersion'].filter((k) => value[k] != null).map((k) => [k, value[k]]));
-  return { ...base, ...known, ...flags, politicians, alerts, saved, queries, prefs: { ...base.prefs, ...value.prefs } };
+  return { ...base, ...known, ...flags, politicians, alerts, saved, queries, notes, proposicoes, listas, alertRules: { expenseMin: alertRules.expenseMin }, prefs: { ...base.prefs, ...value.prefs } };
 }
 
 function parseBackup(jsonString) {
@@ -183,6 +195,34 @@ export const store = {
     return id;
   },
   removeQuery(id) { this.set({ queries: state.queries.filter((q) => q.id !== id) }); },
+  setNote(id, text) {
+    const clean = String(text || '').trim().slice(0, 4000);
+    const rest = state.notes.filter((n) => n.id !== id);
+    this.set({ notes: clean ? [{ id: String(id), text: clean, updatedAt: new Date().toISOString() }, ...rest].slice(0, 500) : rest });
+  },
+  noteOf: (id) => state.notes.find((n) => n.id === id)?.text || '',
+  toggleProposicao(item) {
+    if (state.proposicoes.some((p) => p.id === item.id)) {
+      this.set({ proposicoes: state.proposicoes.filter((p) => p.id !== item.id) });
+      return false;
+    }
+    const url = (item.url && safeUrl(item.url)) || null;
+    this.set({ proposicoes: [{ id: String(item.id), title: String(item.title).slice(0, 300), house: String(item.house || ''), url, savedAt: new Date().toISOString() }, ...state.proposicoes].slice(0, 200) });
+    return true;
+  },
+  saveLista(name, personIds) {
+    const label = String(name || '').trim().slice(0, 60);
+    if (!label) return null;
+    const id = `lista-${Date.now().toString(36)}`;
+    this.set({ listas: [...state.listas, { id, name: label, personIds: [...new Set(personIds.map(String))] }].slice(0, 40) });
+    return id;
+  },
+  removeLista(id) { this.set({ listas: state.listas.filter((l) => l.id !== id) }); },
+  setExpenseMin(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n < 0) return;
+    this.set({ alertRules: { expenseMin: Math.round(n) } });
+  },
   exportJson: () => JSON.stringify({ schemaVersion: BACKUP_VERSION, ...state }, null, 2),
   previewImport(jsonString) {
     try {

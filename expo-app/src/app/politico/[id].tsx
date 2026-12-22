@@ -11,7 +11,9 @@ import { useSnackbar } from '@/components/ui/snackbar';
 import { Spacing } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import { useTheme } from '@/hooks/use-theme';
-import { deputyProfile, deputyPropositions } from '@/lib/api';
+import { deputyExpenses, deputyProfile, deputyPropositions, senatorVotes } from '@/lib/api';
+import { projectRecord, senateVoteRecord } from '@/lib/saved';
+import { EXPENSE_SAMPLE, expenseSampleText, fmtQueried, summarizeExpenses } from '@/lib/provenance';
 import { formatDate, mandateProgress, ROLES } from '@/lib/mandate';
 import { senatorCeaps } from '@/lib/ceaps';
 import { money } from '@/lib/contas';
@@ -92,7 +94,7 @@ function CityEmendasBlock({ ibge }: { ibge: number }) {
       <Row label="Empenhado (reservado)" value={money(tot.e)} />
       <Row label="Pago até agora" value={money(tot.p)} />
       <Row label="Emendas" value={String(e.emendas)} />
-      <ThemedText type="small" themeColor="textSecondary">Quem mais enviou:</ThemedText>
+      <ThemedText type="small" themeColor="textSecondary">Origem: quem mais enviou</ThemedText>
       {e.autores.map((a) => (
         <Row key={a.nome} label={a.nome} value={money(a.valor)} />
       ))}
@@ -130,7 +132,7 @@ function EmendasCard({ e, name }: { e: AuthorEmendas | null; name: string }) {
       </ThemedText>
       {e.destinos.length ? (
         <View style={styles.gap}>
-          <ThemedText type="smallBold">Municípios que mais receberam</ThemedText>
+          <ThemedText type="smallBold">Destino: municípios que mais receberam</ThemedText>
           {e.destinos.map((d) => (
             <Row key={`${d.nome}${d.uf}`} label={`${d.nome}${d.uf ? ` (${d.uf})` : ''}`} value={money(d.valor)} />
           ))}
@@ -138,7 +140,7 @@ function EmendasCard({ e, name }: { e: AuthorEmendas | null; name: string }) {
       ) : null}
       {e.favorecidos.length ? (
         <View style={styles.gap}>
-          <ThemedText type="smallBold">Quem mais recebeu o dinheiro</ThemedText>
+          <ThemedText type="smallBold">Destino: quem mais recebeu o dinheiro</ThemedText>
           {e.favorecidos.map((f) => (
             <Row key={f.nome} label={f.nome} value={money(f.valor)} />
           ))}
@@ -146,6 +148,55 @@ function EmendasCard({ e, name }: { e: AuthorEmendas | null; name: string }) {
       ) : null}
       <ThemedText type="small" themeColor="textSecondary" onPress={() => Linking.openURL('https://portaldatransparencia.gov.br/emendas')} accessibilityRole="link">
         Fonte: Portal da Transparência (CGU), resumo de {formatDate(e.geradoEm)}. O pago inclui restos a pagar de anos anteriores. O parlamentar é ligado pelo nome parlamentar. Toque para abrir o Portal.
+      </ThemedText>
+    </View>
+  );
+}
+
+// Cota parlamentar (CEAP) do deputado: a API devolve as notas mais recentes, não a legislatura inteira.
+function CeapCard({ camaraId }: { camaraId: number }) {
+  const theme = useTheme();
+  const expenses = useAsync(async () => {
+    const rows = await deputyExpenses(camaraId, EXPENSE_SAMPLE);
+    return { rows, consultedAt: new Date().toISOString() };
+  }, [camaraId]);
+  const card = [styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }];
+  if (expenses.loading) {
+    return (
+      <View style={card}>
+        <ThemedText type="smallBold" accessibilityRole="header">Cota parlamentar (CEAP)</ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">Consultando os reembolsos da Câmara…</ThemedText>
+      </View>
+    );
+  }
+  if (expenses.error || !expenses.data) {
+    return (
+      <View style={card}>
+        <ThemedText type="smallBold" accessibilityRole="header">Cota parlamentar (CEAP)</ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">Não foi possível consultar os reembolsos da Câmara.</ThemedText>
+        <Button label="Tentar de novo" variant="secondary" onPress={expenses.reload} />
+      </View>
+    );
+  }
+  const sum = summarizeExpenses(expenses.data.rows, EXPENSE_SAMPLE);
+  return (
+    <View style={card}>
+      <ThemedText type="smallBold" accessibilityRole="header">Cota parlamentar (CEAP)</ThemedText>
+      {sum.count === 0 ? (
+        <ThemedText type="small" themeColor="textSecondary">Nenhum reembolso da cota parlamentar registrado nesta legislatura.</ThemedText>
+      ) : (
+        <>
+          <ThemedText type="small" themeColor="textSecondary">
+            {sum.partial ? 'Soma parcial dos reembolsos consultados' : 'Soma dos reembolsos da legislatura'}
+          </ThemedText>
+          <ThemedText type="heading">{brl(sum.total)}</ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            {expenseSampleText(sum)}{sum.partial ? ' Não é o total da legislatura.' : ''}
+          </ThemedText>
+        </>
+      )}
+      <ThemedText type="small" themeColor="textSecondary">
+        Fonte: Câmara dos Deputados (cota parlamentar), consultado em {fmtQueried(expenses.data.consultedAt)}. Valor líquido reembolsado; um valor alto não indica irregularidade.
       </ThemedText>
     </View>
   );
@@ -188,11 +239,12 @@ export default function PoliticoScreen() {
   const router = useRouter();
   const theme = useTheme();
   const snackbar = useSnackbar();
-  const { state, add, remove } = useStore();
+  const { state, add, remove, toggleSaved } = useStore();
   const followed = state.politicians.find((x) => x.id === id);
   // quem a pessoa acompanha está no aparelho; os demais vêm do Painel aberto nesta sessão
   const p = followed ?? findSeen(id);
   const camaraId = p?.camaraId;
+  const senadoId = p?.senadoId;
 
   // A API da Câmara derruba conexões sob rajadas: perfil e projetos são consultados em sequência, e a
   // falha de um não esconde o outro.
@@ -205,6 +257,7 @@ export default function PoliticoScreen() {
   }, [camaraId]);
   const profile = { loading: dossier.loading, error: dossier.data?.profile && 'error' in dossier.data.profile ? dossier.data.profile.error : undefined, reload: dossier.reload };
   const bills = { loading: dossier.loading, error: dossier.data?.bills && 'error' in dossier.data.bills ? dossier.data.bills.error : undefined, reload: dossier.reload, data: dossier.data?.bills && 'value' in dossier.data.bills ? dossier.data.bills.value : undefined };
+  const senate = useAsync(() => (senadoId ? senatorVotes(senadoId, 12) : Promise.resolve([])), [senadoId]);
 
   if (!p) {
     return (
@@ -371,19 +424,81 @@ export default function PoliticoScreen() {
               Nenhum projeto encontrado.
             </ThemedText>
           ) : (
-            (bills.data ?? []).map((b) => (
-              <Pressable key={b.id} accessibilityRole="link" accessibilityLabel={`${b.type} ${b.number}/${b.year}. Abrir ficha de tramitação`} onPress={() => Linking.openURL(b.url)} style={styles.bill}>
-                <ThemedText type="smallBold" style={{ color: theme.primary }}>
-                  {b.type} {b.number}/{b.year}
-                </ThemedText>
-                <ThemedText type="small" numberOfLines={3}>
-                  {b.summary}
-                </ThemedText>
-              </Pressable>
-            ))
+            (bills.data ?? []).map((b) => {
+              const record = projectRecord(b);
+              const saved = !!record && state.saved.some((r) => r.id === record.id);
+              return (
+                <View key={b.id} style={styles.bill}>
+                  <Pressable accessibilityRole="link" accessibilityLabel={`${b.type} ${b.number}/${b.year}. Abrir ficha de tramitação`} onPress={() => Linking.openURL(b.url)}>
+                    <ThemedText type="smallBold" style={{ color: theme.primary }}>
+                      {b.type} {b.number}/{b.year}
+                    </ThemedText>
+                    <ThemedText type="small" numberOfLines={3}>
+                      {b.summary}
+                    </ThemedText>
+                  </Pressable>
+                  {record ? (
+                    <Button
+                      label={saved ? 'Guardado' : 'Guardar para ler depois'}
+                      variant="secondary"
+                      accessibilityLabel={`${saved ? 'Remover dos guardados' : 'Guardar para ler depois'}: ${b.type} ${b.number}/${b.year}`}
+                      onPress={() => toggleSaved(record)}
+                    />
+                  ) : null}
+                </View>
+              );
+            })
           )}
         </View>
       ) : null}
+
+      {senadoId ? (
+        <View style={card}>
+          <ThemedText type="smallBold" accessibilityRole="header">
+            Votações nominais recentes
+          </ThemedText>
+          {senate.loading ? (
+            <ThemedText type="small" themeColor="textSecondary">
+              Consultando o Senado…
+            </ThemedText>
+          ) : senate.error ? (
+            <Button label="Tentar de novo" variant="secondary" onPress={senate.reload} />
+          ) : !(senate.data ?? []).length ? (
+            <ThemedText type="small" themeColor="textSecondary">
+              Nenhum registro recente de votação encontrado para este senador.
+            </ThemedText>
+          ) : (
+            (senate.data ?? []).map((v) => {
+              const record = senateVoteRecord(p, v);
+              const saved = !!record && state.saved.some((r) => r.id === record.id);
+              return (
+                <View key={v.code} style={styles.bill}>
+                  <ThemedText type="smallBold">
+                    {v.matter}
+                    {v.vote ? ` · ${v.vote}` : ''}
+                  </ThemedText>
+                  <ThemedText type="small" numberOfLines={3}>
+                    {v.summary || 'Deliberação no Plenário'}
+                  </ThemedText>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {v.result || 'Concluído'} · {formatDate(v.date)}
+                  </ThemedText>
+                  {record ? (
+                    <Button
+                      label={saved ? 'Guardado' : 'Guardar para ler depois'}
+                      variant="secondary"
+                      accessibilityLabel={`${saved ? 'Remover dos guardados' : 'Guardar para ler depois'}: ${v.matter}`}
+                      onPress={() => toggleSaved(record)}
+                    />
+                  ) : null}
+                </View>
+              );
+            })
+          )}
+        </View>
+      ) : null}
+
+      {camaraId ? <CeapCard camaraId={camaraId} /> : null}
 
       {p.senadoId && senatorCeaps(p.senadoId) ? <CeapsCard c={senatorCeaps(p.senadoId)!} /> : null}
 

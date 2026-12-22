@@ -81,11 +81,16 @@ export function politicianCard(p, { heading = 3 } = {}) {
       </div>
       <div class="pol-head-text">
         <h${heading} class="h2 u-fs-16 u-fw-700">${esc(p.name)}</h${heading}>
-        ${p.rosterMissing ? '<span class="chip gold xs" title="Não aparece na lista de parlamentares em exercício publicada pela Câmara ou pelo Senado">Fora da lista oficial atual</span>' : ''}
+        ${p.rosterMissing ? '<span class="chip gold xs" title="O acompanhamento permanece nesta pessoa e não passa para quem ocupa o cargo agora">Fora da lista oficial atual</span>' : ''}
         <span class="sm muted u-d-block u-mt-2">
           ${ROLES[p.roleKey]?.label || 'Parlamentar'}${isMagistrate(p) ? '' : ` • ${esc(p.uf || 'UF não informada')}`}
           ${p.refreshedAt ? ` · ficha de ${esc(fmtDate(p.refreshedAt))}` : ''}
         </span>
+        ${
+          p.rosterMissing
+            ? '<p class="xs muted u-mt-2">O acompanhamento continua com esta pessoa. Ele não foi transferido para outra.</p>'
+            : ''
+        }
         ${
           p.mudancas?.length
             ? `<p class="xs muted u-mt-2">${esc(p.mudancas[0].campo)} atualizado em ${esc(fmtDate(p.mudancas[0].em))}: ${esc(p.mudancas[0].de)} → ${esc(p.mudancas[0].para)}</p>`
@@ -177,7 +182,11 @@ function officeHtml(p, magistrate) {
       <p class="xs muted">${
         magistrate
           ? esc(court?.indicatedNote || 'Magistrados dos tribunais superiores não são eleitos pelo voto popular.')
-          : 'Ocupante atual conferido com registros públicos; a ficha eleitoral do TSE é de quem venceu a eleição.'
+          : p.rosterMissing
+            ? 'Esta ficha continua com a pessoa acompanhada. O registro oficial atual não foi copiado para ela.'
+            : (p.mandate?.[0] && p.mandate[0] > new Date().toISOString().slice(0, 10)
+              ? 'Eleito para o próximo mandato. A posse ainda não ocorreu; esta ficha não substitui quem está no cargo hoje.'
+              : 'Ocupante conferido com registros públicos na data indicada no Painel; a ficha eleitoral do TSE é de quem venceu a eleição.')
       }</p>
       ${
         magistrate && court
@@ -222,7 +231,7 @@ function cityEmendasHtml(em) {
         <div><dt>Pago até agora</dt><dd>${compactBrl.format(tot.p)}</dd></div>
         <div><dt>Emendas</dt><dd>${em.emendas}</dd></div>
       </dl>
-      <span class="xs muted u-fw-700">Quem mais enviou:</span>
+      <span class="xs muted u-fw-700">Origem: quem mais enviou</span>
       <ul class="stack u-gap-6">${em.autores.map((a) => `<li class="row between sm u-bg-s2 u-p-6-12 u-br-r-sm"><span class="muted truncate u-maxw-240">${esc(a.nome)}</span><b>${compactBrl.format(a.valor)}</b></li>`).join('')}</ul>
       <p class="xs muted">Fonte: Portal da Transparência (CGU), resumo de ${fmtDate(em.geradoEm)}.</p>
     </div>`;
@@ -255,8 +264,9 @@ function emendasHtml(e) {
       })
       .join('')}
     <p class="sm">${e.emendas} emendas no período${e.especial ? `, ${brl(e.especial)} delas em transferências especiais (as "emendas Pix", que vão direto ao caixa do município)` : ''}.</p>
-    ${list(e.destinos, 'Municípios que mais receberam')}
-    ${list(e.favorecidos, 'Quem mais recebeu o dinheiro')}
+    ${list(e.destinos, 'Destino: municípios que mais receberam')}
+    ${list(e.favorecidos, 'Destino: quem mais recebeu o dinheiro')}
+    ${e.ligacao === 'nome-ambiguo' ? '<p class="sm">Há outro autor com nome parecido neste resumo. Confira no Portal antes de atribuir estes valores a esta pessoa.</p>' : '<p class="xs muted">A ligação com o parlamentar é pelo nome publicado no Portal, não por um código da Câmara ou do Senado.</p>'}
     <p class="xs muted">Fonte: <a href="https://portaldatransparencia.gov.br/emendas" target="_blank" rel="noopener noreferrer">Portal da Transparência (CGU)<span class="sr-only"> (abre em nova aba)</span></a>.
     Valores desde ${e.desde}; o pago inclui restos a pagar de anos anteriores. O parlamentar é ligado pelo nome parlamentar, e o resumo é gerado de tempos em tempos.</p>`;
 }
@@ -366,6 +376,7 @@ export async function openPoliticianDetails(p) {
               ${partyChip(p, 'green')}
             </div>
             <span class="sm muted">${ROLES[p.roleKey]?.label || ''}${isMagistrate(p) ? '' : ` • ${esc(p.city ? `${p.city}/${p.uf}` : p.uf || 'UF não informada')}`}</span>
+            ${p.rosterMissing ? '<p class="xs muted u-mt-2">Fora da lista oficial atual. O acompanhamento continua com esta pessoa e não foi transferido para outra.</p>' : ''}
             ${creditHtml(p)}
           </div>
         </div>
@@ -376,11 +387,22 @@ export async function openPoliticianDetails(p) {
         <button class="btn sm" id="follow-btn" aria-pressed="false" aria-describedby="follow-note"></button>
         <span class="xs muted" id="follow-note">Opcional. A lista de quem você acompanha fica salva só neste aparelho.</span>
       </div>
+      <div class="stack u-gap-8" id="ficha-tools">
+        <div class="row">
+          <a class="btn ghost sm" href="#/pessoa/${encodeURIComponent(p.id)}">Link desta ficha</a>
+          <button type="button" class="btn ghost sm" id="btn-cite">Copiar citação</button>
+          <button type="button" class="btn ghost sm" id="btn-lai">Rascunho de pedido de informação</button>
+          <button type="button" class="btn ghost sm" id="btn-report">Relatar possível erro</button>
+        </div>
+        <label class="label" for="ficha-note">Anotação só neste aparelho</label>
+        <textarea class="input" id="ficha-note" rows="2" maxlength="4000">${esc(store.noteOf(p.id))}</textarea>
+        <p class="xs muted" id="ficha-limit">Esta ficha mostra só o que a fonte implementada publica. Deputado estadual e vereador não têm votação, presença nem cota neste app. Emendas são ligadas pelo nome parlamentar.</p>
+      </div>
 
       <!-- Barra de Mandato & Badges Superiores -->
       <div class="card soft stack u-gap-8 u-p-12">
         ${
-          m.open
+          m.open || m.pending
             ? `<p class="sm"><b>${esc(m.label)}</b></p>`
             : `<div class="row between sm">
           <span>Mandato até <b>${m.end || 'em exercício'}</b></span>
@@ -464,7 +486,7 @@ export async function openPoliticianDetails(p) {
         <div class="card soft stack u-gap-10 u-p-14">
           <div class="row between">
             <span class="chip ${isCouncilor ? 'teal' : 'purple'}">${esc(p.house || 'Casa Legislativa')}</span>
-            <span class="sm muted">Situação: ${esc(p.situacao || 'Em Exercício')}</span>
+            <span class="sm muted">Situação: ${esc(p.situacao || 'Situação não informada pela fonte')}</span>
           </div>
           <div>
             <span class="xs muted u-tt-uppercase u-fw-700">Nome Parlamentar</span>
@@ -566,6 +588,43 @@ export async function openPoliticianDetails(p) {
       </div>
     </div>
   `);
+
+  const note = el.querySelector('#ficha-note');
+  note?.addEventListener('change', () => {
+    try {
+      store.setNote(p.id, note.value);
+      toast('Anotação guardada neste aparelho.');
+    } catch {
+      toast('Não foi possível guardar a anotação.', 'error');
+    }
+  });
+  el.querySelector('#btn-cite')?.addEventListener('click', async () => {
+    const text = `${p.name} · ${p.role || p.roleKey || 'cargo'} · ${p.situacao || 'situação conforme a ficha'} · fonte: ${p.pageUrl || 'Painel do Monitor Cidadão'} · consulta em ${new Date().toLocaleString('pt-BR')}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Citação copiada.');
+    } catch {
+      toast('Não foi possível copiar. Selecione o texto da ficha.', 'error');
+    }
+  });
+  el.querySelector('#btn-lai')?.addEventListener('click', async () => {
+    const text = `Pedido de acesso à informação\n\nÓrgão: ${p.house || p.role || 'órgão responsável'}\nAssunto: informação não encontrada na consulta pública sobre ${p.name}\nPeríodo: mandato em curso ou o intervalo que você indicar\nReferência: ficha consultada no Monitor Cidadão em ${new Date().toLocaleDateString('pt-BR')}\n\nPeço a informação abaixo, com base na Lei 12.527/2011:\n\n[descreva o documento ou o dado]\n\nEste texto é um rascunho. Revise e envie pelo canal oficial do órgão. O aplicativo não envia o pedido.`;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Rascunho copiado. Revise antes de enviar pelo canal oficial.');
+    } catch {
+      toast('Não foi possível copiar o rascunho.', 'error');
+    }
+  });
+  el.querySelector('#btn-report')?.addEventListener('click', async () => {
+    const text = `Possível erro no Monitor Cidadão\nPessoa: ${p.name}\nIdentificador: ${p.id}\nEndereço: ${location.origin}${location.pathname}#/pessoa/${encodeURIComponent(p.id)}\nVersão: consulta local em ${new Date().toISOString()}\nO que parece inconsistente:\n\nA lista de quem você acompanha não entra neste relato.`;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Relato copiado. Envie só se quiser, pelo contato do Perfil.');
+    } catch {
+      toast('Não foi possível copiar o relato.', 'error');
+    }
+  });
 
   // Alternância de abas do modal
   const tabs = el.querySelectorAll('#pol-tabs button');

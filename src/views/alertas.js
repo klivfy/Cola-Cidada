@@ -135,7 +135,8 @@ export function onStore(root, { prefs, alerts, saved = [], queries = [] }) {
 }
 
 export function render(root) {
-  const limiar = EXPENSE_THRESHOLD.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const limiarNum = store.get().alertRules?.expenseMin ?? EXPENSE_THRESHOLD;
+  const limiar = limiarNum.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   const toggles = [
     ['plenario', 'Votações do Plenário', 'Votações nominais da Câmara e do Senado, mesmo sem acompanhar ninguém.'],
     ['rollcall', 'Votos de quem você acompanha', 'Como votaram os deputados e senadores que você acompanha.'],
@@ -239,6 +240,9 @@ export function render(root) {
                 <i></i>
               </span>
             </label>`).join('')}
+          <label class="label" for="expense-min">Avisar gasto da cota a partir de (R$)</label>
+          <input class="input u-maxw-320" id="expense-min" type="number" min="0" step="100" value="${limiarNum}">
+          <p class="xs muted">O valor alto não indica irregularidade. O resumo do Senado só traz despesas já classificadas como grandes na geração do arquivo.</p>
           <p id="preference-error" role="alert" class="u-c-error" hidden></p>
         </div>
         ${'Notification' in window ? `
@@ -322,6 +326,16 @@ export function render(root) {
   };
 
   const error = $('#preference-error', root);
+  const expenseMin = $('#expense-min', root);
+  if (expenseMin) {
+    expenseMin.onchange = () => {
+      try {
+        store.setExpenseMin(expenseMin.value);
+      } catch {
+        expenseMin.value = String(store.get().alertRules?.expenseMin ?? EXPENSE_THRESHOLD);
+      }
+    };
+  }
   root.querySelectorAll('[data-pref]').forEach((input) => {
     input.onchange = () => {
       const key = input.dataset.pref;
@@ -426,9 +440,10 @@ export function render(root) {
         ? `${count ? `${found} ` : ''}Não foi possível consultar: ${failures.join(', ')}. Tente novamente.`
         : count ? found : 'Nenhum alerta novo.';
       if (count && 'Notification' in window && Notification.permission === 'granted') {
-        const first = fresh.find((a) => !alerts.some((old) => old.id === a.id));
+        const novos = fresh.filter((a) => !alerts.some((old) => old.id === a.id));
         try {
-          if (first) new Notification(APP_NAME, { body: first.text, icon: '/icon.svg' });
+          if (novos.length === 1) new Notification(APP_NAME, { body: novos[0].text, icon: '/icon.svg' });
+          else if (novos.length > 1) new Notification(APP_NAME, { body: `${novos.length} alertas novos. Abra Alertas para ler todos.`, icon: '/icon.svg' });
         } catch {
           toast('Alertas salvos, mas o aparelho não pôde exibir a notificação.', 'info');
         }

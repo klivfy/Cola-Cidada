@@ -85,6 +85,122 @@ export async function budgetSummary(ente) {
       committed: value(items, 'TotalDespesas', 'DESPESAS EMPENHADAS ATÉ'),
       liquidated: value(items, 'TotalDespesas', 'DESPESAS LIQUIDADAS ATÉ'),
       paid: value(items, 'TotalDespesas', 'DESPESAS PAGAS ATÉ'),
+      origem: flowLines(items, ORIGEM, 'Até o Bimestre'),
+      destino: flowLines(items, DESTINO, 'DESPESAS PAGAS ATÉ'),
+    };
+  }
+  return null;
+}
+
+// Origem da receita arrecadada e destino do dinheiro pago, no mesmo RREO Anexo 01 do balanço.
+// Só a linha de cima de cada grupo: o detalhe (impostos, taxas) já está dentro do grupo.
+const ORIGEM = [
+  ['ReceitaTributaria', 'Impostos, taxas e contribuições de melhoria'],
+  ['ReceitaDeContribuicoes', 'Contribuições'],
+  ['ReceitaPatrimonial', 'Receita patrimonial'],
+  ['ReceitaAgropecuaria', 'Receita agropecuária'],
+  ['ReceitaIndustrial', 'Receita industrial'],
+  ['ReceitaDeServicos', 'Receita de serviços'],
+  ['TransferenciasCorrentes', 'Transferências correntes recebidas'],
+  ['TransferenciasCorrentesDaUniaoEDeSuasEntidades', 'Das quais, transferências da União'],
+  ['TransferenciasCorrentesDosEstadosEDoDistritoFederalEDeSuasEntidades', 'Das quais, transferências dos estados e do Distrito Federal'],
+  ['OutrasReceitasCorrentes', 'Outras receitas correntes'],
+  ['ReceitasDeOperacoesDeCredito', 'Operações de crédito'],
+  // Na União o refinanciamento não entra em ReceitasDeOperacoesDeCredito nem em ReceitasDeCapital.
+  ['OperacoesDeCreditoRefinanciamento', 'Operações de crédito para refinanciar a dívida'],
+  ['AlienacaoDeBens', 'Alienação de bens'],
+  ['TransferenciasDeCapital', 'Transferências de capital recebidas'],
+  ['TransferenciasDeCapitalDaUniaoEDeSuasEntidades', 'Das quais, transferências de capital da União'],
+  ['TransferenciasDeCapitalDosEstadosEDoDistritoFederalEDeSuasEntidades', 'Das quais, transferências de capital dos estados e do Distrito Federal'],
+  ['OutrasReceitasDeCapital', 'Outras receitas de capital'],
+  ['ReceitasIntraOrcamentariasTotal', 'Receita entre órgãos do próprio ente'],
+];
+const DESTINO = [
+  ['PessoalEEncargosSociais', 'Pessoal e encargos sociais'],
+  ['JurosEEncargosDaDivida', 'Juros e encargos da dívida'],
+  ['OutrasDespesasCorrentes', 'Outras despesas correntes'],
+  ['TransferenciasAMunicipios', 'Das quais, transferências a municípios'],
+  ['TransferenciasAEstadosDistritoFederalEMunicipios', 'Das quais, transferências a estados, Distrito Federal e municípios'],
+  ['Investimentos', 'Investimentos'],
+  ['InversoesFinanceiras', 'Inversões financeiras'],
+  ['AmortizacaoDaDivida', 'Amortização da dívida'],
+  // Na União o refinanciamento pago não entra em AmortizacaoDaDivida.
+  ['AmortizacaoRefinanciamentoDaDivida', 'Amortização do refinanciamento da dívida'],
+  ['DespesasIntraOrcamentariasTotal', 'Despesa entre órgãos do próprio ente'],
+];
+
+function flowLines(items, defs, coluna) {
+  return defs
+    .map(([conta, label]) => ({ label, valor: value(items, conta, coluna) }))
+    .filter((row) => typeof row.valor === 'number');
+}
+
+function flowLinesExact(items, defs, coluna) {
+  return defs
+    .map(([conta, label]) => ({ label, valor: debtValue(items, conta, coluna) }))
+    .filter((row) => typeof row.valor === 'number');
+}
+
+// De onde vem o estoque da dívida. Os códigos mudam entre União, estado e município; a linha só aparece se o relatório a trouxer.
+const DIVIDA_COMPOSICAO = [
+  ['DividaMobiliaria', 'Dívida mobiliária'],
+  ['DividaContratual', 'Dívida contratual'],
+  ['RGF2EmprestimosInternos', 'Das quais, na dívida contratual: empréstimos internos'],
+  ['RGF2EmprestimosExternos', 'Das quais, na dívida contratual: empréstimos externos'],
+  ['RGF2FinanciamentosInternos', 'Das quais, na dívida contratual: financiamentos internos'],
+  ['RGF2FinanciamentosExternos', 'Das quais, na dívida contratual: financiamentos externos'],
+  ['RGF2ReestruturacaoDaDividaDeEstadosEMunicipios', 'Das quais, na dívida contratual: reestruturação da dívida de estados e municípios'],
+  ['PrecatoriosPosterioresA05052000VencidosENaoPagos', 'Precatórios vencidos e não pagos'],
+];
+
+const debtValue = (items, conta, coluna) => items.find((i) => i.cod_conta === conta && i.coluna === coluna)?.valor ?? null;
+
+/**
+ * Dívida do ente no RGF Anexo 02, relatório do Executivo. O saldo do exercício anterior e o do
+ * quadrimestre mostram a evolução no ano. Dívida líquida negativa quer dizer que o caixa e os
+ * haveres superam a dívida consolidada, não que a dívida bruta seja zero.
+ */
+export async function debtSummary(ente) {
+  for (const [year, period] of recentPeriods(3, 4)) {
+    const { items, consultedAt } = await getItems('rgf', {
+      an_exercicio: year,
+      in_periodicidade: 'Q',
+      nr_periodo: period,
+      co_tipo_demonstrativo: 'RGF',
+      no_anexo: 'RGF-Anexo 02',
+      co_esfera: esferaOf(ente),
+      co_poder: 'E',
+      id_ente: ente.ibge,
+    });
+    if (!items?.length) continue;
+    const col = `Até o ${period}º Quadrimestre`;
+    const liquida = debtValue(items, 'DividaConsolidadaLiquida', col);
+    const consolidada = debtValue(items, 'DividaConsolidada', col);
+    if (liquida == null && consolidada == null) continue;
+    const pctRow = items.find((i) => i.cod_conta === 'PercentualDaDCLSobreARCL' && i.coluna === col);
+    const pontos = [{ rotulo: 'Fim do ano anterior', coluna: 'SALDO DO EXERCÍCIO ANTERIOR' }];
+    for (let p = 1; p <= period; p++) pontos.push({ rotulo: `${p}º quadrimestre de ${year}`, coluna: `Até o ${p}º Quadrimestre` });
+    return {
+      year,
+      period,
+      periodLabel: `${period}º quadrimestre de ${year}`,
+      consultedAt,
+      institution: items[0].instituicao,
+      consolidadaAnterior: debtValue(items, 'DividaConsolidada', 'SALDO DO EXERCÍCIO ANTERIOR'),
+      consolidada,
+      liquidaAnterior: debtValue(items, 'DividaConsolidadaLiquida', 'SALDO DO EXERCÍCIO ANTERIOR'),
+      liquida,
+      pctRcl: pctRow?.valor ?? null,
+      pctLabel: pctRow?.conta || null,
+      limite: debtValue(items, 'LimiteDefinidoPorResolucaoDoSenadoFederal', col),
+      serie: pontos
+        .map((p) => ({
+          rotulo: p.rotulo,
+          consolidada: debtValue(items, 'DividaConsolidada', p.coluna),
+          liquida: debtValue(items, 'DividaConsolidadaLiquida', p.coluna),
+        }))
+        .filter((p) => typeof p.consolidada === 'number' || typeof p.liquida === 'number'),
+      composicao: flowLinesExact(items, DIVIDA_COMPOSICAO, col),
     };
   }
   return null;
@@ -299,8 +415,54 @@ export function toContract(c) {
     value: typeof c.valorGlobal === 'number' ? c.valorGlobal : null,
     kind: c.tipoContrato?.nome || '',
     emenda: Boolean(c.emendaParlamentar),
+    compra: c.numeroControlePncpCompra || null,
+    cnpj: c.orgaoEntidade?.cnpj || '',
+    ano: c.anoContrato ?? null,
+    sequencial: c.sequencialContrato ?? null,
     url: `https://pncp.gov.br/app/contratos/${c.orgaoEntidade?.cnpj}/${c.anoContrato}/${c.sequencialContrato}`,
   };
+}
+
+const PNCP_TERMOS = 'https://pncp.gov.br/api/pncp/v1';
+
+/** Termos do contrato original. 204 é lista vazia; falha fica como não consultado, não como ausência. */
+export async function termosDoContrato(c) {
+  if (!c?.cnpj || c.ano == null || c.sequencial == null) return { aditivos: null, aditivosConsultados: false };
+  const url = `${PNCP_TERMOS}/orgaos/${c.cnpj}/contratos/${c.ano}/${c.sequencial}/termos`;
+  try {
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (res.status === 204) return { aditivos: [], aditivosConsultados: true };
+    if (!res.ok) return { aditivos: null, aditivosConsultados: false };
+    const body = await res.json();
+    if (!Array.isArray(body)) return { aditivos: null, aditivosConsultados: false };
+    const rows = body;
+    return {
+      aditivosConsultados: true,
+      aditivos: rows.map((t) => ({
+        sequencial: t.sequencialTermoContrato ?? null,
+        numero: t.numeroTermoContrato || null,
+        objeto: (t.objetoTermoContrato || '').trim() || null,
+        valorAcrescido: typeof t.valorAcrescido === 'number' ? t.valorAcrescido : null,
+        contrato: c.id || null,
+      })),
+    };
+  } catch {
+    return { aditivos: null, aditivosConsultados: false };
+  }
+}
+
+async function comAditivos(contracts) {
+  const unique = [];
+  const seen = new Set();
+  for (const c of contracts) {
+    if (!c?.id || seen.has(c.id)) continue;
+    seen.add(c.id);
+    unique.push(c);
+  }
+  const loaded = await Promise.all(unique.map(async (c) => [c.id, await termosDoContrato(c)]));
+  const byId = new Map(loaded);
+  const apply = (c) => ({ ...c, ...(byId.get(c.id) || { aditivos: null, aditivosConsultados: false }) });
+  return contracts.map(apply);
 }
 
 const MAX_PAGES = 10;
@@ -366,6 +528,11 @@ export async function recentContracts(cnpj, { days = 30, keep = 5, size = 50, no
     biggest: [...all].filter((c) => c.value != null).sort((a, b) => b.value - a.value).slice(0, keep),
     items: [...all].sort((a, b) => b.date.localeCompare(a.date)).slice(0, keep),
   };
+  // Só os contratos mostrados: o aditivo fica ligado ao contrato original e não entra de novo na soma.
+  const shown = await comAditivos([...out.biggest, ...out.items]);
+  const shownById = new Map(shown.map((c) => [c.id, c]));
+  out.biggest = out.biggest.map((c) => shownById.get(c.id) || c);
+  out.items = out.items.map((c) => shownById.get(c.id) || c);
   contractCache.set(key, { data: out, at: Date.now() });
   return out;
 }

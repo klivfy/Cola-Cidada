@@ -44,3 +44,72 @@ export async function sealReport(data, subtle) {
   const json = canonicalJson(data);
   return { json, sha256: await sha256Hex(json, subtle) };
 }
+
+/** Confere o código com o JSON exibido. Não certifica a origem dos dados. */
+export async function verifySeal(json, shown, subtle) {
+  const sha256 = await sha256Hex(String(json ?? ''), subtle);
+  return { ok: sha256 === String(shown ?? '').trim(), sha256 };
+}
+
+function somaCampo(anos, campo) {
+  const valores = Object.values(anos || {}).map((ano) => ano?.[campo]);
+  const numeros = valores.filter((v) => typeof v === 'number');
+  return {
+    valor: numeros.length ? numeros.reduce((a, b) => a + b, 0) : null,
+    ausente: valores.length === 0 || numeros.length !== valores.length,
+  };
+}
+
+/** Emendas do parlamentar. Sem registro no resumo não é falha de carga: a ligação é pelo nome. */
+export function secaoEmendas(registro, { consultadoEm } = {}) {
+  const fonte = registro?.fonte || 'Portal da Transparência (CGU)';
+  if (!registro) {
+    return {
+      fonte,
+      consultadoEm: consultadoEm ?? null,
+      encontrado: false,
+      ligacao: 'nome parlamentar',
+    };
+  }
+  const empenhado = somaCampo(registro.anos, 'empenhado');
+  const pago = somaCampo(registro.anos, 'pago');
+  return {
+    fonte,
+    consultadoEm: consultadoEm ?? null,
+    geradoEm: registro.geradoEm ?? null,
+    periodo: { de: registro.desde != null ? String(registro.desde) : null, ate: registro.geradoEm ?? null },
+    ligacao: 'nome parlamentar',
+    encontrado: true,
+    emendas: typeof registro.emendas === 'number' ? registro.emendas : null,
+    especial: typeof registro.especial === 'number' ? registro.especial : null,
+    empenhado: empenhado.valor,
+    empenhadoParcial: empenhado.ausente,
+    pago: pago.valor,
+    pagoParcial: pago.ausente,
+    destinos: (registro.destinos || []).slice(0, 3).map((d) => ({
+      nome: d.nome ?? null,
+      uf: d.uf ?? null,
+      valor: typeof d.valor === 'number' ? d.valor : null,
+    })),
+  };
+}
+
+/** Orçamento do órgão da casa, com valor ausente preservado como nulo. */
+export function secaoOrgao(dados, chave, competencia) {
+  const orgao = dados?.orgaos?.find((o) => o.chave === chave);
+  if (!orgao) return null;
+  const v = orgao.valores || {};
+  const num = (x) => (typeof x === 'number' ? x : null);
+  return {
+    fonte: dados.fonte?.nome || 'SIOP',
+    geradoEm: dados.geradoEm ?? null,
+    competencia: competencia ?? null,
+    periodo: { ano: dados.ano ?? null, ate: dados.atualizadoEm ?? null },
+    chave,
+    orgao: orgao.nome ?? null,
+    dotacaoAtualizada: num(v.dotacaoAtualizada),
+    empenhado: num(v.empenhado),
+    liquidado: num(v.liquidado),
+    pago: num(v.pago),
+  };
+}

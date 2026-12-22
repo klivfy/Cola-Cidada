@@ -5,17 +5,17 @@ import { politicianCard, bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
 import { upcomingAgenda, clearLiveCache, isLiveAborted } from '../api.js';
 import { safeUrl } from '../urls.js';
-import { getVisit, summarizeSince } from '../visit.js';
+import { getVisit, summarizeSince, feedVoteEvents } from '../visit.js';
 
 // Refresh de roster não remonta o Resumo no meio do carregamento de votações.
 export function onStore() {}
 
-function sinceHtml(state) {
+function sinceHtml(state, feedEvents = []) {
   const { previous } = getVisit();
-  const sum = summarizeSince(state.alerts, previous, state.politicians);
+  const sum = summarizeSince(state.alerts, previous, state.politicians, feedEvents);
   if (!sum) return '';
   const when = new Date(sum.since).toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-  const note = '<p class="xs muted">Conta os alertas já verificados neste aparelho. Os alertas só consultam o Congresso quando você pede, em <a href="#/alertas">Alertas</a>.</p>';
+  const note = '<p class="xs muted">Conta os alertas já verificados neste aparelho e as votações que o Resumo acabou de mostrar e que ainda não viraram alerta. Os alertas só consultam o Congresso quando você pede, em <a href="#/alertas">Alertas</a>.</p>';
   if (!sum.total) {
     return `<section class="card stack u-gap-8" id="since-card" aria-labelledby="since-title">
       <h2 id="since-title" class="h2">Desde sua última visita</h2>
@@ -70,6 +70,7 @@ export async function render(root) {
       <div class="row page-actions">
         <button class="btn primary" id="btn-refresh"><span class="mi" aria-hidden="true">sync</span>Atualizar atividade</button>
         <a class="btn outlined" href="#/meus-politicos"><span class="mi" aria-hidden="true">bookmark_added</span>Quem acompanho</a>
+        <a class="btn outlined" href="#/agenda"><span class="mi" aria-hidden="true">calendar_month</span>Agenda</a>
       </div>
     </div>
 
@@ -129,9 +130,10 @@ export async function render(root) {
   try {
     const items = [];
     const unavailable = [];
+    let rowsCam = [];
+    let rowsSen = [];
 
     if (deputies.length) {
-      let rowsCam = [];
       try {
         rowsCam = await loadComparison(politicians, 6, () => unavailable.push('parte das votações da Câmara'));
       } catch {
@@ -148,7 +150,7 @@ export async function render(root) {
               const shown = voteDisplay(v.byPol[p.id]);
               return `
                 <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-13 u-gap-8">
-                  <b>${esc(p.name.split(' ')[0])}</b>
+                  <b>${esc(p.name)}</b>
                   <span class="xs muted">(${esc(p.party)}/${esc(p.uf)})</span>
                   <span class="vote ${shown.css}">${esc(shown.label)}</span>
                 </div>
@@ -160,7 +162,6 @@ export async function render(root) {
     }
 
     if (senators.length) {
-      let rowsSen = [];
       try {
         rowsSen = await loadSenateComparison(politicians, 6);
       } catch {
@@ -177,7 +178,7 @@ export async function render(root) {
               const shown = voteDisplay(v.bySenator[s.id]);
               return `
                 <div class="row u-bg-s1 u-p-6-12 u-br-r-sm u-fs-13 u-gap-8">
-                  <b>${esc(s.name.split(' ')[0])}</b>
+                  <b>${esc(s.name)}</b>
                   <span class="xs muted">(${esc(s.party)}/${esc(s.uf)})</span>
                   <span class="vote ${shown.css}">${esc(shown.label)}</span>
                 </div>
@@ -189,6 +190,12 @@ export async function render(root) {
     }
 
     if (isLiveAborted()) return;
+
+    const sinceCard = $('#since-card', root);
+    if (sinceCard) {
+      const feedEvents = feedVoteEvents({ camara: rowsCam, senado: rowsSen, politicians });
+      sinceCard.outerHTML = sinceHtml(store.get(), feedEvents);
+    }
 
     if (!items.length) {
       feed.innerHTML = unavailable.length

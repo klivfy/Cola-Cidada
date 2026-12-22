@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Linking, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SavedQueries } from '@/components/saved-queries';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Avatar } from '@/components/ui/avatar';
@@ -14,7 +15,8 @@ import { ScreenHeader, screenContent } from '@/components/ui/screen';
 import { Spacing } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import { useTheme } from '@/hooks/use-theme';
-import { budgetSummary, federalBodies, money, personnelSpending, recentContracts, SICONFI_URL, stateBodies, type Body, type Contract } from '@/lib/contas';
+import { budgetSummary, debtSummary, federalBodies, money, personnelSpending, recentContracts, SICONFI_URL, stateBodies, type Body, type Contract, type DebtSummary } from '@/lib/contas';
+import { contractRecord } from '@/lib/saved';
 import { CHECKED_AT, POLOS_CHECKED_AT, courtVacancy, loadSection, matches, placeOf, SECTIONS, UNITS, type SectionKey } from '@/lib/directory';
 import { COURT_SECTIONS, JUDICIARIO_TAB, courtByKey, isCourtSource, tabOf, tabSections } from '@/lib/judiciario';
 import { formatDate, ROLES } from '@/lib/mandate';
@@ -71,24 +73,46 @@ function Row({ p, followed, onPress }: { p: Politician; followed: boolean; onPre
 
 function ContractRow({ c }: { c: Contract }) {
   const theme = useTheme();
+  const { state, toggleSaved } = useStore();
+  const record = contractRecord(c);
+  const saved = !!record && state.saved.some((r) => r.id === record.id);
   return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel={`${c.value == null ? 'valor não informado' : money(c.value)}, ${c.object}. Abrir no PNCP`}
-      onPress={() => Linking.openURL(c.url)}
-      style={[styles.contract, { backgroundColor: theme.backgroundSelected }]}>
-      <ThemedText type="smallBold">
-        {c.value == null ? 'valor não informado' : money(c.value)} · {formatDate(c.date)}
-      </ThemedText>
-      <ThemedText type="small" numberOfLines={3}>
-        {c.object}
-      </ThemedText>
-      <ThemedText type="small" themeColor="textSecondary">
-        {c.supplier}
-        {c.kind ? ` · ${c.kind}` : ''}
-        {c.emenda ? ' · emenda parlamentar' : ''}
-      </ThemedText>
-    </Pressable>
+    <View style={[styles.contract, { backgroundColor: theme.backgroundSelected }]}>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={`${c.value == null ? 'valor não informado' : money(c.value)}, ${c.object}. Abrir no PNCP`}
+        onPress={() => Linking.openURL(c.url)}>
+        <ThemedText type="smallBold">
+          {c.value == null ? 'valor não informado' : money(c.value)} · {formatDate(c.date)}
+        </ThemedText>
+        <ThemedText type="small" numberOfLines={3}>
+          {c.object}
+        </ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">
+          {c.supplier}
+          {c.kind ? ` · ${c.kind}` : ''}
+          {c.emenda ? ' · emenda parlamentar' : ''}
+          {c.compra ? ` · contratação ${c.compra}` : ''}
+        </ThemedText>
+        {c.aditivosConsultados && c.aditivos?.length ? (
+          <ThemedText type="small" themeColor="textSecondary">
+            Aditivos deste contrato: {c.aditivos.map((a) => a.numero || a.sequencial || 'sem número').join('; ')}. O valor do aditivo não entra de novo na soma.
+          </ThemedText>
+        ) : c.aditivosConsultados ? (
+          <ThemedText type="small" themeColor="textSecondary">Nenhum termo aditivo publicado para este contrato.</ThemedText>
+        ) : c.aditivosConsultados === false ? (
+          <ThemedText type="small" themeColor="textSecondary">Os termos aditivos deste contrato não foram consultados.</ThemedText>
+        ) : null}
+      </Pressable>
+      {record ? (
+        <Button
+          label={saved ? 'Guardado' : 'Guardar para ler depois'}
+          variant="secondary"
+          accessibilityLabel={`${saved ? 'Remover dos guardados' : 'Guardar contrato para ler depois'}: ${c.object.slice(0, 60)}`}
+          onPress={() => toggleSaved(record)}
+        />
+      ) : null}
+    </View>
   );
 }
 
@@ -202,6 +226,43 @@ function OrcamentoPanel({ chave }: { chave: string }) {
   );
 }
 
+function DebtBlock({ debt, failed }: { debt: DebtSummary | null; failed: boolean }) {
+  if (failed) {
+    return <ThemedText type="small" themeColor="textSecondary">Não foi possível consultar a dívida agora. O balanço acima continua valendo.</ThemedText>;
+  }
+  if (!debt) {
+    return <ThemedText type="small" themeColor="textSecondary">O relatório de dívida deste ente não estava no Tesouro nos últimos quadrimestres.</ThemedText>;
+  }
+  const pct = (v: number | null) => (v == null ? 'não informado' : `${Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`);
+  return (
+    <>
+      <ThemedText type="smallBold">Dívida do ente</ThemedText>
+      <ThemedText type="small" themeColor="textSecondary">
+        Estoque da dívida, não o gasto do ano. Relatório do Executivo, {debt.periodLabel}. Fonte: Siconfi, RGF Anexo 02.
+      </ThemedText>
+      {debt.serie.map((p) => (
+        <ThemedText key={p.rotulo} type="small">
+          {p.rotulo}: consolidada {money(p.consolidada)}, líquida {money(p.liquida)}
+        </ThemedText>
+      ))}
+      {debt.composicao.length ? (
+        <>
+          <ThemedText type="smallBold">De onde vem a dívida</ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">Composição do estoque no quadrimestre. A soma destas linhas não precisa fechar a dívida consolidada.</ThemedText>
+          {debt.composicao.map((r) => (
+            <ThemedText key={r.label} type="small">{r.label}: {money(r.valor)}</ThemedText>
+          ))}
+        </>
+      ) : null}
+      <ThemedText type="small">{debt.pctLabel || 'Dívida líquida sobre a receita corrente líquida'}: {pct(debt.pctRcl)}</ThemedText>
+      {debt.limite != null ? <ThemedText type="small">Limite da resolução do Senado: {money(debt.limite)}</ThemedText> : null}
+      <ThemedText type="small" themeColor="textSecondary">
+        Dívida líquida desconta caixa e haveres. Se ela cai e a dívida consolidada sobe, o caixa cresceu mais que a dívida. Valor negativo quer dizer caixa e haveres maiores que a dívida consolidada.
+      </ThemedText>
+    </>
+  );
+}
+
 /** Um órgão da aba Contas: abre as contas sob demanda, direto do Tesouro Nacional. */
 function BodyCard({ body }: { body: Body }) {
   const theme = useTheme();
@@ -210,12 +271,17 @@ function BodyCard({ body }: { body: Body }) {
   const [showBudget, setShowBudget] = useState(false);
   const [tick, setTick] = useState(0);
   const res = useAsync(
-    async () =>
-      open
-        ? body.budget
-          ? await budgetSummary(body.ente)
-          : await personnelSpending(body.ente, body.poder!, body.match!, { complete: !!body.heavy })
-        : undefined,
+    async () => {
+      if (!open) return undefined;
+      if (!body.budget) return personnelSpending(body.ente, body.poder!, body.match!, { complete: !!body.heavy });
+      const budget = await budgetSummary(body.ente);
+      if (!budget) return null;
+      try {
+        return { ...budget, debt: await debtSummary(body.ente), debtFailed: false };
+      } catch {
+        return { ...budget, debt: null, debtFailed: true };
+      }
+    },
     [open, body.key, tick]
   );
   const data = res.data as any;
@@ -296,6 +362,25 @@ function BodyCard({ body }: { body: Body }) {
                 ) : null}
               </View>
             ))}
+            {body.budget && data.origem?.length ? (
+              <>
+                <ThemedText type="smallBold">De onde veio a receita</ThemedText>
+                <ThemedText type="small" themeColor="textSecondary">Receita arrecadada até o bimestre, pela origem declarada no balanço. Transferência recebida não é receita própria. Linha marcada “Das quais” já está dentro da linha de cima.</ThemedText>
+                {data.origem.map((r: { label: string; valor: number }) => (
+                  <ThemedText key={r.label} type="small">{r.label}: {money(r.valor)}</ThemedText>
+                ))}
+              </>
+            ) : null}
+            {body.budget && data.destino?.length ? (
+              <>
+                <ThemedText type="smallBold">Para onde foi o dinheiro pago</ThemedText>
+                <ThemedText type="small" themeColor="textSecondary">Despesa paga até o bimestre. Juros e amortização são o serviço da dívida no ano, não o estoque. Linha marcada “Das quais” já está dentro da linha de cima.</ThemedText>
+                {data.destino.map((r: { label: string; valor: number }) => (
+                  <ThemedText key={r.label} type="small">{r.label}: {money(r.valor)}</ThemedText>
+                ))}
+              </>
+            ) : null}
+            {body.budget ? <DebtBlock debt={data.debt ?? null} failed={!!data.debtFailed} /> : null}
             <ThemedText type="small" themeColor="textSecondary">
               {data.institution} · {data.periodLabel}. Fonte: Siconfi, Tesouro Nacional.
             </ThemedText>
@@ -400,6 +485,18 @@ export default function PainelScreen() {
           ))}
         </ScrollView>
       ) : null}
+      <SavedQueries
+        scope="painel"
+        read={() => ({ section, uf, city, q: query })}
+        apply={(f) => {
+          const next = SECTIONS.find((s) => s.key === f.section);
+          if (!next) return;
+          setSection(next.key);
+          setPickedUf(f.uf || '');
+          setPickedCity(next.key === 'vereadores' ? f.city || '' : '');
+          setQuery(next.key === 'orgaos' ? '' : f.q || '');
+        }}
+      />
       {section === 'orgaos' ? (
         <>
           <ThemedText type="smallBold" accessibilityLiveRegion="polite">

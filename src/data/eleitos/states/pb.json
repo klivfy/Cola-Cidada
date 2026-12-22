@@ -1,0 +1,938 @@
+[
+ {
+  "id": "pb-150002544180",
+  "name": "Dep. Adriano Galdino",
+  "fullName": "Adriano Cezar Galdino de Araujo",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544180",
+   "ballotNumber": "10444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3085496.37,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544180",
+  "photo": "/fotos/tse/2026/150002544180.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544152",
+  "name": "Dep. Anderson Monteiro",
+  "fullName": "Anderson Monteiro Costa",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544152",
+   "ballotNumber": "43147",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1800277.48,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544152",
+  "photo": "/fotos/tse/2026/150002544152.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544187",
+  "name": "Dep. Branco Mendes",
+  "fullName": "Ataides Mendes Pedrosa",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544187",
+   "ballotNumber": "10888",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1855774.55,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544187",
+  "photo": "/fotos/tse/2026/150002544187.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002540243",
+  "name": "Dep. Camila Toscano",
+  "fullName": "Camila Araújo Toscano",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002540243",
+   "ballotNumber": "15111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4621022.42,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002540243",
+  "photo": "/fotos/tse/2026/150002540243.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544163",
+  "name": "Dep. Chió",
+  "fullName": "Melchior Naelson Batista da Silva",
+  "party": "PV",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544163",
+   "ballotNumber": "43789",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 182695.27,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544163",
+  "photo": "/fotos/tse/2026/150002544163.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544145",
+  "name": "Dep. Cida Ramos",
+  "fullName": "Maria Aparecida Ramos de Meneses",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544145",
+   "ballotNumber": "13400",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1057016.28,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544145",
+  "photo": "/fotos/tse/2026/150002544145.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544197",
+  "name": "Dep. Danielle do Vale",
+  "fullName": "Danielle do Nascimento Rodrigues Pessoa",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544197",
+   "ballotNumber": "10456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1295287.78,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544197",
+  "photo": "/fotos/tse/2026/150002544197.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002541204",
+  "name": "Dep. Deputa Mané Buchada",
+  "fullName": "Manoel Batista Filgueira Neto",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002541204",
+   "ballotNumber": "22422",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002541204",
+  "photo": "/fotos/tse/2026/150002541204.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548943",
+  "name": "Dep. Diego Tavares",
+  "fullName": "Marcio Diego Fernandes Tavares de Albuquerque",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548943",
+   "ballotNumber": "11000",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1673211.81,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548943",
+  "photo": "/fotos/tse/2026/150002548943.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544185",
+  "name": "Dep. Dr. Jarques",
+  "fullName": "Jarques Lucio da Silva Ii",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544185",
+   "ballotNumber": "10777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2175783.37,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544185",
+  "photo": "/fotos/tse/2026/150002544185.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548950",
+  "name": "Dep. Eduardo Carneiro",
+  "fullName": "Eduardo Jorge Soares Carneiro",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548950",
+   "ballotNumber": "11333",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1942315.98,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548950",
+  "photo": "/fotos/tse/2026/150002548950.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002541192",
+  "name": "Dep. Fábio Lopes",
+  "fullName": "Fábio Nóbrega Lopes",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002541192",
+   "ballotNumber": "22000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 550501.79,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002541192",
+  "photo": "/fotos/tse/2026/150002541192.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002540246",
+  "name": "Dep. Fábio Ramalho",
+  "fullName": "Fabio Ramalho da Silva",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002540246",
+   "ballotNumber": "15555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1230000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002540246",
+  "photo": "/fotos/tse/2026/150002540246.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544194",
+  "name": "Dep. Felipe Coutinho",
+  "fullName": "Felipe Gurgel Coutinho",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544194",
+   "ballotNumber": "10222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1207700.68,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544194",
+  "photo": "/fotos/tse/2026/150002544194.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002540234",
+  "name": "Dep. Felipe Leitão",
+  "fullName": "Felipe Matos Leitao",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002540234",
+   "ballotNumber": "15999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 6125098.25,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002540234",
+  "photo": "/fotos/tse/2026/150002540234.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544161",
+  "name": "Dep. Flávio Brasileiro",
+  "fullName": "Flávio Tavares Brasileiro",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544161",
+   "ballotNumber": "13333",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 171080.24,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544161",
+  "photo": "/fotos/tse/2026/150002544161.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548956",
+  "name": "Dep. Gilbertinho",
+  "fullName": "Gilberto Tolentino Leite Júnior",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548956",
+   "ballotNumber": "44555",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 133869.69,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548956",
+  "photo": "/fotos/tse/2026/150002548956.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002540238",
+  "name": "Dep. Hervazio Bezerra",
+  "fullName": "Antonio Hervazio Bezerra Cavalcanti",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002540238",
+   "ballotNumber": "15123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2218801.53,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002540238",
+  "photo": "/fotos/tse/2026/150002540238.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544147",
+  "name": "Dep. Jô Oliveira",
+  "fullName": "Josilene Maria de Oliveira",
+  "party": "PCDOB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544147",
+   "ballotNumber": "65000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 165000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544147",
+  "photo": "/fotos/tse/2026/150002544147.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548944",
+  "name": "Dep. João Gonçalves",
+  "fullName": "João Gonçalves de Amorim Sobrinho",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548944",
+   "ballotNumber": "11611",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 337144.01,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548944",
+  "photo": "/fotos/tse/2026/150002548944.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548935",
+  "name": "Dep. João Paulo Segundo",
+  "fullName": "Joao Paulo Barbosa Leal Segundo",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548935",
+   "ballotNumber": "11369",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1545488.59,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548935",
+  "photo": "/fotos/tse/2026/150002548935.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548932",
+  "name": "Dep. Júnior Araújo",
+  "fullName": "Francisco Gomes de Araújo Júnior",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548932",
+   "ballotNumber": "11777",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 3172094.46,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548932",
+  "photo": "/fotos/tse/2026/150002548932.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544190",
+  "name": "Dep. Jutay Meneses",
+  "fullName": "Jutay Meneses Gomes",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544190",
+   "ballotNumber": "10123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 446475.68,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544190",
+  "photo": "/fotos/tse/2026/150002544190.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548955",
+  "name": "Dep. Lorena",
+  "fullName": "Anna Lorena Leite Nóbrega Lago",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548955",
+   "ballotNumber": "11211",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 407036.69,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548955",
+  "photo": "/fotos/tse/2026/150002548955.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548947",
+  "name": "Dep. Maria Porto",
+  "fullName": "Maria Luiza Porto Bezerra Cavalcanti",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548947",
+   "ballotNumber": "44123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 195942.73,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548947",
+  "photo": "/fotos/tse/2026/150002548947.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548940",
+  "name": "Dep. Michel Henrique",
+  "fullName": "Michel Silvestre Henrique",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548940",
+   "ballotNumber": "11011",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1217431.65,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548940",
+  "photo": "/fotos/tse/2026/150002548940.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544666",
+  "name": "Dep. Nelinho Costa",
+  "fullName": "Valdinele Gomes Costa",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544666",
+   "ballotNumber": "40123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 534000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544666",
+  "photo": "/fotos/tse/2026/150002544666.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002553920",
+  "name": "Dep. Nil Mendes",
+  "fullName": "Maria Nildalania Braz de Souza",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002553920",
+   "ballotNumber": "40456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4029073.78,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002553920",
+  "photo": "/fotos/tse/2026/150002553920.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002541194",
+  "name": "Dep. Nilvan Ferreira",
+  "fullName": "Nilvan Ferreira do Nascimento",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002541194",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 180000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002541194",
+  "photo": "/fotos/tse/2026/150002541194.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544186",
+  "name": "Dep. Olívia Motta",
+  "fullName": "Olivia Motta Wanderley da Nóbrega",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544186",
+   "ballotNumber": "10111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2201282.49,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544186",
+  "photo": "/fotos/tse/2026/150002544186.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002541190",
+  "name": "Dep. Sargento Neto",
+  "fullName": "João Gomes de Souza Neto",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002541190",
+   "ballotNumber": "22999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 70000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002541190",
+  "photo": "/fotos/tse/2026/150002541190.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002541172",
+  "name": "Dep. Segundo Domiciano",
+  "fullName": "João Domiciano Dantas Segundo",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002541172",
+   "ballotNumber": "22456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 20000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002541172",
+  "photo": "/fotos/tse/2026/150002541172.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002548945",
+  "name": "Dep. Tanilson Soares",
+  "fullName": "Tanilson Tarso Nobrega Soares",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002548945",
+   "ballotNumber": "11789",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 969094.02,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002548945",
+  "photo": "/fotos/tse/2026/150002548945.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544655",
+  "name": "Dep. Tiberio Limeira",
+  "fullName": "Carlos Tiberio Limeira Santos Fernandes",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544655",
+   "ballotNumber": "40000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 167641.84,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544655",
+  "photo": "/fotos/tse/2026/150002544655.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002541191",
+  "name": "Dep. Wallber Virgolino",
+  "fullName": "Wallber Virgolino da Silva Ferreira",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002541191",
+   "ballotNumber": "22190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1187325.5,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002541191",
+  "photo": "/fotos/tse/2026/150002541191.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "pb-150002544184",
+  "name": "Dep. Wilson Filho",
+  "fullName": "Jose Wilson Santiago Filho",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa da Paraíba (ALPB)",
+  "source": "al-pb",
+  "state": "PB",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "150002544184",
+   "ballotNumber": "10110",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4553922.11,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/PB/150002544184",
+  "photo": "/fotos/tse/2026/150002544184.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

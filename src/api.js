@@ -1,6 +1,6 @@
 // Cliente de APIs Oficiais de Dados Abertos (Câmara dos Deputados e Senado Federal)
 import { FEDERATION_UNITS } from './data/federation.js';
-import { currentLegislature } from './legislature.js';
+import { beforeInauguration, currentLegislature, isoDay } from './legislature.js';
 import { courtByKey } from './judiciario.js';
 export { FEDERATION_UNITS };
 
@@ -473,9 +473,22 @@ export async function allStateDeputies(uf) {
     .trim();
   if (!/^[a-z]{2}$/.test(key)) throw new Error('UF obrigatória para deputados estaduais');
   if (stateDepCache.has(key)) return stateDepCache.get(key);
-  const data = await staticJson(`/src/data/states/${key}.json`);
+  // Até 31/01/2027 a lista pública é a de quem foi eleito em 2022. Os eleitos de 2026 ficam em /eleitos.
+  const path = beforeInauguration('dep-estadual')
+    ? `/src/data/states/${key}.json`
+    : `/src/data/eleitos/states/${key}.json`;
+  const data = await staticJson(path);
   stateDepCache.set(key, data);
   return data;
+}
+
+export async function electedStateDeputies(uf) {
+  const key = String(uf || '')
+    .toLowerCase()
+    .trim();
+  if (!/^[a-z]{2}$/.test(key)) throw new Error('UF obrigatória para deputados estaduais');
+  if (!beforeInauguration('dep-estadual')) return [];
+  return staticJson(`/src/data/eleitos/states/${key}.json`);
 }
 
 export async function searchStateDeputies(uf, query = '') {
@@ -537,7 +550,31 @@ async function staticJson(path) {
 }
 
 // Presidente, governadores e prefeitos das capitais (TSE, com os ocupantes atuais por cima: scripts/build-executive-data.mjs).
-export const loadExecutive = () => staticJson('/src/data/executivo.json');
+// Até 5/01/2027 o arquivo principal traz quem está no cargo. A partir de 6/01/2027 entram os eleitos de 2026; os prefeitos seguem o ciclo de 2024.
+export async function loadExecutive() {
+  const current = await staticJson('/src/data/executivo.json');
+  if (beforeInauguration('governador')) return current;
+  const next = await staticJson('/src/data/eleitos/executivo.json');
+  return {
+    ...next,
+    prefeitos: current.prefeitos,
+    consultadoEm: next.consultadoEm || current.consultadoEm,
+    fonteOcupantes: next.fonteOcupantes || current.fonteOcupantes,
+  };
+}
+
+export async function loadElectedExecutive() {
+  if (!beforeInauguration('governador') && !beforeInauguration('presidente')) return null;
+  return staticJson('/src/data/eleitos/executivo.json');
+}
+
+export const transitionNote = (role) => {
+  if (!beforeInauguration(role)) return '';
+  const day = role === 'dep-estadual' ? '1º/02/2027' : '6/01/2027';
+  return `Esta lista mostra quem está no cargo hoje. Os eleitos de 2026 tomam posse em ${day}.`;
+};
+
+export { isoDay };
 export const loadStf = () => loadCourt('stf');
 export function loadCourt(key) {
   const court = courtByKey(key);
@@ -607,8 +644,12 @@ export const normName = (s = '') => s.normalize('NFD').replace(/\p{Diacritic}/gu
 const emendasMeta = (d) => ({ geradoEm: d.geradoEm, desde: d.desde, fonte: d.fonte });
 export async function authorEmendas(name) {
   const d = await loadEmendas();
-  const a = d.autores[normName(name)];
-  return a ? { ...a, ...emendasMeta(d) } : null;
+  const key = normName(name);
+  const a = d.autores[key];
+  if (!a) return null;
+  // Homônimo: se outro autor do resumo começa pelo mesmo nome parlamentar, a ligação fica marcada como incerta.
+  const ambiguous = Object.keys(d.autores).some((other) => other !== key && (other.startsWith(`${key} `) || key.startsWith(`${other} `)));
+  return { ...a, ...emendasMeta(d), ligacao: ambiguous ? 'nome-ambiguo' : 'nome' };
 }
 export async function cityEmendas(ibge) {
   const d = await loadEmendas();

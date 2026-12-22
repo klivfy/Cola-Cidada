@@ -1,0 +1,1432 @@
+[
+ {
+  "id": "rs-210002534036",
+  "name": "Dep. Adão Pretto",
+  "fullName": "Adão Pretto Filho",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534036",
+   "ballotNumber": "13655",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 152499.26,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534036",
+  "photo": "/fotos/tse/2026/210002534036.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535710",
+  "name": "Dep. Adri Cherini",
+  "fullName": "Adriane Cerini",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535710",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2475057,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535710",
+  "photo": "/fotos/tse/2026/210002535710.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535664",
+  "name": "Dep. Adriana Lara",
+  "fullName": "Adriana Vieira Lara",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535664",
+   "ballotNumber": "22789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 843415,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535664",
+  "photo": "/fotos/tse/2026/210002535664.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535691",
+  "name": "Dep. Ali Klemt",
+  "fullName": "Aline Leal Fontanella Klemt",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535691",
+   "ballotNumber": "22800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1800000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535691",
+  "photo": "/fotos/tse/2026/210002535691.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002548193",
+  "name": "Dep. Beto Fantinel",
+  "fullName": "Roberto Fantinel",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002548193",
+   "ballotNumber": "15500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 778835.54,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002548193",
+  "photo": "/fotos/tse/2026/210002548193.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534334",
+  "name": "Dep. Bruna Molz",
+  "fullName": "Bruna Jeanine Molz Noal",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534334",
+   "ballotNumber": "20510",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 100000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534334",
+  "photo": "/fotos/tse/2026/210002534334.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002539072",
+  "name": "Dep. Capitão Martim",
+  "fullName": "Martim Todesco Adreani",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002539072",
+   "ballotNumber": "10122",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 651786,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002539072",
+  "photo": "/fotos/tse/2026/210002539072.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535698",
+  "name": "Dep. Cláudio Tatsch",
+  "fullName": "Cláudio Gilnei Tatsch",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535698",
+   "ballotNumber": "22034",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 470327,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535698",
+  "photo": "/fotos/tse/2026/210002535698.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535685",
+  "name": "Dep. Comandante Nádia",
+  "fullName": "Nadia Rodrigues Silveira Gerhard",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535685",
+   "ballotNumber": "22190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2237543,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535685",
+  "photo": "/fotos/tse/2026/210002535685.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535670",
+  "name": "Dep. Daiane Mello",
+  "fullName": "Daiane Mello",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535670",
+   "ballotNumber": "22522",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 604802,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535670",
+  "photo": "/fotos/tse/2026/210002535670.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002540640",
+  "name": "Dep. Delegada Ana Tarouco",
+  "fullName": "Ana Luiza Moura Tarouco",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002540640",
+   "ballotNumber": "55222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 660800,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002540640",
+  "photo": "/fotos/tse/2026/210002540640.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002540644",
+  "name": "Dep. Delegada Nadine",
+  "fullName": "Nadine Tagliari Farias Anflor",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002540644",
+   "ballotNumber": "55444",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1920506.66,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002540644",
+  "photo": "/fotos/tse/2026/210002540644.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002539057",
+  "name": "Dep. Delegado Zucco",
+  "fullName": "Rodrigo Lorenzini Zucco",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002539057",
+   "ballotNumber": "10222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2517926.3,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002539057",
+  "photo": "/fotos/tse/2026/210002539057.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002539798",
+  "name": "Dep. Diego Picucha",
+  "fullName": "Diego Dal Piva da Luz",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002539798",
+   "ballotNumber": "12900",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 58000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002539798",
+  "photo": "/fotos/tse/2026/210002539798.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002540637",
+  "name": "Dep. Dimas Costa",
+  "fullName": "Dimas Souza da Costa",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002540637",
+   "ballotNumber": "55456",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 622108.91,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002540637",
+  "photo": "/fotos/tse/2026/210002540637.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002537886",
+  "name": "Dep. Dirceu Franciscon",
+  "fullName": "Dirceu Franciscon",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002537886",
+   "ballotNumber": "44444",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1937001.12,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002537886",
+  "photo": "/fotos/tse/2026/210002537886.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002548220",
+  "name": "Dep. Edivilson Brum",
+  "fullName": "Edivilson Meurer Brum",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002548220",
+   "ballotNumber": "15200",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1270000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002548220",
+  "photo": "/fotos/tse/2026/210002548220.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002539810",
+  "name": "Dep. Eduardo Loureiro",
+  "fullName": "Eduardo Debacco Loureiro",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002539810",
+   "ballotNumber": "12412",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3186423.12,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002539810",
+  "photo": "/fotos/tse/2026/210002539810.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002539056",
+  "name": "Dep. Elizandro Sabino",
+  "fullName": "Elizandro Silva de Freitas Sabino",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002539056",
+   "ballotNumber": "10777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 960000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002539056",
+  "photo": "/fotos/tse/2026/210002539056.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002539803",
+  "name": "Dep. Gilmar Sossella",
+  "fullName": "Gilmar Sossella",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002539803",
+   "ballotNumber": "12333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3593949.9,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002539803",
+  "photo": "/fotos/tse/2026/210002539803.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002540658",
+  "name": "Dep. Gio Krug",
+  "fullName": "Giordani Krug Campos Ramos",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002540658",
+   "ballotNumber": "55190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 986000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002540658",
+  "photo": "/fotos/tse/2026/210002540658.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002537883",
+  "name": "Dep. Guilherme Pasin",
+  "fullName": "Guilherme Rech Pasin",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002537883",
+   "ballotNumber": "11333",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1561525.99,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002537883",
+  "photo": "/fotos/tse/2026/210002537883.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534020",
+  "name": "Dep. Halley",
+  "fullName": "Halley Lino de Souza",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534020",
+   "ballotNumber": "13111",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 4417415.37,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534020",
+  "photo": "/fotos/tse/2026/210002534020.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534030",
+  "name": "Dep. Humberto Matos",
+  "fullName": "Humberto Matos de Oliveira",
+  "party": "PCDOB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534030",
+   "ballotNumber": "65065",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534030",
+  "photo": "/fotos/tse/2026/210002534030.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534050",
+  "name": "Dep. Jeferson Fernandes",
+  "fullName": "Jeferson Oliveira Fernandes",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534050",
+   "ballotNumber": "13120",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 342058.38,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534050",
+  "photo": "/fotos/tse/2026/210002534050.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002537644",
+  "name": "Dep. Joel Wilhelm",
+  "fullName": "Joel Leandro Wilhelm",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002537644",
+   "ballotNumber": "11000",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 585156.62,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002537644",
+  "photo": "/fotos/tse/2026/210002537644.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535683",
+  "name": "Dep. Junior Fox",
+  "fullName": "Carlos Alberto Milgarejo Pereira Junior",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535683",
+   "ballotNumber": "22011",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 591335,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535683",
+  "photo": "/fotos/tse/2026/210002535683.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002533931",
+  "name": "Dep. Karen Santos",
+  "fullName": "Karen Morais dos Santos",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002533931",
+   "ballotNumber": "50555",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 8941.81,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002533931",
+  "photo": "/fotos/tse/2026/210002533931.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535706",
+  "name": "Dep. Kelly Moraes",
+  "fullName": "Neiva Teresinha Marques",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535706",
+   "ballotNumber": "22214",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 306373,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535706",
+  "photo": "/fotos/tse/2026/210002535706.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534043",
+  "name": "Dep. Leonel Radde",
+  "fullName": "Leonel Guterres Radde",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534043",
+   "ballotNumber": "13007",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 363712.68,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534043",
+  "photo": "/fotos/tse/2026/210002534043.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002533936",
+  "name": "Dep. Luciana Genro",
+  "fullName": "Luciana Krebs Genro",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002533936",
+   "ballotNumber": "50000",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 503829.83,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002533936",
+  "photo": "/fotos/tse/2026/210002533936.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002548207",
+  "name": "Dep. Luciano Silveira",
+  "fullName": "Luciano da Silva Silveira",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002548207",
+   "ballotNumber": "15000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1202376.92,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002548207",
+  "photo": "/fotos/tse/2026/210002548207.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002537645",
+  "name": "Dep. Luís Fernando Pires",
+  "fullName": "Luís Fernando Cavalheiro Pires",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002537645",
+   "ballotNumber": "11522",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 2127678.28,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002537645",
+  "photo": "/fotos/tse/2026/210002537645.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002540668",
+  "name": "Dep. Marcelo Arruda",
+  "fullName": "Marcelo Arruda",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002540668",
+   "ballotNumber": "55755",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 958451.63,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002540668",
+  "photo": "/fotos/tse/2026/210002540668.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002537649",
+  "name": "Dep. Marcus Vinícius",
+  "fullName": "Marcus Vinícius Vieira de Almeida",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002537649",
+   "ballotNumber": "11211",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 280000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002537649",
+  "photo": "/fotos/tse/2026/210002537649.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002533934",
+  "name": "Dep. Matheus Gomes",
+  "fullName": "Matheus Pereira Gomes",
+  "party": "PSOL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002533934",
+   "ballotNumber": "50123",
+   "coalition": "50-PSOL/18-REDE",
+   "declaredAssets": 227571.41,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002533934",
+  "photo": "/fotos/tse/2026/210002533934.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534012",
+  "name": "Dep. Miguel Rossetto",
+  "fullName": "Miguel Soldatelli Rossetto",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534012",
+   "ballotNumber": "13000",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1647970.19,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534012",
+  "photo": "/fotos/tse/2026/210002534012.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002541970",
+  "name": "Dep. Moisés Barboza",
+  "fullName": "Moises da Silva Barboza",
+  "party": "PSDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002541970",
+   "ballotNumber": "45900",
+   "coalition": "45-PSDB/23-CIDADANIA",
+   "declaredAssets": 772908.69,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002541970",
+  "photo": "/fotos/tse/2026/210002541970.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534003",
+  "name": "Dep. Natasha",
+  "fullName": "Natasha Narciso Ferreira",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534003",
+   "ballotNumber": "13100",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 104900,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534003",
+  "photo": "/fotos/tse/2026/210002534003.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002537885",
+  "name": "Dep. Nicole Weber Covatti",
+  "fullName": "Nicole Garske Weber Covatti",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002537885",
+   "ballotNumber": "11011",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 95687.84,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002537885",
+  "photo": "/fotos/tse/2026/210002537885.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535704",
+  "name": "Dep. Paparico Bacchi",
+  "fullName": "Ederildo Paparico Bacchi",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535704",
+   "ballotNumber": "22212",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 3137444,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535704",
+  "photo": "/fotos/tse/2026/210002535704.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534019",
+  "name": "Dep. Pepe Vargas",
+  "fullName": "Gilberto José Spier Vargas",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534019",
+   "ballotNumber": "13001",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 549073.68,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534019",
+  "photo": "/fotos/tse/2026/210002534019.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535671",
+  "name": "Dep. Professor Cláudio Branchieri",
+  "fullName": "Claudio Maximiliano Branchieri",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535671",
+   "ballotNumber": "22777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1150390,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535671",
+  "photo": "/fotos/tse/2026/210002535671.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002548192",
+  "name": "Dep. Rafael Braga",
+  "fullName": "Rafael Braga Librelotto",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002548192",
+   "ballotNumber": "15015",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2637286.86,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002548192",
+  "photo": "/fotos/tse/2026/210002548192.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002533056",
+  "name": "Dep. Ramiro Rosário",
+  "fullName": "Ramiro Stallbaum Rosário",
+  "party": "NOVO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002533056",
+   "ballotNumber": "30000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002533056",
+  "photo": "/fotos/tse/2026/210002533056.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002548202",
+  "name": "Dep. Roberto Lucchese",
+  "fullName": "Roberto Lucchese",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002548202",
+   "ballotNumber": "15386",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 880248.7,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002548202",
+  "photo": "/fotos/tse/2026/210002548202.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534313",
+  "name": "Dep. Ronaldo Santini",
+  "fullName": "Ronaldo Santini",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534313",
+   "ballotNumber": "20500",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1228830.25,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534313",
+  "photo": "/fotos/tse/2026/210002534313.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002537896",
+  "name": "Dep. Ronize Damassini",
+  "fullName": "Ronize Antonia Damassini",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002537896",
+   "ballotNumber": "11123",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 356746.45,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002537896",
+  "photo": "/fotos/tse/2026/210002537896.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002537653",
+  "name": "Dep. Salmo",
+  "fullName": "Salmo Dias de Oliveira",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002537653",
+   "ballotNumber": "11999",
+   "coalition": "44-UNIÃO/11-PP",
+   "declaredAssets": 1595677.35,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002537653",
+  "photo": "/fotos/tse/2026/210002537653.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535669",
+  "name": "Dep. Scalco",
+  "fullName": "Mauricio Fernando Scalco",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535669",
+   "ballotNumber": "22100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 224942,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535669",
+  "photo": "/fotos/tse/2026/210002535669.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002539092",
+  "name": "Dep. Sergio Peres",
+  "fullName": "Sergio Peres Alos",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002539092",
+   "ballotNumber": "10300",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1156757,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002539092",
+  "photo": "/fotos/tse/2026/210002539092.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534038",
+  "name": "Dep. Sofia Cavedon",
+  "fullName": "Sofia Cavedon Nunes",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534038",
+   "ballotNumber": "13400",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 1059858.88,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534038",
+  "photo": "/fotos/tse/2026/210002534038.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002539805",
+  "name": "Dep. Tiago Cadó",
+  "fullName": "Tiago Cado Fernandes",
+  "party": "PDT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002539805",
+   "ballotNumber": "12000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 81687.55,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002539805",
+  "photo": "/fotos/tse/2026/210002539805.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002535703",
+  "name": "Dep. Vanice de Matos",
+  "fullName": "Vanice Helena Andrade de Matos",
+  "party": "PL",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002535703",
+   "ballotNumber": "22215",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 122626,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002535703",
+  "photo": "/fotos/tse/2026/210002535703.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ },
+ {
+  "id": "rs-210002534017",
+  "name": "Dep. Zé Nunes",
+  "fullName": "Jose Sidney Nunes de Almeida",
+  "party": "PT",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa do Rio Grande do Sul (ALRS)",
+  "source": "al-rs",
+  "state": "RS",
+  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "tse": {
+   "year": 2026,
+   "sq": "210002534017",
+   "ballotNumber": "13500",
+   "coalition": "13-PT/65-PC do B/43-PV",
+   "declaredAssets": 25000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RS/210002534017",
+  "photo": "/fotos/tse/2026/210002534017.jpg",
+  "mandate": [
+   "2027-02-01",
+   "2031-01-31"
+  ],
+  "possePrevista": "2027-02-01"
+ }
+]

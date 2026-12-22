@@ -1,6 +1,6 @@
 [
  {
-  "id": "rr-230002549355",
+  "id": "rr-230001604240",
   "name": "Dep. Angela Águida Portella",
   "fullName": "Angela Aguida Portella Alves",
   "party": "PP",
@@ -8,20 +8,24 @@
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002549355",
+   "year": 2022,
+   "sq": "230001604240",
    "ballotNumber": "11120",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1025719.96,
-   "status": "ELEITO POR QP"
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 515839.53,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549355",
-  "photo": "/fotos/tse/2026/230002549355.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001604240",
+  "photo": "/fotos/tse/2022/230001604240.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002533367",
+  "id": "rr-230001604276",
   "name": "Dep. Armando Neto",
   "fullName": "Armando do Carmo Araujo",
   "party": "PL",
@@ -29,20 +33,49 @@
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002533367",
+   "year": 2022,
+   "sq": "230001604276",
    "ballotNumber": "22180",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 25405.82,
-   "status": "ELEITO POR MÉDIA"
+   "declaredAssets": 130000,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002533367",
-  "photo": "/fotos/tse/2026/230002533367.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001604276",
+  "photo": "/fotos/tse/2022/230001604276.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002549347",
+  "id": "rr-230001604246",
+  "name": "Dep. Aurelina Medeiros",
+  "fullName": "Francisca Aurelina de Medeiros Lima",
+  "party": "PP",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001604246",
+   "ballotNumber": "11222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 500000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001604246",
+  "photo": "/fotos/tse/2022/230001604246.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001595290",
   "name": "Dep. Catarina Guerra",
   "fullName": "Catarina de Lima Guerra da Silva",
   "party": "UNIÃO",
@@ -50,20 +83,24 @@
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002549347",
+   "year": 2022,
+   "sq": "230001595290",
    "ballotNumber": "44188",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 483510.86,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 546862.25,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549347",
-  "photo": "/fotos/tse/2026/230002549347.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001595290",
+  "photo": "/fotos/tse/2022/230001595290.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002549334",
+  "id": "rr-230001604241",
   "name": "Dep. Chico Mozart",
   "fullName": "Francisco Mozart Holanda Pinheiro",
   "party": "PP",
@@ -71,41 +108,74 @@
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002549334",
+   "year": 2022,
+   "sq": "230001604241",
    "ballotNumber": "11111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 22626.81,
-   "status": "ELEITO POR MÉDIA"
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 366303.48,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549334",
-  "photo": "/fotos/tse/2026/230002549334.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001604241",
+  "photo": "/fotos/tse/2022/230001604241.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002549243",
-  "name": "Dep. Darbi de Jesus",
-  "fullName": "Darbilene Rufino do Vale",
-  "party": "REPUBLICANOS",
+  "id": "rr-230001602201",
+  "name": "Dep. Coronel Chagas",
+  "fullName": "Gerson Chagas",
+  "party": "PRTB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002549243",
-   "ballotNumber": "10789",
+   "year": 2022,
+   "sq": "230001602201",
+   "ballotNumber": "28028",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2004709,
+   "declaredAssets": 989009.69,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549243",
-  "photo": "/fotos/tse/2026/230002549243.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001602201",
+  "photo": "/fotos/tse/2022/230001602201.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002552760",
+  "id": "rr-230001595291",
+  "name": "Dep. Dr Claudio Cirurgião",
+  "fullName": "Francisco Cláudio Linhares de Sá Filho",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001595291",
+   "ballotNumber": "44111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 518690.17,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001595291",
+  "photo": "/fotos/tse/2022/230001595291.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001602827",
   "name": "Dep. Dr Meton",
   "fullName": "Meton Melo Maciel",
   "party": "MDB",
@@ -113,335 +183,399 @@
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002552760",
+   "year": 2022,
+   "sq": "230001602827",
    "ballotNumber": "15123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": null,
+   "declaredAssets": 140000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002552760",
-  "photo": "/fotos/tse/2026/230002552760.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001602827",
+  "photo": "/fotos/tse/2022/230001602827.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002538166",
-  "name": "Dep. Dr. Célio Wanderley Jr.",
-  "fullName": "Celio Rodrigues Wanderley Junior",
-  "party": "PODE",
+  "id": "rr-230001602233",
+  "name": "Dep. Eder Lourinho",
+  "fullName": "Eder Barcelos Brandão",
+  "party": "PSD",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002538166",
-   "ballotNumber": "20456",
+   "year": 2022,
+   "sq": "230001602233",
+   "ballotNumber": "55123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4297130.83,
+   "declaredAssets": 530621,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002538166",
-  "photo": "/fotos/tse/2026/230002538166.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001602233",
+  "photo": "/fotos/tse/2022/230001602233.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002533378",
-  "name": "Dep. Eder Lourinho",
-  "fullName": "Eder Barcelos Brandao",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002533378",
-   "ballotNumber": "22789",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4042168.35,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002533378",
-  "photo": "/fotos/tse/2026/230002533378.jpg"
- },
- {
-  "id": "rr-230002549248",
-  "name": "Dep. Genilson Costa",
-  "fullName": "Genilson Costa e Silva",
+  "id": "rr-230001600060",
+  "name": "Dep. Gabriel Picanço",
+  "fullName": "Gabriel Figueira Pessoa Picanço",
   "party": "REPUBLICANOS",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002549248",
-   "ballotNumber": "10222",
+   "year": 2022,
+   "sq": "230001600060",
+   "ballotNumber": "10111",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 220757,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549248",
-  "photo": "/fotos/tse/2026/230002549248.jpg"
- },
- {
-  "id": "rr-230002549339",
-  "name": "Dep. Idazio da Perfil",
-  "fullName": "Idazio Chagas de Lima",
-  "party": "UNIÃO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002549339",
-   "ballotNumber": "44115",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 550000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549339",
-  "photo": "/fotos/tse/2026/230002549339.jpg"
- },
- {
-  "id": "rr-230002552049",
-  "name": "Dep. Jean Frank",
-  "fullName": "Jean Frank Padilha Lobato",
-  "party": "PDT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002552049",
-   "ballotNumber": "12999",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1383356.93,
+   "declaredAssets": 791110.17,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002552049",
-  "photo": "/fotos/tse/2026/230002552049.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600060",
+  "photo": "/fotos/tse/2022/230001600060.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002538160",
-  "name": "Dep. Jeferson Alves",
-  "fullName": "Jeferson Alves",
+  "id": "rr-230001602824",
+  "name": "Dep. Idazio da Perfil",
+  "fullName": "Idazio Chagas de Lima",
+  "party": "MDB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001602824",
+   "ballotNumber": "15111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001602824",
+  "photo": "/fotos/tse/2022/230001602824.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001600193",
+  "name": "Dep. Isamar Júnior",
+  "fullName": "Isamar Pessoa Ramalho Júnior",
+  "party": "PSC",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001600193",
+   "ballotNumber": "20000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 308830.85,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600193",
+  "photo": "/fotos/tse/2022/230001600193.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001605882",
+  "name": "Dep. Joilma Teodora",
+  "fullName": "Joilma Teodora de Araújo Silva",
   "party": "PODE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002538160",
-   "ballotNumber": "20777",
+   "year": 2022,
+   "sq": "230001605882",
+   "ballotNumber": "19123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 4300000,
+   "declaredAssets": 1287000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002538160",
-  "photo": "/fotos/tse/2026/230002538160.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001605882",
+  "photo": "/fotos/tse/2022/230001605882.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002549344",
-  "name": "Dep. Joilma Teodora",
-  "fullName": "Joilma Teodora de Araujo Silva",
-  "party": "UNIÃO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002549344",
-   "ballotNumber": "44123",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1822960.96,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549344",
-  "photo": "/fotos/tse/2026/230002549344.jpg"
- },
- {
-  "id": "rr-230002549356",
+  "id": "rr-230001595304",
   "name": "Dep. Jorge Everton",
-  "fullName": "Jorge Everton Barreto Guimaraes",
+  "fullName": "Jorge Everton Barreto Guimarães",
   "party": "UNIÃO",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002549356",
+   "year": 2022,
+   "sq": "230001595304",
    "ballotNumber": "44444",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 2620883.28,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1242878.12,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549356",
-  "photo": "/fotos/tse/2026/230002549356.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001595304",
+  "photo": "/fotos/tse/2022/230001595304.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002549349",
+  "id": "rr-230001600071",
   "name": "Dep. Lucas Souza",
   "fullName": "Lucas de Souza Gonçalves",
-  "party": "UNIÃO",
+  "party": "PROS",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002549349",
-   "ballotNumber": "44555",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 370000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549349",
-  "photo": "/fotos/tse/2026/230002549349.jpg"
- },
- {
-  "id": "rr-230002549352",
-  "name": "Dep. Marcelo Cabral",
-  "fullName": "Marcelo Mota de Macedo",
-  "party": "UNIÃO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002549352",
-   "ballotNumber": "44234",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 6307129.61,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549352",
-  "photo": "/fotos/tse/2026/230002549352.jpg"
- },
- {
-  "id": "rr-230002533380",
-  "name": "Dep. Marcinho Belota",
-  "fullName": "Marcio Agra Belota",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002533380",
-   "ballotNumber": "22222",
+   "year": 2022,
+   "sq": "230001600071",
+   "ballotNumber": "90011",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 250318,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002533380",
-  "photo": "/fotos/tse/2026/230002533380.jpg"
- },
- {
-  "id": "rr-230002533356",
-  "name": "Dep. Neto Loureiro",
-  "fullName": "Jose Hamilton Gomes Loureiro Neto",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002533356",
-   "ballotNumber": "22123",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1670000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002533356",
-  "photo": "/fotos/tse/2026/230002533356.jpg"
- },
- {
-  "id": "rr-230002549333",
-  "name": "Dep. Odilon",
-  "fullName": "Antonio Eduardo Filho",
-  "party": "UNIÃO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002549333",
-   "ballotNumber": "44120",
-   "coalition": "44-UNIÃO/11-PP",
    "declaredAssets": null,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549333",
-  "photo": "/fotos/tse/2026/230002549333.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600071",
+  "photo": "/fotos/tse/2022/230001600071.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002533376",
-  "name": "Dep. Rarison Barbosa",
-  "fullName": "Rarison Francisco Rodrigues Barbosa",
-  "party": "PL",
+  "id": "rr-230001642286",
+  "name": "Dep. Marcelo Cabral",
+  "fullName": "Marcelo Mota de Macedo",
+  "party": "CIDADANIA",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002533376",
-   "ballotNumber": "22111",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2930000,
-   "status": "ELEITO POR QP"
+   "year": 2022,
+   "sq": "230001642286",
+   "ballotNumber": "23234",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 1395604.92,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002533376",
-  "photo": "/fotos/tse/2026/230002533376.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001642286",
+  "photo": "/fotos/tse/2022/230001642286.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002538165",
-  "name": "Dep. Renato Silva",
-  "fullName": "Renato de Souza Silva",
+  "id": "rr-230001602221",
+  "name": "Dep. Marcinho Belota",
+  "fullName": "Marcio Agra Belota",
+  "party": "PRTB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001602221",
+   "ballotNumber": "28999",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 60000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001602221",
+  "photo": "/fotos/tse/2022/230001602221.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001600062",
+  "name": "Dep. Marcos Jorge",
+  "fullName": "Marcos Jorge de Lima",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001600062",
+   "ballotNumber": "10789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 700000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600062",
+  "photo": "/fotos/tse/2022/230001600062.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001600145",
+  "name": "Dep. Neto Loureiro",
+  "fullName": "José Hamilton Gomes Loureiro Neto",
+  "party": "PMB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001600145",
+   "ballotNumber": "35123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 472648,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600145",
+  "photo": "/fotos/tse/2022/230001600145.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001605891",
+  "name": "Dep. Odilon",
+  "fullName": "Antônio Eduardo Filho",
   "party": "PODE",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002538165",
-   "ballotNumber": "20100",
+   "year": 2022,
+   "sq": "230001605891",
+   "ballotNumber": "19111",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3284126.57,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 700000,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002538165",
-  "photo": "/fotos/tse/2026/230002538165.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001605891",
+  "photo": "/fotos/tse/2022/230001605891.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "rr-230002549251",
+  "id": "rr-230001600128",
+  "name": "Dep. Rárison Barbosa",
+  "fullName": "Rárison Francisco Rodrigues Barbosa",
+  "party": "PMB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001600128",
+   "ballotNumber": "35111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 595000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600128",
+  "photo": "/fotos/tse/2022/230001600128.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001600072",
+  "name": "Dep. Renato Silva",
+  "fullName": "Renato de Souza Silva",
+  "party": "PROS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001600072",
+   "ballotNumber": "90100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 1600000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600072",
+  "photo": "/fotos/tse/2022/230001600072.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001600061",
+  "name": "Dep. Soldado Sampaio",
+  "fullName": "Francisco dos Santos Sampaio",
+  "party": "REPUBLICANOS",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Roraima (ALERR)",
+  "source": "al-rr",
+  "state": "RR",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "230001600061",
+   "ballotNumber": "10190",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 4231184.21,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600061",
+  "photo": "/fotos/tse/2022/230001600061.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "rr-230001600049",
   "name": "Dep. Tayla Peres",
   "fullName": "Tayla Ribeiro Peres Silva",
   "party": "REPUBLICANOS",
@@ -449,58 +583,20 @@
   "house": "Assembleia Legislativa de Roraima (ALERR)",
   "source": "al-rr",
   "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "230002549251",
+   "year": 2022,
+   "sq": "230001600049",
    "ballotNumber": "10007",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2257211.77,
+   "declaredAssets": 1406663.7,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002549251",
-  "photo": "/fotos/tse/2026/230002549251.jpg"
- },
- {
-  "id": "rr-230002538064",
-  "name": "Dep. Tenente Roney",
-  "fullName": "Roney Saldanha de Souza Cruz",
-  "party": "AGIR",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002538064",
-   "ballotNumber": "36190",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 607416.61,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002538064",
-  "photo": "/fotos/tse/2026/230002538064.jpg"
- },
- {
-  "id": "rr-230002552042",
-  "name": "Dep. Victor Spies",
-  "fullName": "Victor Spies Lima",
-  "party": "PDT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Roraima (ALERR)",
-  "source": "al-rr",
-  "state": "RR",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "230002552042",
-   "ballotNumber": "12222",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 8254803.4,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RR/230002552042",
-  "photo": "/fotos/tse/2026/230002552042.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RR/230001600049",
+  "photo": "/fotos/tse/2022/230001600049.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

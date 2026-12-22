@@ -1,0 +1,449 @@
+{
+ "fonte": "TSE consulta_cand_2026 (eleitos para mandato 2027–2031); prefeitos de capital e cidades-polo: conferência anterior sobre TSE 2024",
+ "consultadoEm": "2026-12-18",
+ "governadores": {
+  "AC": {
+   "name": "Mailza Assis",
+   "party": "PP",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Jessica Sales"
+  },
+  "AL": {
+   "name": "Jhc",
+   "party": "PSDB",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Célia Rocha"
+  },
+  "AM": {
+   "name": "Omar Aziz",
+   "party": "PSD",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Alessandra Campelo"
+  },
+  "AP": {
+   "name": "Dr. Furlan",
+   "party": "PSD",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Luciana Gurgel"
+  },
+  "BA": {
+   "name": "Jerônimo Rodrigues",
+   "party": "PT",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Geraldo Júnior"
+  },
+  "CE": {
+   "name": "Elmano de Freitas",
+   "party": "PT",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Gabriella Aguiar"
+  },
+  "DF": {
+   "name": "Celina Leão",
+   "party": "PP",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Gustavo Rocha"
+  },
+  "ES": {
+   "name": "Lorenzo Pazolini",
+   "party": "REPUBLICANOS",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Eliane Leal"
+  },
+  "GO": {
+   "name": "Daniel Vilela",
+   "party": "MDB",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Luiz do Carmo"
+  },
+  "MA": {
+   "name": "Eduardo Braide",
+   "party": "PSD",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Elaine Carneiro"
+  },
+  "MG": {
+   "name": "Cleitinho Azevedo",
+   "party": "REPUBLICANOS",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Falcão"
+  },
+  "MS": {
+   "name": "Eduardo Riedel",
+   "party": "PP",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Barbosinha"
+  },
+  "MT": {
+   "name": "Otaviano Pivetta",
+   "party": "REPUBLICANOS",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Gisela Simona"
+  },
+  "PA": {
+   "name": "Dr. Daniel",
+   "party": "PODE",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Ellayne D Almeida"
+  },
+  "PB": {
+   "name": "Lucas Ribeiro",
+   "party": "PP",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Ligia Feliciano"
+  },
+  "PE": {
+   "name": "Raquel Lyra",
+   "party": "PSD",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Priscila Krause"
+  },
+  "PI": {
+   "name": "Rafael Fonteles",
+   "party": "PT",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Washington Bandeira"
+  },
+  "PR": {
+   "name": "Sergio Moro",
+   "party": "PL",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Edson Vasconcelos"
+  },
+  "RJ": {
+   "name": "Douglas Ruas",
+   "party": "PL",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Fernanda Louback"
+  },
+  "RN": {
+   "name": "Cadu de Lula",
+   "party": "PT",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Larissa"
+  },
+  "RO": {
+   "name": "Marcos Rogério",
+   "party": "PL",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Delegado Camargo"
+  },
+  "RR": {
+   "name": "Arthur Henrique",
+   "party": "PL",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Haroldo Cathedral"
+  },
+  "RS": {
+   "name": "Zucco",
+   "party": "PL",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Silvana Covatti"
+  },
+  "SC": {
+   "name": "Jorginho Mello",
+   "party": "PL",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Adriano Silva"
+  },
+  "SE": {
+   "name": "Fábio",
+   "party": "PSD",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Jeferson Andrade"
+  },
+  "SP": {
+   "name": "Tarcísio",
+   "party": "REPUBLICANOS",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Felicio Ramuth"
+  },
+  "TO": {
+   "name": "Vicentinho Júnior",
+   "party": "PSDB",
+   "desde": "2027-01-06",
+   "condicao": "titular",
+   "vice": "Amélio Cayres"
+  }
+ },
+ "prefeitos": {
+  "SE": {
+   "name": "Emília Corrêa",
+   "party": "REPUBLICANOS",
+   "desde": "2025-01-01",
+   "vice": "Ricardo Marques",
+   "nota": "Eleita pelo PL."
+  },
+  "PA": {
+   "name": "Igor Normando",
+   "party": "PSDB",
+   "desde": "2025-01-01",
+   "vice": "Cássio Andrade",
+   "nota": "Eleito pelo MDB"
+  },
+  "MG": {
+   "name": "Álvaro Damião",
+   "party": "UNIÃO",
+   "desde": "2025-03-26",
+   "vice": null,
+   "nota": "Vice-prefeito que assumiu a titularidade após o falecimento de Fuad Noman."
+  },
+  "RR": {
+   "name": "Marcelo Zeitoune",
+   "party": "PL",
+   "desde": "2026-04-02",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu o mandato após a renuncia de Arthur Henrique para concorrer ao Governo do Estado."
+  },
+  "MS": {
+   "name": "Adriane Lopes",
+   "party": "PP",
+   "desde": "2022-04-02",
+   "vice": null,
+   "nota": "Vice-Prefeita que assumiu o mandato após a renuncia de Marquinhos Trad para concorrer ao Governo do Estado em 2022. Assumiu a prefeitura pelo Patriota."
+  },
+  "MT": {
+   "name": "Abilio Brunini",
+   "party": "PL",
+   "desde": "2025-01-01",
+   "vice": "Vânia Garcia Rosa",
+   "nota": null
+  },
+  "PR": {
+   "name": "Eduardo Pimentel",
+   "party": "PSD",
+   "desde": "2025-01-01",
+   "vice": "Paulo Eduardo Martins",
+   "nota": null
+  },
+  "SC": {
+   "name": "Topázio Neto",
+   "party": "PODE",
+   "desde": "2022-03-31",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu a titularidade após a renuncia de Gean Loureiro para concorrer ao Governo do Estado em 2022. Assumiu a prefeitura e foi reeleito pelo PSD."
+  },
+  "CE": {
+   "name": "Evandro Leitão",
+   "party": "PT",
+   "desde": "2025-01-01",
+   "vice": "Gabriella Aguiar",
+   "nota": null
+  },
+  "GO": {
+   "name": "Sandro Mabel",
+   "party": "UNIÃO",
+   "desde": "2025-01-01",
+   "vice": "Coronel Cláudia",
+   "nota": null
+  },
+  "PB": {
+   "name": "Leo Bezerra",
+   "party": "PSDB",
+   "desde": "2026-04-02",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu o mandato após a renuncia de Cícero Lucena para concorrer ao Governo do Estado. Eleito vice pelo PSB."
+  },
+  "AP": {
+   "name": "Pedro da Lua",
+   "party": "UNIÃO",
+   "desde": "2026-03-04",
+   "vice": null,
+   "nota": "Presidente da Câmara Municipal que assumiu o mandato após a renuncia de Antônio Furlan para concorrer ao Governo do Estado, seguido do afastamento do vice-prefeito pelo STF por 60 dias."
+  },
+  "AL": {
+   "name": "Rodrigo Cunha",
+   "party": "PODE",
+   "desde": "2026-04-04",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu o mandato após a renuncia de João Henrique Caldas (JHC) para concorrer nas eleições de 2026."
+  },
+  "AM": {
+   "name": "Renato Junior",
+   "party": "AVANTE",
+   "desde": "2026-03-31",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu o mandato após a renuncia de David Almeida para concorrer ao Governo do Estado."
+  },
+  "RN": {
+   "name": "Paulinho Freire",
+   "party": "UNIÃO",
+   "desde": "2025-01-01",
+   "vice": "Joanna Guerra",
+   "nota": null
+  },
+  "TO": {
+   "name": "Eduardo Siqueira Campos",
+   "party": "PODE",
+   "desde": "2025-01-01",
+   "vice": "Carlos Eduardo",
+   "nota": null
+  },
+  "RS": {
+   "name": "Sebastião Melo",
+   "party": "MDB",
+   "desde": "2021-01-01",
+   "vice": "Ricardo Gomes",
+   "nota": null
+  },
+  "RO": {
+   "name": "Léo Moraes",
+   "party": "PODE",
+   "desde": "2025-01-01",
+   "vice": "Magna dos Anjos Queiroz",
+   "nota": null
+  },
+  "PE": {
+   "name": "Victor Marques",
+   "party": "PCdoB",
+   "desde": "2026-04-02",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu o mandato após a renuncia de João Campos para concorrer ao Governo do Estado."
+  },
+  "AC": {
+   "name": "Alysson Bestene",
+   "party": "PP",
+   "desde": "2026-04-03",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu o mandato após a renuncia de Tião Bocalom para concorrer ao Governo do Estado."
+  },
+  "RJ": {
+   "name": "Eduardo Cavaliere",
+   "party": "PSD",
+   "desde": "2026-03-20",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu o mandato após a renuncia de Eduardo Paes para concorrer ao Governo do Estado."
+  },
+  "BA": {
+   "name": "Bruno Reis",
+   "party": "UNIÃO",
+   "desde": "2021-01-01",
+   "vice": "Ana Paula Matos",
+   "nota": null
+  },
+  "MA": {
+   "name": "Esmênia Miranda",
+   "party": "PSD",
+   "desde": "2026-03-31",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu o mandato após a renuncia de Eduardo Braide para concorrer ao Governo do Estado."
+  },
+  "SP": {
+   "name": "Ricardo Nunes",
+   "party": "MDB",
+   "desde": "2021-05-16",
+   "vice": null,
+   "nota": "Vice-Prefeito que assumiu inicialmente de forma interina após afastamento do titular Bruno Covas, para tratamento contra o câncer. Efetivado em 16 de maio de 2021, após o falecimento do titular e reeleito para o mandato em 2024."
+  },
+  "PI": {
+   "name": "Silvio Mendes",
+   "party": "UNIÃO",
+   "desde": null,
+   "vice": "Jeová Alencar",
+   "nota": null
+  },
+  "ES": {
+   "name": "Cris Samorini",
+   "party": "PP",
+   "desde": "2026-04-01",
+   "vice": null,
+   "nota": "Vice-Prefeita que assumiu o mandato após a renuncia de Lorenzo Pazolini para concorrer ao Governo do Estado."
+  }
+ },
+ "prefeitosCidades": {
+  "consultadoEm": "2026-10-15",
+  "fonte": "Notícias e sites oficiais, pesquisados cidade por cidade (veja a nota de cada perfil). Cidades que não aparecem aqui não tiveram mudança encontrada.",
+  "ocupantes": {
+   "1200450": {
+    "nota": "Não foi possível conferir quem ocupa a prefeitura hoje; o nome é o de quem foi eleito em 2024."
+   },
+   "1301209": {
+    "name": "Jeany de Paula Amaral Pinheiro",
+    "party": "—",
+    "desde": "2026-09-17",
+    "condicao": "interino",
+    "vice": null,
+    "nota": "Adail Pinheiro foi afastado por 90 dias por decisão do STF (Operação Dinastia do Lago, da PF); a presidente da Câmara Municipal assumiu como prefeita interina. O afastamento termina por volta de dezembro de 2026."
+   },
+   "2307650": {
+    "name": "Roberto Soares Pessoa",
+    "party": "PSD",
+    "condicao": "titular",
+    "vice": "Gerson Cecchini de Souza",
+    "nota": "Continua prefeito, mas trocou o União Brasil pelo PSD em 2026."
+   },
+   "2408003": {
+    "name": "Marcos Medeiros",
+    "party": "REPUBLICANOS",
+    "desde": "2026-03-27",
+    "condicao": "titular",
+    "vice": null,
+    "nota": "Allyson Bezerra renunciou para disputar o governo do RN e o vice, Marcos Medeiros, assumiu. O partido dele varia entre as fontes (PSD ou Republicanos)."
+   },
+   "2503209": {
+    "name": "Evilásio Cavalcanti Neto",
+    "party": "AVANTE",
+    "desde": "2026-05-25",
+    "condicao": "interino",
+    "vice": null,
+    "nota": "Edvaldo Neto venceu a eleição suplementar de 12/04/2026 (após a cassação de André Coutinho), foi afastado em 14/04/2026 e diplomado em 25/05 sem tomar posse; o vice, Evilásio, exerce a prefeitura interinamente."
+   },
+   "2802908": {
+    "name": "José Paes dos Santos (Zequinha da Cenoura)",
+    "party": "—",
+    "desde": "2026-04-02",
+    "condicao": "titular",
+    "vice": null,
+    "nota": "Valmir de Francisquinho renunciou em abril de 2026 para disputar o governo de Sergipe e o vice assumiu. A posse não foi confirmada em fonte direta."
+   },
+   "3170206": {
+    "name": "Paulo Sérgio Ferreira",
+    "party": "PL",
+    "condicao": "titular",
+    "vice": "Vanderlei Pelizer Pereira",
+    "nota": "Continua prefeito, mas trocou o PP pelo PL em 07/10/2026."
+   },
+   "4209102": {
+    "name": "Rejane Gambin",
+    "party": "NOVO",
+    "desde": "2026-04-02",
+    "condicao": "titular",
+    "vice": null,
+    "nota": "Adriano Silva deixou o cargo em abril de 2026 para ser pré-candidato a vice-governador; a vice, Rejane Gambin, assumiu e governa até 2028."
+   },
+   "5008305": {
+    "name": "Cassiano Rojas Maia",
+    "party": "PP",
+    "condicao": "titular",
+    "vice": "Vera Helena Arsioli Pinho",
+    "nota": "O TSE registra a eleição pelo PSDB; reportagens recentes o listam como PP. Confira a filiação no TSE."
+   }
+  }
+ }
+}

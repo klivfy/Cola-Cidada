@@ -1,27 +1,56 @@
 [
  {
-  "id": "ro-220002537562",
-  "name": "Dep. Alan Queiroz",
-  "fullName": "Alan Kuelson Queiroz Feder",
+  "id": "ro-220001713754",
+  "name": "Dep. Affonso Candido",
+  "fullName": "Affonso Antonio Candido",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002537562",
-   "ballotNumber": "22345",
+   "year": 2022,
+   "sq": "220001713754",
+   "ballotNumber": "22123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1899536.56,
-   "status": "ELEITO POR MÉDIA"
+   "declaredAssets": 329065.61,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537562",
-  "photo": "/fotos/tse/2026/220002537562.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001713754",
+  "photo": "/fotos/tse/2022/220001713754.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002547372",
+  "id": "ro-220001713671",
+  "name": "Dep. Alan Queiroz",
+  "fullName": "Alan Kuelson Queiroz Feder",
+  "party": "PODE",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001713671",
+   "ballotNumber": "19123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 918099.25,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001713671",
+  "photo": "/fotos/tse/2022/220001713671.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001635562",
   "name": "Dep. Alex Redano",
   "fullName": "Alex Mendonça Alves",
   "party": "REPUBLICANOS",
@@ -29,20 +58,24 @@
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002547372",
+   "year": 2022,
+   "sq": "220001635562",
    "ballotNumber": "10100",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 7271553.72,
+   "declaredAssets": 2796172.05,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002547372",
-  "photo": "/fotos/tse/2026/220002547372.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001635562",
+  "photo": "/fotos/tse/2022/220001635562.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002542921",
+  "id": "ro-220001643229",
   "name": "Dep. Cássio Gois",
   "fullName": "José Cassiano Gois de Freitas",
   "party": "PSD",
@@ -50,314 +83,349 @@
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002542921",
+   "year": 2022,
+   "sq": "220001643229",
    "ballotNumber": "55100",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1029927.84,
+   "declaredAssets": 444128.63,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002542921",
-  "photo": "/fotos/tse/2026/220002542921.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001643229",
+  "photo": "/fotos/tse/2022/220001643229.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002539753",
+  "id": "ro-220001600704",
+  "name": "Dep. Cirone Deiró",
+  "fullName": "Elcirone Moreira Deiró",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001600704",
+   "ballotNumber": "44333",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 354326.48,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001600704",
+  "photo": "/fotos/tse/2022/220001600704.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001643480",
   "name": "Dep. Cláudia de Jesus",
-  "fullName": "Claúdia Regina Abreu",
+  "fullName": "Claudia Regina Abreu",
   "party": "PT",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002539753",
+   "year": 2022,
+   "sq": "220001643480",
    "ballotNumber": "13123",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 848427.62,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 225146.08,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002539753",
-  "photo": "/fotos/tse/2026/220002539753.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001643480",
+  "photo": "/fotos/tse/2022/220001643480.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002547330",
-  "name": "Dep. Delegado Araújo",
-  "fullName": "Arismar Araujo de Lima",
+  "id": "ro-220001609401",
+  "name": "Dep. Delegado Lucas Torres",
+  "fullName": "Lucas Torres Ribeiro",
   "party": "PP",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002547330",
-   "ballotNumber": "11111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 1876054.09,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002547330",
-  "photo": "/fotos/tse/2026/220002547330.jpg"
- },
- {
-  "id": "ro-220002537549",
-  "name": "Dep. Delegado Lucas Torres",
-  "fullName": "Lucas Torres Ribeiro",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002537549",
-   "ballotNumber": "22000",
+   "year": 2022,
+   "sq": "220001609401",
+   "ballotNumber": "11000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 388695.92,
+   "declaredAssets": 110923.32,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537549",
-  "photo": "/fotos/tse/2026/220002537549.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001609401",
+  "photo": "/fotos/tse/2022/220001609401.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002536028",
-  "name": "Dep. Dr. Gilber",
-  "fullName": "Gilber Rocha Mercês",
-  "party": "NOVO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002536028",
-   "ballotNumber": "30333",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 924622.92,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002536028",
-  "photo": "/fotos/tse/2026/220002536028.jpg"
- },
- {
-  "id": "ro-220002536029",
-  "name": "Dep. Dr. Luís do Hospital",
-  "fullName": "Luis Eduardo Schincaglia",
-  "party": "NOVO",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002536029",
-   "ballotNumber": "30000",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1830193.19,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002536029",
-  "photo": "/fotos/tse/2026/220002536029.jpg"
- },
- {
-  "id": "ro-220002537560",
-  "name": "Dep. Dra. Taíssa Sousa",
-  "fullName": "Taissa da Silva Sousa",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002537560",
-   "ballotNumber": "22220",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1877679.28,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537560",
-  "photo": "/fotos/tse/2026/220002537560.jpg"
- },
- {
-  "id": "ro-220002547339",
-  "name": "Dep. Edevaldo Neves",
-  "fullName": "Edevaldo Marcolino Neves",
-  "party": "PRD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002547339",
-   "ballotNumber": "25100",
-   "coalition": "25-PRD/77-SOLIDARIEDADE",
-   "declaredAssets": null,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002547339",
-  "photo": "/fotos/tse/2026/220002547339.jpg"
- },
- {
-  "id": "ro-220002539765",
-  "name": "Dep. Fátima Cleide",
-  "fullName": "Fátima Cleide Rodrigues da Silva",
-  "party": "PT",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002539765",
-   "ballotNumber": "13133",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 487000,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002539765",
-  "photo": "/fotos/tse/2026/220002539765.jpg"
- },
- {
-  "id": "ro-220002547362",
-  "name": "Dep. Fernando Silva",
-  "fullName": "Fernando Celestino da Silva",
+  "id": "ro-220001635546",
+  "name": "Dep. Delegado Rodrigo Camargo",
+  "fullName": "Rodrigo Camargo Ribeiro",
   "party": "REPUBLICANOS",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002547362",
-   "ballotNumber": "10190",
+   "year": 2022,
+   "sq": "220001635546",
+   "ballotNumber": "10222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 133352.66,
+   "declaredAssets": 569317.55,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002547362",
-  "photo": "/fotos/tse/2026/220002547362.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001635546",
+  "photo": "/fotos/tse/2022/220001635546.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002547327",
-  "name": "Dep. Ismael Crispin",
-  "fullName": "Ismael Crispin Dias",
-  "party": "PP",
+  "id": "ro-220001609488",
+  "name": "Dep. Dr Luis do Hospital",
+  "fullName": "Luis Eduardo Schincaglia",
+  "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002547327",
-   "ballotNumber": "11777",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 3048528,
+   "year": 2022,
+   "sq": "220001609488",
+   "ballotNumber": "15000",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 812992.71,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002547327",
-  "photo": "/fotos/tse/2026/220002547327.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001609488",
+  "photo": "/fotos/tse/2022/220001609488.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002537554",
+  "id": "ro-220001596834",
+  "name": "Dep. Dr.. Taíssa Sousa",
+  "fullName": "Taíssa da Silva Sousa",
+  "party": "PSC",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001596834",
+   "ballotNumber": "20222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 366907.22,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001596834",
+  "photo": "/fotos/tse/2022/220001596834.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001614419",
+  "name": "Dep. Edevaldo Neves",
+  "fullName": "Edevaldo Marcolino Neves",
+  "party": "PATRIOTA",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001614419",
+   "ballotNumber": "51100",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 262000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001614419",
+  "photo": "/fotos/tse/2022/220001614419.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001605542",
+  "name": "Dep. Ezequiel Neiva",
+  "fullName": "Isequiel Neiva de Carvalho",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001605542",
+   "ballotNumber": "44789",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 350000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001605542",
+  "photo": "/fotos/tse/2022/220001605542.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001605538",
+  "name": "Dep. Gislaine Lebrinha",
+  "fullName": "Gislaine Clemente",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001605538",
+   "ballotNumber": "44429",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 200000,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001605538",
+  "photo": "/fotos/tse/2022/220001605538.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001605539",
+  "name": "Dep. Ieda Chaves",
+  "fullName": "Ieda Pacheco Chaves",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001605539",
+   "ballotNumber": "44123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 39108115.61,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001605539",
+  "photo": "/fotos/tse/2022/220001605539.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001614399",
+  "name": "Dep. Ismael Crispin",
+  "fullName": "Ismael Crispin Dias",
+  "party": "PSB",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001614399",
+   "ballotNumber": "40777",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2885000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001614399",
+  "photo": "/fotos/tse/2022/220001614399.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001713749",
   "name": "Dep. Jean Mendonça",
-  "fullName": "Jean Henrique Gerolomo de Mendonca",
+  "fullName": "Jean Henrique Gerolomo de Mendonça",
   "party": "PL",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002537554",
+   "year": 2022,
+   "sq": "220001713749",
    "ballotNumber": "22222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1208794.04,
+   "declaredAssets": 736999.88,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537554",
-  "photo": "/fotos/tse/2026/220002537554.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001713749",
+  "photo": "/fotos/tse/2022/220001713749.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002547344",
+  "id": "ro-220001609500",
   "name": "Dep. Jean Oliveira",
   "fullName": "Jean Carlos Scheffer Oliveira",
-  "party": "PRD",
+  "party": "MDB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002547344",
-   "ballotNumber": "25140",
-   "coalition": "25-PRD/77-SOLIDARIEDADE",
-   "declaredAssets": 2023756.67,
+   "year": 2022,
+   "sq": "220001609500",
+   "ballotNumber": "15140",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 578192.71,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002547344",
-  "photo": "/fotos/tse/2026/220002547344.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001609500",
+  "photo": "/fotos/tse/2022/220001609500.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002542919",
-  "name": "Dep. Jurandir Oliveira",
-  "fullName": "Jurandir Oliveira Araujo",
-  "party": "PSD",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002542919",
-   "ballotNumber": "55888",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 296846.41,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002542919",
-  "photo": "/fotos/tse/2026/220002542919.jpg"
- },
- {
-  "id": "ro-220002537596",
-  "name": "Dep. Laércio Torres",
-  "fullName": "Laercio Nunes Torres",
-  "party": "AVANTE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002537596",
-   "ballotNumber": "70222",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 260000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537596",
-  "photo": "/fotos/tse/2026/220002537596.jpg"
- },
- {
-  "id": "ro-220002542936",
+  "id": "ro-220001643234",
   "name": "Dep. Laerte Gomes",
   "fullName": "Laerte Gomes",
   "party": "PSD",
@@ -365,142 +433,170 @@
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002542936",
+   "year": 2022,
+   "sq": "220001643234",
    "ballotNumber": "55123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1949455.45,
+   "declaredAssets": 742393.27,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002542936",
-  "photo": "/fotos/tse/2026/220002542936.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001643234",
+  "photo": "/fotos/tse/2022/220001643234.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002537555",
+  "id": "ro-220001596847",
   "name": "Dep. Luizinho Goebel",
   "fullName": "Luiz Alberto Goebel",
-  "party": "PL",
+  "party": "PSC",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002537555",
-   "ballotNumber": "22123",
+   "year": 2022,
+   "sq": "220001596847",
+   "ballotNumber": "20123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2384664.34,
+   "declaredAssets": 1254304.9,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537555",
-  "photo": "/fotos/tse/2026/220002537555.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001596847",
+  "photo": "/fotos/tse/2022/220001596847.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002537593",
+  "id": "ro-220001614408",
   "name": "Dep. Marcelo Cruz",
   "fullName": "Marcelo Cruz da Silva",
-  "party": "AVANTE",
+  "party": "PATRIOTA",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002537593",
-   "ballotNumber": "70500",
+   "year": 2022,
+   "sq": "220001614408",
+   "ballotNumber": "51500",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2273609.09,
+   "declaredAssets": 323000,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001614408",
+  "photo": "/fotos/tse/2022/220001614408.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001643243",
+  "name": "Dep. Nim Barroso",
+  "fullName": "Alexandro Barroso Duarte Santana",
+  "party": "PSD",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001643243",
+   "ballotNumber": "55800",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537593",
-  "photo": "/fotos/tse/2026/220002537593.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001643243",
+  "photo": "/fotos/tse/2022/220001643243.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002537559",
-  "name": "Dep. Nim Barroso",
-  "fullName": "Alexandro Barroso Duarte",
-  "party": "PL",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002537559",
-   "ballotNumber": "22800",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 650000,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537559",
-  "photo": "/fotos/tse/2026/220002537559.jpg"
- },
- {
-  "id": "ro-220002542189",
-  "name": "Dep. Paulo Moraes Jr",
-  "fullName": "Paulo Roberto Oliveira de Moraes Junior",
-  "party": "PODE",
-  "role": "Deputado Estadual",
-  "house": "Assembleia Legislativa de Rondônia (ALERO)",
-  "source": "al-ro",
-  "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "220002542189",
-   "ballotNumber": "20000",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 343165.26,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002542189",
-  "photo": "/fotos/tse/2026/220002542189.jpg"
- },
- {
-  "id": "ro-220002547346",
+  "id": "ro-220001600356",
   "name": "Dep. Pedro Fernandes",
   "fullName": "Pedro Marcelo Fernandes Pereira",
-  "party": "PRD",
+  "party": "PTB",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002547346",
-   "ballotNumber": "25111",
-   "coalition": "25-PRD/77-SOLIDARIEDADE",
-   "declaredAssets": 3630860.75,
+   "year": 2022,
+   "sq": "220001600356",
+   "ballotNumber": "14111",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 622852.58,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002547346",
-  "photo": "/fotos/tse/2026/220002547346.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001600356",
+  "photo": "/fotos/tse/2022/220001600356.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "ro-220002537557",
-  "name": "Dep. Wiveslando Neiva",
-  "fullName": "Wiveslando Leonardo Souza Neiva",
-  "party": "PL",
+  "id": "ro-220001614428",
+  "name": "Dep. Ribeiro do Sinpol",
+  "fullName": "José Ribeiro Pinto Filho",
+  "party": "PATRIOTA",
   "role": "Deputado Estadual",
   "house": "Assembleia Legislativa de Rondônia (ALERO)",
   "source": "al-ro",
   "state": "RO",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "220002537557",
-   "ballotNumber": "22789",
+   "year": 2022,
+   "sq": "220001614428",
+   "ballotNumber": "51197",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1100000,
+   "declaredAssets": 60206,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001614428",
+  "photo": "/fotos/tse/2022/220001614428.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "ro-220001605549",
+  "name": "Dep. Rosangela Donadon",
+  "fullName": "Rosangela Henrique Pereira Donadon",
+  "party": "UNIÃO",
+  "role": "Deputado Estadual",
+  "house": "Assembleia Legislativa de Rondônia (ALERO)",
+  "source": "al-ro",
+  "state": "RO",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "220001605549",
+   "ballotNumber": "44321",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 59386.93,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/RO/220002537557",
-  "photo": "/fotos/tse/2026/220002537557.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/RO/220001605549",
+  "photo": "/fotos/tse/2022/220001605549.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]

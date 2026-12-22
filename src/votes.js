@@ -145,6 +145,7 @@ export async function loadSenateComparison(politicians, limit = 10) {
       const key = v.matter || v.summary || v.code;
       if (!map.has(key)) {
         map.set(key, {
+          key: v.code,
           matter: v.matter,
           summary: v.summary,
           date: v.date,

@@ -1,6 +1,6 @@
 import { store } from '../store.js';
 import { toast, esc, $ } from '../ui.js';
-import { FEDERATION_UNITS } from '../api.js';
+import { FEDERATION_UNITS, loadCidades } from '../api.js';
 import { ADSENSE_CLIENT, ADSENSE_SLOTS, APP_NAME, PRIVACY_EMAIL } from '../brand.js';
 
 // Atualizações de fichas não devem apagar um município ainda em edição.
@@ -30,7 +30,11 @@ export function render(root) {
           </div>
           <div>
             <label class="label" for="dom-city">Município</label>
-            <input class="input" id="dom-city" pattern=".*\\S.*" title="Informe o município" enterkeyhint="done" placeholder="Opcional até escolher a UF">
+            <select class="input" id="dom-city" disabled>
+              <option value="">Escolha o estado primeiro</option>
+            </select>
+            <label class="label u-mt-8" for="dom-city-other" hidden>Outro município</label>
+            <input class="input" id="dom-city-other" hidden placeholder="Nome do município, se não estiver na lista">
           </div>
         </div>
         <div class="row">
@@ -108,7 +112,7 @@ export function render(root) {
 
       <section class="stack u-gap-10">
         <h2 class="h2">Exclusão de dados</h2>
-        <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas, as preferências e o marco da última visita deste aparelho. Os arquivos públicos do app guardados para uso offline não contêm dados pessoais e permanecem.</p>
+        <p class="muted" id="purge-warning">Apaga permanentemente a lista, os alertas, as preferências e o marco da última visita deste aparelho. Os arquivos públicos do app guardados para uso offline não contêm dados pessoais e permanecem. O cache extra guarda no máximo 40 arquivos de dados, 60 de código e 20 de outros tipos; JSON com mais de 45 dias sai e é pedido de novo.</p>
         <button type="button" class="btn danger u-align-self-flex-start" id="purge" aria-describedby="purge-warning">
           <span class="mi" aria-hidden="true">delete_forever</span>Apagar dados locais
         </button>
@@ -118,11 +122,40 @@ export function render(root) {
   const form = $('#card-domicile', root);
   const state = $('#dom-state', root);
   const city = $('#dom-city', root);
+  const cityOther = $('#dom-city-other', root);
+  const cityOtherLabel = root.querySelector('label[for="dom-city-other"]');
   const save = $('#btn-save-domicile', root);
+  const cityValue = () => (city.value === '__outro__' ? cityOther.value.trim() : city.value.trim());
+  async function fillCities(uf, selected = '') {
+    city.disabled = !uf;
+    cityOther.hidden = true;
+    cityOtherLabel.hidden = true;
+    if (!uf) {
+      city.innerHTML = '<option value="">Escolha o estado primeiro</option>';
+      return;
+    }
+    let cities = [];
+    try {
+      cities = (await loadCidades()).cidades.filter((c) => c.uf === uf);
+    } catch {
+      cities = [];
+    }
+    const known = cities.some((c) => c.nome === selected);
+    city.innerHTML = `<option value="">Escolha o município</option>${cities
+      .map((c) => `<option value="${esc(c.nome)}">${esc(c.nome)}${c.kind === 'capital' ? ' (capital)' : ''}</option>`)
+      .join('')}<option value="__outro__">Outro município</option>`;
+    if (selected && known) city.value = selected;
+    else if (selected) {
+      city.value = '__outro__';
+      cityOther.hidden = false;
+      cityOtherLabel.hidden = false;
+      cityOther.value = selected;
+    } else city.value = '';
+  }
   function updateSave() {
     const saved = store.get().domicile || { state: '', city: '' };
     const nextState = state.value;
-    const nextCity = city.value.trim();
+    const nextCity = cityValue();
     // UF e município andam juntos: limpar UF limpa município; UF exige município.
     const incomplete = Boolean(nextState) !== Boolean(nextCity);
     const changed = nextState !== (saved.state || '') || nextCity !== (saved.city || '');
@@ -136,7 +169,7 @@ export function render(root) {
     const data = store.get();
     onStore(root, data);
     state.value = data.domicile?.state || '';
-    city.value = data.domicile?.city || '';
+    fillCities(state.value, data.domicile?.city || '').then(updateSave);
     updateSave();
   }
   const themeSelect = $('#theme-select', root);
@@ -148,7 +181,13 @@ export function render(root) {
 
   syncProfile();
   state.addEventListener('change', () => {
-    if (!state.value) city.value = '';
+    fillCities(state.value, '').then(updateSave);
+  });
+  city.addEventListener('change', () => {
+    const other = city.value === '__outro__';
+    cityOther.hidden = !other;
+    cityOtherLabel.hidden = !other;
+    if (!other) cityOther.value = '';
     updateSave();
   });
   form.oninput = updateSave;
@@ -156,7 +195,7 @@ export function render(root) {
     event.preventDefault();
     if (save.getAttribute('aria-disabled') === 'true') return;
     try {
-      store.setDomicile(state.value, city.value.trim());
+      store.setDomicile(state.value, cityValue());
       syncProfile();
       toast('Domicílio eleitoral atualizado.');
     } catch {

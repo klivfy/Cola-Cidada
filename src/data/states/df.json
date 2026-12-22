@@ -1,27 +1,6 @@
 [
  {
-  "id": "df-70002550001",
-  "name": "Dep. André Kubitschek",
-  "fullName": "André Octávio Kubitschek Barbará Alves Pereira",
-  "party": "PL",
-  "role": "Deputado Distrital",
-  "house": "Câmara Legislativa do Distrito Federal (CLDF)",
-  "source": "al-df",
-  "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "70002550001",
-   "ballotNumber": "22022",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 13339581.8,
-   "status": "ELEITO POR MÉDIA"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002550001",
-  "photo": "/fotos/tse/2026/70002550001.jpg"
- },
- {
-  "id": "df-70002540503",
+  "id": "df-70001596100",
   "name": "Dep. Chico Vigilante",
   "fullName": "Francisco Domingos dos Santos",
   "party": "PT",
@@ -29,20 +8,49 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002540503",
+   "year": 2022,
+   "sq": "70001596100",
    "ballotNumber": "13100",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 304687.45,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 254949.67,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002540503",
-  "photo": "/fotos/tse/2026/70002540503.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001596100",
+  "photo": "/fotos/tse/2022/70001596100.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002542507",
+  "id": "df-70001615885",
+  "name": "Dep. Daniel Donizet",
+  "fullName": "Daniel Xavier Donizet",
+  "party": "PL",
+  "role": "Deputado Distrital",
+  "house": "Câmara Legislativa do Distrito Federal (CLDF)",
+  "source": "al-df",
+  "state": "DF",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "70001615885",
+   "ballotNumber": "22222",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 818089.05,
+   "status": "ELEITO POR QP"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001615885",
+  "photo": "/fotos/tse/2022/70001615885.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "df-70001636075",
   "name": "Dep. Dayse Amarilio",
   "fullName": "Dayse Amarilio Donetts Diniz",
   "party": "PSB",
@@ -50,20 +58,49 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002542507",
+   "year": 2022,
+   "sq": "70001636075",
    "ballotNumber": "40222",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 735426.34,
-   "status": "ELEITO POR MÉDIA"
+   "declaredAssets": 526704.4,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002542507",
-  "photo": "/fotos/tse/2026/70002542507.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001636075",
+  "photo": "/fotos/tse/2022/70001636075.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002538493",
+  "id": "df-70001620311",
+  "name": "Dep. Doutora Jane",
+  "fullName": "Jane Klebia do Nascimento Silva Reis",
+  "party": "AGIR",
+  "role": "Deputado Distrital",
+  "house": "Câmara Legislativa do Distrito Federal (CLDF)",
+  "source": "al-df",
+  "state": "DF",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "70001620311",
+   "ballotNumber": "36555",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": null,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001620311",
+  "photo": "/fotos/tse/2022/70001620311.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "df-70001609144",
   "name": "Dep. Eduardo Pedrosa",
   "fullName": "Eduardo Weyne Pedrosa",
   "party": "UNIÃO",
@@ -71,41 +108,49 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002538493",
+   "year": 2022,
+   "sq": "70001609144",
    "ballotNumber": "44000",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 3010095.63,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2800276.52,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002538493",
-  "photo": "/fotos/tse/2026/70002538493.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001609144",
+  "photo": "/fotos/tse/2022/70001609144.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002540832",
-  "name": "Dep. Estefane Sampaio",
-  "fullName": "Estefane Moura Santos Sampaio",
-  "party": "REPUBLICANOS",
+  "id": "df-70001601758",
+  "name": "Dep. Fábio Felix",
+  "fullName": "Fábio Felix Silveira",
+  "party": "PSOL",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002540832",
-   "ballotNumber": "10222",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 340000,
+   "year": 2022,
+   "sq": "70001601758",
+   "ballotNumber": "50123",
+   "coalition": "PSOL/REDE",
+   "declaredAssets": 111761.64,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002540832",
-  "photo": "/fotos/tse/2026/70002540832.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001601758",
+  "photo": "/fotos/tse/2022/70001601758.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002540525",
+  "id": "df-70001596090",
   "name": "Dep. Gabriel Magno",
   "fullName": "Gabriel Magno Pereira Cruz",
   "party": "PT",
@@ -113,83 +158,124 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002540525",
+   "year": 2022,
+   "sq": "70001596090",
    "ballotNumber": "13131",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 512457.08,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 422864.87,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002540525",
-  "photo": "/fotos/tse/2026/70002540525.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001596090",
+  "photo": "/fotos/tse/2022/70001596090.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002538796",
+  "id": "df-70001650807",
   "name": "Dep. Hermeto",
-  "fullName": "Joao Hermeto de Oliveira Neto",
+  "fullName": "João Hermeto de Oliveira Neto",
   "party": "MDB",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002538796",
+   "year": 2022,
+   "sq": "70001650807",
    "ballotNumber": "15190",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2187633.59,
-   "status": "ELEITO POR MÉDIA"
+   "declaredAssets": 1288960.11,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002538796",
-  "photo": "/fotos/tse/2026/70002538796.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001650807",
+  "photo": "/fotos/tse/2022/70001650807.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002538800",
-  "name": "Dep. Jaqueline Silva",
-  "fullName": "Jaqueline Angela da Silva",
+  "id": "df-70001650810",
+  "name": "Dep. Iolando",
+  "fullName": "Iolando Almeida de Souza",
   "party": "MDB",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002538800",
-   "ballotNumber": "15900",
+   "year": 2022,
+   "sq": "70001650810",
+   "ballotNumber": "15000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1218000,
+   "declaredAssets": 713006.74,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002538800",
-  "photo": "/fotos/tse/2026/70002538800.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001650810",
+  "photo": "/fotos/tse/2022/70001650810.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002550000",
-  "name": "Dep. João Cardoso",
-  "fullName": "Joao Alves Cardoso",
-  "party": "PL",
+  "id": "df-70001620312",
+  "name": "Dep. Jaqueline Silva",
+  "fullName": "Jaqueline Angela da Silva",
+  "party": "AGIR",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002550000",
-   "ballotNumber": "22888",
+   "year": 2022,
+   "sq": "70001620312",
+   "ballotNumber": "36900",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 421657.34,
-   "status": "ELEITO POR MÉDIA"
+   "declaredAssets": 1378000,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002550000",
-  "photo": "/fotos/tse/2026/70002550000.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001620312",
+  "photo": "/fotos/tse/2022/70001620312.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002550019",
+  "id": "df-70001611506",
+  "name": "Dep. Joao Cardoso Professor Auditor",
+  "fullName": "Joao Alves Cardoso",
+  "party": "AVANTE",
+  "role": "Deputado Distrital",
+  "house": "Câmara Legislativa do Distrito Federal (CLDF)",
+  "source": "al-df",
+  "state": "DF",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "70001611506",
+   "ballotNumber": "70888",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 178755.64,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001611506",
+  "photo": "/fotos/tse/2022/70001611506.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "df-70001615870",
   "name": "Dep. Joaquim Roriz Neto",
   "fullName": "Joaquim Domingos Roriz Neto",
   "party": "PL",
@@ -197,41 +283,49 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002550019",
+   "year": 2022,
+   "sq": "70001615870",
    "ballotNumber": "22000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1929000,
+   "declaredAssets": 180000,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002550019",
-  "photo": "/fotos/tse/2026/70002550019.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001615870",
+  "photo": "/fotos/tse/2022/70001615870.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002533401",
-  "name": "Dep. Keka Bagno",
-  "fullName": "Clementina Araújo Bagno da Silva",
-  "party": "PSOL",
+  "id": "df-70001654552",
+  "name": "Dep. Jorge Vianna",
+  "fullName": "Jorge Viana de Sousa",
+  "party": "PSD",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002533401",
-   "ballotNumber": "50123",
-   "coalition": "50-PSOL/18-REDE",
-   "declaredAssets": null,
-   "status": "ELEITO POR QP"
+   "year": 2022,
+   "sq": "70001654552",
+   "ballotNumber": "55192",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 880000,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002533401",
-  "photo": "/fotos/tse/2026/70002533401.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001654552",
+  "photo": "/fotos/tse/2022/70001654552.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002540817",
+  "id": "df-70001616707",
   "name": "Dep. Martins Machado",
   "fullName": "Marcos Martins Machado",
   "party": "REPUBLICANOS",
@@ -239,20 +333,24 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002540817",
+   "year": 2022,
+   "sq": "70001616707",
    "ballotNumber": "10123",
    "coalition": "PARTIDO ISOLADO",
    "declaredAssets": null,
-   "status": "ELEITO POR MÉDIA"
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002540817",
-  "photo": "/fotos/tse/2026/70002540817.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001616707",
+  "photo": "/fotos/tse/2022/70001616707.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002533394",
+  "id": "df-70001601757",
   "name": "Dep. Max Maciel",
   "fullName": "Max Maciel Cavalcanti",
   "party": "PSOL",
@@ -260,41 +358,24 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002533394",
+   "year": 2022,
+   "sq": "70001601757",
    "ballotNumber": "50100",
-   "coalition": "50-PSOL/18-REDE",
-   "declaredAssets": 296190.17,
-   "status": "ELEITO POR QP"
+   "coalition": "PSOL/REDE",
+   "declaredAssets": 64762.01,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002533394",
-  "photo": "/fotos/tse/2026/70002533394.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001601757",
+  "photo": "/fotos/tse/2022/70001601757.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002542499",
-  "name": "Dep. Múcio",
-  "fullName": "Múcio Botelho de Oliveira",
-  "party": "PSB",
-  "role": "Deputado Distrital",
-  "house": "Câmara Legislativa do Distrito Federal (CLDF)",
-  "source": "al-df",
-  "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "70002542499",
-   "ballotNumber": "40061",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2517707.31,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002542499",
-  "photo": "/fotos/tse/2026/70002542499.jpg"
- },
- {
-  "id": "df-70002538488",
+  "id": "df-70001650210",
   "name": "Dep. Pastor Daniel de Castro",
   "fullName": "Daniel de Castro Sousa",
   "party": "PP",
@@ -302,20 +383,49 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002538488",
+   "year": 2022,
+   "sq": "70001650210",
    "ballotNumber": "11133",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 479654,
-   "status": "ELEITO POR MÉDIA"
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 393654,
+   "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002538488",
-  "photo": "/fotos/tse/2026/70002538488.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001650210",
+  "photo": "/fotos/tse/2022/70001650210.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002538486",
+  "id": "df-70001728079",
+  "name": "Dep. Paula Belmonte",
+  "fullName": "Paula Moreno Paro Belmonte",
+  "party": "CIDADANIA",
+  "role": "Deputado Distrital",
+  "house": "Câmara Legislativa do Distrito Federal (CLDF)",
+  "source": "al-df",
+  "state": "DF",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
+  "tse": {
+   "year": 2022,
+   "sq": "70001728079",
+   "ballotNumber": "23455",
+   "coalition": "PSDB/CIDADANIA",
+   "declaredAssets": 8591919.01,
+   "status": "ELEITO POR MÉDIA"
+  },
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001728079",
+  "photo": "/fotos/tse/2022/70001728079.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
+ },
+ {
+  "id": "df-70001650204",
   "name": "Dep. Pepa",
   "fullName": "Pedro Paulo de Oliveira",
   "party": "PP",
@@ -323,41 +433,24 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002538486",
+   "year": 2022,
+   "sq": "70001650204",
    "ballotNumber": "11011",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 537946.2,
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 247693.45,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002538486",
-  "photo": "/fotos/tse/2026/70002538486.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001650204",
+  "photo": "/fotos/tse/2022/70001650204.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002540824",
-  "name": "Dep. Renata Daguiar",
-  "fullName": "Renata Mesquita D Aguiar",
-  "party": "REPUBLICANOS",
-  "role": "Deputado Distrital",
-  "house": "Câmara Legislativa do Distrito Federal (CLDF)",
-  "source": "al-df",
-  "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "70002540824",
-   "ballotNumber": "10789",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 2586351.62,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002540824",
-  "photo": "/fotos/tse/2026/70002540824.jpg"
- },
- {
-  "id": "df-70002540512",
+  "id": "df-70001596094",
   "name": "Dep. Ricardo Vale",
   "fullName": "Ricardo Vale da Silva",
   "party": "PT",
@@ -365,83 +458,74 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002540512",
+   "year": 2022,
+   "sq": "70001596094",
    "ballotNumber": "13013",
-   "coalition": "13-PT/65-PC do B/43-PV",
-   "declaredAssets": 1175769.22,
+   "coalition": "PT/PC do B/PV",
+   "declaredAssets": 608900,
    "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002540512",
-  "photo": "/fotos/tse/2026/70002540512.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001596094",
+  "photo": "/fotos/tse/2022/70001596094.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002541286",
+  "id": "df-70001654541",
   "name": "Dep. Robério Negreiros",
-  "fullName": "Roberio Bandeira de Negreiros Filho",
-  "party": "PODE",
-  "role": "Deputado Distrital",
-  "house": "Câmara Legislativa do Distrito Federal (CLDF)",
-  "source": "al-df",
-  "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
-  "tse": {
-   "year": 2026,
-   "sq": "70002541286",
-   "ballotNumber": "20000",
-   "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 3149282.01,
-   "status": "ELEITO POR QP"
-  },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002541286",
-  "photo": "/fotos/tse/2026/70002541286.jpg"
- },
- {
-  "id": "df-70002537382",
-  "name": "Dep. Rogerio Morro da Cruz",
-  "fullName": "Bernardo Rogerio Mata de Araujo Junior",
+  "fullName": "Robério Bandeira de Negreiros Filho",
   "party": "PSD",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002537382",
-   "ballotNumber": "55123",
+   "year": 2022,
+   "sq": "70001654541",
+   "ballotNumber": "55000",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 158900,
+   "declaredAssets": 1348204.43,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002537382",
-  "photo": "/fotos/tse/2026/70002537382.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001654541",
+  "photo": "/fotos/tse/2022/70001654541.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002538503",
-  "name": "Dep. Rôney Nemer",
-  "fullName": "Roney Tanios Nemer",
-  "party": "PP",
+  "id": "df-70001600818",
+  "name": "Dep. Rogério Morro da Cruz",
+  "fullName": "Bernardo Rogério Mata de Araújo Junior",
+  "party": "PMN",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002538503",
-   "ballotNumber": "11111",
-   "coalition": "44-UNIÃO/11-PP",
-   "declaredAssets": 4395956.84,
+   "year": 2022,
+   "sq": "70001600818",
+   "ballotNumber": "33123",
+   "coalition": "PARTIDO ISOLADO",
+   "declaredAssets": 2154.5,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002538503",
-  "photo": "/fotos/tse/2026/70002538503.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001600818",
+  "photo": "/fotos/tse/2022/70001600818.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002550009",
+  "id": "df-70001615877",
   "name": "Dep. Roosevelt Vilela",
   "fullName": "Roosevelt Vilela Pires",
   "party": "PL",
@@ -449,58 +533,70 @@
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002550009",
+   "year": 2022,
+   "sq": "70001615877",
    "ballotNumber": "22193",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 1941971.56,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 1990000,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002550009",
-  "photo": "/fotos/tse/2026/70002550009.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001615877",
+  "photo": "/fotos/tse/2022/70001615877.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002550004",
-  "name": "Dep. Victor Jansen",
-  "fullName": "Victor Jansen Ferreira",
+  "id": "df-70001615869",
+  "name": "Dep. Thiago Manzoni",
+  "fullName": "Thiago de Araújo Macieira Manzoni",
   "party": "PL",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002550004",
+   "year": 2022,
+   "sq": "70001615869",
    "ballotNumber": "22322",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 50990,
+   "declaredAssets": 378404.86,
    "status": "ELEITO POR QP"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002550004",
-  "photo": "/fotos/tse/2026/70002550004.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001615869",
+  "photo": "/fotos/tse/2022/70001615869.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  },
  {
-  "id": "df-70002538797",
-  "name": "Dep. Wellington Luiz",
+  "id": "df-70001650805",
+  "name": "Dep. Wellington Luiz ",
   "fullName": "Wellington Luiz de Souza Silva",
   "party": "MDB",
   "role": "Deputado Distrital",
   "house": "Câmara Legislativa do Distrito Federal (CLDF)",
   "source": "al-df",
   "state": "DF",
-  "situacao": "Eleito(a) em 2026 · mandato 2027–2031 (TSE)",
+  "situacao": "Eleito(a) em 2022 · mandato 2023–2027 (TSE)",
   "tse": {
-   "year": 2026,
-   "sq": "70002538797",
+   "year": 2022,
+   "sq": "70001650805",
    "ballotNumber": "15123",
    "coalition": "PARTIDO ISOLADO",
-   "declaredAssets": 6493913.16,
-   "status": "ELEITO POR QP"
+   "declaredAssets": 5123650,
+   "status": "ELEITO POR MÉDIA"
   },
-  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6259/DF/70002538797",
-  "photo": "/fotos/tse/2026/70002538797.jpg"
+  "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2022/546/DF/70001650805",
+  "photo": "/fotos/tse/2022/70001650805.jpg",
+  "mandate": [
+   "2023-02-01",
+   "2027-01-31"
+  ]
  }
 ]
