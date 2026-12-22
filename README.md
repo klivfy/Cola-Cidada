@@ -1,6 +1,6 @@
 # Monitor Cidadão
 
-Transparência sobre quem ocupa cada cargo público, aberta para qualquer pessoa. Desenvolvido pela **Klivfy Tecnologia**.
+Transparência sobre quem ocupa cada cargo público, aberta para qualquer pessoa. Desenvolvido e mantido pela **Klivfy Tecnologia e Consultoria em TI LTDA** (CNPJ 68.027.889/0001-34, Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150). Os dados da empresa ficam em `src/brand.js`, fonte única do rodapé e da Política de Cookies.
 
 Aplicação web com um **Painel Público** de Presidente e vice, ministros dos tribunais superiores (STF, STJ, TST, TSE e STM), senadores, deputados federais, governadores,
 deputados estaduais e distritais, prefeitos e vereadores das 26 capitais e das duas maiores cidades de cada estado, mais as **contas** da Presidência, da Câmara, do Senado,
