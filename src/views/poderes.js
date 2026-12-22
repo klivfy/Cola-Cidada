@@ -1,14 +1,16 @@
 // Gastos por Poder: quanto cada ente monitorado gasta com pessoal no Executivo, no Legislativo e no Judiciário,
 // e quanto do limite da LRF isso representa. Dados abertos, sem cadastro; instantâneo do RGF (Siconfi).
 import { store } from '../store.js';
-import { FEDERATION_UNITS, loadPoderes, loadOrcamentoEntes } from '../api.js';
+import { FEDERATION_UNITS, loadPoderes, loadOrcamentoEntes, loadJusticaNumeros } from '../api.js';
 import { SICONFI_URL } from '../contas.js';
 import { POWERS, FUNCTIONS, STATE_LIMITS, status, kindLabel, entesOfState, rankStates, rankFunction, functionRows } from '../poderes.js';
 import { esc, fmtDate, skeleton, tablist, $ } from '../ui.js';
+import { siglaTJ, tribunalPorSigla, indicadores, rotuloBase } from '../justica-numeros.js';
 import { PODERES_ORC, entesOrcamentoDaUf, competenciaEntes, fracaoDoAnoEntes, resumoPoder, pctTexto, dataBr, composicaoPago, serieDoEnte, rankEstadosOrc } from '../orcamento.js';
 
 const view = { tab: 'estado', uf: '', measure: 'p:E' };
 let orcamento = null; // src/data/orcamento-entes.json, carregado ao abrir a aba
+let justica = null; // src/data/justica-numeros.json (CNJ); se falhar, o orçamento aparece sem o bloco
 
 const compact = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', notation: 'compact', maximumFractionDigits: 1 });
 const money = (v) => (v == null ? 'não informado' : compact.format(v));
@@ -134,6 +136,25 @@ function composicaoHtml(w, p) {
   return `<p class="xs"><span class="u-fw-600">Do que foi pago:</span> ${comp.filter((g) => g.valor > 0).map((g) => `${esc(g.nome.replace(/ \(.*\)/, ''))} <b>${pctTexto(g.fracao)}</b>`).join(' · ')}</p>`;
 }
 
+const fmtJn = { brl: (v) => money(v), brl2: (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), pct: (v) => pctTexto(v), num: (v, c = 0) => v.toLocaleString('pt-BR', { maximumFractionDigits: c, minimumFractionDigits: 0 }) };
+
+/** Indicadores do CNJ do tribunal de justiça do estado, para ler junto do Judiciário acima. */
+function justicaHtml(e) {
+  if (e.tipo !== 'estado' || !justica) return '';
+  const t = tribunalPorSigla(justica, siglaTJ(e.uf));
+  const linhas = indicadores(t);
+  if (!linhas.length) return '';
+  return `
+  <div class="stack u-gap-8">
+    <h3 class="u-fw-600">Justiça em Números: ${esc(t.sigla)}</h3>
+    <dl class="painel-figures">
+      ${linhas.map((l) => `<div><dt>${esc(l.rotulo)}</dt><dd><b>${esc(fmtJn[l.tipo](l.valor, l.casas))}</b></dd></div>`).join('')}
+    </dl>
+    <p class="xs muted">Dados do CNJ, ${esc(rotuloBase(justica, t))}, declarados pelo tribunal. A despesa total do CNJ e o pago do Judiciário acima (Siconfi) usam recortes e períodos diferentes: não são o mesmo número. Sem ranking: tribunais têm tamanhos e competências diferentes.
+    Fonte: <a href="${esc(justica.fonte.url)}" target="_blank" rel="noopener noreferrer">${esc(justica.fonte.nome)}<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+  </div>`;
+}
+
 function serieHtml(e, dados) {
   const s = serieDoEnte(e, dados.ano);
   if (!s) return '';
@@ -156,6 +177,7 @@ function orcamentoCard(e, dados) {
   const corpo = e.poderes
     ? PODERES_ORC.filter((w) => w.key in e.poderes).map((w) => orcamentoPoder(w, e.poderes[w.key], dados)).join('<hr>') +
       (isCity ? '<p class="xs muted">Município não tem Judiciário próprio: a Justiça local é do estado.</p>' : '') +
+      (justicaHtml(e) ? `<hr>${justicaHtml(e)}` : '') +
       serieHtml(e, dados)
     : `<p class="sm muted">${esc(e.aviso)} Isso não significa gasto zero.</p>`;
   return `
@@ -316,6 +338,11 @@ export async function render(root) {
       orcamento = await loadOrcamentoEntes();
     } catch {
       orcamento = null;
+    }
+    try {
+      justica = await loadJusticaNumeros();
+    } catch {
+      justica = null;
     }
   }
 

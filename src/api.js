@@ -595,6 +595,8 @@ export const loadPoderes = () => staticJson('/src/data/poderes.json');
 export const loadOrcamentoUniao = () => staticJson('/src/data/orcamento-uniao.json');
 // Orçamento por Poder de estados, capitais e cidades-polo (Siconfi MSC; scripts/build-orcamento-entes.mjs).
 export const loadOrcamentoEntes = () => staticJson('/src/data/orcamento-entes.json');
+// Indicadores do Justiça em Números (CNJ) por tribunal (scripts/build-justica-numeros.mjs).
+export const loadJusticaNumeros = () => staticJson('/src/data/justica-numeros.json');
 
 /* ================= EMENDAS PARLAMENTARES ================= */
 

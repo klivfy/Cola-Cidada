@@ -19,6 +19,7 @@ const KINDS: Record<AlertKind, { label: string; link?: string }> = {
   votacao: { label: 'Voto de quem acompanho' },
   gasto: { label: 'Gasto da cota', link: 'Ver nota fiscal' },
   proposicao: { label: 'Projeto de lei', link: 'Ver tramitação' },
+  orcamento: { label: 'Orçamento' },
 };
 // alertas gravados antes desta versão não têm tipo: eram todos votos de quem a pessoa acompanha
 const kindOf = (a: Alert): AlertKind => (a.kind && KINDS[a.kind] ? a.kind : 'votacao');
@@ -30,6 +31,7 @@ const TOGGLES: { key: keyof Prefs; title: string; hint: string }[] = [
   { key: 'rollcall', title: 'Votos de quem você acompanha', hint: 'Como cada deputado ou senador que você acompanha votou nessas votações.' },
   { key: 'expenses', title: `Gastos da cota acima de R$ ${money}`, hint: 'Despesas grandes da cota parlamentar dos deputados federais (CEAP) e dos senadores (CEAPS) que você acompanha.' },
   { key: 'bills', title: 'Projetos de lei apresentados', hint: 'PLs e PECs de autoria dos deputados federais que você acompanha.' },
+  { key: 'orcamento', title: 'Orçamento atualizado', hint: 'Dados novos do orçamento da Câmara e do Senado (se você acompanha deputados ou senadores) e do estado do seu domicílio. Não avisa por execução alta ou baixa.' },
 ];
 
 function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
@@ -63,7 +65,7 @@ export default function AlertasScreen() {
   const check = async () => {
     setChecking(true);
     try {
-      const { alerts, failures } = await collectAlerts({ politicians: state.politicians, prefs: state.prefs });
+      const { alerts, failures } = await collectAlerts({ politicians: state.politicians, prefs: state.prefs, domicilio: (state.domicile?.state || '').toUpperCase() });
       const count = addAlerts(alerts);
       const found = count > 0 ? `${count} ${count === 1 ? 'alerta novo' : 'alertas novos'}.` : 'Nada novo desde a última verificação.';
       // um aviso só: o seguinte apagaria o anterior antes de ser lido

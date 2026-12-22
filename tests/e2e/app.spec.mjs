@@ -746,6 +746,9 @@ test.describe('fluxos', () => {
     await expect(box).toContainText('do autorizado');
     await expect(box.locator('a[href^="https://www1.siop.planejamento.gov.br/"]')).toHaveCount(1);
     await expect(box.locator('.bar')).toHaveCount(1);
+    await expect(box).toContainText('Justiça em Números: TSE');
+    await expect(box).toContainText('relatório do CNJ publicado em 2026');
+    await expect(box.locator('a[href^="https://www.cnj.jus.br/"]')).toHaveCount(1);
     // fechar e reabrir não carrega de novo
     await page.keyboard.press('Enter');
     await expect(box).toBeHidden();
@@ -911,6 +914,9 @@ test.describe('fluxos', () => {
     await expect(sp).toContainText('Autorizado no ano');
     await expect(sp).toContainText('Pago');
     await expect(sp).toContainText('Do que foi pago:');
+    await expect(sp).toContainText('Justiça em Números: TJSP');
+    await expect(sp).toContainText('Despesa por habitante');
+    await expect(page.locator('.poder-card').nth(1)).not.toContainText('Justiça em Números');
     await expect(sp.getByText('Pago em anos anteriores')).toBeVisible();
     const osasco = page.locator('.poder-card').nth(3);
     await expect(osasco.getByRole('heading', { name: 'Judiciário' })).toHaveCount(0);
@@ -1039,6 +1045,25 @@ test.describe('fluxos', () => {
     await page.locator('#alert-filters').selectOption('gasto');
     await expect(page.locator('.alert-item:visible')).toHaveCount(0);
     await expect(page.locator('#alerts-empty-filter')).toBeVisible();
+  });
+
+  test('alertas: dados novos de orçamento avisam o estado do domicílio uma vez e a preferência desliga', async ({ page }) => {
+    await page.route(/dadosabertos\.camara\.leg\.br\/api\/v2\/votacoes\?/, (r) => r.fulfill({ json: { dados: [] } }));
+    await page.route(/legis\.senado\.leg\.br\/dadosabertos\/votacao\?/, (r) => r.fulfill({ json: [] }));
+    await seed(page, { politicians: [], domicile: { state: 'SP', city: 'São Paulo' } });
+    await go(page, 'alertas');
+    await page.locator('#check').click();
+    const item = page.locator('.alert-item[data-kind=orcamento]');
+    await expect(item).toHaveCount(1);
+    await expect(item).toContainText('Dados novos do orçamento por Poder de São Paulo: acumulado em 2026 até outubro');
+    await expect(item).not.toContainText(/rombo|demais/i);
+    // verificar de novo não repete o aviso da mesma competência
+    await page.locator('#check').click();
+    await expect(page.locator('.alert-item[data-kind=orcamento]')).toHaveCount(1);
+    await page.locator('#alert-filters').selectOption('orcamento');
+    await expect(page.locator('.alert-item:visible')).toHaveCount(1);
+    // o interruptor existe e começa ligado
+    await expect(page.getByRole('switch', { name: 'Orçamento atualizado' })).toBeChecked();
   });
 
   test('sem nenhum pedido a terceiros: ícones e texto saem do próprio app e os ícones viram glifos', async ({ page }) => {

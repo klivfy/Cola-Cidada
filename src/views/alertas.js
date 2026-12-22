@@ -11,6 +11,7 @@ const KINDS = {
   votacao: { label: 'Votos' },
   gasto: { label: 'Gastos', link: 'Ver nota fiscal' },
   proposicao: { label: 'Projetos', link: 'Ver tramitação' },
+  orcamento: { label: 'Orçamento' },
 };
 // Alertas sem tipo de versões anteriores eram votos de quem a pessoa acompanha.
 const kindOf = (a) => (Object.hasOwn(KINDS, a.kind) ? a.kind : 'votacao');
@@ -140,6 +141,7 @@ export function render(root) {
     ['rollcall', 'Votos de quem você acompanha', 'Como votaram os deputados e senadores que você acompanha.'],
     ['expenses', `Gastos da cota a partir de ${limiar}`, 'Despesas de quem você acompanha na Câmara (CEAP) e no Senado (CEAPS). O valor não indica irregularidade.'],
     ['bills', 'Projetos de lei e PECs', 'Propostas dos deputados federais que você acompanha.'],
+    ['orcamento', 'Orçamento atualizado', 'Aviso quando há dados novos do orçamento da Câmara e do Senado (se você acompanha deputados ou senadores) e do estado do seu domicílio. Não avisa por execução alta ou baixa.'],
   ];
 
   root.innerHTML = `
@@ -405,7 +407,7 @@ export function render(root) {
     const snapshot = store.get();
     try {
       clearLiveCache();
-      const { alerts: fresh, failures } = await collectAlerts(snapshot);
+      const { alerts: fresh, failures } = await collectAlerts({ ...snapshot, domicilio: store.domicileUf() });
       if (!check.isConnected || location.hash !== '#/alertas') return;
       const { politicians, prefs, alerts } = store.get();
       if (prefs !== snapshot.prefs || politicians !== snapshot.politicians) {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { JusticaNumeros } from '@/components/justica-numeros';
 import { ThemedText } from '@/components/themed-text';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { Screen } from '@/components/ui/screen';
@@ -18,6 +19,7 @@ import {
   type EnteOrcamento, type PoderOrc, type ValoresPoder,
 } from '@/lib/orcamento-entes';
 import { pctTexto } from '@/lib/orcamento';
+import { siglaTJ } from '@/lib/justica-numeros';
 import { useStore } from '@/lib/store';
 
 const pct = (v: number | null) => (v == null ? 'não informado' : `${v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`);
@@ -165,6 +167,7 @@ function OrcamentoCard({ e }: { e: EnteOrcamento }) {
             <OrcamentoPoder key={w.key} nome={w.nome} nota={w.nota} p={e.poderes![w.key]!} />
           ))}
           {city ? <ThemedText type="small" themeColor="textSecondary">Município não tem Judiciário próprio: a Justiça local é do estado.</ThemedText> : null}
+          {e.tipo === 'estado' ? <JusticaNumeros sigla={siglaTJ(e.uf)} comparaCom="o pago do Judiciário acima (Siconfi)" /> : null}
           <SerieBlock e={e} />
         </>
       ) : (

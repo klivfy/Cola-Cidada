@@ -106,7 +106,7 @@ test('alertas: linha e Espaço mudam o switch sem perder foco, filtro ou valor s
   await expect(read).toBeFocused();
   await expect(read).toHaveText('Marcar como não lido');
   const prefs = page.locator('#view .preference-row');
-  await expect(prefs).toHaveCount(4);
+  await expect(prefs).toHaveCount(5);
   expect(await prefs.evaluateAll((rows) => rows.every((row) => row.getBoundingClientRect().height >= 48))).toBe(true);
   const toggle = page.getByRole('switch', { name: 'Votações do Plenário' });
   await prefs.first().getByText('Votações do Plenário').click();

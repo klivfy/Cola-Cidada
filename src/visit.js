@@ -34,7 +34,7 @@ export function touchVisit(now = Date.now(), storage = globalThis.localStorage) 
 
 export const getVisit = () => current;
 
-const KINDS = { votacao: 'votos', gasto: 'gastos', proposicao: 'projetos', plenario: 'votações do Plenário' };
+const KINDS = { votacao: 'votos', gasto: 'gastos', proposicao: 'projetos', plenario: 'votações do Plenário', orcamento: 'atualizações de orçamento' };
 
 /**
  * Resume os alertas que o aparelho registrou depois de `previous`. Só conta eventos rastreáveis (com id) já
