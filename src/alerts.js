@@ -1,6 +1,7 @@
 // Alertas: o que mudou no Congresso desde a última verificação. Tudo é calculado neste aparelho a partir das APIs
 // públicas; quem a pessoa acompanha nunca sai daqui.
-import { deputyExpenses, deputyPropositions, senatorCeaps } from './api.js';
+import { deputyExpenses, deputyPropositions, senatorCeaps, loadOrcamentoUniao, loadOrcamentoEntes } from './api.js';
+import { orcamentoDe, competencia, competenciaEntes } from './orcamento.js';
 import { loadComparison, loadSenatePublic, mapLimit } from './votes.js';
 
 export const EXPENSE_THRESHOLD = 5000;
@@ -16,15 +17,17 @@ export const prefOn = (prefs, k) => prefs?.[k] !== false;
 
 /**
  * Reúne os alertas novos possíveis. `deps` permite trocar as consultas nos testes.
- * Cada alerta: { id, ts, kind: 'plenario'|'votacao'|'gasto'|'proposicao', text, politicianId?, url? }
+ * Cada alerta: { id, ts, kind: 'plenario'|'votacao'|'gasto'|'proposicao'|'orcamento', text, politicianId?, url? }
  */
-export async function collectAlerts({ politicians = [], prefs = {} }, deps = {}) {
+export async function collectAlerts({ politicians = [], prefs = {}, domicilio = '' }, deps = {}) {
   const {
     camara = loadComparison,
     senado = loadSenatePublic,
     expenses = deputyExpenses,
     bills = deputyPropositions,
     ceaps = senatorCeaps,
+    orcamentoUniao = loadOrcamentoUniao,
+    orcamentoEntes = loadOrcamentoEntes,
   } = deps;
   const deputies = politicians.filter((p) => p.camaraId);
   const senators = politicians.filter((p) => p.senadoId);
@@ -124,6 +127,32 @@ export async function collectAlerts({ politicians = [], prefs = {} }, deps = {})
         }
       } catch {
         failures.push(`cota de ${s.name}`);
+      }
+    }
+  }
+
+  // Orçamento: avisa quando há dados novos do órgão de quem a pessoa acompanha (Câmara, Senado) e do estado do domicílio.
+  // O id leva a competência: cada atualização avisa uma vez. Nunca avisa por execução alta ou baixa.
+  const orgaos = [deputies.length && ['camara', 'da Câmara dos Deputados'], senators.length && ['senado', 'do Senado Federal']].filter(Boolean);
+  if (prefOn(prefs, 'orcamento') && (orgaos.length || domicilio)) {
+    if (orgaos.length) {
+      try {
+        const uniao = await orcamentoUniao();
+        for (const [chave, nome] of orgaos) {
+          if (!orcamentoDe(uniao, chave)) continue;
+          out.push({ id: `orc:${chave}:${uniao.atualizadoEm}`, ts: uniao.atualizadoEm, kind: 'orcamento', text: `Dados novos do orçamento ${nome}: ${competencia(uniao)}. Veja em Contas, no cartão do órgão.` });
+        }
+      } catch {
+        failures.push('orçamento da União');
+      }
+    }
+    if (domicilio) {
+      try {
+        const entes = await orcamentoEntes();
+        const e = entes.entes.find((x) => x.chave === domicilio && x.poderes);
+        if (e) out.push({ id: `orc-uf:${domicilio}:${entes.competencia}`, ts: entes.geradoEm, kind: 'orcamento', text: `Dados novos do orçamento por Poder de ${e.nome}: ${competenciaEntes(entes)}. Veja em Gastos por Poder, na aba Orçamento.` });
+      } catch {
+        failures.push('orçamento do estado');
       }
     }
   }

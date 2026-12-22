@@ -1047,6 +1047,25 @@ test.describe('fluxos', () => {
     await expect(page.locator('#alerts-empty-filter')).toBeVisible();
   });
 
+  test('alertas: dados novos de orçamento avisam o estado do domicílio uma vez e a preferência desliga', async ({ page }) => {
+    await page.route(/dadosabertos\.camara\.leg\.br\/api\/v2\/votacoes\?/, (r) => r.fulfill({ json: { dados: [] } }));
+    await page.route(/legis\.senado\.leg\.br\/dadosabertos\/votacao\?/, (r) => r.fulfill({ json: [] }));
+    await seed(page, { politicians: [], domicile: { state: 'SP', city: 'São Paulo' } });
+    await go(page, 'alertas');
+    await page.locator('#check').click();
+    const item = page.locator('.alert-item[data-kind=orcamento]');
+    await expect(item).toHaveCount(1);
+    await expect(item).toContainText('Dados novos do orçamento por Poder de São Paulo: acumulado em 2026 até outubro');
+    await expect(item).not.toContainText(/rombo|demais/i);
+    // verificar de novo não repete o aviso da mesma competência
+    await page.locator('#check').click();
+    await expect(page.locator('.alert-item[data-kind=orcamento]')).toHaveCount(1);
+    await page.locator('#alert-filters').selectOption('orcamento');
+    await expect(page.locator('.alert-item:visible')).toHaveCount(1);
+    // o interruptor existe e começa ligado
+    await expect(page.getByRole('switch', { name: 'Orçamento atualizado' })).toBeChecked();
+  });
+
   test('sem nenhum pedido a terceiros: ícones e texto saem do próprio app e os ícones viram glifos', async ({ page }) => {
     const outside = [];
     page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) outside.push(r.url()); });

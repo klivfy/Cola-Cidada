@@ -27,6 +27,7 @@ export const KIND_LABELS: Record<AlertKind, string> = {
   gasto: 'gastos',
   proposicao: 'projetos',
   plenario: 'votações do Plenário',
+  orcamento: 'atualizações de orçamento',
 };
 
 export interface SinceSummary {
