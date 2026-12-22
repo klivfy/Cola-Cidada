@@ -93,3 +93,42 @@ export function resumoPoder(p) {
     liquidadoSobreAutorizado: fracao(p?.liquidado, p?.dotacaoAtualizada),
   };
 }
+
+// ---- Composição do pago por grupo de despesa e série histórica (Fase 3) ----
+
+export const GRUPOS_ORC = [
+  { key: 'pessoal', nome: 'Pessoal e encargos' },
+  { key: 'custeio', nome: 'Outras despesas correntes (custeio)' },
+  { key: 'investimento', nome: 'Investimentos' },
+  { key: 'outros', nome: 'Outros (juros, amortização, inversões)' },
+];
+
+/** Parcela de cada grupo no pago do Poder; nulo quando o Poder não tem grupos ou nada foi pago. */
+export function composicaoPago(p) {
+  if (!p?.grupos || !(p.pago > 0)) return null;
+  return GRUPOS_ORC.map((g) => ({ ...g, valor: p.grupos[g.key] ?? 0, fracao: fracao(p.grupos[g.key] ?? 0, p.pago) }));
+}
+
+/** Anos e Poderes da série de um ente, para montar uma tabela só (linhas = anos). Sem série, devolve nulo. */
+export function serieDoEnte(e, anoAtual) {
+  const poderes = PODERES_ORC.filter((w) => e?.poderes?.[w.key]?.serie?.length);
+  if (!poderes.length) return null;
+  const anos = [...new Set(poderes.flatMap((w) => e.poderes[w.key].serie.map((x) => x.ano)))].sort((a, b) => a - b);
+  const linhas = anos.map((ano) => ({ ano, valores: poderes.map((w) => e.poderes[w.key].serie.find((x) => x.ano === ano)?.pago ?? null) }));
+  return { poderes, linhas, anoAtual };
+}
+
+/**
+ * Estados em ordem para comparar por métrica relativa: `exec` = pago sobre o autorizado, `pessoal` = parcela de pessoal no pago.
+ * Estado sem a métrica (sem valores ou dotação não confirmada) vai ao fim, com `valor` nulo.
+ */
+export function rankEstadosOrc(dados, tipo, poder) {
+  return (dados?.entes || [])
+    .filter((e) => e.tipo === 'estado')
+    .map((e) => {
+      const p = e.poderes?.[poder];
+      const valor = !p ? null : tipo === 'exec' ? fracao(p.pago, p.dotacaoAtualizada) : fracao(p.grupos?.pessoal, p.pago);
+      return { ente: e, p: p || null, valor };
+    })
+    .sort((a, b) => (b.valor ?? -1) - (a.valor ?? -1) || a.ente.nome.localeCompare(b.ente.nome, 'pt-BR'));
+}

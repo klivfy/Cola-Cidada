@@ -14,6 +14,7 @@ const emptySources: Sources = {
   expenses: async () => [],
   bills: async () => [],
   ceaps: () => null,
+  orcamento: () => ({ uniao: { atualizadoEm: '2026-12-19', orgaos: [] } as never, entes: { geradoEm: '2026-12-20', competencia: '2026-10', entes: [] } as never }),
 };
 
 function harness(state: AppState | null) {

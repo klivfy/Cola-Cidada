@@ -13,7 +13,10 @@ export interface ValoresPoder {
   liquidado: number;
   pago: number;
   orgaos: string[];
+  grupos?: Record<GrupoOrc, number>;
+  serie?: { ano: number; pago: number }[];
 }
+export type GrupoOrc = 'pessoal' | 'custeio' | 'investimento' | 'outros';
 export interface EnteOrcamento {
   chave: string;
   tipo: 'estado' | 'capital' | 'polo';
@@ -65,4 +68,37 @@ export function resumoPoder(p: Pick<ValoresPoder, 'pago' | 'empenhado' | 'liquid
     empenhadoSobreAutorizado: fracao(p?.empenhado, p?.dotacaoAtualizada),
     liquidadoSobreAutorizado: fracao(p?.liquidado, p?.dotacaoAtualizada),
   };
+}
+
+export const GRUPOS_ORC: { key: GrupoOrc; nome: string }[] = [
+  { key: 'pessoal', nome: 'Pessoal e encargos' },
+  { key: 'custeio', nome: 'Outras despesas correntes' },
+  { key: 'investimento', nome: 'Investimentos' },
+  { key: 'outros', nome: 'Outros (juros, amortização, inversões)' },
+];
+
+/** Parcela de cada grupo no pago do Poder; nulo quando o Poder não tem grupos ou nada foi pago. */
+export function composicaoPago(p: ValoresPoder | undefined) {
+  if (!p?.grupos || !(p.pago > 0)) return null;
+  return GRUPOS_ORC.map((g) => ({ ...g, valor: p.grupos![g.key] ?? 0, fracao: fracao(p.grupos![g.key] ?? 0, p.pago) }));
+}
+
+/** Anos e Poderes da série de um ente (linhas = anos). Sem série, nulo. */
+export function serieDoEnte(e: EnteOrcamento) {
+  const poderes = PODERES_ORC.filter((w) => e.poderes?.[w.key]?.serie?.length);
+  if (!poderes.length) return null;
+  const anos = [...new Set(poderes.flatMap((w) => e.poderes![w.key]!.serie!.map((x) => x.ano)))].sort((a, b) => a - b);
+  return { poderes, linhas: anos.map((ano) => ({ ano, valores: poderes.map((w) => e.poderes![w.key]!.serie!.find((x) => x.ano === ano)?.pago ?? null) })) };
+}
+
+/** Estados em ordem por métrica relativa: `exec` = pago sobre o autorizado, `pessoal` = parcela de pessoal no pago. */
+export function rankEstadosOrc(tipo: 'exec' | 'pessoal', poder: PoderOrc, dados: OrcamentoEntes = ORCAMENTO_ENTES) {
+  return dados.entes
+    .filter((e) => e.tipo === 'estado')
+    .map((e) => {
+      const p = e.poderes?.[poder];
+      const valor = !p ? null : tipo === 'exec' ? fracao(p.pago, p.dotacaoAtualizada) : fracao(p.grupos?.pessoal, p.pago);
+      return { ente: e, p: p || null, valor };
+    })
+    .sort((a, b) => (b.valor ?? -1) - (a.valor ?? -1) || a.ente.nome.localeCompare(b.ente.nome, 'pt-BR'));
 }

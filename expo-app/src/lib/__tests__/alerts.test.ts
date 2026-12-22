@@ -61,7 +61,7 @@ describe('collectAlerts', () => {
   });
 
   it('preferências desligadas não geram alertas; ausente conta como ligada', async () => {
-    const off = { plenario: false, rollcall: false, expenses: false, bills: false };
+    const off = { plenario: false, rollcall: false, expenses: false, bills: false, orcamento: false };
     expect((await collectAlerts({ politicians: [DEP, SEN], prefs: off }, src)).alerts).toEqual([]);
     expect(prefOn({}, 'plenario')).toBe(true);
   });
@@ -70,5 +70,27 @@ describe('collectAlerts', () => {
     const { alerts, failures } = await collectAlerts({ politicians: [DEP], prefs }, { ...src, senado: async () => { throw new Error('fora'); } });
     expect(failures).toEqual(['Senado']);
     expect(alerts.some((a) => a.id === 'plen-camara:v1')).toBe(true);
+  });
+});
+
+describe('alertas de orçamento', () => {
+  const uniao = { atualizadoEm: '2026-12-19', ano: 2026, orgaos: [{ chave: 'camara' }, { chave: 'senado' }] } as never;
+  const entes = { geradoEm: '2026-12-20', ano: 2026, mes: 10, competencia: '2026-10', entes: [{ chave: 'SP', nome: 'São Paulo', poderes: { E: {} } }, { chave: 'AP', nome: 'Amapá', poderes: null }] } as never;
+  const orc = { ...src, orcamento: () => ({ uniao, entes }) };
+  const off = { plenario: false, rollcall: false, expenses: false, bills: false };
+
+  it('sem acompanhar ninguém nem domicílio, nada chega', async () => {
+    expect((await collectAlerts({ politicians: [], prefs: off }, orc)).alerts).toEqual([]);
+  });
+
+  it('deputado leva à Câmara, senador ao Senado e o domicílio ao estado, uma vez por competência', async () => {
+    const { alerts } = await collectAlerts({ politicians: [DEP, SEN], prefs: off, domicilio: 'SP' }, orc);
+    expect(alerts.map((a) => a.id).sort()).toEqual(['orc-uf:SP:2026-10', 'orc:camara:2026-12-19', 'orc:senado:2026-12-19']);
+    expect(alerts.every((a) => a.kind === 'orcamento')).toBe(true);
+  });
+
+  it('estado sem valores não avisa e a preferência desligada cala tudo', async () => {
+    expect((await collectAlerts({ politicians: [], prefs: off, domicilio: 'AP' }, orc)).alerts).toEqual([]);
+    expect((await collectAlerts({ politicians: [DEP], prefs: { ...off, orcamento: false }, domicilio: 'SP' }, orc)).alerts).toEqual([]);
   });
 });
