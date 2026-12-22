@@ -9,6 +9,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Avatar } from '@/components/ui/avatar';
 import { PartyChip } from '@/components/party-chip';
 import { Button } from '@/components/ui/button';
+import { JusticaNumeros } from '@/components/justica-numeros';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { ScreenHeader, screenContent } from '@/components/ui/screen';
 import { Spacing } from '@/constants/theme';
@@ -19,6 +20,7 @@ import { contractRecord } from '@/lib/saved';
 import { CHECKED_AT, POLOS_CHECKED_AT, courtVacancy, loadSection, matches, placeOf, SECTIONS, UNITS, type SectionKey } from '@/lib/directory';
 import { COURT_SECTIONS, JUDICIARIO_TAB, courtByKey, isCourtSource, tabOf, tabSections } from '@/lib/judiciario';
 import { formatDate, ROLES } from '@/lib/mandate';
+import { SIGLA_FEDERAL } from '@/lib/justica-numeros';
 import { dataBr, ORCAMENTO, orcamentoDe, pctTexto, resumoOrcamento } from '@/lib/orcamento';
 import { partyOrBirth } from '@/lib/simbolos';
 import { useStore } from '@/lib/store';
@@ -218,6 +220,7 @@ function OrcamentoPanel({ chave }: { chave: string }) {
       <ThemedText type="small" themeColor="textSecondary">
         Fonte: {f.nome}. Valores {r.competencia}; resumo gerado em {dataBr(ORCAMENTO.geradoEm)}. {f.cobertura} {f.limitacoes.join(' ')}
       </ThemedText>
+      {SIGLA_FEDERAL[chave] ? <JusticaNumeros sigla={SIGLA_FEDERAL[chave]} comparaCom="o pago do orçamento federal acima" /> : null}
       <Button label="Abrir a fonte (SIOP)" variant="secondary" onPress={() => Linking.openURL(f.url)} />
     </View>
   );

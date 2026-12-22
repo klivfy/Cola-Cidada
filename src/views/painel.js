@@ -1,7 +1,7 @@
 // Painel público: todos os cargos abertos para consulta, sem cadastro. Acompanhar alguém é opcional
 // e só acontece dentro do perfil, depois de a pessoa ver os dados.
 import { store } from '../store.js';
-import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs, loadOrcamentoUniao } from '../api.js';
+import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs, loadOrcamentoUniao, loadJusticaNumeros } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, debtSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { announce, esc, avatar, partyChip, ROLES, skeleton, reveal, tablist, brl, $ } from '../ui.js';
@@ -10,6 +10,7 @@ import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
 import { COURT_SECTIONS } from '../judiciario.js';
 import { orcamentoDe, resumoOrcamento, pctTexto, dataBr } from '../orcamento.js';
+import { SIGLA_FEDERAL, tribunalPorSigla, indicadores, rotuloBase } from '../justica-numeros.js';
 import { officeStatusLabel, beforeInauguration } from '../legislature.js';
 import { loadElectedExecutive, electedStateDeputies, transitionNote } from '../api.js';
 
@@ -200,7 +201,25 @@ function contractsHtml(b, data) {
 const moneyOrNa = (v) => (v == null ? 'não informado pela fonte' : compact.format(v));
 
 // Dotação x execução do órgão no ano (SIOP). Descreve, não qualifica: a fração do ano decorrida dá a escala.
-function orcamentoHtml(b, dados) {
+const fmtJn = { brl: (v) => compact.format(v), brl2: (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), pct: (v) => pctTexto(v), num: (v, c = 0) => v.toLocaleString('pt-BR', { maximumFractionDigits: c, minimumFractionDigits: 0 }) };
+
+/** Indicadores do CNJ dos tribunais superiores (STJ, TST, TSE, STM); outros órgãos não aparecem no Justiça em Números. */
+function justicaHtml(b, jn) {
+  const sigla = SIGLA_FEDERAL[b.orcamento];
+  const t = sigla && jn ? tribunalPorSigla(jn, sigla) : null;
+  const linhas = indicadores(t);
+  if (!linhas.length) return '';
+  return `
+    <hr>
+    <p class="sm u-fw-600">Justiça em Números: ${esc(t.sigla)}</p>
+    <dl class="painel-figures">
+      ${linhas.map((l) => `<div><dt>${esc(l.rotulo)}</dt><dd><b>${esc(fmtJn[l.tipo](l.valor, l.casas))}</b></dd></div>`).join('')}
+    </dl>
+    <p class="xs muted">Dados do CNJ, ${esc(rotuloBase(jn, t))}, declarados pelo tribunal. A despesa total do CNJ e o pago do orçamento federal acima usam recortes e períodos diferentes: não são o mesmo número.
+    Fonte: <a href="${esc(safeUrl(jn.fonte?.url) || '')}" target="_blank" rel="noopener noreferrer">${esc(jn.fonte?.nome || 'CNJ')}<span class="sr-only"> (abre em nova aba)</span></a>.</p>`;
+}
+
+function orcamentoHtml(b, dados, jn) {
   const o = orcamentoDe(dados, b.orcamento);
   if (!o) return '<p class="sm muted">Este órgão não está no resumo do orçamento federal.</p>';
   const v = o.valores;
@@ -237,6 +256,7 @@ function orcamentoHtml(b, dados) {
     <p class="xs muted">Fonte: <a href="${esc(safeUrl(dados.fonte?.url) || '')}" target="_blank" rel="noopener noreferrer">${esc(dados.fonte?.nome || 'SIOP')}<span class="sr-only"> (abre em nova aba)</span></a>.
     Valores ${esc(r.competencia)}; resumo gerado em ${esc(dataBr(dados.geradoEm))}.</p>
     <p class="xs muted">${esc(dados.fonte?.cobertura || '')} ${(dados.fonte?.limitacoes || []).map(esc).join(' ')}</p>
+    ${justicaHtml(b, jn)}
   </div>`;
 }
 
@@ -787,7 +807,7 @@ async function renderBodies(results, count, ufSel) {
       const load = async (retrying) => {
         box.innerHTML = skeleton('Carregando o orçamento…', 1);
         try {
-          box.innerHTML = orcamentoHtml(b, await loadOrcamentoUniao());
+          box.innerHTML = orcamentoHtml(b, await loadOrcamentoUniao(), SIGLA_FEDERAL[b.orcamento] ? await loadJusticaNumeros().catch(() => null) : null);
           box.dataset.loaded = '1';
           if (retrying) {
             box.tabIndex = -1;

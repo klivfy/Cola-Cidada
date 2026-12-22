@@ -29,7 +29,7 @@ const ceaps = async (id) => ({
     { id: 3, data: recent(5), valor: 4000, tipo: 'Combustível', fornecedor: 'Posto' }, // abaixo do limite
   ].map((e) => ({ ...e, id: `${id}-${e.id}` })),
 });
-const deps = { camara, senado, expenses, bills, ceaps };
+const deps = { camara, senado, expenses, bills, ceaps, orcamentoUniao: async () => ({ atualizadoEm: '2026-12-19', orgaos: [] }), orcamentoEntes: async () => ({ geradoEm: '2026-12-20', competencia: '2026-10', entes: [] }) };
 const DEP = { id: 'camara-1', camaraId: 1, name: 'Dep. A', party: 'PT', uf: 'SP' };
 const SEN = { id: 'senado-2', senadoId: '2', name: 'Sen. B', party: 'PL', uf: 'RJ' };
 
@@ -67,4 +67,39 @@ test('uma fonte fora do ar vira aviso, e o resto continua', async () => {
   const { alerts, failures } = await collectAlerts({ politicians: [DEP], prefs: {} }, { ...deps, senado: async () => { throw new Error('fora'); } });
   assert.deepEqual(failures, ['Senado']);
   assert.ok(alerts.some((a) => a.id === 'plen-camara:v1'));
+});
+
+// Orçamento: avisa uma vez por competência, só para o órgão de quem a pessoa acompanha e para o estado do domicílio.
+const orcUniao = async () => ({ atualizadoEm: '2026-12-19', ano: 2026, orgaos: [{ chave: 'camara', valores: {} }, { chave: 'senado', valores: {} }] });
+const orcEntes = async () => ({ geradoEm: '2026-12-20', ano: 2026, mes: 10, competencia: '2026-10', entes: [{ chave: 'SP', nome: 'São Paulo', poderes: { E: {} } }, { chave: 'AP', nome: 'Amapá', poderes: null }] });
+const depsOrc = { ...deps, orcamentoUniao: orcUniao, orcamentoEntes: orcEntes };
+
+test('orçamento: sem acompanhar ninguém nem domicílio, nada chega', async () => {
+  const { alerts } = await collectAlerts({ politicians: [], prefs: { plenario: false } }, depsOrc);
+  assert.deepEqual(alerts, []);
+});
+
+test('orçamento: deputado leva à Câmara, senador ao Senado, com id por competência', async () => {
+  const { alerts } = await collectAlerts({ politicians: [DEP, SEN], prefs: { plenario: false, rollcall: false, expenses: false, bills: false } }, depsOrc);
+  assert.deepEqual(alerts.map((a) => a.id).sort(), ['orc:camara:2026-12-19', 'orc:senado:2026-12-19']);
+  assert.ok(alerts.every((a) => a.kind === 'orcamento'));
+  assert.match(alerts[0].text, /Dados novos do orçamento/);
+  assert.doesNotMatch(alerts.map((a) => a.text).join(' '), /gastou demais|alta|baixa|rombo/i);
+});
+
+test('orçamento: domicílio avisa o estado com valores; estado sem valores não avisa', async () => {
+  const off = { plenario: false };
+  const sp = await collectAlerts({ politicians: [], prefs: off, domicilio: 'SP' }, depsOrc);
+  assert.deepEqual(sp.alerts.map((a) => a.id), ['orc-uf:SP:2026-10']);
+  assert.match(sp.alerts[0].text, /acumulado em 2026 até outubro/);
+  assert.deepEqual((await collectAlerts({ politicians: [], prefs: off, domicilio: 'AP' }, depsOrc)).alerts, []);
+});
+
+test('orçamento: preferência desligada e falha de fonte', async () => {
+  const off = { plenario: false, rollcall: false, expenses: false, bills: false, orcamento: false };
+  assert.deepEqual((await collectAlerts({ politicians: [DEP], prefs: off, domicilio: 'SP' }, depsOrc)).alerts, []);
+  const r = await collectAlerts({ politicians: [DEP], prefs: { plenario: false, rollcall: false, expenses: false, bills: false }, domicilio: 'SP' }, { ...depsOrc, orcamentoUniao: async () => { throw new Error('x'); } });
+  assert.deepEqual(r.failures, ['orçamento da União']);
+  assert.deepEqual(r.alerts.map((a) => a.id), ['orc-uf:SP:2026-10']);
+  assert.equal(prefOn({}, 'orcamento'), true);
 });

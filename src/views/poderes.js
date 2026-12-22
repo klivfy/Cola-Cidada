@@ -1,14 +1,16 @@
 // Gastos por Poder: quanto cada ente monitorado gasta com pessoal no Executivo, no Legislativo e no Judiciário,
 // e quanto do limite da LRF isso representa. Dados abertos, sem cadastro; instantâneo do RGF (Siconfi).
 import { store } from '../store.js';
-import { FEDERATION_UNITS, loadPoderes, loadOrcamentoEntes } from '../api.js';
+import { FEDERATION_UNITS, loadPoderes, loadOrcamentoEntes, loadJusticaNumeros } from '../api.js';
 import { SICONFI_URL } from '../contas.js';
 import { POWERS, FUNCTIONS, STATE_LIMITS, status, kindLabel, entesOfState, rankStates, rankFunction, functionRows, periodoRgf, mesmoPeriodo } from '../poderes.js';
 import { esc, fmtDate, skeleton, reveal, tablist, $ } from '../ui.js';
-import { PODERES_ORC, entesOrcamentoDaUf, competenciaEntes, fracaoDoAnoEntes, resumoPoder, pctTexto, dataBr } from '../orcamento.js';
+import { siglaTJ, tribunalPorSigla, indicadores, rotuloBase } from '../justica-numeros.js';
+import { PODERES_ORC, entesOrcamentoDaUf, competenciaEntes, fracaoDoAnoEntes, resumoPoder, pctTexto, dataBr, composicaoPago, serieDoEnte, rankEstadosOrc } from '../orcamento.js';
 
 const view = { tab: 'estado', uf: '', measure: 'p:E' };
 let orcamento = null; // src/data/orcamento-entes.json, carregado ao abrir a aba
+let justica = null; // src/data/justica-numeros.json (CNJ); se falhar, o orçamento aparece sem o bloco
 
 const compact = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', notation: 'compact', maximumFractionDigits: 1 });
 const money = (v) => (v == null ? 'não informado' : compact.format(v));
@@ -129,14 +131,59 @@ function orcamentoPoder(w, p, dados) {
       <div><dt>Pago</dt><dd><b>${money(p.pago)}</b></dd></div>
     </dl>
     ${barra}
+    ${composicaoHtml(w, p)}
   </div>`;
+}
+
+function composicaoHtml(w, p) {
+  const comp = composicaoPago(p);
+  if (!comp) return '';
+  return `<p class="xs"><span class="u-fw-600">Do que foi pago:</span> ${comp.filter((g) => g.valor > 0).map((g) => `${esc(g.nome.replace(/ \(.*\)/, ''))} <b>${pctTexto(g.fracao)}</b>`).join(' · ')}</p>`;
+}
+
+const fmtJn = { brl: (v) => money(v), brl2: (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), pct: (v) => pctTexto(v), num: (v, c = 0) => v.toLocaleString('pt-BR', { maximumFractionDigits: c, minimumFractionDigits: 0 }) };
+
+/** Indicadores do CNJ do tribunal de justiça do estado, para ler junto do Judiciário acima. */
+function justicaHtml(e) {
+  if (e.tipo !== 'estado' || !justica) return '';
+  const t = tribunalPorSigla(justica, siglaTJ(e.uf));
+  const linhas = indicadores(t);
+  if (!linhas.length) return '';
+  return `
+  <div class="stack u-gap-8">
+    <h3 class="u-fw-600">Justiça em Números: ${esc(t.sigla)}</h3>
+    <dl class="painel-figures">
+      ${linhas.map((l) => `<div><dt>${esc(l.rotulo)}</dt><dd><b>${esc(fmtJn[l.tipo](l.valor, l.casas))}</b></dd></div>`).join('')}
+    </dl>
+    <p class="xs muted">Dados do CNJ, ${esc(rotuloBase(justica, t))}, declarados pelo tribunal. A despesa total do CNJ e o pago do Judiciário acima (Siconfi) usam recortes e períodos diferentes: não são o mesmo número. Sem ranking: tribunais têm tamanhos e competências diferentes.
+    Fonte: <a href="${esc(justica.fonte.url)}" target="_blank" rel="noopener noreferrer">${esc(justica.fonte.nome)}<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+  </div>`;
+}
+
+function serieHtml(e, dados) {
+  const s = serieDoEnte(e, dados.ano);
+  if (!s) return '';
+  return `
+  <details class="sm muted">
+    <summary>Pago em anos anteriores (valores nominais)</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Pago por ano em ${esc(e.nome)}">
+      <table class="party-table">
+        <caption class="table-caption">Pago no ano (dezembro) por Poder em ${esc(e.nome)}, em reais nominais, sem correção pela inflação</caption>
+        <thead><tr><th scope="col">Ano</th>${s.poderes.map((w) => `<th scope="col">${esc(w.nome)}</th>`).join('')}</tr></thead>
+        <tbody>${s.linhas.map((l) => `<tr><th scope="row">${l.ano}</th>${l.valores.map((v) => `<td>${v == null ? 'não informado' : money(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p class="xs">Anos em que a soma dos Poderes não bate com o relatório bimestral (RREO) ficam de fora.</p>
+  </details>`;
 }
 
 function orcamentoCard(e, dados) {
   const isCity = e.tipo === 'capital' || e.tipo === 'polo';
   const corpo = e.poderes
     ? PODERES_ORC.filter((w) => w.key in e.poderes).map((w) => orcamentoPoder(w, e.poderes[w.key], dados)).join('<hr>') +
-      (isCity ? '<p class="xs muted">Município não tem Judiciário próprio: a Justiça local é do estado.</p>' : '')
+      (isCity ? '<p class="xs muted">Município não tem Judiciário próprio: a Justiça local é do estado.</p>' : '') +
+      (justicaHtml(e) ? `<hr>${justicaHtml(e)}` : '') +
+      serieHtml(e, dados)
     : `<p class="sm muted">${esc(e.aviso)} Isso não significa gasto zero.</p>`;
   return `
   <li class="card painel-card poder-card">
@@ -173,11 +220,37 @@ function orcamentoTab(dados) {
 
 const MEASURES = [
   ...POWERS.map((w) => ({ id: `p:${w.key}`, label: `${w.name}: gasto com pessoal` })),
+  ...POWERS.map((w) => ({ id: `o:exec:${w.key}`, label: `Orçamento, ${w.name}: pago sobre o autorizado` })),
+  ...POWERS.map((w) => ({ id: `o:pessoal:${w.key}`, label: `Orçamento, ${w.name}: pessoal no que foi pago` })),
   ...FUNCTIONS.slice(0, 3).map((f) => ({ id: `f:${f.key}`, label: `Função ${f.name}: parcela do gasto total` })),
 ];
 
+function compareOrcamento() {
+  const [, tipo, poder] = view.measure.split(':');
+  const nome = POWERS.find((w) => w.key === poder).name;
+  if (!orcamento) return '<div class="card empty" role="status"><p class="muted">Não foi possível carregar o orçamento por Poder. Isso não significa gasto zero.</p></div>';
+  const rows = rankEstadosOrc(orcamento, tipo, poder);
+  const titulo = tipo === 'exec' ? 'Pago sobre o autorizado no ano' : 'Parcela de pessoal no que foi pago';
+  const esperado = fracaoDoAnoEntes(orcamento);
+  return `
+    <p class="sm muted">${tipo === 'exec' ? `Mostra quanto do autorizado para o ${esc(nome)} já foi pago, ${esc(competenciaEntes(orcamento))}: nesse mês, ${pctTexto(esperado)} do ano já tinha passado. Execução baixa ou alta não indica problema por si só.` : `Mostra que parte do que o ${esc(nome)} pagou foi com pessoal e encargos. Estados classificam inativos e pensionistas de formas diferentes.`}</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="${esc(titulo)}: ${esc(nome)} por estado">
+      <table class="party-table">
+        <caption class="table-caption">${esc(titulo)}, ${esc(nome)}, por estado · ${esc(competenciaEntes(orcamento))} · Fonte: Tesouro Nacional (Siconfi, MSC conferida com o RREO)</caption>
+        <thead><tr><th scope="col">Estado</th><th scope="col">${tipo === 'exec' ? 'Pago sobre o autorizado' : 'Pessoal no pago'}</th><th scope="col">Pago</th></tr></thead>
+        <tbody>${rows
+          .map(({ ente, p, valor }) =>
+            valor != null
+              ? `<tr><th scope="row">${esc(ente.nome)}</th><td>${pctTexto(valor)}</td><td>${money(p.pago)}</td></tr>`
+              : `<tr><th scope="row">${esc(ente.nome)}</th><td colspan="2" class="muted">${p ? 'dotação não confirmada no RREO' : esc(ente.aviso || 'sem dados')}</td></tr>`)
+          .join('')}</tbody>
+      </table>
+    </div>`;
+}
+
 function compareTab(data) {
   const [kind, key] = view.measure.split(':');
+  if (kind === 'o') return compareOrcamento();
   if (kind === 'f') {
     const fn = FUNCTIONS.find((f) => f.key === key);
     const rows = rankFunction(data, key);
@@ -264,11 +337,17 @@ export async function render(root) {
 
   // A aba de orçamento carrega o próprio arquivo; falha dela não derruba as outras abas.
   async function loadTab() {
-    if (view.tab !== 'orcamento' || orcamento) return;
+    const precisa = view.tab === 'orcamento' || (view.tab === 'comparar' && view.measure.startsWith('o:'));
+    if (!precisa || orcamento) return;
     try {
       orcamento = await loadOrcamentoEntes();
     } catch {
       orcamento = null;
+    }
+    try {
+      justica = await loadJusticaNumeros();
+    } catch {
+      justica = null;
     }
   }
 
@@ -286,7 +365,7 @@ export async function render(root) {
         }
       </div>
       <div id="poderes-body" class="stack u-gap-14">${isBudget ? budgetBody() : isState ? stateTab(data) : compareTab(data)}</div>
-      ${isBudget ? '' : `<p class="xs muted">A falta de dados não significa gasto zero.
+      ${isBudget || (!isState && view.measure.startsWith('o:')) ? '' : `<p class="xs muted">A falta de dados não significa gasto zero.
         Fonte: <a href="${SICONFI_URL}" target="_blank" rel="noopener noreferrer">Tesouro Nacional (Siconfi)<span class="sr-only"> (abre em nova aba)</span></a>, consultado em ${fmtDate(data.geradoEm)}.</p>
       <details class="sm muted">
         <summary>O que entra nesses valores?</summary>
@@ -297,8 +376,9 @@ export async function render(root) {
       view.uf = ev.target.value;
       $('#poderes-body', panel).innerHTML = isBudget ? budgetBody() : stateTab(data);
     });
-    $('#poderes-poder', panel)?.addEventListener('change', (ev) => {
+    $('#poderes-poder', panel)?.addEventListener('change', async (ev) => {
       view.measure = ev.target.value;
+      await loadTab();
       $('#poderes-body', panel).innerHTML = compareTab(data);
     });
   }

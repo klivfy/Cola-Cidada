@@ -35,7 +35,7 @@ function writeGenerated(name, content) {
 
 try {
   mkdirSync(to, { recursive: true });
-  for (const f of ['executivo.json', 'stf.json', 'stj.json', 'tst.json', 'tse.json', 'stm.json', 'cnj.json', 'entes.json', 'cidades.json', 'prefeitos-cidades.json', 'ceaps.json', 'poderes.json', 'emendas.json', 'cnpjs.json', 'deputados.json', 'senadores.json', 'orcamento-uniao.json', 'orcamento-entes.json']) cpSync(join(from, f), join(to, f));
+  for (const f of ['executivo.json', 'stf.json', 'stj.json', 'tst.json', 'tse.json', 'stm.json', 'cnj.json', 'entes.json', 'cidades.json', 'prefeitos-cidades.json', 'ceaps.json', 'poderes.json', 'emendas.json', 'cnpjs.json', 'deputados.json', 'senadores.json', 'orcamento-uniao.json', 'orcamento-entes.json', 'justica-numeros.json']) cpSync(join(from, f), join(to, f));
   cpSync(join(from, 'states'), join(to, 'states'), { recursive: true });
   cpSync(join(from, 'capitais'), join(to, 'capitais'), { recursive: true });
   cpSync(join(from, 'cidades'), join(to, 'cidades'), { recursive: true });

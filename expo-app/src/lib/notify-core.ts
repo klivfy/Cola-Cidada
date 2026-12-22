@@ -14,6 +14,7 @@ const KIND_TITLE: Record<NonNullable<Alert['kind']>, string> = {
   votacao: 'Voto de quem você acompanha',
   gasto: 'Gasto da cota parlamentar',
   proposicao: 'Projeto de quem você acompanha',
+  orcamento: 'Dados novos de orçamento',
 };
 
 /** Avisar é opt-in: só liga quando a pessoa ligou. */
@@ -47,7 +48,7 @@ export async function runCheck({ load, save, send, sources }: CheckDeps, { silen
   if (!saved) return 0;
   const state = reduce(initialState(), { type: 'hydrate', state: saved });
   if (!silent && !notifyOn(state)) return 0;
-  const { alerts } = await collectAlerts({ politicians: state.politicians, prefs: state.prefs }, sources);
+  const { alerts } = await collectAlerts({ politicians: state.politicians, prefs: state.prefs, domicilio: (state.domicile?.state || '').toUpperCase() }, sources);
   const known = new Set(state.alerts.map((a) => a.id));
   const fresh = alerts.filter((a) => !known.has(a.id));
   if (!fresh.length) return 0;

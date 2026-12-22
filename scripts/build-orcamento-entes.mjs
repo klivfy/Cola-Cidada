@@ -44,6 +44,7 @@ export const FONTE = {
  * o texto dela também roda no navegador para reduzir a resposta antes de gravá-la.
  * Estágios (PCASP): dotação inicial = 5221101xx (devedora); dotação atualizada = 62211 + 62212 + 62213 (credoras, crédito
  * disponível, indisponível e utilizado); empenhado = 6221301..04; liquidado = 6221303 e 04; pago = 6221304.
+ * Além dos estágios, `pg<GND>|órgão` guarda o pago por grupo de despesa (x = natureza ausente).
  * @returns {Record<string, number>} chave "estágio|poder_orgao" → soma em reais
  */
 export function reduzirMsc(items) {
@@ -58,7 +59,12 @@ export function reduzirMsc(items) {
     else if (c.startsWith('62211') || c.startsWith('62212') || c.startsWith('62213')) soma('atu', po, v);
     if (c.startsWith('6221301') || c.startsWith('6221302') || c.startsWith('6221303') || c.startsWith('6221304')) soma('emp', po, v);
     if (c.startsWith('6221303') || c.startsWith('6221304')) soma('liq', po, v);
-    if (c.startsWith('6221304')) soma('pag', po, v);
+    if (c.startsWith('6221304')) {
+      soma('pag', po, v);
+      // Grupo de natureza da despesa (GND): 2º dígito da natureza (1 pessoal, 2 juros, 3 outras correntes, 4 investimentos, 5 inversões, 6 amortização).
+      const g = /^\d{8}$/.test(String(it.natureza_despesa)) ? String(it.natureza_despesa)[1] : 'x';
+      soma(`pg${g}`, po, v);
+    }
   }
   return out;
 }
@@ -71,16 +77,27 @@ export function juntarReducoes(...reducoes) {
 }
 
 const round2 = (v) => Math.round(v * 100) / 100;
+/** Grupos mostrados na tela: GND 1 pessoal, 3 outras despesas correntes (custeio), 4 investimentos; o resto fica em "outros". */
+export const GRUPOS = ['pessoal', 'custeio', 'investimento', 'outros'];
+const GRUPO_DO_GND = { 1: 'pessoal', 3: 'custeio', 4: 'investimento' };
 const ESTAGIO = { ini: 'dotacaoInicial', atu: 'dotacaoAtualizada', emp: 'empenhado', liq: 'liquidado', pag: 'pago' };
 
 /** Agrupa a redução por Poder. Códigos de órgão de primeiro dígito desconhecido ficam em `outros`, e entram no total. */
 export function porPoder(reducao) {
   const poderes = {};
+  const grupos = {};
   const outros = Object.fromEntries(CAMPOS.map((c) => [c, 0]));
   let temOutros = false;
   const total = Object.fromEntries(CAMPOS.map((c) => [c, 0]));
   for (const [k, v] of Object.entries(reducao)) {
     const [estagio, po] = k.split('|');
+    if (/^pg[0-9x]$/.test(estagio)) {
+      const poderG = PODERES.find((p) => p.digito === po[0]);
+      if (!poderG) continue;
+      const alvoG = (grupos[poderG.chave] ||= Object.fromEntries(GRUPOS.map((g) => [g, 0])));
+      alvoG[GRUPO_DO_GND[estagio[2]] || 'outros'] += v;
+      continue;
+    }
     const campo = ESTAGIO[estagio];
     if (!campo) continue;
     total[campo] += v;
@@ -97,6 +114,11 @@ export function porPoder(reducao) {
   for (const p of Object.values(poderes)) {
     for (const c of CAMPOS) p[c] = round2(p[c]);
     p.orgaos.sort();
+  }
+  for (const [chave, g] of Object.entries(grupos)) {
+    if (!poderes[chave]) continue;
+    for (const k of GRUPOS) g[k] = round2(g[k]);
+    poderes[chave].grupos = g;
   }
   for (const c of CAMPOS) {
     total[c] = round2(total[c]);
@@ -158,6 +180,27 @@ export function montarEnte(ente, { ano, mes }, dados) {
   return { ...base, poderes, ...(outros ? { outros } : {}), dotacao, conferencia: conf };
 }
 
+/** Anos fechados da série histórica: os `quantos` anteriores ao da competência (valores de dezembro). */
+export const ANOS_DA_SERIE = 5;
+
+/**
+ * Série do pago por Poder: um ponto por ano fechado em que a soma dos Poderes bate com o pago do RREO (1%).
+ * Ano sem matriz, sem RREO ou que não confere fica de fora, e nunca vira zero.
+ * @param {Record<number, {msc: Record<string,number>|null, rreo: object|null}|null>} porAno
+ * @returns {Record<string, {ano:number, pago:number}[]>}
+ */
+export function montarSerie(porAno) {
+  const serie = {};
+  for (const [ano, dados] of Object.entries(porAno).sort((a, b) => a[0] - b[0])) {
+    if (!dados?.msc || !Object.keys(dados.msc).length) continue;
+    const g = porPoder(dados.msc);
+    const conf = conferir(g.total, dados.rreo);
+    if (!conf || conf.dif.pago == null || Math.abs(conf.dif.pago) > TOLERANCIA) continue;
+    for (const [poder, v] of Object.entries(g.poderes)) (serie[poder] ||= []).push({ ano: Number(ano), pago: v.pago });
+  }
+  return serie;
+}
+
 /** Meses fechados de bimestre (RREO) do mais recente para trás: dá para conferir com o RREO. Até `quantos` candidatos. */
 export function competenciasCandidatas(hoje = new Date(), quantos = 3) {
   let ano = hoje.getUTCFullYear();
@@ -183,9 +226,10 @@ export function listarEntes({ entes, cidades, nomeUf }) {
 /**
  * @param {{ entes: object[], cobertura: (ano:number, mes:number, ibges:number[]) => Promise<Set<number>>,
  *           ente: (ente:object, ano:number, mes:number) => Promise<{ msc: Record<string,number>|null, rreo: object|null }>,
+ *           serie?: (ente:object, ano:number) => Promise<{ msc: Record<string,number>|null, rreo: object|null }|null>,
  *           hoje?: Date, aoProgresso?: () => void }} o
  */
-export async function gerar({ entes, cobertura, ente: carregar, hoje = new Date(), aoProgresso = () => {} }) {
+export async function gerar({ entes, cobertura, ente: carregar, serie: carregarAno = async () => null, hoje = new Date(), aoProgresso = () => {} }) {
   const geradoEm = hoje.toISOString().slice(0, 10);
   let escolhida = null;
   for (const cand of competenciasCandidatas(hoje)) {
@@ -198,7 +242,15 @@ export async function gerar({ entes, cobertura, ente: carregar, hoje = new Date(
     const dados = com.has(e.ibge) ? await carregar(e, ano, mes) : null;
     aoProgresso();
     const { esfera, ...resto } = e;
-    return montarEnte(resto, { ano, mes }, dados);
+    const registro = montarEnte(resto, { ano, mes }, dados);
+    // A série histórica é só dos estados: são 5 consultas pesadas por ente e o tempo do CI não comporta as 78 cidades.
+    if (registro.poderes && e.tipo === 'estado') {
+      const porAno = {};
+      for (let a = ano - ANOS_DA_SERIE; a < ano; a++) porAno[a] = await carregarAno(e, a);
+      const serie = montarSerie(porAno);
+      for (const [poder, pontos] of Object.entries(serie)) if (registro.poderes[poder]) registro.poderes[poder].serie = pontos;
+    }
+    return registro;
   });
   const comValores = lista.filter((e) => e.poderes).length;
   if (comValores / lista.length < COBERTURA_MINIMA) throw new Error(`Só ${comValores} de ${lista.length} entes com valores conferidos: o arquivo anterior fica.`);
@@ -239,6 +291,14 @@ async function mscPaginas(ibge, ano, mes, classe) {
 }
 
 export const fonteRede = {
+  /** Dezembro de um ano fechado: só a classe 6 (execução) e o RREO do 6º bimestre. */
+  async serie(e, ano) {
+    const com = await getJson(consulta('msc_orcamentaria', { id_ente: e.ibge, an_referencia: ano, me_referencia: 12, co_tipo_matriz: 'MSCC', classe_conta: 6, id_tv: 'ending_balance', limit: 1 }));
+    if (!com.items?.length) return null;
+    const msc = await mscPaginas(e.ibge, ano, 12, 6);
+    const page = await getJson(consulta('rreo', { an_exercicio: ano, nr_periodo: 6, co_tipo_demonstrativo: 'RREO', no_anexo: 'RREO-Anexo 01', co_esfera: e.esfera, id_ente: e.ibge }));
+    return { msc, rreo: page.items?.length ? totaisRreo(page.items) : null };
+  },
   async cobertura(ano, mes, ibges) {
     const com = new Set();
     await mapLimit(ibges, 4, async (id) => {
@@ -260,6 +320,7 @@ export function fonteArquivo(salvas) {
   return {
     async cobertura(ano, mes) { return new Set(salvas.coberturas?.[rotulo(ano, mes)] || []); },
     async ente(e, ano, mes) { return salvas.entes?.[`${rotulo(ano, mes)}:${e.ibge}`] || { msc: null, rreo: null }; },
+    async serie(e, ano) { return salvas.entes?.[`${rotulo(ano, 12)}:${e.ibge}`] || null; },
   };
 }
 
@@ -279,6 +340,11 @@ export function gravando(fonte) {
       salvas.entes[`${rotulo(ano, mes)}:${e.ibge}`] = r;
       return r;
     },
+    async serie(e, ano) {
+      const r = await fonte.serie(e, ano);
+      if (r) salvas.entes[`${rotulo(ano, 12)}:${e.ibge}`] = r;
+      return r;
+    },
   };
 }
 
@@ -295,7 +361,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const fonte = gravar ? gravando(base) : base;
   try {
     const hoje = arg('hoje') ? new Date(arg('hoje')) : new Date();
-    const out = await gerar({ entes: lista, cobertura: (...a) => fonte.cobertura(...a), ente: (...a) => fonte.ente(...a), hoje, aoProgresso: () => process.stdout.write('.') });
+    const out = await gerar({ entes: lista, cobertura: (...a) => fonte.cobertura(...a), ente: (...a) => fonte.ente(...a), serie: (...a) => fonte.serie(...a), hoje, aoProgresso: () => process.stdout.write('.') });
     console.log();
     writeFileSync(join(dados, 'orcamento-entes.json'), JSON.stringify(out));
     const sem = out.entes.filter((e) => !e.poderes);

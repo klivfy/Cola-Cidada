@@ -64,7 +64,7 @@ export interface Politician {
   fotoCredito?: { autor: string; licenca: string; url: string };
 }
 
-export type AlertKind = 'plenario' | 'votacao' | 'gasto' | 'proposicao';
+export type AlertKind = 'plenario' | 'votacao' | 'gasto' | 'proposicao' | 'orcamento';
 
 export interface Alert {
   id: string;
@@ -83,6 +83,8 @@ export interface Prefs {
   rollcall: boolean;
   expenses: boolean;
   bills: boolean;
+  /** aviso de dados novos de orçamento (ausente conta como ligado) */
+  orcamento?: boolean;
   /** avisar no aparelho quando houver alerta novo (opt-in: ausente conta como desligado) */
   notify?: boolean;
 }
