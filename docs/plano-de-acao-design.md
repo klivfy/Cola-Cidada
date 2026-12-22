@@ -6,10 +6,10 @@ Ordem sugerida: **P0** antes do deploy, **P1** logo em seguida, **P2** quando ho
 
 ## P0 — antes do deploy
 
-### 1. Confirmar os dados da empresa no rodapé — ✅ feito (dados não confirmados removidos)
+### 1. Confirmar os dados da empresa no rodapé — ✅ feito (dados confirmados pela empresa em 22/12/2026)
 - **Problema:** o rodapé já mostrou CNPJ, endereço e telefones sem confirmação; a marca e a empresa passaram a Monitor Cidadão / Klivfy Tecnologia.
 - **Ação:** manter no rodapé só o que estiver confirmado.
-- **Feito:** rodapé com **Klivfy Tecnologia** e `contato@klivfy.com`; marca do app em `src/brand.js` (**Monitor Cidadão**).
+- **Feito:** rodapé com razão social, CNPJ e endereço da **Klivfy Tecnologia e Consultoria em TI LTDA** e `contato@klivfy.com`, todos em `src/brand.js`; marca do app em `src/brand.js` (**Monitor Cidadão**).
 - **Esforço:** minutos. **Quem decide:** a empresa.
 
 ### 2. Conteúdo editorial gerado por palavras-chave — ✅ feito
