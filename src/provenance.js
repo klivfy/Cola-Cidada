@@ -4,16 +4,28 @@
 const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s);
 
 /**
+ * Valor líquido de um reembolso da CEAP. A Câmara publica (na API e no arquivo anual, visto em 23/12/2026) a maioria
+ * dos líquidos com o sinal trocado: documento de R$ 2.500,00, sem glosa, e líquido de -R$ 2.500,00. Nesses casos o
+ * sinal é desfeito e marcado em `signFixed`, para a tela avisar. Documento e líquido negativos são estorno: ficam.
+ */
+export function ceapNet(documento, liquido) {
+  const flipped = documento > 0 && liquido < 0;
+  return { value: flipped ? -liquido : liquido, signFixed: flipped };
+}
+
+/**
  * Resume uma amostra de reembolsos da cota parlamentar (CEAP) sem esconder lacunas:
  * valores ausentes ou inválidos não entram na soma e são contados à parte.
  */
 export function summarizeExpenses(expenses = [], { requested } = {}) {
   let total = 0;
   let missing = 0;
+  let signFixed = 0;
   const categories = {};
   const days = [];
   for (const x of expenses) {
     const v = typeof x?.value === 'number' && Number.isFinite(x.value) ? x.value : null;
+    if (x?.signFixed) signFixed++;
     if (v == null) missing++;
     else {
       total += v;
@@ -29,6 +41,7 @@ export function summarizeExpenses(expenses = [], { requested } = {}) {
     count,
     counted: count - missing,
     missing,
+    signFixed,
     from: days[0] || null,
     to: days[days.length - 1] || null,
     undated: count - days.length,
@@ -67,6 +80,11 @@ export function voteSampleText({ count, requested, dates = [], consultedAt, inco
   return `${parts.join('; ')}.`;
 }
 
+const signFixedText = (n) =>
+  n === 1
+    ? 'a Câmara publicou 1 deles com sinal negativo, lido aqui como gasto'
+    : `a Câmara publicou ${n} deles com sinal negativo, lidos aqui como gasto`;
+
 /** Frase de amostra: "Soma parcial dos 80 reembolsos mais recentes, de 01/02/2027 a 10/03/2027". */
 export function expenseSampleText(s) {
   const n = s.count;
@@ -75,5 +93,6 @@ export function expenseSampleText(s) {
   const parts = [`${head}, ${periodLabel(s)}`];
   if (s.missing) parts.push(`${s.missing} sem valor informado (fora da soma)`);
   if (s.undated) parts.push(`${s.undated} sem data`);
+  if (s.signFixed) parts.push(signFixedText(s.signFixed));
   return `${parts.join('; ')}.`;
 }

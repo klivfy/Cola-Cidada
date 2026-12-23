@@ -700,12 +700,12 @@ test.describe('fluxos', () => {
     await go(page, 'painel');
     await chooseSection(page, 'orgaos');
     await page.locator('#painel-uf').selectOption('SP');
-    // 9 federais (Presidência, Câmara, Senado, STF/STJ/TST/TSE/STM, CNJ) + gov/AL/pref/câmara capital + 2 polos × 2
-    await expect(page.locator('#painel-count')).toContainText('17 órgãos');
-    await expect(page.locator('.painel-name').nth(13)).toHaveText('Prefeitura de Osasco');
-    await expect(page.locator('.painel-card').nth(13)).toContainText('2ª maior economia do estado');
+    // 10 federais (União, Presidência, Câmara, Senado, STF/STJ/TST/TSE/STM, CNJ) + gov/AL/pref/câmara capital + 2 polos × 2
+    await expect(page.locator('#painel-count')).toContainText('18 órgãos');
+    await expect(page.locator('.painel-name').nth(14)).toHaveText('Prefeitura de Osasco');
+    await expect(page.locator('.painel-card').nth(14)).toContainText('2ª maior economia do estado');
     await page.locator('#painel-uf').selectOption('DF');
-    await expect(page.locator('#painel-count')).toHaveText('11 órgãos: federais, de Distrito Federal');
+    await expect(page.locator('#painel-count')).toHaveText('12 órgãos: federais, de Distrito Federal');
   });
 
   test('perfil do senador mostra o resumo da cota (CEAPS) gerado do dado aberto, com a data do resumo', async ({ page }) => {

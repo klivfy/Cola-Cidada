@@ -1024,10 +1024,10 @@ export function bindPoliticianActions(root) {
         openShareModal({
           politician: p,
           title: 'Consulta de mandato',
-          highlight: `Mandato em exercício • ${partyOrBirth(p) || p.uf || 'UF não informada'}`,
+          highlight: `${p.rosterMissing ? 'Fora da lista oficial atual' : 'Mandato em exercício'} • ${partyOrBirth(p) || p.uf || 'UF não informada'}`,
           badge: APP_NAME.toUpperCase(),
           badgeColor: '#176b3a',
-          detailText: `Término previsto: ${m.end}`,
+          detailText: p.rosterMissing ? 'Esta pessoa não aparece na lista oficial consultada pelo app.' : `Término previsto: ${m.end}`,
         });
       }
     };

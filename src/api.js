@@ -2,6 +2,7 @@
 import { FEDERATION_UNITS } from './data/federation.js';
 import { beforeInauguration, currentLegislature, isoDay } from './legislature.js';
 import { courtByKey } from './judiciario.js';
+import { ceapNet } from './provenance.js';
 export { FEDERATION_UNITS };
 
 const CAMARA_BASE = 'https://dadosabertos.camara.leg.br/api/v2';
@@ -173,7 +174,7 @@ export async function deputyExpenses(camaraId, limit = 100) {
     cnpjCpf: d.cnpjCpfFornecedor,
     docNumber: d.numDocumento,
     date: d.dataDocumento,
-    value: d.valorLiquido,
+    ...ceapNet(d.valorDocumento, d.valorLiquido),
     receiptUrl: d.urlDocumento,
   }));
 }

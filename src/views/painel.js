@@ -113,13 +113,15 @@ function bodyCard(b, i) {
       <span class="painel-icon"><span class="mi" aria-hidden="true">${b.icon}</span></span>
       <div class="painel-card-text">
         <h2 class="painel-name">${esc(b.name)}</h2>
-        <p class="sm muted">${b.budget ? 'Receitas e despesas do orçamento' : 'Gasto com pessoal do órgão'}${b.heavy ? ' · consulta maior (≈ 4 MB)' : ''}${b.note ? ` · ${esc(b.note)}` : ''}</p>
+        <p class="sm muted">${b.budget ? 'Receitas e despesas do orçamento' : b.poder ? 'Gasto com pessoal do órgão' : 'Orçamento do órgão, não o da União inteira'}${b.heavy ? ' · consulta maior (≈ 4 MB)' : ''}${b.note ? ` · ${esc(b.note)}` : ''}</p>
       </div>
     </div>
     <div class="row u-gap-8">
-      <button class="btn outlined sm" data-accounts="${i}" aria-expanded="false" aria-controls="acc-${i}">
-        Ver contas<span class="sr-only"> de ${esc(b.name)}</span>
-      </button>
+      ${
+        b.budget || b.poder
+          ? `<button class="btn outlined sm" data-accounts="${i}" aria-expanded="false" aria-controls="acc-${i}">Ver contas<span class="sr-only"> de ${esc(b.name)}</span></button>`
+          : ''
+      }
       ${
         b.orcamento
           ? `<button class="btn outlined sm" data-orcamento="${i}" aria-expanded="false" aria-controls="orc-${i}">Orçamento<span class="sr-only"> de ${esc(b.name)}</span></button>`
@@ -136,7 +138,7 @@ function bodyCard(b, i) {
           : ''
       }
     </div>
-    <div id="acc-${i}" class="painel-accounts" hidden></div>
+    ${b.budget || b.poder ? `<div id="acc-${i}" class="painel-accounts" hidden></div>` : ''}
     ${b.orcamento ? `<div id="orc-${i}" class="painel-accounts" hidden></div>` : ''}
     ${b.cnpj ? `<div id="ct-${i}" class="painel-accounts" hidden></div>` : ''}
   </li>`;

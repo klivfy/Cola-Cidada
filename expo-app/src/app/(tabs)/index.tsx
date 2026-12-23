@@ -305,17 +305,19 @@ function BodyCard({ body }: { body: Body }) {
           {body.name}
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          {body.budget ? 'Receitas e despesas do orçamento' : 'Gasto com pessoal do órgão'}
+          {body.budget ? 'Receitas e despesas do orçamento' : body.poder ? 'Gasto com pessoal do órgão' : 'Orçamento do órgão, não o da União inteira'}
           {body.heavy ? ' · consulta maior' : ''}
           {body.note ? ` · ${body.note}` : ''}
         </ThemedText>
       </View>
-      <Button
-        label={open ? 'Ocultar contas' : 'Ver contas'}
-        variant="secondary"
-        accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(!open)}
-      />
+      {body.budget || body.poder ? (
+        <Button
+          label={open ? 'Ocultar contas' : 'Ver contas'}
+          variant="secondary"
+          accessibilityState={{ expanded: open }}
+          onPress={() => setOpen(!open)}
+        />
+      ) : null}
       {body.orcamento ? (
         <Button
           label={showBudget ? 'Ocultar orçamento' : 'Orçamento'}

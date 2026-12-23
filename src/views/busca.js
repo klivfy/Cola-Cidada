@@ -14,7 +14,7 @@ export async function render(root) {
     <form class="stack u-gap-12 u-maxw-680" id="busca-form" role="search">
       <label class="label" for="busca-q">O que você procura</label>
       <input class="input" id="busca-q" name="q" minlength="2" placeholder="Nome, partido ou cidade" autocomplete="off">
-      <p class="xs muted">${uf ? `A busca de deputados estaduais começa por ${esc(uf)} e depois percorre as outras UFs.` : 'Sem domicílio, a busca de assembleias percorre as 27 UFs e pode demorar um pouco.'}</p>
+      <p class="xs muted">${uf ? `A busca inclui os deputados estaduais das 27 UFs; os de ${esc(uf)} aparecem primeiro.` : 'A busca inclui os deputados estaduais das 27 UFs e pode demorar um pouco.'}</p>
       <button class="btn primary u-align-self-flex-start" type="submit">Buscar</button>
     </form>
     <div id="busca-status" class="sm muted u-mt-14" role="status"></div>
