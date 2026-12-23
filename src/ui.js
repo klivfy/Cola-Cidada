@@ -256,6 +256,46 @@ function setBackgroundInert(on) {
   document.querySelector('.app-wrapper')?.toggleAttribute('inert', on);
 }
 
+// Voltar (botão do Android, gesto do iOS, navegador) fecha o diálogo em vez de trocar de tela.
+// Cada diálogo ocupa uma entrada no histórico com o mesmo endereço; `state.dialogs` diz quais estão abertos nela.
+const openDialogs = new Map(); // id → { close, pushed }
+let dialogSeq = 0;
+let backPending = false; // history.back() é assíncrono: um diálogo aberto nesse intervalo espera a vez
+
+const dialogsInState = (state) => (Array.isArray(state?.dialogs) ? state.dialogs : []);
+
+function pushDialog(id) {
+  const entry = openDialogs.get(id);
+  if (!entry || entry.pushed) return;
+  entry.pushed = true;
+  history.pushState({ dialogs: [...dialogsInState(history.state), id] }, '');
+}
+
+function trackDialog(id, close) {
+  openDialogs.set(id, { close, pushed: false });
+  if (!backPending) pushDialog(id);
+}
+
+// Fechado pela interface: a entrada dele sai do histórico, se ainda for a atual (um link pode ter navegado antes).
+function untrackDialog(id) {
+  if (!openDialogs.delete(id)) return;
+  if (dialogsInState(history.state).at(-1) !== id) return;
+  backPending = true;
+  history.back();
+}
+
+globalThis.addEventListener?.('popstate', (e) => {
+  backPending = false;
+  const alive = dialogsInState(e.state);
+  for (const [id, entry] of [...openDialogs].reverse()) {
+    if (!entry.pushed) pushDialog(id);
+    else if (!alive.includes(id)) {
+      openDialogs.delete(id);
+      entry.close();
+    }
+  }
+});
+
 // Diálogo modal: entra e sai pelo mesmo caminho, fecha com Esc, prende o foco e devolve-o ao gatilho.
 // Em telas estreitas vira folha inferior, movida por mola do começo ao fim: pode ser agarrada
 // (pela alça, em qualquer momento) e arrastada para baixo para fechar.
@@ -292,6 +332,7 @@ export function modal(html) {
   }
   o.addEventListener('focusin', reveal);
 
+  const dialogId = `${Date.now()}-${++dialogSeq}`; // único também depois de recarregar a página
   let closed = false;
   let sheet = null;
   const finish = () => {
@@ -301,6 +342,7 @@ export function modal(html) {
       vv.removeEventListener('scroll', fit);
     }
     o.remove();
+    untrackDialog(dialogId);
     document.removeEventListener('keydown', onKey, true);
     if (--scrollLocks === 0) setBackgroundInert(false);
     const nothingFocused = !document.activeElement || document.activeElement === document.body;
@@ -345,6 +387,7 @@ export function modal(html) {
     reopen: () => { closed = false; }, // agarrou a folha que estava fechando
   });
   document.body.append(o);
+  trackDialog(dialogId, close);
   m.focus({ preventScroll: true });
   sheet.enter();
   return { el: m, close };

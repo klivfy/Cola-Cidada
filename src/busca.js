@@ -22,17 +22,18 @@ function matches(person, q) {
 
 export async function searchAll(query, { uf = '' } = {}) {
   const q = fold(query).trim();
-  if (q.length < 2) return [];
+  if (q.length < 2) return { rows: [], failed: [] };
   const out = [];
+  const failed = []; // fontes que não responderam: a tela avisa, para ausência não parecer resultado
   const push = (list, tipo, fonte) => {
     for (const person of list || []) if (matches(person, q)) out.push(hit(person, tipo, fonte));
   };
 
   const [exec, deputies, senators, polos] = await Promise.all([
-    loadExecutive().catch(() => null),
-    allDeputies().catch(() => []),
-    allSenators().catch(() => []),
-    loadPoloMayors().catch(() => []),
+    loadExecutive().catch(() => (failed.push('Presidência, governadores e prefeitos'), null)),
+    allDeputies().catch(() => (failed.push('Câmara dos Deputados'), [])),
+    allSenators().catch(() => (failed.push('Senado Federal'), [])),
+    loadPoloMayors().catch(() => (failed.push('prefeitos de cidades fora das capitais'), [])),
   ]);
   if (exec) {
     push(exec.presidente, 'Presidência', 'TSE e conferência de ocupantes');
@@ -54,8 +55,8 @@ export async function searchAll(query, { uf = '' } = {}) {
   // A UF do domicílio vem primeiro no resultado; as outras são sempre consultadas.
   const units = [...FEDERATION_UNITS].sort((a, b) => (b.uf === uf) - (a.uf === uf));
   // Uma UF que falha não derruba o restante da busca.
-  const states = await Promise.all(units.map((u) => allStateDeputies(u.uf).catch(() => [])));
-  for (const rows of states) push(rows, 'Deputado estadual', 'TSE');
+  const states = await Promise.all(units.map((u) => allStateDeputies(u.uf).catch(() => (failed.push(`deputados estaduais (${u.uf})`), []))));
+  for (const rows of states) push(rows.map((d) => ({ ...d, uf: d.uf || d.state, roleKey: 'dep-estadual' })), 'Deputado estadual', 'TSE');
 
   await Promise.all(
     COURT_SECTIONS.map(async (court) => {
@@ -67,12 +68,12 @@ export async function searchAll(query, { uf = '' } = {}) {
           court.fonte || 'Tribunal'
         );
       } catch {
-        // Tribunal indisponível fica de fora, sem inventar resultado.
+        failed.push(court.label); // fica de fora, sem inventar resultado
       }
     })
   );
 
-  return out.slice(0, 40);
+  return { rows: out, failed };
 }
 
 export async function findPersonById(id) {

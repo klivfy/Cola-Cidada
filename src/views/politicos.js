@@ -389,7 +389,7 @@ export async function openPoliticianDetails(p) {
       </div>
       <div class="stack u-gap-8" id="ficha-tools">
         <div class="row">
-          <a class="btn ghost sm" href="#/pessoa/${encodeURIComponent(p.id)}">Link desta ficha</a>
+          <button type="button" class="btn ghost sm" id="btn-link">Copiar link</button>
           <button type="button" class="btn ghost sm" id="btn-cite">Copiar citação</button>
           <button type="button" class="btn ghost sm" id="btn-lai">Rascunho de pedido de informação</button>
           <button type="button" class="btn ghost sm" id="btn-report">Relatar possível erro</button>
@@ -596,6 +596,15 @@ export async function openPoliticianDetails(p) {
       toast('Anotação guardada neste aparelho.');
     } catch {
       toast('Não foi possível guardar a anotação.', 'error');
+    }
+  });
+  el.querySelector('#btn-link')?.addEventListener('click', async () => {
+    const link = `${location.origin}${location.pathname}#/pessoa/${encodeURIComponent(p.id)}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      toast('Link da ficha copiado.');
+    } catch {
+      toast(`Não foi possível copiar. O link é ${link}`, 'error');
     }
   });
   el.querySelector('#btn-cite')?.addEventListener('click', async () => {
