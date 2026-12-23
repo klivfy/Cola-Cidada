@@ -46,6 +46,18 @@ export function partyBreakdown(votes) {
   return [...map.values()].sort((a, b) => b.total - a.total || a.party.localeCompare(b.party, 'pt-BR'));
 }
 
+/**
+ * Votação secreta da Câmara: a lista traz quem participou com o voto em branco para todos, e o placar oficial só
+ * existe no texto ("Sim: 404; Não: 61; Abstenção: 1; Total: 466."). Devolve null quando a votação é aberta.
+ */
+export function secretTally(raw, descricao = '') {
+  if (!raw.length || raw.some((x) => x.tipoVoto)) return null;
+  const read = (label) => Number(descricao.match(new RegExp(`${label}:\\s*(\\d+)`))?.[1] ?? 0);
+  const Sim = read('Sim');
+  const Não = read('Não');
+  return { Sim, Não, Outros: Math.max(0, (read('Total') || raw.length) - Sim - Não) };
+}
+
 // Votações nominais recentes da Câmara com o voto de todos os deputados (dado público) e, à parte,
 // o de quem a pessoa acompanha (byPol), para os cartões e os alertas.
 export async function loadComparison(politicians = [], limit = 8, onPartial = () => {}) {
@@ -57,16 +69,17 @@ export async function loadComparison(politicians = [], limit = 8, onPartial = ()
     try {
       const raw = await votesOf(v.id);
       if (!raw.length) return null;
+      const official = secretTally(raw, v.descricao || '');
       const votes = raw.map((x) => ({
         id: x.deputado_?.id,
         name: x.deputado_?.nome || 'Deputado(a)',
         party: x.deputado_?.siglaPartido || '',
         uf: x.deputado_?.siglaUf || '',
-        vote: x.tipoVoto,
+        vote: official ? 'Voto secreto' : x.tipoVoto,
       }));
       const byPol = {};
       for (const d of deputies) byPol[d.id] = votes.find((x) => x.id === d.camaraId)?.vote ?? null;
-      return { ...v, votes, tally: tallyOf(votes), byPol, category: getThematicCategory(v.descricao || '') };
+      return { ...v, votes, secret: !!official, tally: official || tallyOf(votes), byPol, category: getThematicCategory(v.descricao || '') };
     } catch {
       failed += 1;
       return null;

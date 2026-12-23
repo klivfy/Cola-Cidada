@@ -1,6 +1,7 @@
 // Cliente das APIs de Dados Abertos da Câmara dos Deputados e do Senado Federal (as mesmas do PWA).
 import type { DeputyProfile, DeputyResult, Proposition, SenatorResult } from './types';
 import { currentLegislature } from './legislature';
+import { ceapNet } from './provenance';
 import deputadosFile from '@/data/deputados.json';
 import senadoresFile from '@/data/senadores.json';
 
@@ -195,6 +196,7 @@ export interface Expense {
   docNumber?: string;
   date?: string;
   value: number;
+  signFixed?: boolean;
   receiptUrl?: string;
 }
 
@@ -208,7 +210,7 @@ export async function deputyExpenses(camaraId: number, limit = 30): Promise<Expe
     supplier: d.nomeFornecedor,
     docNumber: d.numDocumento,
     date: d.dataDocumento,
-    value: d.valorLiquido,
+    ...ceapNet(d.valorDocumento, d.valorLiquido),
     receiptUrl: d.urlDocumento,
   }));
 }

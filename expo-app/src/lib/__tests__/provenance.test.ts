@@ -1,6 +1,14 @@
-import { expenseSampleText, summarizeExpenses } from '../provenance';
+import { ceapNet, expenseSampleText, summarizeExpenses } from '../provenance';
 
 describe('procedência da cota parlamentar', () => {
+  it('líquido com sinal trocado volta a ser gasto e é avisado; estorno continua negativo', () => {
+    expect(ceapNet(2500, -2500)).toEqual({ value: 2500, signFixed: true });
+    expect(ceapNet(-100, -100)).toEqual({ value: -100, signFixed: false });
+    const s = summarizeExpenses([ceapNet(2500, -2500), ceapNet(2500, -2500)]);
+    expect(s.total).toBe(5000);
+    expect(expenseSampleText(s)).toContain('a Câmara publicou 2 deles com sinal negativo, lidos aqui como gasto');
+  });
+
   it('não converte valor ausente em zero e marca a amostra cheia como parcial', () => {
     const s = summarizeExpenses(
       [

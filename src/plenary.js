@@ -124,7 +124,7 @@ export async function deputyPlenaryStats(camaraId) {
     voted++;
     const o = orientationFor(hit.deputado_.siglaPartido, v.orient, blocs);
     if (o === 'Liberado') freed++;
-    else if (!o || !CLEAR.has(o)) unknown++;
+    else if (!o || !CLEAR.has(o) || !hit.tipoVoto) unknown++; // sem voto publicado (votação secreta) não há o que comparar
     else if (o === hit.tipoVoto) aligned++;
     else {
       diverged++;

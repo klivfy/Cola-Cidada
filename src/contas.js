@@ -318,10 +318,12 @@ export function federalBodies() {
   }));
   return [
     {
-      key: 'presidencia', name: 'Presidência da República (Governo Federal)', icon: 'account_balance',
-      ente: UNIAO, budget: true, orcamento: 'presidencia',
+      key: 'uniao', name: 'União (Governo Federal)', icon: 'account_balance',
+      ente: UNIAO, budget: true,
       portal: 'https://portaldatransparencia.gov.br/', portalLabel: 'Portal da Transparência',
     },
+    // Só o órgão: a União inteira fica no cartão de cima, para os dois totais não parecerem do mesmo órgão.
+    { key: 'presidencia', name: 'Presidência da República', icon: 'account_balance', ente: UNIAO, orcamento: 'presidencia' },
     {
       key: 'camara', name: 'Câmara dos Deputados', icon: 'how_to_vote',
       ente: UNIAO, poder: 'L', match: /^Câmara dos Deputados/i, orcamento: 'camara',

@@ -67,6 +67,18 @@ export function partyBreakdown(votes: CastVote[]): PartyRow[] {
   return [...map.values()].sort((a, b) => b.total - a.total || a.party.localeCompare(b.party, 'pt-BR'));
 }
 
+/**
+ * Votação secreta da Câmara: a lista traz quem participou com o voto em branco para todos, e o placar oficial só
+ * existe no texto ("Sim: 404; Não: 61; Abstenção: 1; Total: 466."). Devolve null quando a votação é aberta.
+ */
+export function secretTally(raw: { tipoVoto?: string | null }[], descricao = ''): Tally | null {
+  if (!raw.length || raw.some((x) => x.tipoVoto)) return null;
+  const read = (label: string) => Number(descricao.match(new RegExp(`${label}:\\s*(\\d+)`))?.[1] ?? 0);
+  const Sim = read('Sim');
+  const Não = read('Não');
+  return { Sim, Não, Outros: Math.max(0, (read('Total') || raw.length) - Sim - Não) };
+}
+
 export async function loadCamaraComparison(politicians: Politician[] = [], limit = 8): Promise<CamaraVoting[]> {
   const deputies = politicians.filter((p) => p.camaraId);
   // só votações nominais do Plenário: as simbólicas não têm lista de votos
@@ -75,12 +87,13 @@ export async function loadCamaraComparison(politicians: Politician[] = [], limit
     try {
       const raw = await votesOf(v.id);
       if (!raw.length) return null;
+      const official = secretTally(raw, v.descricao || '');
       const votes: CastVote[] = raw.map((x: any) => ({
         id: x.deputado_?.id,
         name: x.deputado_?.nome || 'Deputado(a)',
         party: x.deputado_?.siglaPartido || '',
         uf: x.deputado_?.siglaUf || '',
-        vote: x.tipoVoto,
+        vote: official ? 'Voto secreto' : x.tipoVoto,
       }));
       const byPol: Record<string, string | null> = {};
       for (const d of deputies) byPol[d.id] = votes.find((x) => x.id === d.camaraId)?.vote ?? null;
@@ -90,7 +103,8 @@ export async function loadCamaraComparison(politicians: Politician[] = [], limit
         data: v.data,
         siglaOrgao: v.siglaOrgao || 'Câmara',
         approved: v.aprovacao === 1,
-        tally: tallyOf(votes),
+        secret: !!official,
+        tally: official ?? tallyOf(votes),
         votes,
         byPol,
         category: thematicCategory(v.descricao || ''),
@@ -164,6 +178,7 @@ export interface Confrontation {
 export function confront(rows: CamaraVoting[], aId: number, bId: number): Confrontation {
   const items: Confrontation['items'] = [];
   for (const r of rows) {
+    if (r.secret) continue; // ninguém sabe se os votos foram iguais
     const voteA = r.votes.find((x) => x.id === aId)?.vote;
     const voteB = r.votes.find((x) => x.id === bId)?.vote;
     if (!voteA || !voteB) continue;

@@ -51,16 +51,11 @@ export async function searchAll(query, { uf = '' } = {}) {
     'Senado Federal'
   );
 
-  const units = uf ? FEDERATION_UNITS.filter((u) => u.uf === uf) : FEDERATION_UNITS;
-  await Promise.all(
-    units.map(async (u) => {
-      try {
-        push(await allStateDeputies(u.uf), 'Deputado estadual', 'TSE');
-      } catch {
-        // Uma UF que falha não derruba o restante da busca.
-      }
-    })
-  );
+  // A UF do domicílio vem primeiro no resultado; as outras são sempre consultadas.
+  const units = [...FEDERATION_UNITS].sort((a, b) => (b.uf === uf) - (a.uf === uf));
+  // Uma UF que falha não derruba o restante da busca.
+  const states = await Promise.all(units.map((u) => allStateDeputies(u.uf).catch(() => [])));
+  for (const rows of states) push(rows, 'Deputado estadual', 'TSE');
 
   await Promise.all(
     COURT_SECTIONS.map(async (court) => {

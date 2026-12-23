@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarizeExpenses, expenseSampleText, periodLabel, voteSampleText } from '../../src/provenance.js';
+import { ceapNet, summarizeExpenses, expenseSampleText, periodLabel, voteSampleText } from '../../src/provenance.js';
 
 test('soma da amostra CEAP não converte valor ausente em zero e conta à parte', () => {
   const s = summarizeExpenses(
@@ -62,4 +62,19 @@ test('lista de votações abaixo do limite declara o período e a consulta', () 
 test('período sem datas é declarado, não omitido', () => {
   assert.equal(periodLabel({ from: null, to: null }), 'período não informado pela fonte');
   assert.equal(periodLabel({ from: '2027-01-05', to: '2027-01-05' }), 'em 05/01/2027');
+});
+
+test('CEAP: líquido com sinal trocado volta a ser gasto e é avisado; estorno continua negativo', () => {
+  assert.deepEqual(ceapNet(2500, -2500), { value: 2500, signFixed: true });
+  assert.deepEqual(ceapNet(100, -80), { value: 80, signFixed: true }, 'com glosa');
+  assert.deepEqual(ceapNet(-3044.05, -3044.05), { value: -3044.05, signFixed: false });
+  assert.deepEqual(ceapNet(906, 906), { value: 906, signFixed: false });
+  assert.equal(ceapNet(10, undefined).value, undefined);
+  const s = summarizeExpenses([
+    { ...ceapNet(2500, -2500), type: 'Aluguel', date: '2026-01-02' },
+    { ...ceapNet(906, 906), type: 'Passagem', date: '2026-01-03' },
+  ]);
+  assert.equal(s.total, 3406);
+  assert.equal(s.categories[0][0], 'Aluguel');
+  assert.match(expenseSampleText(s), /a Câmara publicou 1 deles com sinal negativo, lido aqui como gasto/);
 });
