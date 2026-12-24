@@ -74,7 +74,7 @@ const routes = {
   perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
   'minha-regiao': { label: 'Minha região', parent: 'perfil', nav: false },
   cookies: { label: 'Política de Cookies', parent: 'perfil', nav: false },
-  busca: { icon: 'explore', label: 'Busca geral', short: 'Busca' },
+  busca: { icon: 'search', label: 'Busca geral', short: 'Busca' },
   agenda: { label: 'Agenda legislativa', parent: 'inicio', nav: false },
   contratos: { label: 'Contratos', parent: 'painel', nav: false },
   pessoa: { label: 'Ficha', parent: 'painel', nav: false },
@@ -108,9 +108,6 @@ function shell() {
           </a>
         </div>
 
-        <a class="btn ghost header-following" href="#/busca">
-          <span class="mi" aria-hidden="true">explore</span>Busca
-        </a>
         <a class="btn ghost header-following" href="#/meus-politicos">
           <span class="mi" aria-hidden="true">bookmark_added</span>Quem acompanho
         </a>

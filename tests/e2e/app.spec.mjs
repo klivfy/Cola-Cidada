@@ -991,6 +991,8 @@ test.describe('fluxos', () => {
     await page.locator('#senado-list details.vote-details summary').click();
     await expect(page.locator('#senado-list .vote-list li')).toHaveCount(1);
     await page.locator('#job-tabs [data-job=confronto]').click();
+    // a casa escolhida nas votações (Senado, acima) vale também no confronto
+    await page.locator('#house-tabs [data-house=camara]').click();
     await page.locator('#sel-pol-a').selectOption('1');
     await page.locator('#sel-pol-b').selectOption('3');
     await expect(page.locator('#camara-sample')).toContainText('1 votação nominal no período consultado, em 01/09/2026');

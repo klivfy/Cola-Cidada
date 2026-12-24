@@ -279,13 +279,14 @@ test.describe('leitor de tela e teclado', () => {
   });
 });
 
-test('títulos não pulam nível: card do político é h2 na lista e h3 dentro de seção no Início', async ({ page }) => {
+test('títulos não pulam nível: card do político é h2 na lista, e o Resumo não pula nível', async ({ page }) => {
   await seed(page);
   await go(page, 'meus-politicos');
   await expect(page.locator('.pol-card h2')).toHaveCount(3);
   await go(page, 'inicio');
-  await expect(page.locator('.pol-card h3').first()).toBeVisible();
-  await expect(page.locator('.pol-card h2')).toHaveCount(0);
+  await expect(page.locator('#politicians-container li')).toHaveCount(3);
+  const levels = await page.locator('#view :is(h1, h2, h3, h4)').evaluateAll((els) => els.map((h) => Number(h.tagName[1])));
+  expect(levels.every((l, i) => i === 0 || l - levels[i - 1] <= 1), levels.join(' ')).toBe(true);
 });
 
 test('reflow em 320px: nenhuma tela rola na horizontal (WCAG 1.4.10)', async ({ page }) => {

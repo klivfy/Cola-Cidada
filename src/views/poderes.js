@@ -5,6 +5,7 @@ import { FEDERATION_UNITS, loadPoderes, loadOrcamentoEntes, loadJusticaNumeros }
 import { SICONFI_URL } from '../contas.js';
 import { POWERS, FUNCTIONS, STATE_LIMITS, status, kindLabel, entesOfState, rankStates, rankFunction, functionRows, periodoRgf, mesmoPeriodo } from '../poderes.js';
 import { esc, fmtDate, skeleton, tablist, $ } from '../ui.js';
+import { openGlossaryModal } from '../glossary.js';
 import { siglaTJ, tribunalPorSigla, indicadores, rotuloBase } from '../justica-numeros.js';
 import { PODERES_ORC, entesOrcamentoDaUf, competenciaEntes, fracaoDoAnoEntes, resumoPoder, pctTexto, dataBr, composicaoPago, serieDoEnte, rankEstadosOrc } from '../orcamento.js';
 
@@ -304,6 +305,7 @@ export async function render(root) {
         <h1>Gastos por Poder</h1>
         <p>Quanto cada Poder gasta com pessoal e quanto do limite já usou?</p>
       </div>
+      <button type="button" class="btn ghost sm" id="poderes-glossary"><span class="mi" aria-hidden="true">menu_book</span>Glossário</button>
     </header>
     <div class="tabs painel-tabs" id="poderes-tabs" aria-label="Formas de ver">
       <button class="${view.tab === 'estado' ? 'on' : ''}" data-tab="estado"><span class="mi u-fs-18" aria-hidden="true">map</span>Por estado e cidades</button>
@@ -311,6 +313,7 @@ export async function render(root) {
       <button class="${view.tab === 'comparar' ? 'on' : ''}" data-tab="comparar"><span class="mi u-fs-18" aria-hidden="true">leaderboard</span>Comparar estados</button>
     </div>
     <section id="poderes-panel" class="stack u-gap-14"></section>`;
+  $('#poderes-glossary', root).onclick = () => openGlossaryModal({ accounts: true });
   const tabs = $('#poderes-tabs', root);
   const panel = $('#poderes-panel', root);
   tablist(tabs, () => panel);

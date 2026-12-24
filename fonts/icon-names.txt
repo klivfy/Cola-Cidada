@@ -28,7 +28,6 @@ download
 edit_location_alt
 error
 event
-explore
 feed
 flag
 gavel
@@ -60,6 +59,7 @@ psychology
 public_off
 radar
 receipt_long
+search
 security
 send
 share
