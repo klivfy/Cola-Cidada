@@ -594,6 +594,13 @@ h3 {
   font-size: var(--fs-xs);
 }
 
+/* No escuro, o primário é claro: a marca usa o mesmo tom fundo do cabeçalho do celular. */
+[data-theme='dark'] .side-brand {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+[data-theme='dark'] .side-brand small { color: inherit; }
+
 .nav {
   display: flex;
   flex-direction: column;
@@ -953,43 +960,6 @@ dl dd > b {
 .card.tonal-low {
   background: var(--md-sys-color-surface-container);
   border: none;
-}
-
-.card.highlight {
-  box-shadow: inset 4px 0 0 var(--md-sys-color-primary);
-}
-
-/* Hero Alert — tom de superfície, sem moldura */
-.alert-card-hero {
-  background: var(--md-sys-color-tertiary-container);
-  border: none;
-  color: var(--md-sys-color-on-tertiary-container);
-  border-radius: var(--md-sys-shape-corner-large);
-  padding: 1.375rem;
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 4px 0 0 var(--md-sys-color-tertiary);
-}
-
-.alert-card-hero h3 {
-  font-size: var(--fs-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.alert-card-hero .alert-title {
-  font-size: var(--fs-lg);
-  margin: 0.375rem 0 0.25rem;
-  color: var(--md-sys-color-on-surface);
-}
-
-.alert-card-hero p {
-  font-size: var(--fs-xs);
-  line-height: 1.5;
-  color: var(--md-sys-color-on-surface-variant);
 }
 
 /* ==========================================================================
@@ -1411,9 +1381,10 @@ a.chip {
   color: var(--md-sys-color-on-primary-container);
 }
 
+/* Neutro forte: o vermelho de erro sugeria que votar “Não” é ruim. */
 .vote.nao {
-  background: var(--md-sys-color-error-container);
-  color: var(--md-sys-color-on-error-container);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
 }
 
 .vote.abstencao {
@@ -1473,7 +1444,7 @@ a.chip {
 }
 
 .quorum-bar .nao-part {
-  background: var(--md-sys-color-error);
+  background: var(--md-sys-color-on-surface-variant);
 }
 
 .quorum-bar .abs-part {
@@ -1554,6 +1525,9 @@ a.chip {
 .between {
   justify-content: space-between;
 }
+/* Rótulo por extenso à esquerda (quebra em linhas) e cifra inteira à direita. */
+.figure-row { flex-wrap: nowrap; }
+.figure-row > :last-child { flex-shrink: 0; white-space: nowrap; }
 
 .muted {
   color: var(--md-sys-color-on-surface-variant);

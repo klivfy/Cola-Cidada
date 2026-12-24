@@ -68,3 +68,11 @@ test('votação da Câmara leva o projeto e a ementa; sem eles, fica o texto ofi
   assert.equal(votingLabel({ descricao, matter: null }), descricao);
   assert.equal(votingLabel({}), 'Votação nominal no Plenário');
 });
+
+test('clip corta no fim de uma palavra e só quando precisa', async () => {
+  const { clip } = await import('../../src/votes.js');
+  assert.equal(clip('Altera a lei', 20), 'Altera a lei');
+  assert.equal(clip('Altera a lei, de 2011', 14), 'Altera a lei…');
+  assert.equal(clip('processos administrativos', 12), 'processos…');
+  assert.equal(clip(null, 10), '');
+});

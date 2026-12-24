@@ -232,7 +232,7 @@ function cityEmendasHtml(em) {
         <div><dt>Emendas</dt><dd>${em.emendas}</dd></div>
       </dl>
       <span class="xs muted u-fw-700">Origem: quem mais enviou</span>
-      <ul class="stack u-gap-6">${em.autores.map((a) => `<li class="row between sm u-bg-s2 u-p-6-12 u-br-r-sm"><span class="muted truncate u-maxw-240">${esc(a.nome)}</span><b>${compactBrl.format(a.valor)}</b></li>`).join('')}</ul>
+      <ul class="stack u-gap-6">${em.autores.map((a) => `<li class="row between figure-row sm u-bg-s2 u-p-6-12 u-br-r-sm"><span class="muted">${esc(a.nome)}</span><b>${compactBrl.format(a.valor)}</b></li>`).join('')}</ul>
       <p class="xs muted">Fonte: Portal da Transparência (CGU), resumo de ${fmtDate(em.geradoEm)}.</p>
     </div>`;
 }
@@ -247,7 +247,7 @@ function emendasHtml(e) {
   const list = (items, label) =>
     items.length
       ? `<section class="card soft stack u-gap-8 u-p-14"><h3 class="sm u-fw-700">${label}</h3>
-        <ul class="stack u-gap-6">${items.map((i) => `<li class="row between sm u-bg-s2 u-p-6-12 u-br-r-sm"><span class="muted truncate u-maxw-240">${esc(i.nome)}${i.uf ? ` (${esc(i.uf)})` : ''}</span><b>${brl(i.valor)}</b></li>`).join('')}</ul></section>`
+        <ul class="stack u-gap-6">${items.map((i) => `<li class="row between figure-row sm u-bg-s2 u-p-6-12 u-br-r-sm"><span class="muted">${esc(i.nome)}${i.uf ? ` (${esc(i.uf)})` : ''}</span><b>${brl(i.valor)}</b></li>`).join('')}</ul></section>`
       : '';
   return `
     <div class="row between">
@@ -287,7 +287,7 @@ function ceapsHtml(c) {
           <div class="row between"><h3 class="sm u-fw-700" id="ceaps-${y}">${esc(y)}${Number(y) === Number(c.geradoEm.slice(0, 4)) ? ' (até a data do resumo)' : ''}</h3><b class="u-fs-18 u-c-primary">${brl(a.total)}</b></div>
           <span class="sm muted u-fw-700">Principais tipos de despesa:</span>
           <ul class="stack u-gap-6">${a.tipos
-            .map((t) => `<li class="row between sm u-bg-s2 u-p-6-12 u-br-r-sm"><span class="muted truncate u-maxw-240">${esc(t.tipo)}</span><b>${brl(t.valor)}</b></li>`)
+            .map((t) => `<li class="row between figure-row sm u-bg-s2 u-p-6-12 u-br-r-sm"><span class="muted">${esc(t.tipo)}</span><b>${brl(t.valor)}</b></li>`)
             .join('')}</ul>
         </section>`;
       })
@@ -361,8 +361,8 @@ function expenseCard(ex) {
         <span class="sm u-fw-600">${esc(ex.supplier || 'Fornecedor')}</span>
         <b class="u-c-text">${typeof ex.value === 'number' ? brl(ex.value) : 'valor não informado'}</b>
       </div>
-      <div class="row between xs muted">
-        <span class="truncate u-maxw-260">${esc(ex.type)}</span>
+      <div class="row between figure-row xs muted">
+        <span>${esc(ex.type)}</span>
         <span>${fmtDate(ex.date)}</span>
       </div>
       ${
@@ -773,8 +773,8 @@ export async function openPoliticianDetails(p) {
                 ${topCategories
                   .map(
                     ([cat, val]) => `
-                  <div class="row between sm u-bg-s2 u-p-6-12 u-br-r-sm">
-                    <span class="muted truncate u-maxw-240">${esc(cat)}</span>
+                  <div class="row between figure-row sm u-bg-s2 u-p-6-12 u-br-r-sm">
+                    <span class="muted">${esc(cat)}</span>
                     <b>${brl(val)}</b>
                   </div>`
                   )
@@ -1095,7 +1095,6 @@ export function bindPoliticianActions(root) {
           title: 'Consulta de mandato',
           highlight: `${p.rosterMissing ? 'Fora da lista oficial atual' : 'Mandato em exercício'} • ${partyOrBirth(p) || p.uf || 'UF não informada'}`,
           badge: APP_NAME.toUpperCase(),
-          badgeColor: '#176b3a',
           detailText: p.rosterMissing ? 'Esta pessoa não aparece na lista oficial consultada pelo app.' : `Término previsto: ${m.end}`,
         });
       }
@@ -1108,7 +1107,7 @@ export function render(root) {
   root.innerHTML = `
     <div class="top">
       <div>
-        <p><a href="#/inicio">Voltar ao resumo</a></p>
+        <a class="poderes-back row sm" href="#/inicio"><span class="mi" aria-hidden="true">arrow_back</span>Voltar ao Resumo</a>
         <h1>Quem acompanho</h1>
         <p>Sua lista fica só neste aparelho.</p>
       </div>

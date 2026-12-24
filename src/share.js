@@ -3,7 +3,7 @@ import { modal, esc, toast, brl, fmtDate, photoUrl } from './ui.js';
 import { partyOrBirth } from './simbolos.js';
 import { APP_NAME, FILE_SLUG } from './brand.js';
 
-export async function createCardImage({ politician, title, highlight, badge, badgeColor = '#176b3a', detailText }) {
+export async function createCardImage({ politician, title, highlight, badge, badgeColor = '#0a4560', detailText }) {
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1080;
@@ -24,7 +24,7 @@ export async function createCardImage({ politician, title, highlight, badge, bad
   const brandMark = APP_NAME.toUpperCase();
 
   // 3. Cabeçalho Marca Cívica
-  ctx.fillStyle = '#176b3a';
+  ctx.fillStyle = '#0a4560';
   let brandSize = 30;
   ctx.font = `bold ${brandSize}px ${typeface}`;
   while (ctx.measureText(brandMark).width > 900 && brandSize > 18) {
@@ -35,7 +35,7 @@ export async function createCardImage({ politician, title, highlight, badge, bad
 
   ctx.fillStyle = '#465149';
   ctx.font = `600 24px ${typeface}`;
-  ctx.fillText('CONSULTA A DADOS ABERTOS · MANDATO EM EXERCÍCIO', 90, 170);
+  ctx.fillText('CONSULTA A DADOS ABERTOS', 90, 170);
 
   ctx.fillStyle = '#c5cec6';
   ctx.fillRect(90, 200, 900, 2);
@@ -63,7 +63,7 @@ export async function createCardImage({ politician, title, highlight, badge, bad
         ctx.drawImage(img, 95, 235, 150, 150);
         ctx.restore();
 
-        ctx.strokeStyle = '#2b8050';
+        ctx.strokeStyle = '#0a4560';
         ctx.lineWidth = 6;
         ctx.beginPath();
         ctx.arc(170, 310, 77, 0, Math.PI * 2);

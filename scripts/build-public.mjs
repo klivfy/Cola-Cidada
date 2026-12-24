@@ -11,6 +11,7 @@ const rootFiles = [
   'manifest.webmanifest',
   'icon.svg',
   'apple-touch-icon.png',
+  'og.png',
   '_headers',
   'ads.txt',
   'fonts/OFL-Public-Sans.txt',
@@ -65,6 +66,8 @@ function applyBrandToHtml(html) {
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${pageTitle}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${description}">`)
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${origin}/">`)
+    .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${origin}/og.png">`)
+    .replace(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${APP_NAME}: consulte mandatos com dados oficiais">`)
     .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${pageTitle}">`)
     .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${description}">`);
 }

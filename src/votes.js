@@ -58,6 +58,12 @@ export function secretTally(raw, descricao = '') {
   return { Sim, Não, Outros: Math.max(0, (read('Total') || raw.length) - Sim - Não) };
 }
 
+/** Corta um texto longo no fim de uma palavra, com reticências. */
+export function clip(text, max) {
+  const s = String(text || '').trim();
+  return s.length <= max ? s : `${s.slice(0, max + 1).replace(/[\s,;:.]*\s\S*$/, '')}…`;
+}
+
 /** Texto curto de uma votação da Câmara: o projeto, quando conhecido, e o que o Plenário decidiu sobre ele. */
 export function votingLabel(v) {
   const decided = v.descricao || 'Votação nominal no Plenário';

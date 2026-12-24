@@ -1,13 +1,14 @@
 // Painel público: todos os cargos abertos para consulta, sem cadastro. Acompanhar alguém é opcional
 // e só acontece dentro do perfil, depois de a pessoa ver os dados.
 import { store } from '../store.js';
-import { FEDERATION_UNITS, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs, loadOrcamentoUniao, loadJusticaNumeros } from '../api.js';
+import { FEDERATION_UNITS, congressListDate, loadStf, loadCourt, loadExecutive, loadCidades, loadCnpjs, loadOrcamentoUniao, loadJusticaNumeros } from '../api.js';
 import { SECTION_GROUPS, SECTIONS, loadSection, placeOf, matches, matchesVice } from '../directory.js';
 import { budgetSummary, debtSummary, personnelSpending, federalBodies, stateBodies, recentContracts, clearAccountsCache, SICONFI_URL } from '../contas.js';
 import { announce, esc, avatar, partyChip, ROLES, skeleton, reveal, tablist, brl, $ } from '../ui.js';
 import { creditsHtml } from '../creditos.js';
 import { savedViewsHtml, bindSavedViews } from '../saved-views.js';
 import { safeUrl } from '../urls.js';
+import { openGlossaryModal } from '../glossary.js';
 import { COURT_SECTIONS } from '../judiciario.js';
 import { orcamentoDe, resumoOrcamento, pctTexto, dataBr } from '../orcamento.js';
 import { SIGLA_FEDERAL, tribunalPorSigla, indicadores, rotuloBase } from '../justica-numeros.js';
@@ -256,7 +257,7 @@ function orcamentoHtml(b, dados, jn) {
     ${total}
     ${outras}
     <p class="xs muted">Fonte: <a href="${esc(safeUrl(dados.fonte?.url) || '')}" target="_blank" rel="noopener noreferrer">${esc(dados.fonte?.nome || 'SIOP')}<span class="sr-only"> (abre em nova aba)</span></a>.
-    Valores ${esc(r.competencia)}; resumo gerado em ${esc(dataBr(dados.geradoEm))}.</p>
+    Valores: ${esc(r.competencia)}; resumo gerado em ${esc(dataBr(dados.geradoEm))}.</p>
     <p class="xs muted">${esc(dados.fonte?.cobertura || '')} ${(dados.fonte?.limitacoes || []).map(esc).join(' ')}</p>
     ${justicaHtml(b, jn)}
   </div>`;
@@ -284,7 +285,7 @@ function debtHtml(debt, debtFailed) {
     <dl class="painel-figures">${serie}</dl>
     ${flowHtml('De onde vem a dívida', 'Composição do estoque no quadrimestre. A soma destas linhas não precisa fechar a dívida consolidada: o relatório traz outras parcelas.', debt.composicao)}
     <dl class="painel-figures">
-      <div><dt>${esc(debt.pctLabel || 'Dívida líquida sobre a receita corrente líquida')}</dt><dd><b>${pct(debt.pctRcl)}</b></dd></div>
+      <div><dt>Dívida líquida em relação à receita de 12 meses</dt><dd><b>${pct(debt.pctRcl)}</b></dd></div>
       ${debt.limite != null ? `<div><dt>Limite da resolução do Senado</dt><dd><b>${money(debt.limite)}</b></dd></div>` : ''}
     </dl>
     <p class="xs muted">Dívida líquida desconta caixa e haveres. Se ela cai e a dívida consolidada sobe, o caixa cresceu mais que a dívida. Valor negativo quer dizer caixa e haveres maiores que a dívida consolidada. O limite, quando o relatório o traz, está em reais.</p>
@@ -691,6 +692,8 @@ async function renderPanel(panel) {
         camara: 'Dados abertos da Câmara dos Deputados',
         senado: 'Dados abertos do Senado Federal',
       }[section.key];
+      const day = ['camara', 'senado'].includes(section.key) && fmtDay(await congressListDate(section.key));
+      if (day) source += ` · lista de ${day}`;
     }
   } catch {
     count.textContent = '';
@@ -751,14 +754,15 @@ async function renderBodies(results, count, ufSel) {
   const hasCities = cidades.some((c) => c.uf === view.uf && c.kind === 'polo');
   count.textContent = `${bodies.length} órgãos: federais, de ${uf?.name || view.uf}${hasCities ? ', da capital e das duas maiores cidades do estado' : ''}`;
   reveal(results, `
-    <a class="btn outlined sm" href="#/poderes"><span class="mi u-fs-18" aria-hidden="true">balance</span>Ver gastos por Poder</a>
-    <p class="sm muted">Executivo, Legislativo e Judiciário · Tesouro Nacional</p>
-    <p class="row"><a class="btn outlined sm" href="#/poderes">Gastos por Poder</a> <a class="btn outlined sm" href="#/contratos">Contratos da prefeitura</a> <a class="btn outlined sm" href="#/busca">Busca geral</a></p>
+    <p class="row"><a class="btn outlined sm" href="#/poderes"><span class="mi u-fs-18" aria-hidden="true">balance</span>Ver gastos por Poder</a>
+    <a class="btn outlined sm" href="#/contratos">Contratos da prefeitura</a> <a class="btn outlined sm" href="#/busca">Busca geral</a>
+    <button type="button" class="btn ghost sm" id="contas-glossary"><span class="mi u-fs-18" aria-hidden="true">menu_book</span>Glossário</button></p>
     <ul class="painel-grid painel-bodies" aria-label="Órgãos e contas">${bodies.map(bodyCard).join('')}</ul>
     <p class="xs muted">As contas vêm dos relatórios que a União, os estados e os municípios entregam ao Tesouro Nacional por exigência da
     Lei de Responsabilidade Fiscal (RREO e RGF). O orçamento dos órgãos federais vem do SIOP, da Secretaria de Orçamento Federal.
     Valores acumulados no período indicado em cada órgão.</p>`);
 
+  $('#contas-glossary', results).onclick = () => openGlossaryModal({ accounts: true });
   results.querySelectorAll('[data-contracts]').forEach((btn) => {
     btn.onclick = async () => {
       const b = bodies[Number(btn.dataset.contracts)];

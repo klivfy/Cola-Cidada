@@ -1,7 +1,7 @@
 import { store } from '../store.js';
-import { loadComparison, loadSenateComparison, voteDisplay, votingLabel } from '../votes.js';
-import { announce, esc, fmtDate, $, skeleton, reveal } from '../ui.js';
-import { politicianCard, bindPoliticianActions } from './politicos.js';
+import { clip, loadComparison, loadSenateComparison, voteDisplay, votingLabel } from '../votes.js';
+import { announce, avatar, esc, fmtDate, partyChip, ROLES, $, skeleton, reveal } from '../ui.js';
+import { bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
 import { upcomingAgenda, clearLiveCache, isLiveAborted } from '../api.js';
 import { safeUrl } from '../urls.js';
@@ -32,6 +32,15 @@ function sinceHtml(state, feedEvents = []) {
   </section>`;
 }
 
+// Os cartões completos ficam em "Quem acompanho"; aqui basta reconhecer a pessoa e abrir a ficha.
+function personRow(p) {
+  const role = [ROLES[p.roleKey]?.label, p.uf].filter(Boolean).join(' · ');
+  return `<li class="region-person">
+    <span class="row u-gap-10">${avatar(p, 'sm')}<span class="stack u-gap-2"><b>${esc(p.name)}</b>${partyChip(p) || ''}<span class="sm muted">${esc(role)}</span>${p.rosterMissing ? '<span class="chip gold xs">Fora da lista oficial atual</span>' : ''}</span></span>
+    <button type="button" class="btn outlined sm" data-details="${esc(p.id)}">Ver ficha<span class="sr-only"> de ${esc(p.name)}</span></button>
+  </li>`;
+}
+
 export async function render(root) {
   const { politicians } = store.get();
   const deputies = politicians.filter((p) => p.camaraId);
@@ -60,7 +69,7 @@ export async function render(root) {
     return;
   }
 
-  // Uma coluna: quem acompanha → atividade → agenda (anexo). Sem dashboard de três colunas.
+  // Uma coluna: atividade → quem acompanha (linha compacta) → agenda (anexo). Sem dashboard de três colunas.
   root.innerHTML = `
     <div class="top resumo-header">
       <div>
@@ -69,26 +78,12 @@ export async function render(root) {
       </div>
       <div class="row page-actions">
         <button class="btn primary" id="btn-refresh"><span class="mi" aria-hidden="true">sync</span>Atualizar atividade</button>
-        <a class="btn outlined" href="#/meus-politicos"><span class="mi" aria-hidden="true">bookmark_added</span>Quem acompanho</a>
         <a class="btn outlined" href="#/agenda"><span class="mi" aria-hidden="true">calendar_month</span>Agenda</a>
       </div>
     </div>
 
     <div class="stack u-gap-24 resumo-narrative u-maxw-680">
       ${sinceHtml(store.get())}
-      <section class="stack u-gap-12" aria-labelledby="pol-list-title">
-        <div class="row between">
-          <h2 id="pol-list-title" class="h2">Quem você acompanha</h2>
-          <span class="chip green">${politicians.length}</span>
-        </div>
-        <div class="stack" id="politicians-container">
-          ${politicians.map((p) => politicianCard(p)).join('')}
-        </div>
-        <a class="btn outlined sm u-align-self-flex-start" href="#/painel">
-          <span class="mi" aria-hidden="true">account_balance</span>Ver mais no Painel
-        </a>
-      </section>
-
       <section class="stack u-gap-12" aria-labelledby="feed-title">
         <div>
           <h2 id="feed-title" class="h2">Atividade recente</h2>
@@ -101,6 +96,14 @@ export async function render(root) {
               : '<div class="card empty"><p class="muted">Acompanhe deputados ou senadores, pelo perfil deles no Painel Público, para ver aqui as votações recentes do Congresso.</p></div>'
           }
         </div>
+      </section>
+
+      <section class="stack u-gap-12" aria-labelledby="pol-list-title">
+        <h2 id="pol-list-title" class="h2">Quem você acompanha (${politicians.length})</h2>
+        <ul class="u-list-none u-p-0" id="politicians-container">${politicians.map(personRow).join('')}</ul>
+        <a class="btn outlined sm u-align-self-flex-start" href="#/meus-politicos">
+          <span class="mi" aria-hidden="true">bookmark_added</span>Gerenciar a lista
+        </a>
       </section>
 
       <section class="stack u-gap-12" aria-labelledby="agenda-title">
@@ -173,7 +176,7 @@ export async function render(root) {
           type: 'senado',
           badge: 'Senado Federal',
           date: v.date,
-          title: `${v.matter}: ${v.summary.slice(0, 110)}`,
+          title: `${v.matter}: ${clip(v.summary, 140)}`,
           votesHtml: senators
             .map((s) => {
               const shown = voteDisplay(v.bySenator[s.id]);
@@ -224,7 +227,7 @@ export async function render(root) {
               <h3 class="u-fs-14 u-fw-600 u-lh-1_4">${esc(it.title)}</h3>
               ${it.summary ? `<p class="sm muted">${esc(it.summary)}</p>` : ''}
               <div class="stack u-gap-6">
-                <span class="xs muted u-fw-700 u-tt-uppercase">Como votaram quem você acompanha</span>
+                <span class="xs muted u-fw-700 u-tt-uppercase">Como votou quem você acompanha</span>
                 <div class="row u-gap-8">
                   ${it.votesHtml}
                 </div>

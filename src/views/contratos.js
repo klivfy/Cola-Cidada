@@ -7,6 +7,7 @@ import { downloadText, toCsv } from '../export-csv.js';
 export async function render(root) {
   root.innerHTML = `
     <div class="top"><div>
+      <a class="poderes-back row sm" href="#/painel"><span class="mi" aria-hidden="true">arrow_back</span>Voltar ao Painel › Contas</a>
       <h1>Contratos da prefeitura</h1>
       <p>Consulta ao PNCP pelo CNPJ da prefeitura. A amostra não é o universo de todos os contratos do município.</p>
     </div></div>
@@ -33,8 +34,9 @@ export async function render(root) {
     cidades = cat.cidades || [];
     cnpjs = codes;
     const home = store.get().domicile;
-    select.innerHTML = cidades
-      .map((c) => `<option value="${esc(c.ibge)}" ${home?.city === c.nome ? 'selected' : ''}>${esc(c.nome)} · ${esc(c.uf)}</option>`)
+    // Sem domicílio coberto, ninguém escolhe pela pessoa: a primeira opção é vazia.
+    select.innerHTML = '<option value="">Escolha o município</option>' + cidades
+      .map((c) => `<option value="${esc(c.ibge)}" ${home?.city === c.nome && home?.state === c.uf ? 'selected' : ''}>${esc(c.nome)} · ${esc(c.uf)}</option>`)
       .join('');
   } catch {
     select.innerHTML = '<option value="">Não foi possível carregar os municípios</option>';
@@ -53,7 +55,13 @@ export async function render(root) {
     const city = cidades.find((c) => String(c.ibge) === select.value);
     const cnpj = city && (cnpjs[city.ibge] || cnpjs[String(city.ibge)]);
     list.innerHTML = '';
-    if (!city || !cnpj) {
+    root.dataset.csv = '[]';
+    if (!city) {
+      status.textContent = 'Escolha um município para consultar.';
+      select.focus();
+      return;
+    }
+    if (!cnpj) {
       status.textContent = 'Este município não tem CNPJ de prefeitura no cadastro do app.';
       return;
     }
