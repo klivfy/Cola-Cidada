@@ -1,6 +1,7 @@
 import { money, type Contract } from './contas';
 import type { SenatorVote } from './api';
 import type { CamaraVoting, Politician, Proposition, SavedItem } from './types';
+import { votingLabel } from './votes';
 
 /** Mesmo id e formato da web, para o registro atravessar o backup. */
 export function contractRecord(c: Contract): SavedItem | null {
@@ -21,7 +22,7 @@ export function camaraVoteRecord(v: CamaraVoting): SavedItem | null {
   return {
     id: `camara-voto:${v.id}`,
     kind: 'votacao',
-    title: v.descricao || 'Votação nominal no Plenário',
+    title: votingLabel(v),
     url: null,
     source: 'Câmara dos Deputados',
   };

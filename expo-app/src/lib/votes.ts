@@ -1,6 +1,6 @@
 // Votações nominais abertas: o voto de todos os parlamentares (dado público) e, à parte, o de quem a pessoa acompanha.
 // Lógica do PWA (src/votes.js).
-import { recentNominalVotings, senateNominalVotings, senateWindow, votesOf } from './api';
+import { recentNominalVotings, senateNominalVotings, senateWindow, votesOf, votingMatter } from './api';
 import type { CamaraVoting, CastVote, Category, Politician, SenateVoting } from './types';
 
 const RULES: [Category, string[]][] = [
@@ -79,13 +79,19 @@ export function secretTally(raw: { tipoVoto?: string | null }[], descricao = '')
   return { Sim, Não, Outros: Math.max(0, (read('Total') || raw.length) - Sim - Não) };
 }
 
+/** Texto curto de uma votação: o projeto, quando conhecido, e o que o Plenário decidiu sobre ele. */
+export function votingLabel(v: Pick<CamaraVoting, 'descricao' | 'matter'>): string {
+  const decided = v.descricao || 'Votação nominal no Plenário';
+  return v.matter?.code ? `${v.matter.code}: ${decided}` : decided;
+}
+
 export async function loadCamaraComparison(politicians: Politician[] = [], limit = 8): Promise<CamaraVoting[]> {
   const deputies = politicians.filter((p) => p.camaraId);
   // só votações nominais do Plenário: as simbólicas não têm lista de votos
   const votings = await recentNominalVotings(limit + 4);
   const results = await mapLimit(votings, 3, async (v): Promise<CamaraVoting | null> => {
     try {
-      const raw = await votesOf(v.id);
+      const [raw, matter] = await Promise.all([votesOf(v.id), votingMatter(v.id)]);
       if (!raw.length) return null;
       const official = secretTally(raw, v.descricao || '');
       const votes: CastVote[] = raw.map((x: any) => ({
@@ -99,6 +105,7 @@ export async function loadCamaraComparison(politicians: Politician[] = [], limit
       for (const d of deputies) byPol[d.id] = votes.find((x) => x.id === d.camaraId)?.vote ?? null;
       return {
         id: String(v.id),
+        matter,
         descricao: v.descricao || 'Votação nominal no Plenário',
         data: v.data,
         siglaOrgao: v.siglaOrgao || 'Câmara',
@@ -107,7 +114,7 @@ export async function loadCamaraComparison(politicians: Politician[] = [], limit
         tally: official ?? tallyOf(votes),
         votes,
         byPol,
-        category: thematicCategory(v.descricao || ''),
+        category: thematicCategory(`${v.descricao || ''} ${matter?.summary || ''}`),
       };
     } catch {
       return null; // uma votação com falha não derruba a lista
@@ -182,7 +189,7 @@ export function confront(rows: CamaraVoting[], aId: number, bId: number): Confro
     const voteA = r.votes.find((x) => x.id === aId)?.vote;
     const voteB = r.votes.find((x) => x.id === bId)?.vote;
     if (!voteA || !voteB) continue;
-    items.push({ id: r.id, matter: r.descricao, date: r.data, voteA, voteB, same: voteA.toLowerCase() === voteB.toLowerCase() });
+    items.push({ id: r.id, matter: votingLabel(r), date: r.data, voteA, voteB, same: voteA.toLowerCase() === voteB.toLowerCase() });
   }
   const matches = items.filter((i) => i.same).length;
   const diffs = items.length - matches;

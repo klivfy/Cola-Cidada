@@ -1,7 +1,8 @@
 // Votações abertas: placar por partido e pool de consultas (sem rede).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { secretTally, partyBreakdown, mapLimit, roundOf, voteDisplay, VOTE_MISSING_LABEL } from '../../src/votes.js';
+import { secretTally, partyBreakdown, mapLimit, roundOf, voteDisplay, VOTE_MISSING_LABEL, votingLabel } from '../../src/votes.js';
+import { matterOf } from '../../src/api.js';
 
 test('voto sem registro não é rotulado como Ausente', () => {
   assert.deepEqual(voteDisplay(null), { label: VOTE_MISSING_LABEL, kind: 'missing', css: 'abstencao' });
@@ -54,4 +55,16 @@ test('votação secreta da Câmara usa o placar oficial do texto, não a lista s
   assert.deepEqual(secretTally(raw, 'Aprovado o PDL nº 995. Sim: 404; Não: 61; Abstenção: 1; Total: 466.'), { Sim: 404, Não: 61, Outros: 1 });
   assert.equal(secretTally([{ tipoVoto: 'Sim' }, { tipoVoto: null }], 'Sim: 1; Não: 0; Total: 2.'), null);
   assert.equal(secretTally([], 'Sim: 1'), null);
+});
+
+test('votação da Câmara leva o projeto e a ementa; sem eles, fica o texto oficial', () => {
+  const pl = { siglaTipo: 'PL', numero: 805, ano: 2024, ementa: 'Altera a  Lei nº 8.078.' };
+  assert.deepEqual(matterOf([pl]), { code: 'PL 805/2024', summary: 'Altera a Lei nº 8.078.' });
+  assert.equal(matterOf([pl, { ...pl, numero: 9 }]).code, 'PL 805/2024 e mais 1');
+  assert.equal(matterOf([]), null);
+  assert.equal(matterOf(undefined), null);
+  const descricao = 'Rejeitado o Requerimento.';
+  assert.equal(votingLabel({ descricao, matter: matterOf([pl]) }), 'PL 805/2024: Rejeitado o Requerimento.');
+  assert.equal(votingLabel({ descricao, matter: null }), descricao);
+  assert.equal(votingLabel({}), 'Votação nominal no Plenário');
 });

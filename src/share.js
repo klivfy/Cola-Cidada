@@ -229,7 +229,7 @@ export async function openShareModal({ politician, title, highlight, badge, badg
         }
       }, 'image/png');
     };
-  } catch (err) {
-    previewWrap.innerHTML = `<p class="muted">Erro ao gerar card: ${esc(err.message)}</p>`;
+  } catch {
+    previewWrap.innerHTML = '<p class="muted" role="status">Não foi possível gerar o card agora. Feche e tente de novo.</p>';
   }
 }

@@ -44,22 +44,22 @@ function abortedError(url) {
 }
 
 // A API da Câmara derruba conexões sob rajadas de requisições: repete falhas de rede, 429 e 5xx com espera crescente.
-async function getJson(url, headers = {}) {
+async function getJson(url, headers = {}, attempts = 4) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.json;
   if (pending.has(url)) return pending.get(url);
   const epoch = cacheEpoch;
-  const request = requestJson(url, headers, epoch).finally(() => {
+  const request = requestJson(url, headers, epoch, attempts).finally(() => {
     if (pending.get(url) === request) pending.delete(url);
   });
   pending.set(url, request);
   return request;
 }
 
-async function requestJson(url, headers, epoch) {
+async function requestJson(url, headers, epoch, attempts) {
   let lastError;
   let retryDelay = 0;
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     const live = liveController?.signal;
     if (live?.aborted) throw abortedError(url);
     if (attempt) await new Promise((r) => setTimeout(r, Math.max(600 * attempt, retryDelay)));
@@ -182,6 +182,27 @@ export async function deputyExpenses(camaraId, limit = 100) {
 export async function votesOf(votingId) {
   const { dados } = await getJson(`${CAMARA_BASE}/votacoes/${votingId}/votos`);
   return dados || [];
+}
+
+// Projeto a que a votação se refere: a lista de votações só diz o que foi decidido ("Rejeitado o requerimento…").
+// É um complemento: sem resposta, a votação aparece só com o texto oficial (null), sem insistir quatro vezes.
+export async function votingMatter(votingId) {
+  try {
+    const { dados } = await getJson(`${CAMARA_BASE}/votacoes/${votingId}`, {}, 2);
+    return matterOf(dados?.proposicoesAfetadas);
+  } catch {
+    return null;
+  }
+}
+
+export function matterOf(affected) {
+  const list = (affected || []).filter((p) => p?.siglaTipo && p.numero);
+  if (!list.length) return null;
+  const [p] = list;
+  return {
+    code: `${p.siglaTipo} ${p.numero}${p.ano ? `/${p.ano}` : ''}${list.length > 1 ? ` e mais ${list.length - 1}` : ''}`,
+    summary: String(p.ementa || '').replace(/\s+/g, ' ').trim(),
+  };
 }
 
 export async function votingDetail(votingId) {

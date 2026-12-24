@@ -384,7 +384,7 @@ export async function openDossierModal(p) {
         ? 'O código confere com o JSON exibido. Isso não certifica a origem nem a exatidão dos dados.'
         : 'O código não confere com o JSON exibido.';
     };
-  } catch (err) {
-    dossierContent.innerHTML = `<p class="muted">Falha ao gerar relatório: ${esc(err.message)}</p>`;
+  } catch {
+    dossierContent.innerHTML = `<p class="muted">Não foi possível gerar o relatório agora. Feche e tente de novo.</p>`;
   }
 }
