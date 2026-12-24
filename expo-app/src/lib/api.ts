@@ -1,5 +1,5 @@
 // Cliente das APIs de Dados Abertos da Câmara dos Deputados e do Senado Federal (as mesmas do PWA).
-import type { DeputyProfile, DeputyResult, Proposition, SenatorResult } from './types';
+import type { DeputyProfile, DeputyResult, Proposition, SenatorResult, VotingMatter } from './types';
 import { currentLegislature } from './legislature';
 import { ceapNet } from './provenance';
 import deputadosFile from '@/data/deputados.json';
@@ -213,6 +213,22 @@ export async function deputyExpenses(camaraId: number, limit = 30): Promise<Expe
     ...ceapNet(d.valorDocumento, d.valorLiquido),
     receiptUrl: d.urlDocumento,
   }));
+}
+
+/** Projeto a que a votação se refere; null quando a Câmara não informa ou não responde (é só um complemento). */
+export async function votingMatter(votingId: string | number): Promise<VotingMatter | null> {
+  try {
+    const { dados } = await getJson(`${CAMARA_BASE}/votacoes/${votingId}`, 200);
+    const list = (dados?.proposicoesAfetadas || []).filter((p: any) => p?.siglaTipo && p.numero);
+    if (!list.length) return null;
+    const [p] = list;
+    return {
+      code: `${p.siglaTipo} ${p.numero}${p.ano ? `/${p.ano}` : ''}${list.length > 1 ? ` e mais ${list.length - 1}` : ''}`,
+      summary: String(p.ementa || '').replace(/\s+/g, ' ').trim(),
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function votesOf(votingId: string | number): Promise<any[]> {

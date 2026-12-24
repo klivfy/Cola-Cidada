@@ -164,8 +164,15 @@ export interface CastVote {
   vote: string;
 }
 
+export interface VotingMatter {
+  code: string;
+  summary: string;
+}
+
 export interface CamaraVoting {
   id: string;
+  /** projeto votado; ausente quando a Câmara não informa */
+  matter?: VotingMatter | null;
   descricao: string;
   data: string;
   siglaOrgao: string;

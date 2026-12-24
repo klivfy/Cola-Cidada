@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monitor-cidadao-v88';
+const CACHE_NAME = 'monitor-cidadao-v89';
 // Fotos/bandeiras em cache separado: não competem com o shell nem com JSON no limite de runtime.
 const PHOTOS_CACHE = 'monitor-cidadao-fotos-v69';
 // Orçamento do cache extra, por tipo. Um tipo cheio não expulsa o outro; o app shell fica.

@@ -284,6 +284,20 @@ function enableToastSwipe(t, { hold, resume, dismiss }) {
   t.addEventListener('pointercancel', release);
 }
 
+// Fonte que não respondeu: diz o que faltou, sem o texto técnico do navegador ("Failed to fetch"), e deixa tentar de novo.
+export function showSourceError(box, text, retry) {
+  box.innerHTML = `<div class="card empty" role="status"><span class="mi" aria-hidden="true">cloud_off</span>
+    <p class="muted">${esc(text)}</p>
+    <button type="button" class="btn outlined sm" data-retry>Tentar de novo</button></div>`;
+  box.querySelector('[data-retry]').onclick = () => {
+    box.innerHTML = '<p class="muted" role="status">Consultando de novo…</p>';
+    // o botão sumiu: o foco fica na área que vai receber a resposta
+    if (!box.hasAttribute('tabindex')) box.tabIndex = -1;
+    box.focus({ preventScroll: true });
+    retry();
+  };
+}
+
 let scrollLocks = 0;
 // Só o que o Tab alcança: abas inativas (tabindex=-1, ver tablist) ficam de fora, senão o ciclo nunca fecha.
 const FOCUSABLE = ':is(a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]):not([tabindex="-1"])';

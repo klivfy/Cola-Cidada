@@ -1,4 +1,4 @@
-import { recentNominalVotings, votesOf, senatorVotes, senateNominalVotings, senateWindow } from './api.js';
+import { recentNominalVotings, votesOf, votingMatter, senatorVotes, senateNominalVotings, senateWindow } from './api.js';
 
 /** Texto quando a lista oficial não traz o voto da pessoa nesta matéria. Não é ausência confirmada. */
 export const VOTE_MISSING_LABEL = 'Sem registro de voto';
@@ -58,6 +58,12 @@ export function secretTally(raw, descricao = '') {
   return { Sim, Não, Outros: Math.max(0, (read('Total') || raw.length) - Sim - Não) };
 }
 
+/** Texto curto de uma votação da Câmara: o projeto, quando conhecido, e o que o Plenário decidiu sobre ele. */
+export function votingLabel(v) {
+  const decided = v.descricao || 'Votação nominal no Plenário';
+  return v.matter?.code ? `${v.matter.code}: ${decided}` : decided;
+}
+
 // Votações nominais recentes da Câmara com o voto de todos os deputados (dado público) e, à parte,
 // o de quem a pessoa acompanha (byPol), para os cartões e os alertas.
 export async function loadComparison(politicians = [], limit = 8, onPartial = () => {}) {
@@ -67,7 +73,7 @@ export async function loadComparison(politicians = [], limit = 8, onPartial = ()
   let failed = 0;
   const rows = await mapLimit(votings, 3, async (v) => {
     try {
-      const raw = await votesOf(v.id);
+      const [raw, matter] = await Promise.all([votesOf(v.id), votingMatter(v.id)]);
       if (!raw.length) return null;
       const official = secretTally(raw, v.descricao || '');
       const votes = raw.map((x) => ({
@@ -79,7 +85,7 @@ export async function loadComparison(politicians = [], limit = 8, onPartial = ()
       }));
       const byPol = {};
       for (const d of deputies) byPol[d.id] = votes.find((x) => x.id === d.camaraId)?.vote ?? null;
-      return { ...v, votes, secret: !!official, tally: official || tallyOf(votes), byPol, category: getThematicCategory(v.descricao || '') };
+      return { ...v, matter, votes, secret: !!official, tally: official || tallyOf(votes), byPol, category: getThematicCategory(`${v.descricao || ''} ${matter?.summary || ''}`) };
     } catch {
       failed += 1;
       return null;

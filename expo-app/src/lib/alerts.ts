@@ -5,7 +5,7 @@ import { senatorCeaps, type Ceaps } from './ceaps';
 import { formatDate } from './mandate';
 import { ORCAMENTO, competencia, orcamentoDe, type OrcamentoUniao } from './orcamento';
 import { competenciaEntes, ORCAMENTO_ENTES, type OrcamentoEntes } from './orcamento-entes';
-import { loadCamaraComparison, loadSenateVotings, mapLimit } from './votes';
+import { loadCamaraComparison, loadSenateVotings, mapLimit, votingLabel } from './votes';
 import type { Alert, CamaraVoting, Politician, Prefs, Proposition, SenateVoting } from './types';
 
 export const EXPENSE_THRESHOLD = 5000;
@@ -47,14 +47,14 @@ export async function collectAlerts(
     if (cam.status === 'fulfilled') {
       cam.value.forEach((v, i) => {
         const ts = v.data || new Date().toISOString();
-        if (wantPlenary && i < 6) out.push({ id: `plen-camara:${v.id}`, ts, kind: 'plenario', text: `Câmara — ${short(v.descricao)}` });
+        if (wantPlenary && i < 6) out.push({ id: `plen-camara:${v.id}`, ts, kind: 'plenario', text: `Câmara — ${short(votingLabel(v))}` });
         if (wantVotes)
           for (const d of deputies) {
             const vote = v.byPol[d.id];
             if (vote)
               out.push({
                 id: `camara:${v.id}:${d.id}`, ts, kind: 'votacao', politicianId: d.id,
-                text: `${d.name} (${d.party}/${d.uf}) votou ${vote.toUpperCase()} na Câmara — ${short(v.descricao)}`,
+                text: `${d.name} (${d.party}/${d.uf}) votou ${vote.toUpperCase()} na Câmara — ${short(votingLabel(v))}`,
               });
           }
       });

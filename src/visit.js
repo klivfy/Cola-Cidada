@@ -1,4 +1,6 @@
 // "O que mudou desde sua última visita": o marco temporal fica só neste aparelho, fora do backup.
+import { votingLabel } from './votes.js';
+
 const KEY = 'monitor-cidadao:visit';
 /** Recarregar ou voltar em poucos minutos continua sendo a mesma visita. */
 export const VISIT_GAP_MS = 30 * 60 * 1000;
@@ -93,7 +95,7 @@ export function feedVoteEvents({ camara = [], senado = [], politicians = [], see
         seenAt,
         kind: 'votacao',
         politicianId: d.id,
-        text: `${d.name} (${d.party}/${d.uf}) votou ${String(vote).toUpperCase()} na Câmara — ${short(v.descricao || 'Votação nominal no Plenário')}`,
+        text: `${d.name} (${d.party}/${d.uf}) votou ${String(vote).toUpperCase()} na Câmara — ${short(votingLabel(v))}`,
         fromFeed: true,
       });
     }

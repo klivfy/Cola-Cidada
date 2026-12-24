@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { loadComparison, loadSenateComparison, voteDisplay } from '../votes.js';
+import { loadComparison, loadSenateComparison, voteDisplay, votingLabel } from '../votes.js';
 import { announce, esc, fmtDate, $, skeleton, reveal } from '../ui.js';
 import { politicianCard, bindPoliticianActions } from './politicos.js';
 import { openAnalysisModal } from '../analysis.js';
@@ -144,7 +144,8 @@ export async function render(root) {
           type: 'camara',
           badge: v.siglaOrgao || 'Câmara dos Deputados',
           date: v.data,
-          title: v.descricao || 'Votação nominal no Plenário da Câmara',
+          title: votingLabel(v),
+          summary: v.matter?.summary || '',
           votesHtml: deputies
             .map((p) => {
               const shown = voteDisplay(v.byPol[p.id]);
@@ -221,6 +222,7 @@ export async function render(root) {
                 <span class="xs muted">${fmtDate(it.date)}</span>
               </div>
               <h3 class="u-fs-14 u-fw-600 u-lh-1_4">${esc(it.title)}</h3>
+              ${it.summary ? `<p class="sm muted">${esc(it.summary)}</p>` : ''}
               <div class="stack u-gap-6">
                 <span class="xs muted u-fw-700 u-tt-uppercase">Como votaram quem você acompanha</span>
                 <div class="row u-gap-8">
@@ -241,7 +243,7 @@ export async function render(root) {
         const item = items[parseInt(b.dataset.index, 10)];
         if (item) {
           openAnalysisModal({
-            summary: item.title,
+            summary: item.summary || item.title,
             type: item.type === 'senado' ? 'Deliberação Senado' : 'Votação Plenário',
             number: '',
             year: item.date ? new Date(item.date).getFullYear() : '',
