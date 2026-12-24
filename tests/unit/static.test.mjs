@@ -95,6 +95,7 @@ test('marca antiga não voltou na UI nem nos metadados', () => {
     'package.json',
     'src/brand.js',
     'src/styles.css',
+    'LICENSE',
   ];
   const banned = /Cola Cidad[aã]|Mestry'?s?|mestrys\.com\.br|COLA CIDADÃ/i;
   for (const f of files) {
@@ -107,6 +108,18 @@ test('marca antiga não voltou na UI nem nos metadados', () => {
   assert.ok(read('sw.js').includes("'/src/brand.js'"), 'brand.js fora do APP_SHELL');
   assert.ok(read('index.html').includes('og:url'), 'index sem Open Graph');
   assert.ok(read('index.html').includes('rel="canonical"'), 'index sem canonical');
+});
+
+test('dados da empresa batem em brand.js, LICENSE, README e Política de Cookies', async () => {
+  const b = await import('../../src/brand.js');
+  assert.equal(b.COMPANY_LEGAL_NAME, 'Klivfy Tecnologia e Consultoria em TI LTDA');
+  assert.equal(b.COMPANY_CNPJ, '68.027.889/0001-34');
+  assert.equal(b.COMPANY_ADDRESS, 'Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150');
+  assert.ok(read('LICENSE').includes(b.COMPANY_LEGAL_NAME), 'LICENSE fora de sincronia');
+  for (const f of ['README.md', 'docs/politica-de-cookies.md']) {
+    const text = read(f);
+    for (const v of [b.COMPANY_LEGAL_NAME, b.COMPANY_CNPJ, b.COMPANY_ADDRESS]) assert.ok(text.includes(v), `${f} sem "${v}"`);
+  }
 });
 
 test('sem style= no HTML gerado: a CSP não aceita estilo inline', () => {

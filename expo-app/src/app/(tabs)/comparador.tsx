@@ -100,7 +100,7 @@ function Followed({ members, votes }: { members: Politician[]; votes: Record<str
 }
 
 /** Tabela por partido e lista de todos os votos. Só é montada quando a pessoa abre (centenas de nomes por votação). */
-function AllVotes({ votes, who }: { votes: CastVote[]; who: 'deputado' | 'senador' }) {
+function AllVotes({ votes, who, secret = false }: { votes: CastVote[]; who: 'deputado' | 'senador'; secret?: boolean }) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
@@ -116,26 +116,26 @@ function AllVotes({ votes, who }: { votes: CastVote[]; who: 'deputado' | 'senado
 
   return (
     <View style={styles.gap}>
-      <Button label={open ? 'Ocultar votos' : `Ver como votou cada partido e cada ${who} (${votes.length})`} variant="secondary" onPress={() => setOpen(!open)} accessibilityState={{ expanded: open }} />
+      <Button label={open ? 'Ocultar votos' : secret ? `Ver quem participou (${votes.length})` : `Ver como votou cada partido e cada ${who} (${votes.length})`} variant="secondary" onPress={() => setOpen(!open)} accessibilityState={{ expanded: open }} />
       {open ? (
         <>
-          <View style={styles.gap} accessibilityLabel="Votos por partido">
+          <View style={styles.gap} accessibilityLabel={secret ? 'Participantes por partido' : 'Votos por partido'}>
             <View style={styles.row}>
               <ThemedText type="smallBold" style={styles.flex}>
                 Partido
               </ThemedText>
-              <ThemedText type="smallBold" style={styles.num}>Sim</ThemedText>
-              <ThemedText type="smallBold" style={styles.num}>Não</ThemedText>
-              <ThemedText type="smallBold" style={styles.num}>Outros</ThemedText>
+              {(secret ? ['Total'] : ['Sim', 'Não', 'Outros']).map((label) => (
+                <ThemedText key={label} type="smallBold" style={styles.num}>{label}</ThemedText>
+              ))}
             </View>
             {parties.map((p) => (
-              <View key={p.party} style={styles.row} accessible accessibilityLabel={`${p.party}: ${p.Sim} sim, ${p.Não} não, ${p.Outros} outros`}>
+              <View key={p.party} style={styles.row} accessible accessibilityLabel={secret ? `${p.party}: ${p.total} participantes` : `${p.party}: ${p.Sim} sim, ${p.Não} não, ${p.Outros} outros`}>
                 <ThemedText type="small" style={styles.flex}>
                   {p.party}
                 </ThemedText>
-                <ThemedText type="small" style={styles.num}>{p.Sim}</ThemedText>
-                <ThemedText type="small" style={styles.num}>{p.Não}</ThemedText>
-                <ThemedText type="small" style={styles.num}>{p.Outros}</ThemedText>
+                {(secret ? [p.total] : [p.Sim, p.Não, p.Outros]).map((n, i) => (
+                  <ThemedText key={i} type="small" style={styles.num}>{n}</ThemedText>
+                ))}
               </View>
             ))}
           </View>
@@ -185,8 +185,13 @@ function CamaraCard({ v, deputies }: { v: CamaraVoting; deputies: Politician[] }
       <ThemedText type="small" themeColor="textSecondary">
         Sim {v.tally.Sim} · Não {v.tally.Não} · Outros {v.tally.Outros}
       </ThemedText>
+      {v.secret ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          Votação secreta: a Câmara publica o placar e quem votou, não como cada um votou.
+        </ThemedText>
+      ) : null}
       <Followed members={deputies} votes={v.byPol} />
-      <AllVotes votes={v.votes} who="deputado" />
+      <AllVotes votes={v.votes} who="deputado" secret={v.secret} />
       {record ? (
         <Button
           label={saved ? 'Guardado' : 'Guardar para ler depois'}
@@ -222,7 +227,7 @@ function SenateCard({ v, senators }: { v: SenateVoting; senators: Politician[] }
         </>
       ) : null}
       <Followed members={senators} votes={v.bySenator} />
-      <AllVotes votes={v.votes} who="senador" />
+      <AllVotes votes={v.votes} who="senador" secret={v.secret} />
     </Card>
   );
 }

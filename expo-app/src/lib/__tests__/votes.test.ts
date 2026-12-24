@@ -1,5 +1,5 @@
 import { clearApiCache } from '../api';
-import { confront, loadCamaraComparison, loadSenateVotings, mapLimit, partyBreakdown, roundOf, thematicCategory } from '../votes';
+import { confront, loadCamaraComparison, secretTally, loadSenateVotings, mapLimit, partyBreakdown, roundOf, thematicCategory } from '../votes';
 import type { CamaraVoting, CastVote, Politician } from '../types';
 
 const ok = (body: unknown) => ({ ok: true, status: 200, json: async () => body });
@@ -112,6 +112,16 @@ describe('confront', () => {
   });
   it('sem votos em comum, 0%', () => {
     expect(confront([row('1')], 1, 2)).toMatchObject({ pct: 0, items: [] });
+  });
+});
+
+describe('votação secreta da Câmara', () => {
+  it('usa o placar do texto oficial e fica fora da comparação de deputados', () => {
+    const tally = secretTally([{ tipoVoto: null }, { tipoVoto: null }], 'Sim: 404; Não: 61; Abstenção: 1; Total: 466.');
+    expect(tally).toEqual({ Sim: 404, Não: 61, Outros: 1 });
+    expect(secretTally([{ tipoVoto: 'Sim' }], 'Sim: 1; Total: 1.')).toBeNull();
+    const votes = [1, 2].map((id) => ({ id, name: `D${id}`, party: 'X', uf: 'SP', vote: 'Voto secreto' }));
+    expect(confront([{ id: '1', descricao: '', data: '', secret: true, votes } as unknown as CamaraVoting], 1, 2).items).toEqual([]);
   });
 });
 

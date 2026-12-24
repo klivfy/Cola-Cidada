@@ -307,7 +307,9 @@ const cnpjOf = (ibge: number) => (cnpjs as Record<string, string>)[String(ibge)]
 export const UNIAO: Ente = { kind: 'uniao', ibge: 1 };
 
 export const federalBodies = (): Body[] => [
-  { key: 'presidencia', name: 'Presidência da República (Governo Federal)', ente: UNIAO, budget: true, orcamento: 'presidencia', portal: 'https://portaldatransparencia.gov.br/', portalLabel: 'Portal da Transparência' },
+  // a União inteira e o órgão Presidência são cartões separados: os totais não são comparáveis
+  { key: 'uniao', name: 'União (Governo Federal)', ente: UNIAO, budget: true, portal: 'https://portaldatransparencia.gov.br/', portalLabel: 'Portal da Transparência' },
+  { key: 'presidencia', name: 'Presidência da República', ente: UNIAO, orcamento: 'presidencia' },
   { key: 'camara', name: 'Câmara dos Deputados', ente: UNIAO, poder: 'L', match: /^Câmara dos Deputados/i, orcamento: 'camara', portal: 'https://www2.camara.leg.br/transparencia', portalLabel: 'Transparência da Câmara' },
   { key: 'senado', name: 'Senado Federal', ente: UNIAO, poder: 'L', match: /^Senado Federal/i, orcamento: 'senado', portal: 'https://www12.senado.leg.br/transparencia', portalLabel: 'Transparência do Senado' },
   ...COURT_SECTIONS.map((c) => ({

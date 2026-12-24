@@ -1,7 +1,7 @@
 // Votações abertas: placar por partido e pool de consultas (sem rede).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { partyBreakdown, mapLimit, roundOf, voteDisplay, VOTE_MISSING_LABEL } from '../../src/votes.js';
+import { secretTally, partyBreakdown, mapLimit, roundOf, voteDisplay, VOTE_MISSING_LABEL } from '../../src/votes.js';
 
 test('voto sem registro não é rotulado como Ausente', () => {
   assert.deepEqual(voteDisplay(null), { label: VOTE_MISSING_LABEL, kind: 'missing', css: 'abstencao' });
@@ -47,4 +47,11 @@ test('turno distingue votações da mesma matéria (sem alertas duplicados)', ()
   assert.equal(roundOf('Votação nominal da PEC nº 221, de 2019, em segundo turno.'), '2º turno');
   assert.equal(roundOf('Votação nominal do PL 1/2026'), '');
   assert.equal(roundOf(), '');
+});
+
+test('votação secreta da Câmara usa o placar oficial do texto, não a lista sem votos', () => {
+  const raw = Array.from({ length: 466 }, () => ({ tipoVoto: null }));
+  assert.deepEqual(secretTally(raw, 'Aprovado o PDL nº 995. Sim: 404; Não: 61; Abstenção: 1; Total: 466.'), { Sim: 404, Não: 61, Outros: 1 });
+  assert.equal(secretTally([{ tipoVoto: 'Sim' }, { tipoVoto: null }], 'Sim: 1; Não: 0; Total: 2.'), null);
+  assert.equal(secretTally([], 'Sim: 1'), null);
 });

@@ -64,7 +64,7 @@ test('fonte e vaga do Painel cobrem tribunais superiores e CNJ', () => {
 });
 
 test('contas: Presidência, Câmara, Senado, tribunais superiores e CNJ; em cada estado o governo, a assembleia, a prefeitura e a câmara da capital', () => {
-  assert.deepEqual(federalBodies().map((b) => b.key), ['presidencia', 'camara', 'senado', 'stf', 'stj', 'tst', 'tse', 'stm', 'cnj']);
+  assert.deepEqual(federalBodies().map((b) => b.key), ['uniao', 'presidencia', 'camara', 'senado', 'stf', 'stj', 'tst', 'tse', 'stm', 'cnj']);
   for (const u of FEDERATION_UNITS) {
     const keys = stateBodies(u.uf, entes).map((b) => b.key.split('-')[0]);
     assert.deepEqual(keys, u.hasCouncil ? ['gov', 'al', 'pref', 'cm'] : ['gov', 'al'], u.uf);

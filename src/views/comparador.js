@@ -96,7 +96,7 @@ function allVotesBody(row, house, i) {
 }
 
 function camaraVotingCard(v, deputies, i) {
-  const total = v.votes.length;
+  const total = (v.secret ? v.tally.Sim + v.tally.Não + v.tally.Outros : v.votes.length) || 1;
   const pctSim = ((v.tally.Sim / total) * 100).toFixed(1);
   const pctNao = ((v.tally.Não / total) * 100).toFixed(1);
   const result = v.aprovacao === 1 ? 'Aprovada' : v.aprovacao === 0 ? 'Rejeitada' : 'Resultado não informado';
@@ -125,7 +125,8 @@ function camaraVotingCard(v, deputies, i) {
       </div>
     </div>
 
-    ${allVotesDetails('camara', i, v.votes.length)}
+    ${v.secret ? '<p class="sm muted">Votação secreta: a Câmara publica o placar e quem votou, não como cada um votou.</p>' : ''}
+    ${allVotesDetails('camara', i, v.votes.length, v.secret)}
 
     ${followedList(deputies, v.byPol)}
   </article>`;
@@ -351,6 +352,7 @@ export async function render(root) {
       const commonVotes = [];
 
       for (const row of rows) {
+        if (row.secret) continue; // ninguém sabe se os votos foram iguais
         const vA = row.votes.find((x) => String(x.id) === selA)?.vote;
         const vB = row.votes.find((x) => String(x.id) === selB)?.vote;
         if (vA && vB) {
@@ -377,7 +379,7 @@ export async function render(root) {
       const pct = Math.round((matches / total) * 100);
       const excluded = rows.length - total;
       const sampleNote = excluded
-        ? `<p class="xs muted">${excluded === 1 ? 'Uma votação ficou' : `${excluded} votações ficaram`} de fora por falta de registro de um ou dos dois deputados. Isso não confirma ausência.</p>`
+        ? `<p class="xs muted">${excluded === 1 ? 'Uma votação ficou' : `${excluded} votações ficaram`} de fora por ser secreta ou por falta de registro de um dos dois deputados. Isso não confirma ausência.</p>`
         : '';
       const period = votePeriod(commonVotes);
       const consultedAt = $('#camara-list', root)?.dataset.consultedAt;

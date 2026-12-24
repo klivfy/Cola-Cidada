@@ -170,6 +170,8 @@ export interface CamaraVoting {
   data: string;
   siglaOrgao: string;
   approved: boolean;
+  /** votação secreta: o placar vem do texto oficial e ninguém tem voto individual publicado */
+  secret?: boolean;
   tally: { Sim: number; Não: number; Outros: number };
   /** voto de todos os deputados que votaram */
   votes: CastVote[];
