@@ -506,7 +506,7 @@ async function paintElected(panel, section, token) {
   const box = document.createElement('details');
   box.id = boxId;
   box.className = 'card soft stack u-gap-8 u-mt-14';
-  box.innerHTML = `<summary class="sm painel-eleitos-summary"><b>Eleitos de 2026</b> · ${people.length} ${people.length === 1 ? 'pessoa' : 'pessoas'} · ainda não tomaram posse</summary>
+  box.innerHTML = `<summary class="sm painel-eleitos-summary"><span><b>Eleitos de 2026</b> · ${people.length} ${people.length === 1 ? 'pessoa' : 'pessoas'} · ainda não ${people.length === 1 ? 'tomou' : 'tomaram'} posse</span></summary>
     <p class="xs muted">${esc(note)} A lista acima é de quem exerce o cargo. Abrir a ficha do eleito não troca o ocupante atual.</p>
     <ul class="stack u-gap-8 u-list-none u-p-0">${people
       .slice(0, 40)

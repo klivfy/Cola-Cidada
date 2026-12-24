@@ -91,8 +91,22 @@ test('Copiar link leva ao endereço da ficha', async ({ page, context }) => {
   await go(page, 'busca');
   await search(page, 'governador');
   await page.locator('#busca-results [data-row]').first().click();
+  await page.locator('#ficha-tools summary').click();
   await page.locator('#btn-link').click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toMatch(/#\/pessoa\/.+/);
+});
+
+test('Busca: "Mostrar mais" só aparece quando há mais resultados', async ({ page }) => {
+  await seed(page);
+  await go(page, 'busca');
+  const more = page.locator('#busca-more');
+  await expect(more).toBeHidden();
+  await search(page, 'silva');
+  await expect(page.locator('#busca-results li')).toHaveCount(40);
+  await more.click();
+  await expect(page.locator('#busca-results li')).toHaveCount(80);
+  await search(page, 'governador');
+  await expect(more).toBeHidden();
 });
 
 test('Busca avisa quando uma fonte não respondeu', async ({ page }) => {

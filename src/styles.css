@@ -725,6 +725,9 @@ dl dd > b {
    COMPONENTES M3 — BOTÕES (BUTTONS)
    ========================================================================== */
 
+/* `hidden` vale para qualquer elemento: sem isto, um .btn ou .label com display próprio continuaria visível. */
+[hidden] { display: none !important; }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1117,7 +1120,6 @@ a.chip {
    COMPONENTES M3 — INPUTS E TEXT FIELDS
    ========================================================================== */
 
-.painel-eleitos-summary { min-height: 44px; display: flex; align-items: center; }
 .input, select.input {
   width: 100%;
   padding: 0.625rem min(0.875rem, 4vw);
@@ -1168,6 +1170,21 @@ a.chip {
   gap: 1rem;
   padding-block: 1.5rem;
   border-bottom: 1px solid var(--line);
+}
+/* Linha de pessoa: nome à esquerda e ação à direita, na mesma coluna em todos os itens. */
+.region-person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.region-person > .row { flex-wrap: nowrap; }
+.region-person > .row > .stack { flex: 1; align-items: flex-start; justify-items: start; }
+@media (max-width: 359px) {
+  .region-person { grid-template-columns: minmax(0, 1fr); }
+  .region-person > .btn { justify-self: stretch; }
 }
 .preference-row {
   display: flex;
@@ -1718,14 +1735,14 @@ a[href^='tel:'] {
     justify-content: center;
     gap: 4px;
     font-family: var(--md-sys-typescale-font);
-    /* rótulos da barra inferior crescem pouco: com fonte grande, cinco itens ainda cabem */
+    /* rótulos da barra inferior crescem pouco: com fonte grande, seis itens ainda cabem */
     font-size: clamp(13px, 0.8125rem, 14px);
     letter-spacing: 0;
     color: var(--md-sys-color-on-surface-variant);
     flex: 1 1 0;
     min-width: 0;
     min-height: 48px;
-    padding: 6px 2px;
+    padding: 6px 0;
     border-radius: var(--md-sys-shape-corner-full);
     transition: var(--t-ui);
     text-decoration: none;
@@ -2762,6 +2779,7 @@ a.card:active {
   margin-block: 0.25rem 0.5rem;
 }
 .comparador-themes-wrap > summary,
+.painel-eleitos-summary,
 .saved-views > summary {
   display: flex;
   align-items: center;
@@ -2774,20 +2792,24 @@ a.card:active {
   list-style: none;
 }
 .comparador-themes-wrap > summary::-webkit-details-marker,
+.painel-eleitos-summary::-webkit-details-marker,
 .saved-views > summary::-webkit-details-marker { display: none; }
 .comparador-themes-wrap > summary::after,
+.painel-eleitos-summary::after,
 .saved-views > summary::after {
   /* chevron desenhado em CSS: a fonte de ícones é um subconjunto e não traz expand_more */
   content: "";
   width: 0.5rem;
   height: 0.5rem;
   margin-inline: 0.5rem;
+  flex-shrink: 0;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
   transition: transform 0.2s ease;
 }
 .comparador-themes-wrap[open] > summary::after,
+[open] > .painel-eleitos-summary::after,
 .saved-views[open] > summary::after { transform: rotate(-135deg); }
 /* Fechado, "Consultas salvas" é só a linha do controle (com a seta): sem o respiro de seção que parecia conteúdo faltando. */
 .saved-views {
@@ -2796,6 +2818,7 @@ a.card:active {
 }
 .saved-views[open] { padding-bottom: 1rem; }
 .saved-views > summary { color: var(--md-sys-color-on-surface); }
+.painel-eleitos-summary { font-weight: 400; }
 .comparador-themes-wrap[hidden] {
   display: none;
 }
@@ -2986,6 +3009,9 @@ a.card:active {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+/* Quando o rótulo ou a nota não cabem na mesma linha, a cifra desce e continua encostada à direita. */
+.painel-figures dd,
+.office-list dd { margin-left: auto; }
 
 .follow-row {
   align-items: center;
@@ -3118,6 +3144,8 @@ a.card:active {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-xs);
+  /* cifra, voto e palavra não se partem: se faltar largura, a tabela rola dentro de .table-wrap */
+  overflow-wrap: normal;
 }
 .party-table th,
 .party-table td {

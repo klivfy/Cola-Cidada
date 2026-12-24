@@ -343,6 +343,40 @@ function bindFollow(el, p) {
   paint();
 }
 
+// O que esta ficha não cobre, dito só para o cargo da pessoa.
+function limitNote({ congress, isState, isCouncilor }) {
+  const base = 'Esta ficha mostra só o que as fontes oficiais usadas pelo app publicam.';
+  if (congress) return `${base} As emendas são ligadas pelo nome parlamentar.`;
+  if (isState) return `${base} Votação, presença e cota de deputado estadual ainda não estão neste app.`;
+  if (isCouncilor) return `${base} Votação, presença e cota de vereador ainda não estão neste app.`;
+  return base;
+}
+
+const EXPENSE_PAGE = 10;
+
+function expenseCard(ex) {
+  return `
+    <div class="card soft stack u-gap-4 u-p-10" data-expense>
+      <div class="row between">
+        <span class="sm u-fw-600">${esc(ex.supplier || 'Fornecedor')}</span>
+        <b class="u-c-text">${typeof ex.value === 'number' ? brl(ex.value) : 'valor não informado'}</b>
+      </div>
+      <div class="row between xs muted">
+        <span class="truncate u-maxw-260">${esc(ex.type)}</span>
+        <span>${fmtDate(ex.date)}</span>
+      </div>
+      ${
+        safeUrl(ex.receiptUrl)
+          ? `<div class="row u-mt-4">
+          <a href="${esc(safeUrl(ex.receiptUrl))}" target="_blank" rel="noopener noreferrer" class="xs u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
+            <span class="mi u-fs-14" aria-hidden="true">receipt_long</span><span>Ver Nota Fiscal / Comprovante</span>
+          </a>
+        </div>`
+          : ''
+      }
+    </div>`;
+}
+
 export async function openPoliticianDetails(p) {
   const isExec = EXEC_ROLES.has(p.roleKey);
   const magistrate = isMagistrate(p);
@@ -386,17 +420,6 @@ export async function openPoliticianDetails(p) {
       <div class="row u-gap-10 follow-row">
         <button class="btn sm" id="follow-btn" aria-pressed="false" aria-describedby="follow-note"></button>
         <span class="xs muted" id="follow-note">Opcional. A lista de quem você acompanha fica salva só neste aparelho.</span>
-      </div>
-      <div class="stack u-gap-8" id="ficha-tools">
-        <div class="row">
-          <button type="button" class="btn ghost sm" id="btn-link">Copiar link</button>
-          <button type="button" class="btn ghost sm" id="btn-cite">Copiar citação</button>
-          <button type="button" class="btn ghost sm" id="btn-lai">Rascunho de pedido de informação</button>
-          <button type="button" class="btn ghost sm" id="btn-report">Relatar possível erro</button>
-        </div>
-        <label class="label" for="ficha-note">Anotação só neste aparelho</label>
-        <textarea class="input" id="ficha-note" rows="2" maxlength="4000">${esc(store.noteOf(p.id))}</textarea>
-        <p class="xs muted" id="ficha-limit">Esta ficha mostra só o que a fonte implementada publica. Deputado estadual e vereador não têm votação, presença nem cota neste app. Emendas são ligadas pelo nome parlamentar.</p>
       </div>
 
       <!-- Barra de Mandato & Badges Superiores -->
@@ -587,6 +610,22 @@ export async function openPoliticianDetails(p) {
         </div>` : ''}
       </div>
     </div>
+
+    <!-- Os dados vêm primeiro: limites e ferramentas ficam no fim. -->
+    <p class="xs muted u-mt-12" id="ficha-limit">${limitNote({ congress: isDeputy || isSenator, isState, isCouncilor })}</p>
+    <details class="settings-section saved-views" id="ficha-tools">
+      <summary class="sm">Mais ações</summary>
+      <div class="stack u-gap-8 u-mt-8">
+        <div class="row">
+          <button type="button" class="btn ghost sm" id="btn-link">Copiar link</button>
+          <button type="button" class="btn ghost sm" id="btn-cite">Copiar citação</button>
+          <button type="button" class="btn ghost sm" id="btn-lai">Rascunho de pedido de informação</button>
+          <button type="button" class="btn ghost sm" id="btn-report">Relatar possível erro</button>
+        </div>
+        <label class="label" for="ficha-note">Anotação só neste aparelho</label>
+        <textarea class="input" id="ficha-note" rows="2" maxlength="4000">${esc(store.noteOf(p.id))}</textarea>
+      </div>
+    </details>
   `);
 
   const note = el.querySelector('#ficha-note');
@@ -672,7 +711,12 @@ export async function openPoliticianDetails(p) {
       paneEmendas.innerHTML = '<p class="muted">Carregando emendas…</p>';
       authorEmendas(p.name)
         .then((e) => (paneEmendas.innerHTML = emendasHtml(e)))
-        .catch(() => (paneEmendas.innerHTML = '<p class="muted">Não foi possível carregar as emendas agora.</p>'));
+        .catch(() =>
+          showSourceError(paneEmendas, 'Não foi possível carregar as emendas agora.', () => {
+            emendasStarted = false;
+            loadEmendas();
+          })
+        );
     };
     el.querySelector('#pol-tabs [data-tab=emendas]')?.addEventListener('click', loadEmendas);
   }
@@ -743,37 +787,27 @@ export async function openPoliticianDetails(p) {
               <span class="xs muted">Fonte: Câmara dos Deputados</span>
             </div>
 
-            <div class="stack u-gap-8 u-maxh-40vh u-ovy-auto u-pr-4">
-              ${expenses
-                .slice(0, 20)
-                .map((ex) => {
-                  const isHigh = (ex.value || 0) >= 3000;
-                  return `
-                  <div class="${isHigh ? 'card callout warn' : 'card soft'} stack u-gap-4 u-p-10">
-                    <div class="row between">
-                      <span class="sm u-fw-600">${esc(ex.supplier || 'Fornecedor')}</span>
-                      <b class="${isHigh ? 'u-c-tertiary' : 'u-c-text'}">${typeof ex.value === 'number' ? brl(ex.value) : 'valor não informado'}</b>
-                    </div>
-                    <div class="row between xs muted">
-                      <span class="truncate u-maxw-260">${esc(ex.type)}</span>
-                      <span>${fmtDate(ex.date)}</span>
-                    </div>
-                    ${
-                      safeUrl(ex.receiptUrl)
-                        ? `<div class="row u-mt-4">
-                        <a href="${esc(
-                          safeUrl(ex.receiptUrl)
-                        )}" target="_blank" rel="noopener noreferrer" class="xs u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
-                          <span class="mi u-fs-14" aria-hidden="true">receipt_long</span><span>Ver Nota Fiscal / Comprovante</span>
-                        </a>
-                      </div>`
-                        : ''
-                    }
-                  </div>`;
-                })
-                .join('')}
-            </div>
+            <div class="stack u-gap-8" id="ceap-list"></div>
+            <button type="button" class="btn outlined sm u-align-self-flex-start" id="ceap-more">Mostrar mais</button>
           `;
+          const list = paneGastos.querySelector('#ceap-list');
+          const more = paneGastos.querySelector('#ceap-more');
+          let shown = 0;
+          const showMore = () => {
+            list.insertAdjacentHTML('beforeend', expenses.slice(shown, shown + EXPENSE_PAGE).map(expenseCard).join(''));
+            shown = Math.min(shown + EXPENSE_PAGE, expenses.length);
+            more.hidden = shown >= expenses.length;
+            more.textContent = `Mostrar mais (${shown} de ${expenses.length})`;
+          };
+          showMore();
+          more.onclick = () => {
+            const first = shown;
+            showMore();
+            // o foco vai para o primeiro lançamento novo
+            const next = list.children[first];
+            next.tabIndex = -1;
+            next.focus();
+          };
         }
       } catch {
         showSourceError(paneGastos, 'Não foi possível consultar os gastos da cota agora.', loadExpenses);
@@ -789,7 +823,7 @@ export async function openPoliticianDetails(p) {
           paneProjetos.innerHTML = '<p class="muted">Nenhuma proposição autoral recente encontrada.</p>';
         } else {
           paneProjetos.innerHTML = `
-            <div class="stack u-gap-10 u-maxh-55vh u-ovy-auto u-pr-4">
+            <div class="stack u-gap-10">
               ${projects
                 .map(
                   (item, idx) => `
@@ -951,7 +985,7 @@ export async function openPoliticianDetails(p) {
               <span class="chip blue">Histórico de Votações Nominais</span>
               <span class="xs muted">Fonte: API Senado Federal</span>
             </div>
-            <div class="stack u-gap-10 u-maxh-55vh u-ovy-auto u-pr-4">
+            <div class="stack u-gap-10">
               ${votes
                 .map(
                   (v) => `

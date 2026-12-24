@@ -300,7 +300,10 @@ export function showSourceError(box, text, retry) {
 
 let scrollLocks = 0;
 // Só o que o Tab alcança: abas inativas (tabindex=-1, ver tablist) ficam de fora, senão o ciclo nunca fecha.
-const FOCUSABLE = ':is(a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]):not([tabindex="-1"])';
+const FOCUSABLE = ':is(a[href], button:not([disabled]), input:not([disabled]), select, textarea, summary, [tabindex]):not([tabindex="-1"])';
+
+// O conteúdo de um <details> fechado mantém offsetParent, mas o Tab não chega nele.
+const isReachable = (x) => (x.checkVisibility ? x.checkVisibility() : x.offsetParent !== null);
 
 // Enquanto houver diálogo aberto, o resto do app sai da árvore de acessibilidade e não recebe foco nem cliques.
 function setBackgroundInert(on) {
@@ -418,7 +421,7 @@ export function modal(html) {
       e.preventDefault();
       close();
     } else if (e.key === 'Tab') {
-      const items = [...m.querySelectorAll(FOCUSABLE)].filter((x) => x.offsetParent !== null);
+      const items = [...m.querySelectorAll(FOCUSABLE)].filter(isReachable);
       if (!items.length) return;
       const first = items[0], last = items[items.length - 1];
       if (e.shiftKey && (document.activeElement === first || document.activeElement === m)) {
