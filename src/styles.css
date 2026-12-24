@@ -722,6 +722,9 @@ dl dd > b {
    COMPONENTES M3 — BOTÕES (BUTTONS)
    ========================================================================== */
 
+/* `hidden` vale para qualquer elemento: sem isto, um .btn ou .label com display próprio continuaria visível. */
+[hidden] { display: none !important; }
+
 .btn {
   display: inline-flex;
   align-items: center;
