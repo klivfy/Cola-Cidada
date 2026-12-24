@@ -643,7 +643,7 @@ async function renderPanel(panel) {
       ? `${filtered.length} ${filtered.length === 1 ? 'resultado' : 'resultados'}${filtered.length > visible.length ? `, mostrando ${visible.length}` : ''}`
       : `Nenhum resultado em ${section.label}${view.q ? ` para “${view.q}”` : ''}.`;
     results.innerHTML = `
-      ${visible.length ? `<ul class="painel-grid mandate-list" aria-label="${esc(section.label)}">${visible.map(card).join('')}</ul>` : `<div class="empty directory-empty"><p>Tente outro nome ou mude o cargo.</p>${view.q ? '<button class="btn outlined" id="clear-search">Limpar busca</button>' : ''}</div>`}
+      ${visible.length ? `<ul class="painel-grid mandate-list" aria-label="${esc(section.label)}">${visible.map(card).join('')}</ul>` : `<div class="empty directory-empty"><p>Tente outro nome ou mude o cargo.</p>${view.q ? `<p class="row"><a class="btn primary" href="#/busca?q=${encodeURIComponent(view.q.trim())}">Buscar em todos os cargos</a> <button class="btn outlined" id="clear-search">Limpar busca</button></p>` : ''}</div>`}
       ${filtered.length > visible.length ? `<button class="btn outlined painel-more" id="painel-more">Mostrar mais ${Math.min(PAGE, filtered.length - visible.length)}</button>` : ''}
       ${stfNote ? `<p class="sm muted">${esc(stfNote)}</p>` : ''}`;
     $('#clear-search', results)?.addEventListener('click', () => {

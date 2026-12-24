@@ -16,8 +16,12 @@ test('com domicílio salvo, a busca consulta as 27 UFs e mostra a do domicílio 
     if (path.startsWith('/src/data/')) return new Response(readFileSync(new URL(`../..${path}`, import.meta.url)));
     return new Response('{"dados":[]}');
   });
-  const rows = await searchAll('zulmira', { uf: 'SP' });
+  const { rows, failed } = await searchAll('zulmira', { uf: 'SP' });
   assert.equal(asked.size, 27);
   assert.equal(rows.length, 27);
   assert.equal(rows[0].id, 'sp-1');
+  // a ficha abre direto do resultado: a pessoa já leva UF e cargo
+  assert.equal(rows[0].person.uf, 'SP');
+  assert.equal(rows[0].person.roleKey, 'dep-estadual');
+  assert.deepEqual(failed, []);
 });
