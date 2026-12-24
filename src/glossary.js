@@ -52,7 +52,49 @@ export const GLOSSARY_TERMS = [
   },
 ];
 
-export function openGlossaryModal() {
+const ACCOUNT_TERMS = [
+  {
+    term: 'Autorizado (dotação)',
+    category: 'Contas públicas',
+    summary: 'Quanto a lei do orçamento permite gastar no ano.',
+    explanation: 'Começa com o valor aprovado na lei e muda com os créditos abertos durante o ano. Autorizar não obriga a gastar tudo.',
+  },
+  {
+    term: 'Empenhado, liquidado e pago',
+    category: 'Contas públicas',
+    summary: 'As três etapas de um gasto público.',
+    explanation: 'Empenhado: o governo reservou o dinheiro para um compromisso. Liquidado: o serviço ou bem foi entregue e conferido. Pago: o dinheiro saiu do caixa.',
+  },
+  {
+    term: 'Receita corrente líquida (RCL)',
+    category: 'Contas públicas',
+    summary: 'A receita regular de 12 meses, depois dos descontos previstos em lei.',
+    explanation: 'Reúne impostos, contribuições e transferências, menos deduções como os repasses obrigatórios a estados e municípios. É a base usada para medir os limites de pessoal e de dívida.',
+  },
+  {
+    term: 'Dívida consolidada líquida (DCL)',
+    category: 'Contas públicas',
+    summary: 'O total da dívida menos o dinheiro em caixa e outros haveres financeiros.',
+    explanation: 'Costuma ser comparada com a receita corrente líquida. “DCL sobre a RCL” de 50% quer dizer que a dívida líquida equivale à metade da receita de 12 meses.',
+  },
+  {
+    term: 'RREO e RGF',
+    category: 'Contas públicas',
+    summary: 'Os relatórios que União, estados e municípios entregam ao Tesouro Nacional.',
+    explanation: 'O Relatório Resumido da Execução Orçamentária (RREO) sai a cada dois meses e mostra receitas e despesas. O Relatório de Gestão Fiscal (RGF) mostra gasto com pessoal e dívida, em geral a cada quatro meses.',
+  },
+  {
+    term: 'Limite de gasto com pessoal',
+    category: 'Contas públicas',
+    summary: 'A parte máxima da receita que cada Poder pode usar com pessoal.',
+    explanation: 'Está na Lei de Responsabilidade Fiscal. Nos estados, por exemplo, o Executivo pode usar até 49% da receita corrente líquida.',
+  },
+];
+GLOSSARY_TERMS.push(...ACCOUNT_TERMS);
+
+/** `accounts` abre com os termos de contas públicas no começo da lista. */
+export function openGlossaryModal({ accounts = false } = {}) {
+  const terms = accounts ? [...ACCOUNT_TERMS, ...GLOSSARY_TERMS.filter((t) => !ACCOUNT_TERMS.includes(t))] : GLOSSARY_TERMS;
   const { el } = modal(`
     <div class="row between">
       <div class="row">
@@ -63,11 +105,11 @@ export function openGlossaryModal() {
     </div>
 
     <div class="u-m-4-0-8">
-      <input class="input u-fs-13" id="q-glossary" placeholder="Pesquisar termo (ex.: jabuti, quórum, obstrução, emenda)…" autocomplete="off">
+      <input class="input u-fs-13" id="q-glossary" aria-label="Pesquisar termo" placeholder="${accounts ? 'Ex.: empenhado, RCL, dívida' : 'Ex.: jabuti, quórum, empenhado'}" autocomplete="off">
     </div>
 
     <div id="glossary-list" class="stack u-gap-10 u-maxh-60vh u-ovy-auto u-pr-4">
-      ${renderTerms(GLOSSARY_TERMS)}
+      ${renderTerms(terms)}
     </div>
   `);
 
@@ -76,7 +118,7 @@ export function openGlossaryModal() {
 
   inputEl.addEventListener('input', (e) => {
     const q = e.target.value.toLowerCase().trim();
-    const filtered = GLOSSARY_TERMS.filter(
+    const filtered = terms.filter(
       (t) => t.term.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q) || t.explanation.toLowerCase().includes(q)
     );
     listEl.innerHTML = filtered.length

@@ -122,6 +122,9 @@ export function onStore(root, { prefs, alerts, saved = [], queries = [] }) {
   // Sem nada no histórico, os filtros não teriam o que filtrar: o vazio (com o caminho para o Painel) vem primeiro.
   $('#alert-search', root).hidden = !alerts.length;
   $('#alerts-empty', root).hidden = alerts.length > 0;
+  $('#alerts-empty', root).innerHTML = store.get().politicians.length
+    ? 'Nenhum alerta ainda. Use <b>Verificar agora</b> para consultar votos, gastos e projetos de quem você acompanha.'
+    : 'Nenhum alerta ainda. Para incluir votos, gastos e projetos, acompanhe parlamentares no <a href="#/painel">Painel Público</a>.';
   $('#mark-all-read', root).parentElement.hidden = !unread;
   const savedIds = new Set(saved.map((r) => r.id));
   stream.innerHTML = alerts.map((a) => alertItem(a, savedIds.has(`alerta:${a.id}`))).join('');
@@ -215,7 +218,7 @@ export function render(root) {
             <div><button type="button" class="btn outlined sm" id="mark-all-read">Marcar todos como lidos</button></div>
           </div>
         </div>
-        <p id="alerts-empty">Nenhum alerta ainda. Para incluir votos, gastos e projetos, acompanhe parlamentares no <a href="#/painel">Painel Público</a>.</p>
+        <p id="alerts-empty"></p>
         <p id="alerts-empty-filter" class="muted" hidden>Nenhum alerta deste tipo ainda.</p>
         <div class="stack" id="alerts-stream"></div>
       </section>

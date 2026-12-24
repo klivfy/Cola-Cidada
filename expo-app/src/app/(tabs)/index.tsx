@@ -254,7 +254,7 @@ function DebtBlock({ debt, failed }: { debt: DebtSummary | null; failed: boolean
           ))}
         </>
       ) : null}
-      <ThemedText type="small">{debt.pctLabel || 'Dívida líquida sobre a receita corrente líquida'}: {pct(debt.pctRcl)}</ThemedText>
+      <ThemedText type="small">Dívida líquida em relação à receita de 12 meses: {pct(debt.pctRcl)}</ThemedText>
       {debt.limite != null ? <ThemedText type="small">Limite da resolução do Senado: {money(debt.limite)}</ThemedText> : null}
       <ThemedText type="small" themeColor="textSecondary">
         Dívida líquida desconta caixa e haveres. Se ela cai e a dívida consolidada sobe, o caixa cresceu mais que a dívida. Valor negativo quer dizer caixa e haveres maiores que a dívida consolidada.

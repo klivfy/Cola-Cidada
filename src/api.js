@@ -347,6 +347,15 @@ export async function allSenators() {
   return senatorsCache;
 }
 
+/** Dia em que o app gerou a lista de deputados ou senadores. Nulo quando ela veio direto da API. */
+export async function congressListDate(house) {
+  try {
+    return (await staticJson(`/src/data/${house === 'camara' ? 'deputados' : 'senadores'}.json`)).geradoEm || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function searchSenators(query) {
   const list = await allSenators();
   const q = query.trim().toLowerCase();

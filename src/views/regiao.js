@@ -42,6 +42,7 @@ export function render(root) {
   root.innerHTML = `
     <div class="top">
       <div>
+        <a class="poderes-back row sm" href="#/perfil"><span class="mi" aria-hidden="true">arrow_back</span>Voltar ao Perfil</a>
         <h1>Minha região</h1>
         <p>Quem representa o seu estado e o seu município. Você escolhe a região; o app não usa localização do aparelho.</p>
       </div>

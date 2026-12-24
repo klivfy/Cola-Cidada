@@ -35,6 +35,7 @@ export async function render(root) {
   root.innerHTML = `
     <div class="top">
       <div>
+        <a class="poderes-back row sm" href="#/inicio"><span class="mi" aria-hidden="true">arrow_back</span>Voltar ao Resumo</a>
         <h1>Agenda legislativa</h1>
         <p>Próximos eventos oficiais da Câmara dos Deputados. A agenda do Senado não entra aqui: a fonte pública usada pelo app ainda não cobre essa casa.</p>
       </div>
