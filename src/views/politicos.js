@@ -13,7 +13,7 @@ import {
   senatorVotes,
   getTseElectoralProfile,
 } from '../api.js';
-import { ROLES, avatar, partyChip, esc, mandateProgress, modal, fmtDate, VOTE_CLASS, brl, toast, tablist, skeleton } from '../ui.js';
+import { ROLES, avatar, partyChip, esc, mandateProgress, modal, fmtDate, VOTE_CLASS, brl, showSourceError, toast, tablist, skeleton } from '../ui.js';
 import { deputyPlenaryStats, senatorPlenaryStats } from '../plenary.js';
 import { birthplace, isMagistrate, partyOrBirth, photoCredit } from '../simbolos.js';
 import { courtByKey } from '../judiciario.js';
@@ -691,187 +691,201 @@ export async function openPoliticianDetails(p) {
       panePlenario.innerHTML = '<p class="muted">Consultando sessões e orientações…</p>';
       deputyPlenaryStats(p.camaraId)
         .then((stats) => (panePlenario.innerHTML = plenaryPanelHtml(stats)))
-        .catch((err) => (panePlenario.innerHTML = `<p class="muted">Não foi possível calcular agora: ${esc(err.message)}</p>`));
+        .catch(() =>
+          showSourceError(panePlenario, 'Não foi possível consultar a presença e as orientações agora.', () => {
+            plenaryStarted = false;
+            loadPlenary();
+          })
+        );
     };
     el.querySelector('#pol-tabs [data-tab=plenario]')?.addEventListener('click', loadPlenary);
 
     // 1. Carrega Gastos CEAP
-    try {
-      const expenses = await deputyExpenses(p.camaraId, EXPENSE_SAMPLE);
-      const consultedAt = new Date().toISOString();
-      if (!expenses.length) {
-        paneGastos.innerHTML = `<p class="muted">Nenhum reembolso da cota parlamentar registrado nesta legislatura.</p>
-          <p class="xs muted">Fonte: ${CAMARA_EXPENSES_LINK}, consultado em ${esc(fmtQueried(consultedAt))}.</p>`;
-      } else {
-        const sum = summarizeExpenses(expenses, { requested: EXPENSE_SAMPLE });
-        const topCategories = sum.categories.slice(0, 4);
+    const loadExpenses = async () => {
+      try {
+        const expenses = await deputyExpenses(p.camaraId, EXPENSE_SAMPLE);
+        const consultedAt = new Date().toISOString();
+        if (!expenses.length) {
+          paneGastos.innerHTML = `<p class="muted">Nenhum reembolso da cota parlamentar registrado nesta legislatura.</p>
+            <p class="xs muted">Fonte: ${CAMARA_EXPENSES_LINK}, consultado em ${esc(fmtQueried(consultedAt))}.</p>`;
+        } else {
+          const sum = summarizeExpenses(expenses, { requested: EXPENSE_SAMPLE });
+          const topCategories = sum.categories.slice(0, 4);
 
-        paneGastos.innerHTML = `
-          <div class="card soft row between u-p-14 u-bg-primary-soft">
-            <div>
-              <span class="xs muted u-tt-uppercase u-fw-700">${sum.partial ? 'Soma parcial dos reembolsos consultados' : 'Soma dos reembolsos da legislatura'}</span>
-              <h2 class="u-fs-24 u-c-primary u-fw-700 u-mt-2">${brl(sum.total)}</h2>
-              <span class="xs muted" id="ceap-sample">${esc(expenseSampleText(sum))}${sum.partial ? ' Não é o total da legislatura.' : ''}</span>
+          paneGastos.innerHTML = `
+            <div class="card soft row between u-p-14 u-bg-primary-soft">
+              <div>
+                <span class="xs muted u-tt-uppercase u-fw-700">${sum.partial ? 'Soma parcial dos reembolsos consultados' : 'Soma dos reembolsos da legislatura'}</span>
+                <h2 class="u-fs-24 u-c-primary u-fw-700 u-mt-2">${brl(sum.total)}</h2>
+                <span class="xs muted" id="ceap-sample">${esc(expenseSampleText(sum))}${sum.partial ? ' Não é o total da legislatura.' : ''}</span>
+              </div>
+              <span class="chip green">${currentLegislatureLabel()}</span>
             </div>
-            <span class="chip green">${currentLegislatureLabel()}</span>
-          </div>
-          <p class="xs muted">Fonte: ${CAMARA_EXPENSES_LINK}, consultado em ${esc(fmtQueried(consultedAt))}. Valor líquido reembolsado; um valor alto não indica irregularidade.</p>
+            <p class="xs muted">Fonte: ${CAMARA_EXPENSES_LINK}, consultado em ${esc(fmtQueried(consultedAt))}. Valor líquido reembolsado; um valor alto não indica irregularidade.</p>
 
-          <div>
-            <span class="sm muted u-fw-700">Principais áreas de despesa nesta amostra:</span>
-            <div class="stack u-gap-6 u-mt-6">
-              ${topCategories
+            <div>
+              <span class="sm muted u-fw-700">Principais áreas de despesa nesta amostra:</span>
+              <div class="stack u-gap-6 u-mt-6">
+                ${topCategories
+                  .map(
+                    ([cat, val]) => `
+                  <div class="row between sm u-bg-s2 u-p-6-12 u-br-r-sm">
+                    <span class="muted truncate u-maxw-240">${esc(cat)}</span>
+                    <b>${brl(val)}</b>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="row between u-mt-6">
+              <span class="sm muted u-fw-700">Notas Fiscais e Recibos Recentes:</span>
+              <span class="xs muted">Fonte: Câmara dos Deputados</span>
+            </div>
+
+            <div class="stack u-gap-8 u-maxh-40vh u-ovy-auto u-pr-4">
+              ${expenses
+                .slice(0, 20)
+                .map((ex) => {
+                  const isHigh = (ex.value || 0) >= 3000;
+                  return `
+                  <div class="${isHigh ? 'card callout warn' : 'card soft'} stack u-gap-4 u-p-10">
+                    <div class="row between">
+                      <span class="sm u-fw-600">${esc(ex.supplier || 'Fornecedor')}</span>
+                      <b class="${isHigh ? 'u-c-tertiary' : 'u-c-text'}">${typeof ex.value === 'number' ? brl(ex.value) : 'valor não informado'}</b>
+                    </div>
+                    <div class="row between xs muted">
+                      <span class="truncate u-maxw-260">${esc(ex.type)}</span>
+                      <span>${fmtDate(ex.date)}</span>
+                    </div>
+                    ${
+                      safeUrl(ex.receiptUrl)
+                        ? `<div class="row u-mt-4">
+                        <a href="${esc(
+                          safeUrl(ex.receiptUrl)
+                        )}" target="_blank" rel="noopener noreferrer" class="xs u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
+                          <span class="mi u-fs-14" aria-hidden="true">receipt_long</span><span>Ver Nota Fiscal / Comprovante</span>
+                        </a>
+                      </div>`
+                        : ''
+                    }
+                  </div>`;
+                })
+                .join('')}
+            </div>
+          `;
+        }
+      } catch {
+        showSourceError(paneGastos, 'Não foi possível consultar os gastos da cota agora.', loadExpenses);
+      }
+    };
+    await loadExpenses();
+
+    // 2. Carrega Projetos de Lei
+    const loadProjects = async () => {
+      try {
+        const projects = await deputyPropositions(p.camaraId, 10);
+        if (!projects.length) {
+          paneProjetos.innerHTML = '<p class="muted">Nenhuma proposição autoral recente encontrada.</p>';
+        } else {
+          paneProjetos.innerHTML = `
+            <div class="stack u-gap-10 u-maxh-55vh u-ovy-auto u-pr-4">
+              ${projects
                 .map(
-                  ([cat, val]) => `
-                <div class="row between sm u-bg-s2 u-p-6-12 u-br-r-sm">
-                  <span class="muted truncate u-maxw-240">${esc(cat)}</span>
-                  <b>${brl(val)}</b>
+                  (item, idx) => `
+                <div class="card soft stack u-gap-6 u-p-12">
+                  <div class="row between">
+                    <span class="chip blue">${esc(item.type)} ${esc(item.number)}/${esc(item.year)}</span>
+                    <span class="xs muted">${fmtDate(item.date)}</span>
+                  </div>
+                  <p class="u-fs-13 u-lh-1_4">${esc(item.summary)}</p>
+                  <div class="row between u-mt-4">
+                    ${safeUrl(item.url) ? `<a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" class="sm u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
+                      <span>Ficha oficial de tramitação</span><span class="mi u-fs-14" aria-hidden="true">open_in_new</span>
+                    </a>` : ''}
+                    <span class="row">
+                      ${saveButtonHtml(projectRecord(item), idx, `${item.type} ${item.number}/${item.year}`)}
+                      <button class="btn ghost sm btn-analyze-proj u-p-4-8 u-fs-13" data-index="${idx}">
+                        <span class="mi u-fs-14 u-c-primary" aria-hidden="true">psychology</span>
+                        <span>Estimativa local de temas</span>
+                      </button>
+                    </span>
+                  </div>
                 </div>`
                 )
                 .join('')}
             </div>
-          </div>
+          `;
 
-          <div class="row between u-mt-6">
-            <span class="sm muted u-fw-700">Notas Fiscais e Recibos Recentes:</span>
-            <span class="xs muted">Fonte: Câmara dos Deputados</span>
-          </div>
-
-          <div class="stack u-gap-8 u-maxh-40vh u-ovy-auto u-pr-4">
-            ${expenses
-              .slice(0, 20)
-              .map((ex) => {
-                const isHigh = (ex.value || 0) >= 3000;
-                return `
-                <div class="${isHigh ? 'card callout warn' : 'card soft'} stack u-gap-4 u-p-10">
-                  <div class="row between">
-                    <span class="sm u-fw-600">${esc(ex.supplier || 'Fornecedor')}</span>
-                    <b class="${isHigh ? 'u-c-tertiary' : 'u-c-text'}">${typeof ex.value === 'number' ? brl(ex.value) : 'valor não informado'}</b>
-                  </div>
-                  <div class="row between xs muted">
-                    <span class="truncate u-maxw-260">${esc(ex.type)}</span>
-                    <span>${fmtDate(ex.date)}</span>
-                  </div>
-                  ${
-                    safeUrl(ex.receiptUrl)
-                      ? `<div class="row u-mt-4">
-                      <a href="${esc(
-                        safeUrl(ex.receiptUrl)
-                      )}" target="_blank" rel="noopener noreferrer" class="xs u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
-                        <span class="mi u-fs-14" aria-hidden="true">receipt_long</span><span>Ver Nota Fiscal / Comprovante</span>
-                      </a>
-                    </div>`
-                      : ''
-                  }
-                </div>`;
-              })
-              .join('')}
-          </div>
-        `;
+          wireSaveButtons(paneProjetos, projects.map(projectRecord));
+          paneProjetos.querySelectorAll('.btn-analyze-proj').forEach((b) => {
+            b.onclick = () => {
+              const idx = parseInt(b.dataset.index, 10);
+              if (projects[idx]) openAnalysisModal(projects[idx]);
+            };
+          });
+        }
+      } catch {
+        showSourceError(paneProjetos, 'Não foi possível consultar os projetos agora.', loadProjects);
       }
-    } catch (err) {
-      paneGastos.innerHTML = `<p class="muted">Erro ao carregar despesas CEAP: ${esc(err.message)}</p>`;
-    }
-
-    // 2. Carrega Projetos de Lei
-    try {
-      const projects = await deputyPropositions(p.camaraId, 10);
-      if (!projects.length) {
-        paneProjetos.innerHTML = '<p class="muted">Nenhuma proposição autoral recente encontrada.</p>';
-      } else {
-        paneProjetos.innerHTML = `
-          <div class="stack u-gap-10 u-maxh-55vh u-ovy-auto u-pr-4">
-            ${projects
-              .map(
-                (item, idx) => `
-              <div class="card soft stack u-gap-6 u-p-12">
-                <div class="row between">
-                  <span class="chip blue">${esc(item.type)} ${esc(item.number)}/${esc(item.year)}</span>
-                  <span class="xs muted">${fmtDate(item.date)}</span>
-                </div>
-                <p class="u-fs-13 u-lh-1_4">${esc(item.summary)}</p>
-                <div class="row between u-mt-4">
-                  ${safeUrl(item.url) ? `<a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" class="sm u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
-                    <span>Ficha oficial de tramitação</span><span class="mi u-fs-14" aria-hidden="true">open_in_new</span>
-                  </a>` : ''}
-                  <span class="row">
-                    ${saveButtonHtml(projectRecord(item), idx, `${item.type} ${item.number}/${item.year}`)}
-                    <button class="btn ghost sm btn-analyze-proj u-p-4-8 u-fs-13" data-index="${idx}">
-                      <span class="mi u-fs-14 u-c-primary" aria-hidden="true">psychology</span>
-                      <span>Estimativa local de temas</span>
-                    </button>
-                  </span>
-                </div>
-              </div>`
-              )
-              .join('')}
-          </div>
-        `;
-
-        wireSaveButtons(paneProjetos, projects.map(projectRecord));
-        paneProjetos.querySelectorAll('.btn-analyze-proj').forEach((b) => {
-          b.onclick = () => {
-            const idx = parseInt(b.dataset.index, 10);
-            if (projects[idx]) openAnalysisModal(projects[idx]);
-          };
-        });
-      }
-    } catch (err) {
-      paneProjetos.innerHTML = `<p class="muted">Erro ao carregar projetos: ${esc(err.message)}</p>`;
-    }
+    };
+    await loadProjects();
 
     // 3. Carrega Perfil e Gabinete Oficial
-    try {
-      const prof = await deputyProfile(p.camaraId);
-      panePerfil.innerHTML = `
-        <div class="card soft stack u-gap-10 u-p-14">
-          <div class="row between">
-            <span class="chip green">Registro Institucional Oficial</span>
-            <span class="xs muted">${esc(prof.status)}</span>
+    const loadProfile = async () => {
+      try {
+        const prof = await deputyProfile(p.camaraId);
+        panePerfil.innerHTML = `
+          <div class="card soft stack u-gap-10 u-p-14">
+            <div class="row between">
+              <span class="chip green">Registro Institucional Oficial</span>
+              <span class="xs muted">${esc(prof.status)}</span>
+            </div>
+            <div>
+              <span class="xs muted u-tt-uppercase u-fw-700">Nome Civil Completo</span>
+              <p class="u-fw-700 u-fs-14">${esc(prof.civilName)}</p>
+            </div>
+            <div class="row between sm">
+              <div><span class="muted">Condição:</span> <b>${esc(prof.electoralCondition)}</b></div>
+              <div><span class="muted">Escolaridade:</span> <b>${esc(prof.schooling)}</b></div>
+            </div>
           </div>
-          <div>
-            <span class="xs muted u-tt-uppercase u-fw-700">Nome Civil Completo</span>
-            <p class="u-fw-700 u-fs-14">${esc(prof.civilName)}</p>
-          </div>
-          <div class="row between sm">
-            <div><span class="muted">Condição:</span> <b>${esc(prof.electoralCondition)}</b></div>
-            <div><span class="muted">Escolaridade:</span> <b>${esc(prof.schooling)}</b></div>
-          </div>
-        </div>
 
-        ${
-          prof.cabinet
-            ? `
-        <div class="card soft stack u-gap-10 u-p-14">
-          <span class="sm muted u-fw-700">Gabinete em Brasília:</span>
-          <div class="grid u-cols-1fr-1fr u-gap-8">
-            <div class="stat u-p-10">
-              <span>Localização</span>
-              <b class="u-fs-13">Anexo ${esc(prof.cabinet.building)}, Sala ${esc(prof.cabinet.room)}</b>
-              <span class="xs muted">${esc(prof.cabinet.floor)}º Andar</span>
-            </div>
-            <div class="stat u-p-10">
-              <span>Telefone</span>
-              <b class="u-fs-13">${prof.cabinet.phone ? `(61) ${esc(prof.cabinet.phone)}` : 'Não informado pela Câmara'}</b>
-            </div>
-          </div>
           ${
-            prof.cabinet.email
+            prof.cabinet
               ? `
-          <div class="row between sm u-bg-s2 u-p-8-12 u-br-r-sm">
-            <span class="muted">E-mail Institucional:</span>
-            <a href="mailto:${esc(prof.cabinet.email)}" class="u-fw-600">${esc(prof.cabinet.email)}</a>
+          <div class="card soft stack u-gap-10 u-p-14">
+            <span class="sm muted u-fw-700">Gabinete em Brasília:</span>
+            <div class="grid u-cols-1fr-1fr u-gap-8">
+              <div class="stat u-p-10">
+                <span>Localização</span>
+                <b class="u-fs-13">Anexo ${esc(prof.cabinet.building)}, Sala ${esc(prof.cabinet.room)}</b>
+                <span class="xs muted">${esc(prof.cabinet.floor)}º Andar</span>
+              </div>
+              <div class="stat u-p-10">
+                <span>Telefone</span>
+                <b class="u-fs-13">${prof.cabinet.phone ? `(61) ${esc(prof.cabinet.phone)}` : 'Não informado pela Câmara'}</b>
+              </div>
+            </div>
+            ${
+              prof.cabinet.email
+                ? `
+            <div class="row between sm u-bg-s2 u-p-8-12 u-br-r-sm">
+              <span class="muted">E-mail Institucional:</span>
+              <a href="mailto:${esc(prof.cabinet.email)}" class="u-fw-600">${esc(prof.cabinet.email)}</a>
+            </div>`
+                : ''
+            }
           </div>`
               : ''
           }
-        </div>`
-            : ''
-        }
-      `;
-    } catch (err) {
-      panePerfil.innerHTML = `<p class="muted">Erro ao carregar dados do gabinete: ${esc(err.message)}</p>`;
-    }
-    deputyFronts(p.camaraId)
+        `;
+      } catch {
+        showSourceError(panePerfil, 'Não foi possível consultar o perfil e o gabinete agora.', loadProfile);
+      }
+      loadFronts(); // entra depois do perfil, também quando ele falha
+    };
+    const loadFronts = () => deputyFronts(p.camaraId)
       .then((fronts) => {
         if (!fronts.length) return;
         panePerfil.insertAdjacentHTML(
@@ -884,15 +898,18 @@ export async function openPoliticianDetails(p) {
         );
       })
       .catch(() => {});
+    await loadProfile();
   } else if (isSenator) {
     const paneSenator = el.querySelector('#tab-senado');
     const panePlenario = el.querySelector('#tab-plenario');
     const paneComissoes = el.querySelector('#tab-comissoes');
     const paneCota = el.querySelector('#tab-cota');
-    senatorCeaps(p.senadoId)
-      .then((c) => (paneCota.innerHTML = ceapsHtml(c)))
-      .catch(() => (paneCota.innerHTML = '<p class="muted">Não foi possível carregar o resumo da cota agora.</p>'));
-    senatorCommittees(p.senadoId)
+    const loadCota = () =>
+      senatorCeaps(p.senadoId)
+        .then((c) => (paneCota.innerHTML = ceapsHtml(c)))
+        .catch(() => showSourceError(paneCota, 'Não foi possível carregar o resumo da cota agora.', loadCota));
+    loadCota();
+    const loadCommittees = () => senatorCommittees(p.senadoId)
       .then((list) => {
         paneComissoes.innerHTML = list.length
           ? `<div class="row between"><span class="chip blue">Comissões em que atua hoje (${list.length})</span><span class="xs muted">Fonte: API Senado Federal</span></div>
@@ -906,7 +923,8 @@ export async function openPoliticianDetails(p) {
               .join('')}</ul>`
           : '<p class="muted">Nenhuma comissão ativa registrada para este senador.</p>';
       })
-      .catch(() => (paneComissoes.innerHTML = '<p class="muted">Não foi possível consultar as comissões agora.</p>'));
+      .catch(() => showSourceError(paneComissoes, 'Não foi possível consultar as comissões agora.', loadCommittees));
+    loadCommittees();
     let senPlenaryStarted = false;
     const loadSenPlenary = () => {
       if (senPlenaryStarted || !panePlenario) return;
@@ -914,44 +932,52 @@ export async function openPoliticianDetails(p) {
       panePlenario.innerHTML = '<p class="muted">Consultando sessões e orientações…</p>';
       senatorPlenaryStats(p.senadoId)
         .then((stats) => (panePlenario.innerHTML = plenaryPanelHtml(stats)))
-        .catch((err) => (panePlenario.innerHTML = `<p class="muted">Não foi possível calcular agora: ${esc(err.message)}</p>`));
+        .catch(() =>
+          showSourceError(panePlenario, 'Não foi possível consultar a presença e as orientações agora.', () => {
+            senPlenaryStarted = false;
+            loadSenPlenary();
+          })
+        );
     };
     el.querySelector('#pol-tabs [data-tab=plenario]')?.addEventListener('click', loadSenPlenary);
-    try {
-      const votes = await senatorVotes(p.senadoId, 12);
-      if (!votes.length) {
-        paneSenator.innerHTML = '<p class="muted">Nenhum registro recente de votação encontrado para este senador.</p>';
-      } else {
-        paneSenator.innerHTML = `
-          <div class="row between">
-            <span class="chip blue">Histórico de Votações Nominais</span>
-            <span class="xs muted">Fonte: API Senado Federal</span>
-          </div>
-          <div class="stack u-gap-10 u-maxh-55vh u-ovy-auto u-pr-4">
-            ${votes
-              .map(
-                (v) => `
-              <div class="card soft stack u-gap-6 u-p-12">
-                <div class="row between">
-                  <span class="chip blue">${esc(v.matter)}</span>
-                  <span class="vote ${VOTE_CLASS[v.vote] || ''}">${esc(v.vote)}</span>
-                </div>
-                <p class="u-fs-13 u-fw-600 u-lh-1_4">${esc(v.summary || 'Deliberação no Plenário')}</p>
-                <div class="row between xs muted">
-                  <span>Resultado: <b>${esc(v.result || 'Concluído')}</b></span>
-                  <span>${fmtDate(v.date)}</span>
-                </div>
-                <div>${v.code != null ? saveButtonHtml(senateVoteRecord(p, v), votes.indexOf(v), v.matter) : ''}</div>
-              </div>`
-              )
-              .join('')}
-          </div>
-        `;
-        wireSaveButtons(paneSenator, votes.map((v) => (v.code != null ? senateVoteRecord(p, v) : null)));
+    const loadSenatorVotes = async () => {
+      try {
+        const votes = await senatorVotes(p.senadoId, 12);
+        if (!votes.length) {
+          paneSenator.innerHTML = '<p class="muted">Nenhum registro recente de votação encontrado para este senador.</p>';
+        } else {
+          paneSenator.innerHTML = `
+            <div class="row between">
+              <span class="chip blue">Histórico de Votações Nominais</span>
+              <span class="xs muted">Fonte: API Senado Federal</span>
+            </div>
+            <div class="stack u-gap-10 u-maxh-55vh u-ovy-auto u-pr-4">
+              ${votes
+                .map(
+                  (v) => `
+                <div class="card soft stack u-gap-6 u-p-12">
+                  <div class="row between">
+                    <span class="chip blue">${esc(v.matter)}</span>
+                    <span class="vote ${VOTE_CLASS[v.vote] || ''}">${esc(v.vote)}</span>
+                  </div>
+                  <p class="u-fs-13 u-fw-600 u-lh-1_4">${esc(v.summary || 'Deliberação no Plenário')}</p>
+                  <div class="row between xs muted">
+                    <span>Resultado: <b>${esc(v.result || 'Concluído')}</b></span>
+                    <span>${fmtDate(v.date)}</span>
+                  </div>
+                  <div>${v.code != null ? saveButtonHtml(senateVoteRecord(p, v), votes.indexOf(v), v.matter) : ''}</div>
+                </div>`
+                )
+                .join('')}
+            </div>
+          `;
+          wireSaveButtons(paneSenator, votes.map((v) => (v.code != null ? senateVoteRecord(p, v) : null)));
+        }
+      } catch {
+        showSourceError(paneSenator, 'Não foi possível consultar as votações do Senado agora.', loadSenatorVotes);
       }
-    } catch (err) {
-      paneSenator.innerHTML = `<p class="muted">Erro ao carregar dados do Senado: ${esc(err.message)}</p>`;
-    }
+    };
+    await loadSenatorVotes();
   }
 }
 

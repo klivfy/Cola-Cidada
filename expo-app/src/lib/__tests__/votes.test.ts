@@ -33,6 +33,9 @@ describe('loadCamaraComparison', () => {
           ],
         });
       }
+      if (/votacoes\/v1$/.test(url)) {
+        return ok({ dados: { proposicoesAfetadas: [{ siglaTipo: 'PL', numero: 805, ano: 2024, ementa: 'Altera a Lei.' }] } });
+      }
       // a API é paginada: só a primeira página tem votações; a simbólica (sem "Sim: N") não entra
       return ok({
         dados: /pagina=1(&|$)/.test(url)
@@ -50,6 +53,7 @@ describe('loadCamaraComparison', () => {
     expect(rows[0].votes).toHaveLength(3);
     expect(rows[0].byPol).toEqual({ 'camara-1': 'Sim', 'camara-9': null });
     expect(rows[0].category).toBe('social-saude');
+    expect(rows[0].matter).toEqual({ code: 'PL 805/2024', summary: 'Altera a Lei.' });
     // sem ninguém acompanhado, a lista continua completa
     expect((await loadCamaraComparison([], 5))[0].votes).toHaveLength(3);
   });

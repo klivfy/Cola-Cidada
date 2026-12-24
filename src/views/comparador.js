@@ -1,8 +1,8 @@
 import { store } from '../store.js';
 import { isLiveAborted, normName, recentProvisionalMeasures } from '../api.js';
-import { loadComparison, loadSenatePublic, loadSenateComparison, partyBreakdown, voteDisplay } from '../votes.js';
+import { loadComparison, loadSenatePublic, loadSenateComparison, partyBreakdown, voteDisplay, votingLabel } from '../votes.js';
 import { allSenators } from '../api.js';
-import { announce, avatar, esc, fmtDate, tablist, $, skeleton } from '../ui.js';
+import { announce, avatar, esc, fmtDate, showSourceError, tablist, $, skeleton } from '../ui.js';
 import { openGlossaryModal } from '../glossary.js';
 import { openShareModal } from '../share.js';
 import { safeUrl } from '../urls.js';
@@ -102,14 +102,17 @@ function camaraVotingCard(v, deputies, i) {
   const result = v.aprovacao === 1 ? 'Aprovada' : v.aprovacao === 0 ? 'Rejeitada' : 'Resultado não informado';
 
   return `
-  <article class="card stack u-gap-14" data-text="${esc(normName(v.descricao || ''))}" data-category="${v.category || 'geral'}">
+  <article class="card stack u-gap-14" data-text="${esc(normName(`${votingLabel(v)} ${v.matter?.summary || ''}`))}" data-category="${v.category || 'geral'}">
     <div class="row between">
       <span class="sm u-fw-600">${result}</span>
       <span class="xs muted">${fmtDate(v.data) || 'Data não informada'}</span>
     </div>
 
-    <div>
-      <h2 class="u-fs-16 u-fw-700 u-lh-1_35">${esc(v.descricao || 'Votação nominal no Plenário')}</h2>
+    <div class="stack u-gap-6">
+      ${v.matter?.summary
+        ? `<h2 class="u-fs-16 u-fw-700 u-lh-1_35">${esc(v.matter.code)}: ${esc(v.matter.summary)}</h2>
+      <p class="sm"><b>O que foi votado:</b> ${esc(v.descricao || 'Votação nominal no Plenário')}</p>`
+        : `<h2 class="u-fs-16 u-fw-700 u-lh-1_35">${esc(votingLabel(v))}</h2>`}
     </div>
 
     <div class="stack u-gap-6">
@@ -325,8 +328,7 @@ export async function render(root) {
       mpvLoaded = true;
       applyFilters();
     } catch {
-      mpvContainer.innerHTML =
-        '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar Medidas Provisórias.</p></div>';
+      showSourceError(mpvContainer, 'Não foi possível consultar as medidas provisórias agora.', loadMpvList);
     }
   }
 
@@ -360,7 +362,7 @@ export async function render(root) {
           if (isSame) matches++;
           else diffs++;
           commonVotes.push({
-            matter: row.descricao || 'Votação no Plenário',
+            matter: votingLabel(row),
             date: row.data,
             voteA: vA,
             voteB: vB,
@@ -547,9 +549,11 @@ export async function render(root) {
   // Câmara: todas as votações, abertas a qualquer pessoa
   const camaraList = $('#camara-list', root);
   let partial = false;
-  const camaraRows = loadComparison(politicians, VOTE_SAMPLE, () => { partial = true; });
-  camaraRows
-    .then((rows) => {
+  let camaraRows;
+  const loadCamara = () => {
+    partial = false;
+    camaraRows = loadComparison(politicians, VOTE_SAMPLE, () => { partial = true; });
+    return camaraRows.then((rows) => {
       if (isLiveAborted()) return;
       rowsByHouse.camara = rows;
       const consultedAt = new Date().toISOString();
@@ -569,14 +573,14 @@ export async function render(root) {
       announce(root, rows.length ? `${rows.length} votações da Câmara carregadas.` : 'Sem votações nominais recentes na Câmara.');
       applyFilters();
       fillConfrontoForm(rows);
-    })
-    .catch((err) => {
+    }).catch((err) => {
       if (isLiveAborted() || err?.aborted) return;
-      camaraList.innerHTML =
-        '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar a Câmara dos Deputados.</p></div>';
+      showSourceError(camaraList, 'Não foi possível consultar as votações da Câmara agora.', loadCamara);
       announce(root, 'Falha ao consultar a Câmara dos Deputados.');
-      $('#confronto-form', confrontoPane).innerHTML = '<p class="muted">Sem as votações da Câmara não há o que comparar agora.</p>';
+      showSourceError($('#confronto-form', confrontoPane), 'Sem as votações da Câmara não há o que comparar agora.', loadCamara);
     });
+  };
+  loadCamara();
 
   // Confronto: qualquer deputado que votou nas votações carregadas; quem a pessoa acompanha vem primeiro
   function fillConfrontoForm(rows) {
@@ -614,30 +618,33 @@ export async function render(root) {
 
   // Senado: todas as votações nominais do período, com o voto de cada senador presente
   const senadoList = $('#senado-list', root);
-  try {
-    const rows = await loadSenatePublic(politicians, VOTE_SAMPLE);
-    if (isLiveAborted()) return;
-    rowsByHouse.senado = rows;
-    const consultedAt = new Date().toISOString();
-    const sample = voteSampleText({
-      count: rows.length,
-      requested: VOTE_SAMPLE,
-      dates: rows.map((r) => r.date),
-      consultedAt,
-    });
-    senadoList.innerHTML = rows.length
-      ? `<p class="xs muted" id="senado-sample">${esc(sample)} Fonte: Senado Federal.</p>` +
-        rows.map((v, i) => senadoVotingCard(v, senators, i)).join('')
-      : '<div class="card empty"><p class="muted">Sem votações nominais recentes no Senado.</p></div>';
-    announce(root, rows.length ? `${rows.length} votações do Senado carregadas.` : 'Sem votações nominais recentes no Senado.');
-    applyFilters();
-  } catch (err) {
-    if (!isLiveAborted() && !err?.aborted) {
-      senadoList.innerHTML =
-        '<div class="card empty"><span class="mi" aria-hidden="true">cloud_off</span><p class="muted">Falha temporária ao consultar o Senado Federal.</p></div>';
-      announce(root, 'Falha ao consultar o Senado Federal.');
+  const loadSenado = async () => {
+    try {
+      const rows = await loadSenatePublic(politicians, VOTE_SAMPLE);
+      if (isLiveAborted()) return;
+      rowsByHouse.senado = rows;
+      const consultedAt = new Date().toISOString();
+      const sample = voteSampleText({
+        count: rows.length,
+        requested: VOTE_SAMPLE,
+        dates: rows.map((r) => r.date),
+        consultedAt,
+      });
+      senadoList.innerHTML = rows.length
+        ? `<p class="xs muted" id="senado-sample">${esc(sample)} Fonte: Senado Federal.</p>` +
+          rows.map((v, i) => senadoVotingCard(v, senators, i)).join('')
+        : '<div class="card empty"><p class="muted">Sem votações nominais recentes no Senado.</p></div>';
+      announce(root, rows.length ? `${rows.length} votações do Senado carregadas.` : 'Sem votações nominais recentes no Senado.');
+      applyFilters();
+    } catch (err) {
+      if (!isLiveAborted() && !err?.aborted) {
+        showSourceError(senadoList, 'Não foi possível consultar as votações do Senado agora.', loadSenado);
+        announce(root, 'Falha ao consultar o Senado Federal.');
+      }
     }
-  }
+  };
+  await loadSenado();
+  if (isLiveAborted()) return;
   await camaraRows.catch(() => {});
 
   const senA = $('#sen-a', root);

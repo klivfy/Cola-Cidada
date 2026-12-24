@@ -1,5 +1,5 @@
 import { upcomingAgenda } from '../api.js';
-import { esc, fmtDate, skeleton, $ } from '../ui.js';
+import { esc, fmtDate, showSourceError, skeleton, $ } from '../ui.js';
 
 function icsDate(iso) {
   const d = new Date(iso);
@@ -40,7 +40,10 @@ export async function render(root) {
       </div>
     </div>
     <div id="agenda-page" class="stack u-gap-12">${skeleton('Carregando a agenda da Câmara…', 2)}</div>`;
-  const box = $('#agenda-page', root);
+  await loadEvents($('#agenda-page', root));
+}
+
+async function loadEvents(box) {
   try {
     const events = await upcomingAgenda(30);
     if (!events.length) {
@@ -64,6 +67,6 @@ export async function render(root) {
       btn.onclick = () => downloadIcs(byId.get(btn.dataset.ics));
     });
   } catch {
-    box.innerHTML = '<p class="u-c-error" role="alert">Não foi possível carregar a agenda da Câmara agora.</p>';
+    showSourceError(box, 'Não foi possível carregar a agenda da Câmara agora.', () => loadEvents(box));
   }
 }

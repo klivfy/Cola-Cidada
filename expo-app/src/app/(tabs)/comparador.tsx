@@ -12,7 +12,7 @@ import { useAsync } from '@/hooks/use-async';
 import { useTheme } from '@/hooks/use-theme';
 import { useStore } from '@/lib/store';
 import type { CamaraVoting, CastVote, Category, Politician, SenateVoting } from '@/lib/types';
-import { CATEGORY_LABELS, confront, loadCamaraComparison, loadSenateVotings, partyBreakdown } from '@/lib/votes';
+import { CATEGORY_LABELS, confront, loadCamaraComparison, loadSenateVotings, partyBreakdown, votingLabel } from '@/lib/votes';
 import { feedVoteEvents } from '@/lib/visit';
 import { camaraVoteRecord } from '@/lib/saved';
 import { categoryOf, themeOf } from '@/lib/queries';
@@ -179,8 +179,9 @@ function CamaraCard({ v, deputies }: { v: CamaraVoting; deputies: Politician[] }
         {v.siglaOrgao} · {v.approved ? 'Aprovada' : 'Rejeitada'} · {fmtDate(v.data)}
       </ThemedText>
       <ThemedText type="smallBold" accessibilityRole="header">
-        {v.descricao}
+        {v.matter?.summary ? `${v.matter.code}: ${v.matter.summary}` : votingLabel(v)}
       </ThemedText>
+      {v.matter?.summary ? <ThemedText type="small">O que foi votado: {v.descricao}</ThemedText> : null}
       <ProgressBar pct={pct} label={`Sim ${pct}%`} />
       <ThemedText type="small" themeColor="textSecondary">
         Sim {v.tally.Sim} · Não {v.tally.Não} · Outros {v.tally.Outros}
@@ -261,7 +262,7 @@ function CamaraList({ deputies, all, query, category }: { deputies: Politician[]
     if (res.data) rememberFeed(feedVoteEvents({ camara: res.data, politicians: all }));
   }, [res.data, all, rememberFeed]);
   const q = fold(query).trim();
-  const rows = (res.data ?? []).filter((v) => (!q || fold(v.descricao).includes(q)) && (category === 'geral' || v.category === category));
+  const rows = (res.data ?? []).filter((v) => (!q || fold(`${votingLabel(v)} ${v.matter?.summary ?? ''}`).includes(q)) && (category === 'geral' || v.category === category));
   return (
     <Status loading={res.loading && !res.data} error={res.error} onRetry={res.reload} empty={!rows.length ? 'Nenhuma votação nominal encontrada.' : undefined}>
       {rows.map((v) => (

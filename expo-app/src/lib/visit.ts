@@ -1,4 +1,5 @@
 import type { Alert, AlertKind, CamaraVoting, Politician, SenateVoting } from './types';
+import { votingLabel } from './votes';
 
 // "O que mudou desde sua última visita": o marco fica só neste aparelho, fora do estado salvo e do backup.
 export const VISIT_KEY = 'monitor-cidadao:visit';
@@ -114,7 +115,7 @@ export function feedVoteEvents({
         seenAt,
         kind: 'votacao',
         politicianId: d.id,
-        text: `${d.name} (${d.party}/${d.uf}) votou ${String(vote).toUpperCase()} na Câmara — ${short(v.descricao || 'Votação nominal no Plenário')}`,
+        text: `${d.name} (${d.party}/${d.uf}) votou ${String(vote).toUpperCase()} na Câmara — ${short(votingLabel(v))}`,
       });
     }
   }

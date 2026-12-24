@@ -2,7 +2,7 @@
 // públicas; quem a pessoa acompanha nunca sai daqui.
 import { deputyExpenses, deputyPropositions, senatorCeaps, loadOrcamentoUniao, loadOrcamentoEntes } from './api.js';
 import { orcamentoDe, competencia, competenciaEntes } from './orcamento.js';
-import { loadComparison, loadSenatePublic, mapLimit } from './votes.js';
+import { loadComparison, loadSenatePublic, mapLimit, votingLabel } from './votes.js';
 
 export const EXPENSE_THRESHOLD = 5000;
 export const unreadCount = (alerts = []) => alerts.filter((a) => a.read !== true).length;
@@ -43,7 +43,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, alertRules =
       for (const v of cam.value) {
         const ts = v.dataHoraRegistro || v.data || new Date().toISOString();
         if (wantPlenary && cam.value.indexOf(v) < 6) {
-          out.push({ id: `plen-camara:${v.id}`, ts, kind: 'plenario', text: `Câmara — ${short(v.descricao || 'Votação nominal no Plenário')}` });
+          out.push({ id: `plen-camara:${v.id}`, ts, kind: 'plenario', text: `Câmara — ${short(votingLabel(v))}` });
         }
         if (wantVotes)
           for (const d of deputies) {
@@ -51,7 +51,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, alertRules =
             if (vote)
               out.push({
                 id: `camara:${v.id}:${d.id}`, ts, kind: 'votacao', politicianId: d.id,
-                text: `${d.name} (${d.party}/${d.uf}) votou ${vote.toUpperCase()} na Câmara — ${short(v.descricao || 'Votação nominal no Plenário')}`,
+                text: `${d.name} (${d.party}/${d.uf}) votou ${vote.toUpperCase()} na Câmara — ${short(votingLabel(v))}`,
               });
           }
       }
