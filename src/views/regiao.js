@@ -30,8 +30,8 @@ export function personOfRegion(person, section, uf, city) {
 function row(p) {
   personCache.set(p.id, p);
   const followed = store.get().politicians.some((x) => x.id === p.id);
-  return `<li class="row between settings-section" data-person-id="${esc(p.id)}">
-    <span class="row u-gap-10">${avatar(p, 'sm')}<span class="stack u-gap-2"><b>${esc(p.name)}</b><span class="sm muted">${partyChip(p) || ''}${esc(p.house || p.role || '')}</span></span></span>
+  return `<li class="region-person" data-person-id="${esc(p.id)}">
+    <span class="row u-gap-10">${avatar(p, 'sm')}<span class="stack u-gap-2"><b>${esc(p.name)}</b>${partyChip(p) || ''}<span class="sm muted">${esc(p.house || p.role || '')}</span></span></span>
     <button type="button" class="btn outlined sm" data-open-person="${esc(p.id)}">Ver ficha<span class="sr-only"> de ${esc(p.name)}</span></button>
     ${followed ? '<span class="xs muted">Acompanhando</span>' : ''}
   </li>`;

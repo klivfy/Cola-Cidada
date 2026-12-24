@@ -69,7 +69,7 @@ const routes = {
   inicio: { icon: 'feed', label: 'Resumo', short: 'Resumo' },
   'meus-politicos': { label: 'Quem acompanho', parent: 'inicio', nav: false },
   poderes: { label: 'Gastos por Poder', parent: 'painel', nav: false },
-  comparador: { icon: 'compare_arrows', label: 'Comparador', short: 'Comparador' },
+  comparador: { icon: 'compare_arrows', label: 'Comparador', short: 'Votos' },
   alertas: { icon: 'notifications', label: 'Alertas', short: 'Alertas' },
   perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
   'minha-regiao': { label: 'Minha região', parent: 'perfil', nav: false },

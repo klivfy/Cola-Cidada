@@ -10,6 +10,7 @@ const rootFiles = [
   'sw.js',
   'manifest.webmanifest',
   'icon.svg',
+  'apple-touch-icon.png',
   '_headers',
   'ads.txt',
   'fonts/OFL-Public-Sans.txt',
