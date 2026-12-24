@@ -61,7 +61,7 @@ export function render(root) {
         <p id="local-summary"></p>
         <p class="muted">Acompanhar alguém não indica em quem você votou.</p>
         <a class="btn outlined u-align-self-flex-start" href="#/meus-politicos">Quem acompanho</a>
-        <p class="muted">O site não grava cookies próprios e não mede seus acessos. <a href="#/cookies">Leia a Política de Cookies</a> · Encarregado de dados: <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>.</p>
+        <p class="muted">O site não grava cookies próprios e não mede seus acessos. <a href="#/privacidade">Política de Privacidade</a> · <a href="#/cookies">Leia a Política de Cookies</a> · Encarregado de dados: <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>.</p>
       </section>
 
       ${ADSENSE_CLIENT && ADSENSE_SLOTS.rodape ? `<section class="stack settings-section" id="ads-section">
