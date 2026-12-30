@@ -12,7 +12,7 @@ import { openGlossaryModal } from '../glossary.js';
 import { COURT_SECTIONS } from '../judiciario.js';
 import { orcamentoDe, resumoOrcamento, pctTexto, dataBr } from '../orcamento.js';
 import { SIGLA_FEDERAL, tribunalPorSigla, indicadores, rotuloBase } from '../justica-numeros.js';
-import { officeStatusLabel, beforeInauguration } from '../legislature.js';
+import { officeStatusLabel, beforeInauguration, inaugurationDay, mandateEnded } from '../legislature.js';
 import { loadElectedExecutive, electedStateDeputies, transitionNote } from '../api.js';
 
 // Ficha/dossiê/share/plenário ficam fora do caminho crítico do Painel.
@@ -686,8 +686,8 @@ async function renderPanel(panel) {
       }
     } else {
       source = {
-        presidencia: 'TSE · Eleição de 2022',
-        assembleias: 'TSE · Eleitos em 2022',
+        presidencia: `TSE · Eleição de ${beforeInauguration('presidente') ? 2022 : 2026}`,
+        assembleias: `TSE · Eleitos em ${beforeInauguration('dep-estadual') ? 2022 : 2026}`,
         vereadores: 'TSE · Eleitos em 2024',
         camara: 'Dados abertos da Câmara dos Deputados',
         senado: 'Dados abertos do Senado Federal',
@@ -705,7 +705,10 @@ async function renderPanel(panel) {
     return;
   }
   if (!panel.isConnected || token !== panelToken) return;
-  $('#painel-hint', panel).textContent = section.key === 'presidencia' ? source : `${section.hint} · ${source}`;
+  // Entre a posse e a próxima atualização, a lista do Congresso ainda traz quem deixou o cargo.
+  const outdated = ['camara', 'senado'].includes(section.key) && list.some((p) => mandateEnded(p));
+  const hint = outdated ? `Lista anterior à posse de ${fmtDay(inaugurationDay('dep-federal'))}, em atualização` : section.hint;
+  $('#painel-hint', panel).textContent = section.key === 'presidencia' ? source : `${hint} · ${source}`;
   if (citySel) {
     const cities = [...new Set(list.filter((p) => !view.uf || p.uf === view.uf).map((p) => p.city))].sort((x, y) => x.localeCompare(y, 'pt-BR'));
     if (!cities.includes(view.city)) view.city = '';

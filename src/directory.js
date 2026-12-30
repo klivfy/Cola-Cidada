@@ -95,7 +95,7 @@ export async function loadSection(key, uf = '') {
         uf: d.uf,
         photo: d.photo,
         roleKey: 'dep-federal',
-        mandate: officeMandate('dep-federal'),
+        mandate: d.mandate || officeMandate('dep-federal'),
       }));
     }
     case 'governadores': {

@@ -13,7 +13,7 @@ export const ROLES: Record<RoleKey, { label: string; term: number }> = {
 } as Record<RoleKey, { label: string; term: number }>;
 
 /**
- * Mandatos eleitos em 2026: posse em 6/jan/2027 (Presidente e Governadores, EC 111) ou 1/fev/2027
+ * Mandatos eleitos em 2026: posse em 5/jan/2027 (Presidente) e 6/jan/2027 (Governadores), pela EC 111, ou 1/fev/2027
  * (Legislativo). Senadores eleitos em 2026 vão até 31/jan/2035 (a API sobrescreve; a classe de 2022
  * segue até 2031). Vereadores/prefeitos eleitos em 2024: 1/jan/2025 a 31/dez/2028.
  */
@@ -21,13 +21,13 @@ export function defaultMandate(role: RoleKey, uf?: string, date = new Date()): [
   void uf;
   const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const current: Partial<Record<RoleKey, [string, string]>> = {
-    presidente: ['2023-01-01', '2027-01-05'],
+    presidente: ['2023-01-01', '2027-01-04'],
     governador: ['2023-01-01', '2027-01-05'],
     'dep-federal': ['2023-02-01', '2027-01-31'],
     'dep-estadual': ['2023-02-01', '2027-01-31'],
   };
   const next: Partial<Record<RoleKey, [string, string]>> = {
-    presidente: ['2027-01-06', '2031-01-05'],
+    presidente: ['2027-01-05', '2031-01-04'],
     governador: ['2027-01-06', '2031-01-05'],
     'dep-federal': ['2027-02-01', '2031-01-31'],
     'dep-estadual': ['2027-02-01', '2031-01-31'],

@@ -12,10 +12,10 @@
    "house": "Presidência da República",
    "source": "executivo",
    "state": "BR",
-   "situacao": "Eleito(a) em 2026 · posse prevista em 6/01/2027 · mandato 2027–2031 (TSE)",
+   "situacao": "Eleito(a) em 2026 · posse prevista em 5/01/2027 · mandato 2027–2031 (TSE)",
    "mandate": [
-    "2027-01-06",
-    "2031-01-05"
+    "2027-01-05",
+    "2031-01-04"
    ],
    "vice": {
     "name": "Geraldo Alckmin",
@@ -32,7 +32,7 @@
    },
    "pageUrl": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/6258/BR/280002542548",
    "photo": "/fotos/tse/2026/280002542548.jpg",
-   "possePrevista": "2027-01-06"
+   "possePrevista": "2027-01-05"
   }
  ],
  "governadores": [

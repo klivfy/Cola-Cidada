@@ -126,7 +126,8 @@ function applyHolder(e, h, label) {
 const bySort = (a, b) => a.name.localeCompare(b.name, 'pt-BR');
 const result = { consultadoEm: titulares.consultadoEm, fonteOcupantes: titulares.fonte, presidente: [], governadores: [], prefeitos: [] };
 
-// EC 111/2021: posse em 6/jan; mandato 2027–2031
+// EC 111/2021: Presidência toma posse em 5/jan e governos estaduais em 6/jan; mandato 2027–2031
+const PRESIDENT_MANDATE = ['2027-01-05', '2031-01-04'];
 const EXEC_MANDATE = ['2027-01-06', '2031-01-05'];
 
 const br = parseCsv(join(cand26, 'consulta_cand_2026_BR.csv'));
@@ -134,7 +135,7 @@ for (const r of elected(br, 'PRESIDENTE')) {
   result.presidente.push(
     entry(r, viceOf(br, 'VICE-PRESIDENTE', r), {
       id: 'exe-presidente', role: 'Presidente da República', roleKey: 'presidente', prefix: 'Presidente',
-      house: 'Presidência da República', source: 'executivo', year: 2026, mandate: EXEC_MANDATE,
+      house: 'Presidência da República', source: 'executivo', year: 2026, mandate: PRESIDENT_MANDATE,
     })
   );
 }
