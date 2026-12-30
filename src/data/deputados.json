@@ -1,6 +1,7 @@
 {
   "geradoEm": "2026-12-19",
   "fonte": "Dados abertos da Câmara dos Deputados",
+  "legislatura": 57,
   "deputados": [
     {
       "camaraId": 204379,

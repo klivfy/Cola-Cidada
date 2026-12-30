@@ -16,6 +16,7 @@ async function getJson(url) {
 }
 
 const deputados = [];
+let legislatura = 0; // a da API, não a da data: no dia da posse a lista ainda pode ser a anterior
 for (let page = 1; page <= 10; page++) {
   const { dados } = await getJson(`${CAMARA}/deputados?itens=100&pagina=${page}&ordem=ASC&ordenarPor=nome`);
   deputados.push(...(dados || []).map((d) => ({
@@ -25,9 +26,11 @@ for (let page = 1; page <= 10; page++) {
     uf: d.siglaUf,
     photo: d.urlFoto,
   })));
+  legislatura = Math.max(legislatura, ...(dados || []).map((d) => d.idLegislatura || 0));
   if (!dados || dados.length < 100) break;
 }
 if (deputados.length < 500) throw new Error(`só ${deputados.length} deputados`);
+if (!legislatura) throw new Error('lista de deputados sem idLegislatura');
 
 const senate = await getJson(`${SENADO}/senador/lista/atual.json`);
 const parlamentares = senate?.ListaParlamentarEmExercicio?.Parlamentares?.Parlamentar || [];
@@ -52,6 +55,7 @@ if (senadores.length < 70) throw new Error(`só ${senadores.length} senadores`);
 writeFileSync(join(root, 'deputados.json'), `${JSON.stringify({
   geradoEm: today,
   fonte: 'Dados abertos da Câmara dos Deputados',
+  legislatura,
   deputados,
 }, null, 2)}\n`);
 writeFileSync(join(root, 'senadores.json'), `${JSON.stringify({

@@ -89,7 +89,7 @@ export const ROLES = {
   vereador: { label: 'Vereador(a)', term: 4 },
 };
 
-// Mandatos eleitos em out/2026: posse em 6/jan/2027 (Presidente e Governadores, EC 111/2021)
+// Mandatos eleitos em out/2026: posse em 5/jan/2027 (Presidente) e 6/jan/2027 (Governadores), pela EC 111/2021,
 // ou 1/fev/2027 (Legislativo federal e estadual, inclusive ALESP) até o fim do ciclo 2031.
 // Senadores eleitos em 2026: 1/fev/2027–31/jan/2035 (API do Senado sobrescreve por pessoa;
 // a classe de 2022 segue até 31/jan/2031).
@@ -98,13 +98,13 @@ export function defaultMandate(role, uf, date = new Date()) {
   void uf;
   const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const current = {
-    presidente: ['2023-01-01', '2027-01-05'],
+    presidente: ['2023-01-01', '2027-01-04'],
     governador: ['2023-01-01', '2027-01-05'],
     'dep-federal': ['2023-02-01', '2027-01-31'],
     'dep-estadual': ['2023-02-01', '2027-01-31'],
   };
   const next = {
-    presidente: ['2027-01-06', '2031-01-05'],
+    presidente: ['2027-01-05', '2031-01-04'],
     governador: ['2027-01-06', '2031-01-05'],
     'dep-federal': ['2027-02-01', '2031-01-31'],
     'dep-estadual': ['2027-02-01', '2031-01-31'],

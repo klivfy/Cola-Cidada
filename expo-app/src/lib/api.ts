@@ -179,15 +179,25 @@ export async function searchSenators(query: string): Promise<SenatorResult[]> {
  * descrição das nominais traz o placar "Sim: N". Páginas em sequência: encerra com votações suficientes.
  */
 export async function recentNominalVotings(limit = 20): Promise<any[]> {
-  const since = new Date(Date.now() - 180 * 86400000).toISOString().slice(0, 10);
-  const out: any[] = [];
-  for (let page = 1; page <= 6 && out.length < limit; page++) {
-    const url = `${CAMARA_BASE}/votacoes?ordem=DESC&ordenarPor=dataHoraRegistro&itens=100&pagina=${page}&idOrgao=180&dataInicio=${since}`;
-    const dados = await getJson(url).then((r) => r.dados || [], () => []);
-    if (!dados.length) break;
-    out.push(...dados.filter((v: any) => v.aprovacao !== null && /Sim:\s*\d+/.test(v.descricao || '')));
+  const day = (back: number) => new Date(Date.now() - back * 86400000).toISOString().slice(0, 10);
+  const found = new Map<string, any>();
+  // Sem dataFim, a API não chega até hoje; com dataFim, recusa mais de 3 meses. Por isso, janelas de 30 dias.
+  for (let w = 0; w < 6 && found.size < limit; w++) {
+    const period = `dataInicio=${day(w * 30 + 29)}&dataFim=${day(w * 30)}`;
+    for (let page = 1; page <= 20 && found.size < limit; page++) {
+      const url = `${CAMARA_BASE}/votacoes?ordem=DESC&ordenarPor=dataHoraRegistro&itens=100&pagina=${page}&idOrgao=180&${period}`;
+      let dados: any[];
+      try {
+        dados = (await getJson(url)).dados || [];
+      } catch {
+        // período mais antigo no lugar do que falhou pareceria o mais recente: fica só o que já veio
+        return [...found.values()].slice(0, limit);
+      }
+      for (const v of dados) if (v.aprovacao !== null && /Sim:\s*\d+/.test(v.descricao || '')) found.set(v.id, v);
+      if (dados.length < 100) break;
+    }
   }
-  return out.slice(0, limit);
+  return [...found.values()].slice(0, limit);
 }
 
 export interface Expense {

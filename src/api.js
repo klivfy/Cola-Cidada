@@ -1,6 +1,6 @@
 // Cliente de APIs Oficiais de Dados Abertos (Câmara dos Deputados e Senado Federal)
 import { FEDERATION_UNITS } from './data/federation.js';
-import { beforeInauguration, currentLegislature, isoDay } from './legislature.js';
+import { afterInaugurationStatus, beforeInauguration, currentLegislature, inaugurationDay, isoDay, legislatureMandate } from './legislature.js';
 import { courtByKey } from './judiciario.js';
 import { ceapNet } from './provenance.js';
 export { FEDERATION_UNITS };
@@ -215,34 +215,43 @@ export async function votingOrientations(votingId) {
   return dados || [];
 }
 
-async function camaraPages(makeUrl, maxPages) {
+// `enough` encerra a leitura antes do fim quando as páginas já lidas bastam.
+async function camaraPages(makeUrl, maxPages, enough = () => false) {
   const first = await getJson(makeUrl(1));
   const pages = [first.dados || []];
-  if (pages[0].length < 100) return pages;
+  if (pages[0].length < 100 || enough(pages)) return pages;
   for (let start = 2; start <= maxPages; start += 2) {
     const batch = [];
     for (let page = start; page < start + 2 && page <= maxPages; page++) batch.push(getJson(makeUrl(page)));
     const results = await Promise.all(batch);
     for (const result of results) pages.push(result.dados || []);
-    if (results.some((result) => (result.dados || []).length < 100)) break;
+    if (results.some((result) => (result.dados || []).length < 100) || enough(pages)) break;
   }
   return pages;
 }
 
+// Sem dataFim, a API não chega até hoje: devolve só o começo do período. Com dataFim, recusa mais de 3 meses.
+const VOTING_WINDOW_DAYS = 30;
+const VOTING_WINDOWS = 6;
+// Um mês de fim de ano passa de 1.200 votações, quase todas simbólicas.
+const VOTING_MAX_PAGES = 20;
+const isNominal = (v) => v.aprovacao !== null && /Sim:\s*\d+/.test(v.descricao || '');
+
 // Votações nominais do Plenário (a descrição traz o placar "Sim: N; Não: N"), mais recentes primeiro.
 export async function recentNominalVotings(limit = 20) {
-  const since = new Date(Date.now() - 180 * 86400000).toISOString().slice(0, 10);
-  const out = [];
-  const pages = await camaraPages(
-    (page) => `${CAMARA_BASE}/votacoes?ordem=DESC&ordenarPor=dataHoraRegistro&itens=100&pagina=${page}&idOrgao=180&dataInicio=${since}`,
-    6
-  );
-  for (const dados of pages) {
-    if (!dados.length) break;
-    out.push(...dados.filter((v) => v.aprovacao !== null && /Sim:\s*\d+/.test(v.descricao || '')));
-    if (out.length >= limit) break;
+  const day = (back) => new Date(Date.now() - back * 86400000).toISOString().slice(0, 10);
+  const found = new Map();
+  for (let w = 0; w < VOTING_WINDOWS && found.size < limit; w++) {
+    const until = day(w * VOTING_WINDOW_DAYS);
+    const since = day((w + 1) * VOTING_WINDOW_DAYS - 1);
+    const pages = await camaraPages(
+      (page) => `${CAMARA_BASE}/votacoes?ordem=DESC&ordenarPor=dataHoraRegistro&itens=100&pagina=${page}&idOrgao=180&dataInicio=${since}&dataFim=${until}`,
+      VOTING_MAX_PAGES,
+      (read) => found.size + read.flat().filter(isNominal).length >= limit
+    );
+    for (const v of pages.flat()) if (isNominal(v)) found.set(v.id, v);
   }
-  return out.slice(0, limit);
+  return [...found.values()].slice(0, limit);
 }
 
 // Sessões deliberativas do Plenário já encerradas nos últimos 90 dias.
@@ -254,6 +263,8 @@ export async function recentPlenarySessions(limit = 15) {
   );
   return (dados || [])
     .filter((e) => /encerrada/i.test(e.situacao || '') && e.orgaos?.some((o) => o.sigla === 'PLEN'))
+    // a API ignora ordem=DESC em eventos: sem isto, o corte ficaria com as sessões mais antigas
+    .sort((a, b) => String(b.dataHoraInicio).localeCompare(String(a.dataHoraInicio)))
     .slice(0, limit)
     .map((e) => ({ id: e.id, date: e.dataHoraInicio?.slice(0, 10), description: e.descricao }));
 }
@@ -278,7 +289,9 @@ export async function allDeputies() {
   try {
     const data = await staticJson('/src/data/deputados.json');
     if (Array.isArray(data?.deputados) && data.deputados.length >= 500) {
-      deputiesCache = data.deputados;
+      // O mandato é o da legislatura da lista, não o de hoje: depois da posse, a lista antiga aparece como encerrada.
+      const mandate = legislatureMandate(data.legislatura || currentLegislature(new Date(`${data.geradoEm}T12:00:00`)));
+      deputiesCache = data.deputados.map((d) => ({ ...d, mandate }));
       deputiesCacheAt = Date.now();
       return deputiesCache;
     }
@@ -300,6 +313,7 @@ export async function allDeputies() {
     party: d.siglaPartido,
     uf: d.siglaUf,
     photo: d.urlFoto,
+    mandate: legislatureMandate(d.idLegislatura || currentLegislature()),
   }));
   deputiesCacheAt = Date.now();
   return deputiesCache;
@@ -581,13 +595,18 @@ async function staticJson(path) {
 }
 
 // Presidente, governadores e prefeitos das capitais (TSE, com os ocupantes atuais por cima: scripts/build-executive-data.mjs).
-// Até 5/01/2027 o arquivo principal traz quem está no cargo. A partir de 6/01/2027 entram os eleitos de 2026; os prefeitos seguem o ciclo de 2024.
+// O arquivo principal traz quem está no cargo até a posse. Os eleitos de 2026 entram em 5/01/2027 (Presidência) e
+// 6/01/2027 (governos estaduais), como manda a EC 111/2021; os prefeitos seguem o ciclo de 2024.
 export async function loadExecutive() {
   const current = await staticJson('/src/data/executivo.json');
-  if (beforeInauguration('governador')) return current;
+  if (beforeInauguration('presidente')) return current;
   const next = await staticJson('/src/data/eleitos/executivo.json');
+  const sworn = (rows) => rows.map((p) => ({ ...p, situacao: afterInaugurationStatus(p.situacao) }));
+  if (beforeInauguration('governador')) return { ...current, presidente: sworn(next.presidente) };
   return {
     ...next,
+    presidente: sworn(next.presidente),
+    governadores: sworn(next.governadores),
     prefeitos: current.prefeitos,
     consultadoEm: next.consultadoEm || current.consultadoEm,
     fonteOcupantes: next.fonteOcupantes || current.fonteOcupantes,
@@ -601,8 +620,8 @@ export async function loadElectedExecutive() {
 
 export const transitionNote = (role) => {
   if (!beforeInauguration(role)) return '';
-  const day = role === 'dep-estadual' ? '1º/02/2027' : '6/01/2027';
-  return `Esta lista mostra quem está no cargo hoje. Os eleitos de 2026 tomam posse em ${day}.`;
+  const [year, month, day] = inaugurationDay(role).split('-');
+  return `Esta lista mostra quem está no cargo hoje. Os eleitos de 2026 tomam posse em ${day === '01' ? '1º' : Number(day)}/${month}/${year}.`;
 };
 
 export { isoDay };

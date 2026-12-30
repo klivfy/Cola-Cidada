@@ -286,8 +286,8 @@ export async function refreshFollowed() {
           photo: d.photo,
           camaraId: d.camaraId,
           roleKey: 'dep-federal',
-          // A lista da Câmara é de quem está em exercício; o mandato segue o ciclo desta data.
-          mandate: officeMandate('dep-federal'),
+          // O mandato é o da legislatura da lista: uma lista anterior à posse não vira mandato novo.
+          mandate: d.mandate || officeMandate('dep-federal'),
         };
       }
     } else if (p.senadoId || p.source === 'senado') {
