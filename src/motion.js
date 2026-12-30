@@ -3,6 +3,20 @@
 
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Molas espaciais do app: abas, folha, avisos. Efeitos (opacidade, cor) ficam nas curvas de CSS.
+export const spatial = {
+  fast: { stiffness: 500, damping: 38, mass: 1 },
+  default: { stiffness: 380, damping: 32, mass: 1 },
+  slow: { stiffness: 220, damping: 26, mass: 1 },
+};
+
+export function spatialSpring(name, options) {
+  const token = spatial[name] || spatial.default;
+  const response = (2 * Math.PI) / Math.sqrt(token.stiffness / token.mass);
+  const dampingRatio = token.damping / (2 * Math.sqrt(token.stiffness * token.mass));
+  return spring({ ...options, response, dampingRatio });
+}
+
 // Ponto de repouso de um gesto lançado (mesma função de desaceleração da rolagem).
 export function project(velocity, decelerationRate = 0.998) {
   return ((velocity / 1000) * decelerationRate) / (1 - decelerationRate);

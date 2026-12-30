@@ -204,6 +204,9 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
   --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --motion-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-effect-default: 200ms;
   --dur-press: 100ms;
   --dur-short: 180ms;
   --dur-medium: 280ms;
@@ -1302,10 +1305,11 @@ a.chip {
   padding: 0.875rem 1.5rem;
   border-radius: var(--md-sys-shape-corner-small);
   z-index: 200;
-  animation: pop 0.2s cubic-bezier(0.2, 0, 0, 1);
+  animation: pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   gap: 0.75rem;
   align-items: center;
+  transform-origin: bottom center;
   font-family: var(--md-sys-typescale-font);
   font-size: var(--fs-sm);
   box-shadow: var(--md-sys-elevation-3);
@@ -2549,7 +2553,7 @@ html[data-nav-dir='back'] { --vt-x: -28px; }
   inset: 0;
   transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--md-sys-color-surface) 60%, transparent), transparent);
-  animation: sk-shimmer 1.4s ease-in-out infinite;
+  animation: sk-shimmer 1.4s linear infinite;
 }
 
 @keyframes sk-shimmer {
@@ -2595,6 +2599,53 @@ html[data-nav-dir='back'] { --vt-x: -28px; }
 
 .tab-ind.ready {
   transition: transform var(--dur-medium) var(--ease-standard);
+}
+
+.tab-ind.sprung {
+  transition: none;
+}
+
+.hold-confirm {
+  position: relative;
+  overflow: hidden;
+}
+
+.hold-fill {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--md-sys-color-on-error) 28%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.hold-confirm .mi,
+.hold-confirm .hold-label {
+  position: relative;
+}
+
+.content-reveal {
+  animation: content-reveal var(--motion-effect-default) var(--motion-ease-enter);
+}
+
+@keyframes content-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.app-wrapper.sheet-behind {
+  transform: scale(0.96);
+  transform-origin: center top;
+  transition: transform 380ms var(--motion-ease-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-reveal,
+  .app-wrapper.sheet-behind {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
 }
 
 .tab-enter {
