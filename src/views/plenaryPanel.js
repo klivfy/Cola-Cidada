@@ -15,7 +15,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
       <span class="xs muted">${a.presences} de ${a.sessions} ${esc(unit)} (${esc(fmtDate(a.from))} a ${esc(fmtDate(a.to))})</span>
       ${
         senate
-          ? `<span class="xs muted">${a.justified} ausência(s) justificada(s) (licença, missão ou atividade parlamentar) · ${a.unjustified} sem comparecimento</span>`
+          ? `<span class="xs muted">${a.justified} ${a.justified === 1 ? 'ausência justificada' : 'ausências justificadas'} (licença, missão ou atividade parlamentar) · ${a.unjustified} sem comparecimento</span>`
           : ''
       }
     </div>`
@@ -41,7 +41,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
   const divergences = f.divergences.length
     ? `
     <div class="stack u-gap-6">
-      <span class="xs muted u-fw-700 u-tt-uppercase">Votos contra a orientação da bancada:</span>
+      <span class="xs muted u-fw-700">Votos contra a orientação da bancada:</span>
       ${f.divergences
         .map(
           (d) => `

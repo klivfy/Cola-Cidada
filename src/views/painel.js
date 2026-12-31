@@ -630,7 +630,7 @@ async function renderPanel(panel) {
   if (section.requiresUf && !view.uf) {
     count.textContent = '';
     results.innerHTML = `<div class="card empty directory-empty" role="status">
-      <p class="muted">Escolha o estado para ver ${esc(section.label.toLowerCase())}. O app não assume São Paulo nem outra UF por omissão.</p>
+      <p class="muted">Escolha o estado para ver ${esc(section.label.toLowerCase())}.</p>
       <p class="sm muted">Ou defina o domicílio eleitoral em <a href="#/perfil">Perfil</a>.</p>
     </div>`;
     return;

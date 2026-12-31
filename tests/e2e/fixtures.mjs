@@ -82,3 +82,6 @@ export async function chooseSection(page, section) {
 }
 
 export { expect };
+
+// "Mais ações" do cartão de quem você acompanha: PDF, compartilhar e deixar de acompanhar ficam aí.
+export const openMore = (page) => page.locator('.pol-more').first().evaluate((el) => { el.open = true; });

@@ -10,6 +10,7 @@ test.describe('Alertas: busca, guardados e consultas', () => {
   test.beforeEach(async ({ page }) => {
     await seed(page, { alerts });
     await go(page, 'alertas');
+    await page.locator('#alert-tools > summary').click();
   });
 
   test('busca combina texto, pessoa, tipo e datas e encontra alertas já lidos', async ({ page }) => {

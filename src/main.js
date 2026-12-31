@@ -71,7 +71,7 @@ const routes = {
   poderes: { label: 'Gastos por Poder', parent: 'painel', nav: false },
   comparador: { icon: 'compare_arrows', label: 'Comparador', short: 'Votos' },
   alertas: { icon: 'notifications', label: 'Alertas', short: 'Alertas' },
-  perfil: { icon: 'person', label: 'Perfil', short: 'Perfil' },
+  perfil: { icon: 'person', label: 'Perfil', short: 'Perfil', bar: false },
   'minha-regiao': { label: 'Minha região', parent: 'perfil', nav: false },
   cookies: { label: 'Política de Cookies', parent: 'perfil', nav: false },
   busca: { icon: 'search', label: 'Busca geral', short: 'Busca' },
@@ -117,7 +117,7 @@ function shell() {
             <span id="header-unread-dot" class="u-position-absolute u-top-4 u-right-4 u-width-8 u-height-8 u-br-50pct u-bg-primary-c" ${unreadAlerts ? '' : 'hidden'}></span>
           </a>
 
-          <a href="#/perfil" class="header-user-btn" title="Perfil do Cidadão">
+          <a href="#/perfil" data-route="perfil" class="header-user-btn" title="Perfil do Cidadão">
             <div class="user-avatar">
               <span class="mi u-fs-18" aria-hidden="true">person</span>
             </div>
@@ -167,12 +167,13 @@ function shell() {
       <!-- 4. Mobile Bottom Navigation Bar (Material You MD3) -->
       <nav class="mobile-nav no-print" aria-label="Navegação Inferior Mobile">
         ${Object.entries(routes)
-          .filter(([, r]) => r.nav !== false)
+          .filter(([, r]) => r.nav !== false && r.bar !== false)
           .map(
             ([k, r]) => `
-          <a href="#/${k}" data-route="${k}">
-            <div class="nav-pill">
+          <a href="#/${k}" data-route="${k}"${k === 'alertas' && unreadAlerts ? ` aria-label="Alertas, ${unreadAlerts} ${unreadAlerts === 1 ? 'não lido' : 'não lidos'}"` : ''}>
+            <div class="nav-pill u-position-relative">
               <span class="mi" aria-hidden="true">${r.icon}</span>
+              ${k === 'alertas' ? `<span id="nav-unread-dot" class="u-position-absolute u-top-4 u-right-4 u-width-8 u-height-8 u-br-50pct u-bg-primary-c" ${unreadAlerts ? '' : 'hidden'}></span>` : ''}
             </div>
             <span>${r.short}</span>
           </a>`
@@ -312,6 +313,10 @@ async function render({ moveFocus = false } = {}) {
     if (active) a.setAttribute('aria-current', route.parent ? 'location' : 'page');
     else a.removeAttribute('aria-current');
   });
+  // No celular o Perfil só está no topo: é ele que marca a seção.
+  const profile = $('.header-user-btn');
+  if (key === 'perfil' || route.parent === 'perfil') profile?.setAttribute('aria-current', route.parent ? 'location' : 'page');
+  else profile?.removeAttribute('aria-current');
 
   const root = $('#view');
   if (typeof cleanup === 'function') cleanup();
@@ -360,8 +365,9 @@ store.subscribe((s) => {
   const unread = unreadCount(s.alerts);
   const alertsLink = $('#header-alerts');
   if (alertsLink) alertsLink.setAttribute('aria-label', `Alertas, ${unread} ${unread === 1 ? 'não lido' : 'não lidos'}`);
-  const dot = $('#header-unread-dot');
-  if (dot) dot.hidden = unread === 0;
+  for (const dot of $$('#header-unread-dot, #nav-unread-dot')) dot.hidden = unread === 0;
+  // O ponto é só visual: o nome do link diz quantos faltam ler.
+  $('.mobile-nav [data-route=alertas]')?.setAttribute('aria-label', unread ? `Alertas, ${unread} ${unread === 1 ? 'não lido' : 'não lidos'}` : 'Alertas');
   if (s.theme !== lastTheme) {
     lastTheme = s.theme;
     applyTheme({ animate: true });
