@@ -43,6 +43,11 @@ function abortedError(url) {
   return Object.assign(new Error(`Consulta cancelada: ${url}`), { aborted: true, final: true, name: 'AbortError' });
 }
 
+// O cache da API da Câmara guarda respostas pedidas por programas, sem a permissão de CORS, e as repete para o
+// navegador, que as recusa. O cache separa as respostas pelo Accept: um valor próprio, que só navegadores usam,
+// recebe a permissão; a nova tentativa muda o valor para não cair na mesma resposta guardada.
+const camaraAccept = (attempt) => `application/json, */*;q=0.${attempt + 1}`;
+
 // A API da Câmara derruba conexões sob rajadas de requisições: repete falhas de rede, 429 e 5xx com espera crescente.
 async function getJson(url, headers = {}, attempts = 4) {
   const hit = cache.get(url);
@@ -72,7 +77,8 @@ async function requestJson(url, headers, epoch, attempts) {
     const signal =
       live && typeof AbortSignal.any === 'function' ? AbortSignal.any([timeout.signal, live]) : timeout.signal;
     try {
-      const res = await fetch(url, { headers: { Accept: 'application/json', ...headers }, signal });
+      const accept = url.startsWith(CAMARA_BASE) ? camaraAccept(attempt) : 'application/json';
+      const res = await fetch(url, { headers: { Accept: accept, ...headers }, signal });
       if (live?.aborted) throw abortedError(url);
       if (res.status === 429 || res.status >= 500) {
         lastError = new Error(`HTTP ${res.status} para ${url}`);
