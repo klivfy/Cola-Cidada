@@ -622,6 +622,16 @@ export function tablist(container, panelFor) {
       t.tabIndex = t === tab ? 0 : -1;
     });
     place();
+    reveal(tab);
+  };
+  // Rola só a faixa de abas, até a escolhida aparecer inteira com um pedaço da vizinha: indica que há mais ao lado.
+  const reveal = (tab) => {
+    if (!tab || container.scrollWidth <= container.clientWidth) return;
+    const peek = 32;
+    const box = container.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    const by = t.left - peek < box.left ? t.left - peek - box.left : t.right + peek > box.right ? t.right + peek - box.right : 0;
+    if (by) container.scrollBy({ left: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   tabs.forEach((t, i) => {
     t.setAttribute('role', 'tab');

@@ -56,17 +56,6 @@ export function politicianCard(p, { heading = 3 } = {}) {
       ? (p.house ? (p.house.includes('(') ? p.house.split('(')[0].trim() : p.house) : `Câmara (${p.city || p.uf || 'Mun.'})`)
       : 'Executivo / Outro';
 
-  const sourceChipClass =
-    p.source === 'camara'
-      ? 'green'
-      : p.source === 'senado'
-      ? 'blue'
-      : isState
-      ? 'purple'
-      : isCouncilor
-      ? 'teal'
-      : 'gold';
-
   const m = mandateProgress(p);
 
   return `
@@ -97,8 +86,8 @@ export function politicianCard(p, { heading = 3 } = {}) {
             : ''
         }
         <div class="row u-gap-6 u-mt-8">
-          ${partyChip(p, sourceChipClass)}
-          <span class="chip ${sourceChipClass} xs">${esc(sourceLabel)}</span>
+          ${partyChip(p)}
+          <span class="chip xs">${esc(sourceLabel)}</span>
         </div>
       </div>
     </div>
@@ -407,7 +396,7 @@ export async function openPoliticianDetails(p) {
           <div>
             <div class="row u-gap-6">
               <h3 class="h2 u-fs-18">${esc(p.name)}</h3>
-              ${partyChip(p, 'green')}
+              ${partyChip(p)}
             </div>
             <span class="sm muted">${ROLES[p.roleKey]?.label || ''}${isMagistrate(p) ? '' : ` • ${esc(p.city ? `${p.city}/${p.uf}` : p.uf || 'UF não informada')}`}</span>
             ${p.rosterMissing ? '<p class="xs muted u-mt-2">Fora da lista oficial atual. O acompanhamento continua com esta pessoa e não foi transferido para outra.</p>' : ''}
@@ -443,25 +432,25 @@ export async function openPoliticianDetails(p) {
       ${
         isDeputy
           ? `
-        <button class="on" data-tab="gastos">Gastos (CEAP)</button>
-        <button data-tab="projetos">Projetos de Lei (PLs)</button>
-        <button data-tab="perfil">Gabinete Oficial</button>
+        <button class="on" data-tab="gastos">Gastos</button>
+        <button data-tab="projetos">Projetos</button>
+        <button data-tab="perfil">Gabinete</button>
         <button data-tab="emendas">Emendas</button>
-        <button data-tab="plenario">Presença & Fidelidade</button>
+        <button data-tab="plenario">Presença</button>
       `
           : isSenator
           ? `
-        <button class="on" data-tab="senado">Votações no Senado</button>
-        <button data-tab="cota">Cota (CEAPS)</button>
+        <button class="on" data-tab="senado">Votações</button>
+        <button data-tab="cota">Cota</button>
         <button data-tab="emendas">Emendas</button>
         <button data-tab="comissoes">Comissões</button>
-        <button data-tab="plenario">Presença & Fidelidade</button>
+        <button data-tab="plenario">Presença</button>
       `
           : `
         <button class="on" data-tab="local">${magistrate ? esc(court?.tabLabel || 'No tribunal') : isExec ? 'No cargo' : isCouncilor ? 'Mandato Municipal' : 'Mandato Estadual'}</button>
       `
       }
-      ${magistrate ? '' : '<button data-tab="tse">Ficha Eleitoral & TSE</button>'}
+      ${magistrate ? '' : '<button data-tab="tse">Eleição</button>'}
     </div>
 
     <!-- ABA 1: Gastos CEAP (Deputados) -->

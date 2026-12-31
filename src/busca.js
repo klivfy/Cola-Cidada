@@ -15,18 +15,31 @@ function hit(person, tipo, fonte) {
   };
 }
 
-function matches(person, q) {
-  return [person.name, person.fullName, person.party, person.uf, person.state, person.city, person.role, person.house]
-    .some((v) => fold(v).includes(q));
+const LINKING = new Set(['a', 'o', 'e', 'de', 'da', 'do', 'das', 'dos', 'em', 'no', 'na', 'por', 'pelo', 'pela']);
+// O cargo vale nas duas formas: quem digita "deputada" procura o mesmo cargo de "Deputado federal".
+const FEMININE = { Governador: 'Governadora', Prefeito: 'Prefeita', Senador: 'Senadora', 'Deputado federal': 'Deputada federal', 'Deputado estadual': 'Deputada estadual' };
+
+/** Cada palavra da busca precisa aparecer em algum campo; sigla de duas letras (UF, partido) só vale inteira. */
+export function matcher(query) {
+  const words = fold(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const relevant = words.filter((w) => !LINKING.has(w));
+  const terms = relevant.length ? relevant : words;
+  const alone = terms.length === 1;
+  return (person, tipo = '') => {
+    const text = fold([person.name, person.fullName, person.party, person.uf, person.state, person.city, person.role, person.house, tipo, FEMININE[tipo]].filter(Boolean).join(' | '));
+    const tokens = new Set(text.split(/[^\p{L}\p{N}]+/u));
+    return terms.length > 0 && terms.every((w) => (w.length <= 2 && !alone ? tokens.has(w) : text.includes(w)));
+  };
 }
 
 export async function searchAll(query, { uf = '' } = {}) {
   const q = fold(query).trim();
   if (q.length < 2) return { rows: [], failed: [] };
+  const matches = matcher(query);
   const out = [];
   const failed = []; // fontes que não responderam: a tela avisa, para ausência não parecer resultado
   const push = (list, tipo, fonte) => {
-    for (const person of list || []) if (matches(person, q)) out.push(hit(person, tipo, fonte));
+    for (const person of list || []) if (matches(person, tipo)) out.push(hit(person, tipo, fonte));
   };
 
   const [exec, deputies, senators, polos] = await Promise.all([

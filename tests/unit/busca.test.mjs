@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { searchAll } from '../../src/busca.js';
+import { matcher, searchAll } from '../../src/busca.js';
 
 test('com domicílio salvo, a busca consulta as 27 UFs e mostra a do domicílio primeiro', async (t) => {
   const asked = new Set();
@@ -24,4 +24,18 @@ test('com domicílio salvo, a busca consulta as 27 UFs e mostra a do domicílio 
   assert.equal(rows[0].person.uf, 'SP');
   assert.equal(rows[0].person.roleKey, 'dep-estadual');
   assert.deepEqual(failed, []);
+});
+
+test('cada palavra pode estar em um campo diferente', () => {
+  const tabata = { name: 'Tabata Amaral', party: 'PSB', uf: 'SP' };
+  const gaspar = { name: 'Alfredo Gaspar', party: 'UNIÃO', uf: 'AL' };
+  assert.equal(matcher('deputado sp')(tabata, 'Deputado federal'), true);
+  assert.equal(matcher('Deputada de SP')(tabata, 'Deputado federal'), true);
+  assert.equal(matcher('deputado sp')(gaspar, 'Deputado federal'), false, 'sigla não casa com o meio do nome');
+  assert.equal(matcher('tabata psb')(tabata, 'Deputado federal'), true);
+  assert.equal(matcher('tabata pt')(tabata, 'Deputado federal'), false);
+});
+
+test('termo só com pontuação não traz todo mundo', () => {
+  assert.equal(matcher('--')({ name: 'Ana' }, 'Senador'), false);
 });

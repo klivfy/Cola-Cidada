@@ -1,6 +1,6 @@
 import { esc, fmtDate } from '../ui.js';
 
-const rateClass = (r) => (r == null ? 'blue' : r >= 90 ? 'green' : r >= 75 ? 'gold' : 'red');
+// Taxas e divergências em tom neutro: votar diferente da bancada não é erro, e a cor não julga ninguém.
 const short = (t = '', n = 140) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
 
 // Painel de presença em sessões e fidelidade à orientação da bancada (dados oficiais da Câmara).
@@ -11,7 +11,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
     ? `
     <div class="stat u-p-10">
       <span>${senate ? 'Presença nas Votações Nominais' : 'Presença em Sessões Deliberativas'}</span>
-      <b class="u-fs-24 u-c-primary">${a.rate}%</b>
+      <b class="u-fs-24 u-c-text">${a.rate}%</b>
       <span class="xs muted">${a.presences} de ${a.sessions} ${esc(unit)} (${esc(fmtDate(a.from))} a ${esc(fmtDate(a.to))})</span>
       ${
         senate
@@ -33,7 +33,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
       </div>
       <div class="stat u-p-10">
         <span>Votos Contra a Orientação</span>
-        <b class="u-fs-20 ${f.diverged ? 'u-c-gold' : 'u-c-primary'}">${f.diverged}</b>
+        <b class="u-fs-20 u-c-text">${f.diverged}</b>
         <span class="xs muted">${f.freed} com bancada liberada · ${f.unknown} sem orientação</span>
       </div>
     </div>`;
@@ -48,7 +48,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
         <div class="card soft stack xs u-gap-3 u-bg-s2 u-p-8-10 u-br-r-sm">
           <div class="row between">
             <span class="muted">${esc(fmtDate(d.date))}</span>
-            <span class="chip gold xs">Votou ${esc(d.vote)} (orientação: ${esc(d.orientation)})</span>
+            <span class="chip xs">Votou ${esc(d.vote)} (orientação: ${esc(d.orientation)})</span>
           </div>
           <p class="muted">${esc(short(d.description))}</p>
         </div>`
@@ -60,7 +60,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
   return `
   <div class="card soft stack u-gap-12 u-p-16">
     <div class="row between">
-      <span class="chip ${rateClass(a.rate)}">Presença em Plenário</span>
+      <span class="chip">Presença em Plenário</span>
       <span class="xs muted">Registro oficial ${senate ? 'do Senado' : 'da Câmara'}</span>
     </div>
     ${attendance}
@@ -76,7 +76,7 @@ export function plenaryPanelHtml({ attendance: a, fidelity: f, source = 'camara'
   </div>
   <div class="card soft stack u-gap-12 u-p-16">
     <div class="row between">
-      <span class="chip ${rateClass(f.rate)}">Fidelidade à Orientação da Bancada</span>
+      <span class="chip">Fidelidade à Orientação da Bancada</span>
       <span class="xs muted">Orientações da liderança (${senate ? 'Senado' : 'Câmara'})</span>
     </div>
     ${fidelity}
