@@ -112,7 +112,7 @@ export function politicianCard(p, { heading = 3 } = {}) {
         <span class="mi u-fs-16" aria-hidden="true">analytics</span>
         <span>Ver ficha</span>
       </button>
-      <details class="saved-views pol-more">
+      <details class="saved-views pol-more" data-more="${esc(p.id)}">
         <summary class="sm">Mais ações<span class="sr-only"> para ${esc(p.name)}</span></summary>
         <div class="stack u-gap-8">
           <button class="btn outlined sm" data-dossier="${esc(p.id)}" aria-label="Relatório PDF de ${esc(p.name)}">
@@ -1096,6 +1096,8 @@ export function bindPoliticianActions(root) {
 
 export function render(root) {
   const { politicians } = store.get();
+  // A atualização das fichas em segundo plano remonta a lista: o menu que a pessoa abriu continua aberto.
+  const open = new Set([...root.querySelectorAll('.pol-more[open]')].map((el) => el.dataset.more));
   root.innerHTML = `
     <div class="top">
       <div>
@@ -1119,5 +1121,6 @@ export function render(root) {
       </div>`
     }
   `;
+  root.querySelectorAll('.pol-more').forEach((el) => { el.open = open.has(el.dataset.more); });
   bindPoliticianActions(root);
 }

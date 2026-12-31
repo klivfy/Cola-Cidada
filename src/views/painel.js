@@ -321,7 +321,7 @@ export async function render(root) {
     SECTIONS.find((s) => s.key === view.section)?.group || SECTION_GROUPS[0]?.key || 'all';
 
   root.innerHTML = `
-    <div class="top directory-intro"><h1>Painel público</h1></div>
+    <div class="top directory-intro"><h1>Painel público</h1><a class="poderes-back row sm" href="#/posse">Posses de 2027: quem entra e quem sai<span class="mi" aria-hidden="true">arrow_forward</span></a></div>
     <div class="section-picker">
       <div class="painel-power-filters row u-gap-6" id="painel-power" data-edge-fade role="group" aria-label="Filtrar por poder">
         <button type="button" class="chip${initialPower === 'all' ? ' green' : ''}" data-power="all" aria-pressed="${initialPower === 'all'}">Todos</button>

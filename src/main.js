@@ -38,6 +38,7 @@ const viewLoaders = {
   agenda: () => import('./views/agenda.js'),
   contratos: () => import('./views/contratos.js'),
   pessoa: () => import('./views/pessoa.js'),
+  posse: () => import('./views/posse.js'),
 };
 
 async function loadView(key) {
@@ -77,6 +78,7 @@ const routes = {
   busca: { icon: 'search', label: 'Busca geral', short: 'Busca' },
   agenda: { label: 'Agenda legislativa', parent: 'inicio', nav: false },
   contratos: { label: 'Contratos', parent: 'painel', nav: false },
+  posse: { label: 'Quem entra e quem sai', parent: 'painel', nav: false },
   pessoa: { label: 'Ficha', parent: 'painel', nav: false },
 };
 

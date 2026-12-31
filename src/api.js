@@ -619,6 +619,9 @@ export async function loadExecutive() {
   };
 }
 
+// Quem entra e quem sai nas posses de 2027 (scripts/build-posse.mjs).
+export const loadPosse = () => staticJson('/src/data/eleitos/posse.json');
+
 export async function loadElectedExecutive() {
   if (!beforeInauguration('governador') && !beforeInauguration('presidente')) return null;
   return staticJson('/src/data/eleitos/executivo.json');

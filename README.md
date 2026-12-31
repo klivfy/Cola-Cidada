@@ -161,6 +161,7 @@ node scripts/build-regional-data.mjs <cand2026> <cand2024> <bem2026> <bem2024>
 
 ## Executivo, STF e contas
 
+- **Quem entra e quem sai (posses de 2027):** `node scripts/build-posse.mjs` cruza os eleitos de 2026 (TSE) com quem está no cargo e gera `src/data/eleitos/posse.json`. É um retrato de antes das posses: rode só até 31/01/2027.
 - **Presidente, governadores e prefeitos das capitais:** `scripts/build-executive-data.mjs` gera `src/data/executivo.json` a partir do
   `consulta_cand` do TSE (2026 para Presidente/governadores; 2024 para prefeitos de capital) e aplica por cima `src/data/titulares.json`,
   que registra quem ocupa o cargo hoje quando difere do eleito. Quem assumiu no lugar do eleito aparece sem a ficha do TSE, com a
