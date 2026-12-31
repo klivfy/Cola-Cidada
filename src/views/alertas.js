@@ -21,19 +21,57 @@ const fold = (v) => String(v || '').normalize('NFD').replace(/\p{Diacritic}/gu, 
 const dayOf = (ts) => (/^\d{4}-\d{2}-\d{2}/.test(String(ts)) ? String(ts).slice(0, 10) : '');
 const hasFilters = () => Object.entries(filters).some(([k, v]) => v !== EMPTY_FILTERS[k]);
 export const ALERT_RETENTION = 200;
+const PAGE = 20; // cartões por vez: uma votação com várias pessoas conta como um
+let limit = PAGE;
 
-function alertItem(a, saved = false) {
+// Alertas da mesma votação (o do Plenário e o de cada pessoa) têm o código dela no meio do id.
+export function votingKeyOf(a) {
+  const id = String(a.id || '');
+  const m = id.match(/^plen-(camara|senado):(.+)$/) || id.match(/^(camara|senado):(.+):[^:]+$/);
+  return m ? `${m[1]}:${m[2]}` : '';
+}
+
+// Separa "quem votou o quê" do assunto da votação. O travessão é o formato dos alertas gravados antes.
+export function splitVotingText(text) {
+  const m = String(text).match(/^(.*? na Câmara|.*? no Senado|Câmara|Senado)(?: — |: |\. )([\s\S]*)$/);
+  return m ? { who: m[1], matter: m[2] } : { who: '', matter: String(text) };
+}
+
+function groupByVoting(alerts) {
+  const groups = new Map();
+  alerts.forEach((a, i) => {
+    const key = votingKeyOf(a) || `i${i}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(a);
+  });
+  return [...groups.values()];
+}
+
+function alertUnit(group, savedIds) {
+  const items = (grouped) => group.map((a) => alertItem(a, savedIds.has(`alerta:${a.id}`), grouped)).join('');
+  if (group.length === 1) return `<div data-unit>${items(false)}</div>`;
+  const plenary = group.find((a) => a.kind === 'plenario');
+  const { matter } = splitVotingText((plenary || group[0]).text);
+  return `<section class="stack u-gap-8 settings-section" data-unit>
+      <h3 class="sm u-fw-600">${esc(matter)}</h3>
+      ${items(true)}
+    </section>`;
+}
+
+function alertItem(a, saved = false, grouped = false) {
   const kind = kindOf(a);
   const { label, link } = KINDS[kind];
   const url = safeUrl(a.url);
   const action = a.read === true ? 'Marcar como não lido' : 'Marcar como lido';
+  // No grupo, o assunto está no título: a linha diz só quem votou o quê.
+  const shown = grouped ? splitVotingText(a.text).who || a.text : a.text;
   return `
-    <article class="stack settings-section alert-item" data-kind="${kind}" data-alert-id="${esc(a.id)}" data-person="${esc(a.politicianId || '')}" data-day="${esc(dayOf(a.ts))}" data-search="${esc(fold(a.text))}">
+    <article class="stack ${grouped ? 'u-gap-8' : 'settings-section'} alert-item" data-kind="${kind}" data-alert-id="${esc(a.id)}" data-person="${esc(a.politicianId || '')}" data-day="${esc(dayOf(a.ts))}" data-search="${esc(fold(a.text))}">
       <div class="row between sm">
         <b>${label}</b>
         <span class="muted">${fmtDate(a.ts) || 'Data não informada'}</span>
       </div>
-      <p>${esc(a.text)}</p>
+      <p>${esc(kind === 'plenario' && grouped ? 'Resultado no Plenário' : shown)}</p>
       <div class="row">
         <button type="button" class="btn ghost sm" data-alert-read="${esc(a.id)}" aria-label="${action}: ${esc(a.text.slice(0, 80))}">${action}</button>
         <button type="button" class="btn ghost sm" data-alert-save="${esc(a.id)}" aria-pressed="${saved}" aria-label="Guardar para ler depois: ${esc(a.text.slice(0, 80))}">${saved ? 'Guardado' : 'Guardar'}</button>
@@ -56,6 +94,15 @@ function applyFilter(root) {
     item.hidden = !visible;
     if (visible) shown++;
   }
+  let units = 0;
+  for (const unit of root.querySelectorAll('[data-unit]')) {
+    const match = unit.querySelector('.alert-item:not([hidden])');
+    unit.hidden = !match || ++units > limit;
+  }
+  $('#alerts-more', root).hidden = units <= limit;
+  const active = Object.entries(filters).filter(([k, v]) => v !== EMPTY_FILTERS[k]).length;
+  // Filtro recolhido não pode esconder resultado em silêncio: o resumo diz quantos estão ligados.
+  $('#alert-tools-label', root).textContent = active ? `Buscar e filtrar (${active} ${active === 1 ? 'ligado' : 'ligados'})` : 'Buscar e filtrar';
   $('#alerts-empty-filter', root).hidden = !items.length || shown > 0;
   const count = shown === 1 ? '1 alerta' : `${shown} alertas`;
   $('#alerts-count', root).textContent = hasFilters() ? `${count} de ${items.length}` : count;
@@ -120,17 +167,17 @@ export function onStore(root, { prefs, alerts, saved = [], queries = [] }) {
   $('#alerts-unread', root).textContent = `${unread} ${unread === 1 ? 'não lido' : 'não lidos'} no total`;
   $('#alerts-summary', root).hidden = !alerts.length;
   // Sem nada no histórico, os filtros não teriam o que filtrar: o vazio (com o caminho para o Painel) vem primeiro.
-  $('#alert-search', root).hidden = !alerts.length;
+  $('#alert-tools', root).hidden = !alerts.length;
   $('#alerts-empty', root).hidden = alerts.length > 0;
   $('#alerts-empty', root).innerHTML = store.get().politicians.length
     ? 'Nenhum alerta ainda. Use <b>Verificar agora</b> para consultar votos, gastos e projetos de quem você acompanha.'
     : 'Nenhum alerta ainda. Para incluir votos, gastos e projetos, acompanhe parlamentares no <a href="#/painel">Painel Público</a>.';
   $('#mark-all-read', root).parentElement.hidden = !unread;
   const savedIds = new Set(saved.map((r) => r.id));
-  stream.innerHTML = alerts.map((a) => alertItem(a, savedIds.has(`alerta:${a.id}`))).join('');
+  stream.innerHTML = groupByVoting(alerts).map((group) => alertUnit(group, savedIds)).join('');
   applyFilter(root);
   if (item) {
-    const next = [...stream.children].find((el) => el.dataset.alertId === item.dataset.alertId && !el.hidden);
+    const next = [...stream.querySelectorAll('.alert-item')].find((el) => el.dataset.alertId === item.dataset.alertId && !el.hidden && !el.closest('[data-unit]').hidden);
     (next?.querySelector(focused.hasAttribute('data-alert-save') ? '[data-alert-save]' : focused.localName) || (alerts.length ? $('#alert-filters', root) : $('#check', root))).focus();
   } else if (!unread && focused.id === 'mark-all-read') {
     $('#check', root).focus();
@@ -162,7 +209,9 @@ export function render(root) {
       <section class="stack" aria-label="Registros">
         <p class="sm muted">Fontes: Câmara dos Deputados e Senado Federal.</p>
         <p id="check-status" role="status" hidden></p>
-        <form class="stack settings-section" id="alert-search" role="search" aria-label="Buscar no histórico de alertas">
+        <details class="settings-section saved-views" id="alert-tools">
+        <summary class="sm" id="alert-tools-label">Buscar e filtrar</summary>
+        <form class="stack" id="alert-search" role="search" aria-label="Buscar no histórico de alertas">
           <div class="grid g2">
             <div>
               <label class="label" for="alert-text">Buscar no texto</label>
@@ -212,6 +261,7 @@ export function render(root) {
             <p class="sm muted" id="query-status" role="status"></p>
           </div>
         </form>
+        </details>
         <div id="alerts-summary">
           <div class="row between">
             <p class="sm muted" role="status"><span id="alerts-count"></span> · <span id="alerts-unread"></span></p>
@@ -221,6 +271,7 @@ export function render(root) {
         <p id="alerts-empty"></p>
         <p id="alerts-empty-filter" class="muted" hidden>Nenhum alerta deste tipo ainda.</p>
         <div class="stack" id="alerts-stream"></div>
+        <button type="button" class="btn outlined u-align-self-flex-start" id="alerts-more" hidden>Mostrar mais alertas</button>
       </section>
 
       <aside class="stack" aria-label="Guardados e preferências">
@@ -259,6 +310,7 @@ export function render(root) {
 
   fillFilters(root);
   const readFilters = () => {
+    limit = PAGE;
     filters = {
       kind: $('#alert-filters', root).value,
       text: $('#alert-text', root).value,
@@ -273,9 +325,18 @@ export function render(root) {
   $('#alert-search', root).addEventListener('submit', (event) => event.preventDefault());
   $('#alert-clear', root).onclick = () => {
     filters = { ...EMPTY_FILTERS };
+    limit = PAGE;
     fillFilters(root);
     applyFilter(root);
   };
+  $('#alerts-more', root).onclick = () => {
+    const before = [...root.querySelectorAll('[data-unit]:not([hidden])')].length;
+    limit += PAGE;
+    applyFilter(root);
+    root.querySelectorAll('[data-unit]:not([hidden])')[before]?.querySelector('.alert-item:not([hidden]) button')?.focus();
+  };
+  limit = PAGE;
+  $('#alert-tools', root).open = hasFilters();
   onStore(root, store.get());
   fillFilters(root);
 
@@ -300,6 +361,7 @@ export function render(root) {
     const q = store.get().queries.find((x) => x.id === $('#saved-queries', root).value && !x.filters.scope);
     if (!q) return;
     filters = { ...EMPTY_FILTERS, ...q.filters };
+    limit = PAGE;
     fillFilters(root);
     applyFilter(root);
     $('#query-name', root).value = q.name; // salvar de novo com o mesmo nome edita a consulta

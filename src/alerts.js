@@ -43,7 +43,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, alertRules =
       for (const v of cam.value) {
         const ts = v.dataHoraRegistro || v.data || new Date().toISOString();
         if (wantPlenary && cam.value.indexOf(v) < 6) {
-          out.push({ id: `plen-camara:${v.id}`, ts, kind: 'plenario', text: `Câmara — ${short(votingLabel(v))}` });
+          out.push({ id: `plen-camara:${v.id}`, ts, kind: 'plenario', text: `Câmara: ${short(votingLabel(v))}` });
         }
         if (wantVotes)
           for (const d of deputies) {
@@ -51,7 +51,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, alertRules =
             if (vote)
               out.push({
                 id: `camara:${v.id}:${d.id}`, ts, kind: 'votacao', politicianId: d.id,
-                text: `${d.name} (${d.party}/${d.uf}) votou ${vote.toUpperCase()} na Câmara — ${short(votingLabel(v))}`,
+                text: `${d.name} (${d.party}/${d.uf}) votou ${vote.toUpperCase()} na Câmara. ${short(votingLabel(v))}`,
               });
           }
       }
@@ -61,7 +61,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, alertRules =
         const ts = v.date || new Date().toISOString();
         if (wantPlenary && i < 6) {
           const placar = v.secret ? 'votação secreta' : `Sim ${v.yes}, Não ${v.no}`;
-          out.push({ id: `plen-senado:${v.key}`, ts, kind: 'plenario', text: `Senado — ${v.matter}${v.round ? ` (${v.round})` : ''}: ${v.result || 'votado'} (${placar}). ${short(v.summary, 110)}` });
+          out.push({ id: `plen-senado:${v.key}`, ts, kind: 'plenario', text: `Senado: ${v.matter}${v.round ? ` (${v.round})` : ''}: ${v.result || 'votado'} (${placar}). ${short(v.summary, 110)}` });
         }
         if (wantVotes)
           for (const s of senators) {
@@ -69,7 +69,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, alertRules =
             if (vote)
               out.push({
                 id: `senado:${v.key}:${s.id}`, ts, kind: 'votacao', politicianId: s.id,
-                text: `${s.name} (${s.party}/${s.uf}) votou ${vote.toUpperCase()} no Senado — ${v.matter}${v.round ? ` (${v.round})` : ''}: ${short(v.summary, 90)}`,
+                text: `${s.name} (${s.party}/${s.uf}) votou ${vote.toUpperCase()} no Senado. ${v.matter}${v.round ? ` (${v.round})` : ''}: ${short(v.summary, 90)}`,
               });
           }
       });
@@ -90,7 +90,7 @@ export async function collectAlerts({ politicians = [], prefs = {}, alertRules =
               kind: 'gasto',
               politicianId: d.id,
               url: e.receiptUrl || undefined,
-              text: `${d.name} (${d.party}/${d.uf}) usou ${brl(e.value)} da cota parlamentar${e.date ? ` em ${dateBr(e.date)}` : ''} — ${e.type}${e.supplier ? `, ${e.supplier}` : ''}`,
+              text: `${d.name} (${d.party}/${d.uf}) usou ${brl(e.value)} da cota parlamentar${e.date ? ` em ${dateBr(e.date)}` : ''}. ${e.type}${e.supplier ? `, ${e.supplier}` : ''}`,
             });
           }
         } catch {

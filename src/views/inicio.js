@@ -87,7 +87,7 @@ export async function render(root) {
       <section class="stack u-gap-12" aria-labelledby="feed-title">
         <div>
           <h2 id="feed-title" class="h2">Atividade recente</h2>
-          <p class="sm muted" id="feed-filters-note">Votações nominais recentes de quem você acompanha (Câmara e Senado).</p>
+          <p class="sm muted" id="feed-filters-note">Como votou quem você acompanha nas votações nominais recentes da Câmara e do Senado.</p>
         </div>
         <div id="feed" class="stack">
           ${
@@ -227,8 +227,7 @@ export async function render(root) {
               <h3 class="u-fs-14 u-fw-600 u-lh-1_4">${esc(it.title)}</h3>
               ${it.summary ? `<p class="sm muted">${esc(it.summary)}</p>` : ''}
               <div class="stack u-gap-6">
-                <span class="xs muted u-fw-700 u-tt-uppercase">Como votou quem você acompanha</span>
-                <div class="row u-gap-8">
+                <div class="row u-gap-8" role="group" aria-label="Como votou quem você acompanha">
                   ${it.votesHtml}
                 </div>
               </div>

@@ -98,7 +98,7 @@ function stateTab(data) {
   const uf = view.uf;
   if (!uf) {
     return `<div class="card empty directory-empty" role="status">
-      <p class="muted">Escolha o estado para ver União e contas regionais. O app não assume São Paulo por omissão.</p>
+      <p class="muted">Escolha o estado para ver as contas.</p>
       <p class="sm muted">Ou defina o domicílio em <a href="#/perfil">Perfil</a>.</p>
     </div>`;
   }
@@ -202,7 +202,7 @@ function orcamentoTab(dados) {
   const uf = view.uf;
   if (!uf) {
     return `<div class="card empty directory-empty" role="status">
-      <p class="muted">Escolha o estado para ver o orçamento por Poder. O app não assume São Paulo por omissão.</p>
+      <p class="muted">Escolha o estado para ver o orçamento por Poder.</p>
       <p class="sm muted">Ou defina o domicílio em <a href="#/perfil">Perfil</a>.</p>
     </div>`;
   }

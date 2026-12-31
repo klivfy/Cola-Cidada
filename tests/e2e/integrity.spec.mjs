@@ -1,4 +1,4 @@
-import { test, expect, seed, go, chooseSection } from './fixtures.mjs';
+import { test, expect, seed, go, chooseSection, openMore } from './fixtures.mjs';
 
 test('o acompanhamento não atribui despesas sem dados oficiais', async ({ page }) => {
   await page.route('https://dadosabertos.camara.leg.br/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"dados":[]}' }));
@@ -177,6 +177,7 @@ test('relatório não trata consulta que falhou como ausência de registros', as
   await page.route('https://dadosabertos.camara.leg.br/**', (route) => route.fulfill({ status: 404, body: 'não encontrado' }));
   await seed(page);
   await go(page, 'meus-politicos');
+  await openMore(page);
   await page.locator('[data-dossier]').first().click();
   const report = page.locator('#dossier-content');
   await expect(report).toContainText('Consultas indisponíveis nesta emissão', { timeout: 30_000 });
@@ -254,6 +255,7 @@ test('código do relatório é o SHA-256 do JSON exibido, com fonte e período p
   );
   await seed(page);
   await go(page, 'meus-politicos');
+  await openMore(page);
   await page.locator('[data-dossier]').first().click();
   const report = page.locator('#dossier-content');
   await expect(report).toContainText('Soma da amostra', { timeout: 30_000 });

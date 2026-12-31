@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { expect, go, POLITICIANS, seed, test } from './fixtures.mjs';
+import { expect, go, POLITICIANS, seed, test, openMore } from './fixtures.mjs';
 
 const photoPath = '/fotos/card-teste.svg';
 const photo = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path fill="#ff0066" d="M0 0h16v16H0z"/></svg>';
@@ -19,6 +19,7 @@ for (const scenario of [
     const politician = { ...POLITICIANS[0], photo: scenario.photo };
     await seed(page, { politicians: [politician] });
     await go(page, 'meus-politicos');
+    await openMore(page);
     await page.getByRole('button', { name: 'Compartilhar card de ' + politician.name }).click();
 
     const preview = page.locator('#card-preview-wrap canvas');

@@ -1,4 +1,4 @@
-import { test, expect, seed, go, chooseSection, ROUTES, ICONS, CSP } from './fixtures.mjs';
+import { test, expect, seed, go, chooseSection, ROUTES, ICONS, CSP, openMore } from './fixtures.mjs';
 
 test.describe('telas', () => {
   for (const theme of ['light', 'dark']) {
@@ -105,6 +105,7 @@ test.describe('telas', () => {
     for (const r of ROUTES) { await go(page, r); await collect(); }
     await go(page, 'meus-politicos');
     for (const sel of ['[data-details]', '[data-dossier]', '[data-share]']) {
+      if (sel !== '[data-details]') await openMore(page);
       await page.locator(sel).first().click();
       await page.waitForSelector('.overlay .modal');
       await collect();
@@ -459,6 +460,7 @@ test.describe('fluxos', () => {
   test('remover político pode ser desfeito na mesma posição', async ({ page }) => {
     await seed(page);
     await go(page, 'meus-politicos');
+    await openMore(page);
     await page.locator('[data-remove]').first().click();
     await expect(page.locator('.pol-card')).toHaveCount(2);
     await page.locator('.toast-action').click();
@@ -470,6 +472,7 @@ test.describe('fluxos', () => {
   test('aviso: arrastar para o lado dispensa; arrasto curto volta e o aviso fica', async ({ page }) => {
     await seed(page);
     await go(page, 'meus-politicos');
+    await openMore(page);
     await page.locator('[data-remove]').first().click();
     const toast = page.locator('.toast');
     await expect(toast).toBeVisible();
@@ -502,12 +505,14 @@ test.describe('fluxos', () => {
     });
     await seed(page);
     await go(page, 'meus-politicos');
+    await openMore(page);
     await page.locator('[data-remove]').first().click();
     await page.locator('.toast-action').click();
     expect(await page.evaluate(() => window.__vib), 'remover (15) e desfazer (8)').toEqual([15, 8]);
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(() => { window.__vib = []; });
+    await openMore(page);
     await page.locator('[data-remove]').first().click();
     await page.locator('.toast-action').click();
     expect(await page.evaluate(() => window.__vib), 'sem háptico com movimento reduzido').toEqual([]);
@@ -1047,8 +1052,9 @@ test.describe('fluxos', () => {
     await go(page, 'alertas');
     await page.locator('#check').click();
     await expect(page.locator('.alert-item[data-kind=plenario]')).toHaveCount(1);
-    await expect(page.locator('.alert-item[data-kind=plenario]')).toContainText('Câmara — Aprovado o projeto de saneamento');
+    await expect(page.locator('.alert-item[data-kind=plenario]')).toContainText('Câmara: Aprovado o projeto de saneamento');
     // alerta antigo, sem tipo, conta como voto de quem a pessoa acompanha
+    await page.locator('#alert-tools > summary').click();
     await page.locator('#alert-filters').selectOption('plenario');
     await expect(page.locator('#alert-filters')).toHaveValue('plenario');
     await expect(page.locator('.alert-item:visible')).toHaveCount(1);
@@ -1070,6 +1076,7 @@ test.describe('fluxos', () => {
     // verificar de novo não repete o aviso da mesma competência
     await page.locator('#check').click();
     await expect(page.locator('.alert-item[data-kind=orcamento]')).toHaveCount(1);
+    await page.locator('#alert-tools > summary').click();
     await page.locator('#alert-filters').selectOption('orcamento');
     await expect(page.locator('.alert-item:visible')).toHaveCount(1);
     // o interruptor existe e começa ligado

@@ -102,6 +102,7 @@ test('backup: erros de arquivo e de gravação ficam junto à ação e preservam
 test('alertas: linha e Espaço mudam o switch sem perder foco, filtro ou valor salvo', async ({ page }) => {
   await seed(page, { politicians: [], alerts: [{ id: '1', text: 'Voto antigo' }] });
   await go(page, 'alertas');
+  await page.locator('#alert-tools > summary').click();
   const filter = page.getByRole('combobox', { name: 'Tipo de alerta' });
   await filter.selectOption('votacao');
   const read = page.locator('[data-alert-read="1"]');
@@ -146,7 +147,7 @@ test('alertas: consulta só ao pedir e sem gravar resultados após sair da tela'
   await check.press('Enter');
   await expect.poll(() => requested).toBe(true);
   await expect(check).toBeFocused();
-  await page.locator('a[data-route=perfil]:visible').click();
+  await page.locator('a[data-route=perfil]:visible').first().click();
   await expect(page.locator('#view h1')).toHaveText('Perfil e dados');
   release();
   await expect.poll(() => original.getAttribute('aria-busy')).toBeNull();

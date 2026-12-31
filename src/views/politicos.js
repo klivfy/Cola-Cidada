@@ -112,17 +112,20 @@ export function politicianCard(p, { heading = 3 } = {}) {
         <span class="mi u-fs-16" aria-hidden="true">analytics</span>
         <span>Ver ficha</span>
       </button>
-      <div class="icon-group">
-      <button class="btn outlined sm icon" data-dossier="${esc(p.id)}" title="Gerar relatório local em PDF" aria-label="Relatório PDF de ${esc(p.name)}">
-        <span class="mi u-fs-16" aria-hidden="true">description</span>
-      </button>
-      <button class="btn outlined sm icon" data-share="${esc(p.id)}" title="Gerar Card Visual para WhatsApp / Redes" aria-label="Compartilhar card de ${esc(p.name)}">
-        <span class="mi u-fs-16" aria-hidden="true">share</span>
-      </button>
-      <button class="btn outlined danger-outline sm icon" data-remove="${esc(p.id)}" title="Deixar de acompanhar" aria-label="Deixar de acompanhar ${esc(p.name)}">
-        <span class="mi u-fs-16" aria-hidden="true">delete</span>
-      </button>
-      </div>
+      <details class="saved-views pol-more">
+        <summary class="sm">Mais ações<span class="sr-only"> para ${esc(p.name)}</span></summary>
+        <div class="stack u-gap-8">
+          <button class="btn outlined sm" data-dossier="${esc(p.id)}" aria-label="Relatório PDF de ${esc(p.name)}">
+            <span class="mi u-fs-16" aria-hidden="true">description</span>Relatório PDF
+          </button>
+          <button class="btn outlined sm" data-share="${esc(p.id)}" aria-label="Compartilhar card de ${esc(p.name)}">
+            <span class="mi u-fs-16" aria-hidden="true">share</span>Compartilhar card
+          </button>
+          <button class="btn outlined sm" data-remove="${esc(p.id)}" aria-label="Deixar de acompanhar ${esc(p.name)}">
+            <span class="mi u-fs-16" aria-hidden="true">delete</span>Deixar de acompanhar
+          </button>
+        </div>
+      </details>
     </div>
   </article>`;
 }
@@ -501,13 +504,13 @@ export async function openPoliticianDetails(p) {
             <span class="sm muted">Situação: ${esc(p.situacao || 'Situação não informada pela fonte')}</span>
           </div>
           <div>
-            <span class="xs muted u-tt-uppercase u-fw-700">Nome Parlamentar</span>
+            <span class="xs muted u-fw-700">Nome Parlamentar</span>
             <p class="u-fw-700 u-fs-16">${esc(p.name)}</p>
           </div>
           ${
             p.baseEleitoral
               ? `<div>
-                <span class="xs muted u-tt-uppercase u-fw-700">Base Eleitoral & Cidades / Bairros</span>
+                <span class="xs muted u-fw-700">Base Eleitoral & Cidades / Bairros</span>
                 <p class="u-fs-13 u-lh-1_4">${esc(p.baseEleitoral)}</p>
               </div>`
               : ''
@@ -515,7 +518,7 @@ export async function openPoliticianDetails(p) {
           ${
             p.areaAtuacao
               ? `<div>
-                <span class="xs muted u-tt-uppercase u-fw-700">Áreas de Atuação Principal</span>
+                <span class="xs muted u-fw-700">Áreas de Atuação Principal</span>
                 <p class="u-fs-13 u-lh-1_4">${esc(p.areaAtuacao)}</p>
               </div>`
               : ''
@@ -748,7 +751,7 @@ export async function openPoliticianDetails(p) {
           paneGastos.innerHTML = `
             <div class="card soft row between u-p-14 u-bg-primary-soft">
               <div>
-                <span class="xs muted u-tt-uppercase u-fw-700">${sum.partial ? 'Soma parcial dos reembolsos consultados' : 'Soma dos reembolsos da legislatura'}</span>
+                <span class="xs muted u-fw-700">${sum.partial ? 'Soma parcial dos reembolsos consultados' : 'Soma dos reembolsos da legislatura'}</span>
                 <h2 class="u-fs-24 u-c-primary u-fw-700 u-mt-2">${brl(sum.total)}</h2>
                 <span class="xs muted" id="ceap-sample">${esc(expenseSampleText(sum))}${sum.partial ? ' Não é o total da legislatura.' : ''}</span>
               </div>
@@ -865,7 +868,7 @@ export async function openPoliticianDetails(p) {
               <span class="xs muted">${esc(prof.status)}</span>
             </div>
             <div>
-              <span class="xs muted u-tt-uppercase u-fw-700">Nome Civil Completo</span>
+              <span class="xs muted u-fw-700">Nome Civil Completo</span>
               <p class="u-fw-700 u-fs-14">${esc(prof.civilName)}</p>
             </div>
             <div class="row between sm">

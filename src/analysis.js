@@ -174,7 +174,7 @@ export function openAnalysisModal(item) {
     <!-- Conteúdo da Aba 1: Sumário Didático -->
     <div id="tab-summary-content" class="stack u-gap-14 u-mt-14">
       <div class="card callout stack u-gap-8">
-        <span class="sm muted u-fw-700 u-tt-uppercase">Ementa Oficial</span>
+        <span class="sm muted u-fw-700">Ementa Oficial</span>
         <p class="sm u-lh-1_4">${esc(s.summary)}</p>
         <div class="row sm u-mt-4">
           <span class="chip blue" title="Estimado por palavras-chave da ementa">Tema estimado: ${esc(s.centralLabel)}</span>

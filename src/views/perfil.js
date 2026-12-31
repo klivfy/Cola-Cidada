@@ -19,7 +19,7 @@ export function render(root) {
     <div class="stack u-gap-24 u-maxw-680">
       <form class="stack settings-section" id="card-domicile">
         <h2 class="h2">Domicílio eleitoral</h2>
-        <p class="muted">Opcional. Quando definido, sugere Assembleia e Câmara Municipal da sua região — sem isso, o Painel não assume nenhum estado.</p>
+        <p class="muted">Opcional. Quando definido, sugere Assembleia e Câmara Municipal da sua região. Sem isso, o Painel não assume nenhum estado.</p>
         <div class="grid g2">
           <div>
             <label class="label" for="dom-state">Estado (UF)</label>
