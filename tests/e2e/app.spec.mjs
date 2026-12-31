@@ -457,6 +457,17 @@ test.describe('abas e carregamento', () => {
 });
 
 test.describe('fluxos', () => {
+  test('"Mais ações" continua aberto quando a lista é remontada', async ({ page }) => {
+    await seed(page);
+    await go(page, 'meus-politicos');
+    await openMore(page);
+    await page.evaluate(async () => {
+      const { store } = await import('/src/store.js');
+      store.set({ politicians: store.get().politicians.map((p) => ({ ...p })) });
+    });
+    await expect(page.locator('.pol-more').first()).toHaveAttribute('open', '');
+  });
+
   test('remover político pode ser desfeito na mesma posição', async ({ page }) => {
     await seed(page);
     await go(page, 'meus-politicos');
