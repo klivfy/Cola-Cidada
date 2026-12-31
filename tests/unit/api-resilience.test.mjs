@@ -35,3 +35,20 @@ test('consultas simultâneas compartilham a requisição e atualizar ignora cach
   assert.equal((await searchDeputies('Maria'))[0].camaraId, 2);
   assert.equal(calls, 2);
 });
+
+test('Câmara: Accept próprio, liberado pelo CORS sem consulta prévia, e diferente a cada nova tentativa', async () => {
+  const seen = [];
+  globalThis.fetch = async (_url, { headers }) => {
+    seen.push(headers.Accept);
+    assert.deepEqual(Object.keys(headers), ['Accept'], 'outro cabeçalho exigiria consulta prévia');
+    if (seen.length === 1) throw new TypeError('Failed to fetch');
+    return { ok: true, status: 200, json: async () => ({ dados: [] }) };
+  };
+  assert.deepEqual(await searchDeputies('Maria'), []);
+  assert.equal(new Set(seen).size, 2);
+  for (const accept of seen) {
+    assert.match(accept, /^application\/json, /, 'JSON continua o formato preferido');
+    assert.notEqual(accept, 'application/json', 'esse valor cai no cache sem permissão de CORS');
+    assert.ok(accept.length <= 128 && !/["():<>?@[\\\]{}]/.test(accept), accept);
+  }
+});

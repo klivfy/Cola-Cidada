@@ -53,13 +53,16 @@ function memoized(build) {
 export const plenaryDataset = memoized(() => buildDataset());
 
 async function buildDataset() {
-  const sessions = await recentPlenarySessions(SESSIONS);
-  const candidates = await recentNominalVotings(VOTINGS);
-  const blocs = await legislatureBlocs().catch(() => []);
-  const attendees = await pool(sessions, (s) => sessionAttendees(s.id));
-  const withVotes = await pool(candidates, async (v) => ({ ...v, votos: await votesOf(v.id) }));
-  const nominal = withVotes.filter((v) => v && v.votos.length > 0);
-  const orients = await pool(nominal, (v) => votingOrientations(v.id));
+  // Presença e votações não dependem uma da outra: as listas de presença vêm enquanto a de votações carrega.
+  const [[sessions, attendees], [nominal, orients], blocs] = await Promise.all([
+    recentPlenarySessions(SESSIONS).then(async (list) => [list, await pool(list, (s) => sessionAttendees(s.id))]),
+    recentNominalVotings(VOTINGS).then(async (list) => {
+      const withVotes = await pool(list, async (v) => ({ ...v, votos: await votesOf(v.id) }));
+      const voted = withVotes.filter((v) => v && v.votos.length > 0);
+      return [voted, await pool(voted, (v) => votingOrientations(v.id))];
+    }),
+    legislatureBlocs().catch(() => []),
+  ]);
 
   const okSessions = sessions
     .map((s, i) => (attendees[i] && attendees[i].length ? { ...s, present: new Set(attendees[i].map((d) => d.id)) } : null))
